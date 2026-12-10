@@ -15,7 +15,7 @@ Version 1 : vocabulaire, Part 5, Part 2. Version 2 : Parts 3-4 (conversations et
 avant l’audio) et Parts 6-7 (textes à trous ; lecture simple, double, triple). Version 3 : examens blancs (onglet
 Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faibles ; puis séries B des Parts 3, 4 et
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
-(documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4. Idée en attente : relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
+(documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée. Idée en attente : relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
 
 ## Fichiers
 
@@ -58,7 +58,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   **`KINDS`** (les six parties `p2` … `p7` : onglet, nom, types de questions, `sets` pour les parties par lots,
   `listen`, `unit`, `pace`), `TAB_KINDS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
   (voix fantaisie d’Apple écartées), `FEMALE_VOICES`/`MALE_VOICES` (sexe d’une voix d’après son nom), `SIZES`,
-  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, `readPart`, `listenPart`), `BUILD`.
+  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, `dicSize`, `dicTag`, `readPart`, `listenPart`), `BUILD`.
 - **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
   `{r réponses, ok, l, f 1 si réussie au premier essai, e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
@@ -96,6 +96,20 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   les deux sortes de parties : `show(kind)`, `tick(kind)` (chronomètre), `next`, `finish`, `suspend`, `doneHTML`
   (réponses aplaties, `setErrTitle`). Panneaux `#pN-home/run/done` ; `panel` ne montre que ceux de la partie
   choisie (`partOf(onglet)`, sélecteur `partSelHTML`, `data-part`).
+- **Dictée** (`dic`, pas dans `KINDS` : `listenPart` peut valoir `"dic"`, `partSelHTML` ajoute le bouton dans Écoute,
+  `panel`, `renderKind`, `suspend`, `renderCounts`, `onKindClick`, `onKey` l’aiguillent) : `dicPool()` (paresseux,
+  remis à `null` par `buildBank`) tire de chaque réplique des Parts 3 et 4 ses phrases (`sentencesOf` : Mr., A.M. ne
+  coupent pas) qui passent `dicFit` (5 à 18 mots, ni chiffre, ni symbole, ni majuscule après le premier mot hors
+  `DIC_CAPS` : I, jours, mois…) ; id `d:<lot>:<réplique>:<phrase>` (**ne pas changer** : la progression y est, dans
+  `state.q` comme une question, `a` = pourcentage) ; `DICBYID`. Correction : `dicTokens` (minuscules, ’ → ', tirets
+  coupés, `DIC_SAME` : okay, email), `dicAlign` (alignement de coût minimal : même mot 0, `dicNear` faute
+  d’orthographe 1, `dicLike` mot proche 2, autre mot, oubli, ajout 3), `dicCheck` (`ok` sans mot mal compris, oublié
+  ni ajouté ; `pct` = mots entendus / (mots + ajouts)), `dicDiffHTML` (classes `.dw.near/.bad/.miss`, saisi barré en
+  `<del>`, texte pour lecteur d’écran en `.sr`). `dicPick(n, tag)` comme `pickSeries`. `state.runs.dic = {ids, i, ans
+  [{id, typed, pct, ok, plays}], start, tag}` (sur l’appareil, `cleanDicRun`), `live.dic = {on, id, shownAt, plays,
+  draft, cast}` ou `{done}`. `renderDic`, `dicStart`, `dicShow`, `dicPlay(slow)` (`DIC_SLOW` : la partie `rate` de
+  `speech.seq`), `dicSubmit` (`recordAnswer` : carnet d’erreurs, `log.dic`/`dicok`), `dicNext`, `dicFinish`,
+  `dicDoneHTML`, `onDicClick`, `dicKey`. Réglages `dicSize` (`DIC_SIZES`), `dicTag`.
 - **Tirage selon les points faibles** (`settings.adaptive`, vrai par défaut) : dans `pickSeries`, sans filtre de
   compétence, les questions ou lots nouveaux sont mélangés par `weightedShuffle` avec le poids `tagWeights(kind)` de
   leur type (0,4 + 2,5 × taux d’échec au premier essai, ramené vers 80 % de réussite quand il y a peu de réponses ;

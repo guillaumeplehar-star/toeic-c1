@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Test de Cap 945 : vocabulaire, Part 5, Part 2, Progrès, Réglages, sauvegarde, reprise, hors ligne.
+"""Test de Cap 945 : vocabulaire, Part 5, Part 2, dictée, Progrès, Réglages, sauvegarde, reprise, hors ligne.
 
     py tests\\test_appli.py
 
@@ -299,6 +299,85 @@ def listening_sets(page, errors):
     page.click('#p4-home [data-part="p2"]')
 
 
+def dictation(page, errors):
+    print("\n— dictée")
+    page.click('.tab[data-view="ecoute"]')
+    page.click('#p2-home [data-part="dic"]')
+    check(page.is_visible("#dic-home") and "Dictée" in page.inner_text("#dic-home"), "Écoute : la dictée à côté des Parts 2 à 4")
+    n = page.evaluate("() => dicPool().length")
+    check(n >= 6, "des phrases tirées des conversations et des exposés", n)
+    split = page.evaluate("() => sentencesOf('Hello, Mr. Lindholm. It opens at ten A.M. sharp! Is that OK?')")
+    check(split == ["Hello, Mr. Lindholm.", "It opens at ten A.M. sharp!", "Is that OK?"], "découpage en phrases : Mr. et A.M. ne coupent pas", split)
+    fit = page.evaluate("() => [dicFit('We need it by the end of the week.'), dicFit('Call Ms. Okafor at extension 4.'), dicFit('Thanks.')]")
+    check(fit == [True, False, False], "phrases gardées : ni nom propre, ni chiffre, ni phrase trop courte", fit)
+    shot(page, "dictee-accueil", full=True)
+    page.click('[data-set="dicSize"][data-v="5"]')
+    page.evaluate("() => { window.__said.length = 0; }")
+    page.click('#dic-home [data-act="start"]')
+    check(page.evaluate("() => state.runs.dic.ids.length") == 5, "dictée de 5 phrases")
+    d = page.evaluate("() => { const d = DICBYID.get(state.runs.dic.ids[0]); return {id: d.id, text: d.text, sex: d.sex}; }")
+    page.wait_for_function("t => window.__said.some(s => s.text === t)", arg=d["text"], timeout=5000)
+    said = page.evaluate("() => window.__said.slice(-1)[0]")
+    sex = {"Samantha": "f", "Karen": "f", "Daniel": "m"}
+    check(sex.get(said["voice"]) == d["sex"], "la phrase est lue par une voix du sexe de celui qui parle", (said, d["sex"]))
+    check(d["text"] not in page.inner_text("#dic-run"), "la phrase n'est pas écrite avant la réponse")
+    page.click('#dic-run [data-act="slow"]')
+    page.wait_for_function("() => window.__said.length >= 2", timeout=5000)
+    rate = page.evaluate("() => [window.__said.slice(-1)[0].rate, state.settings.rate]")
+    check(abs(rate[0] - rate[1] * 0.7) < 1e-6, "« Plus lentement » : 0,7 fois le débit réglé", rate)
+    page.fill("#dic-input", d["text"].upper().replace(",", ""))
+    page.keyboard.press("Enter")
+    fb = nb(page.inner_text("#dic-fb"))
+    check("Sans faute" in fb and "2 écoutes" in fb, "phrase juste (majuscules et ponctuation ignorées) : sans faute, deux écoutes", fb)
+    s = state(page)["q"][d["id"]]
+    check(s["r"] == 1 and s["f"] == 1 and s["a"] == 100, "la phrase est comptée juste", s)
+    page.keyboard.press("Enter")
+    check(page.evaluate("() => state.runs.dic.i") == 1, "Entrée : phrase suivante")
+    # a word left out and a misspelt word
+    d2 = page.evaluate("() => { const d = DICBYID.get(state.runs.dic.ids[1]); return {id: d.id, text: d.text}; }")
+    words = d2["text"].split()
+    long = max(range(len(words)), key=lambda i: len(words[i].strip(".,!?\u201c\u201d")))
+    w = words[long].strip(".,!?\u201c\u201d")
+    typed = [x for i, x in enumerate(words) if i != 0]
+    typed[long - 1] = w[:2] + w[3] + w[2] + w[4:] if len(w) > 4 else w
+    page.fill("#dic-input", " ".join(typed))
+    page.click('#dic-run [data-act="check"]')
+    check(page.locator("#dic-fb .dic-diff .dw.miss").count() == 1, "le mot oublié est marqué", page.inner_html("#dic-fb .dic-diff"))
+    check(len(w) <= 4 or page.locator("#dic-fb .dic-diff .dw.near").count() == 1, "la faute d'orthographe est marquée à part", page.inner_html("#dic-fb .dic-diff"))
+    s = state(page)["q"][d2["id"]]
+    check(s["f"] == 0 and s["e"] == 1 and s["d"] == today(page) + 1, "phrase ratée : dans le carnet d'erreurs, à refaire demain", s)
+    check(page.is_visible("#dic-fb .trad"), "la traduction de la réplique s'affiche")
+    shot(page, "dictee-correction", full=True)
+    page.keyboard.press("r")
+    page.wait_for_function("t => window.__said.slice(-1)[0].text === t", arg=d2["text"], timeout=5000)
+    check(True, "R : la phrase est relue après la correction")
+    page.click('#dic-run [data-act="next"]')
+    page.fill("#dic-input", "something else")
+    page.reload()
+    wait_ready(page)
+    check("Dictée en cours" in page.inner_text("#dic-home") and "Phrase 3 sur 5" in nb(page.inner_text("#dic-home")), "rechargée : la dictée en cours est proposée")
+    page.click('#dic-home [data-act="resume"]')
+    page.click('#dic-run [data-act="stop"]')
+    done = nb(page.inner_text("#dic-done"))
+    check("Dictée arrêtée" in done and "1 sur 2 phrases sans faute" in done and "À refaire" in done, "Arrêter : le bilan des phrases faites", done)
+    page.evaluate("() => { window.__said.length = 0; }")
+    page.click("#dic-done [data-say-dic]")
+    page.wait_for_function("() => window.__said.length >= 1", timeout=5000)
+    check(page.evaluate("() => window.__said[0].text") == d2["text"], "« Écouter » relit une phrase ratée")
+    shot(page, "dictee-bilan", full=True)
+    page.evaluate("id => { state.q[id].d = dayNum(); }", d2["id"])
+    check(page.evaluate("() => dicPick(5, '')[0]") == d2["id"], "une phrase ratée à refaire passe en premier")
+    check(page.evaluate("() => dicPick(40, 'p4').every(id => DICBYID.get(id).tag === 'p4')"), "« Exposés » : seulement des phrases de la Part 4")
+    page.click('#dic-done [data-act="home"]')
+    page.click('#dic-home [data-act="start"]')
+    page.click('#dic-run [data-act="stop"]')
+    check(page.is_visible("#dic-home") and not page.evaluate("() => state.runs.dic"), "Arrêter sans réponse : retour à l'accueil")
+    page.click('.tab[data-view="progres"]')
+    check("Écoute · Dictée" in page.inner_text("#view-progres"), "Progrès : la dictée")
+    page.click('.tab[data-view="ecoute"]')
+    page.click('#dic-home [data-part="p2"]')
+
+
 def listening_exam(browser, url, errors):
     print("\n— Part 3, examen (horloge simulée)")
     ctx, page = new_page(browser, errors)
@@ -570,6 +649,7 @@ def main():
         part2(page, errors)
         reading_sets(page, errors)
         listening_sets(page, errors)
+        dictation(page, errors)
         mock_reading(page, errors)
         scores_and_draw(page, errors)
         progress_settings(page, errors)

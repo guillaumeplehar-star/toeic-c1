@@ -231,6 +231,17 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .window i{display:block;height:100%;width:100%;background:var(--warn)}
 .window.run i{width:0;transition:width 5s linear}
 .readtext{background:var(--page);border:1px dashed var(--rule);border-radius:12px;padding:10px 14px;margin:10px 0}
+/* dictation: the sentence typed, then compared word by word */
+.dic-play{margin:10px 0}
+#dic-input{min-height:5.6em;resize:vertical;margin:2px 0 10px;line-height:1.45}
+#dic-input[readonly]{color:var(--pencil);background:var(--bg)}
+.dic-diff{font-size:calc(18px * var(--tz));line-height:1.9;margin:8px 0}
+.dw.near{color:var(--warn);text-decoration:underline wavy;text-underline-offset:4px}
+.dw.bad{color:var(--ko);font-weight:700}
+.dw.miss{color:var(--ko);font-weight:700;border-bottom:2px dashed var(--ko)}
+.dic-diff del,.dic-legend del{color:var(--faint);margin-right:4px;font-size:.88em}
+.dic-legend{color:var(--pencil);font-size:calc(13px * var(--tz))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* sets: documents, recordings, several questions answered together */
 .partsel{margin:4px 0 8px}
 .doc{background:var(--page);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:calc(16px * var(--tz));line-height:1.55}
@@ -413,6 +424,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
       <div id="p2-done" hidden></div>
       <div id="p3-home" hidden></div><div id="p3-run" hidden></div><div id="p3-done" hidden></div>
       <div id="p4-home" hidden></div><div id="p4-run" hidden></div><div id="p4-done" hidden></div>
+      <div id="dic-home" hidden></div><div id="dic-run" hidden></div><div id="dic-done" hidden></div>
     </section>
 
     <section class="view" id="view-examen" hidden aria-label="Examen blanc"></section>
@@ -436,7 +448,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "11 décembre 2026 à 0 h 30";
+const BUILD = "11 décembre 2026 à 0 h 43";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -491,6 +503,8 @@ const KINDS = {
 };
 const TAB_KINDS = { lecture: ["p5", "p6", "p7"], ecoute: ["p2", "p3", "p4"] };
 const SET_FILTERS = { p7: [["", "Tous"], ["simple", "Un document"], ["multiple", "Plusieurs"]] };
+const DIC_SIZES = [5, 10, 20];                    // sentences per dictation
+const DIC_SLOW = 0.7;                              // « Plus lentement »: the device's rate times this
 const SIZES = { p5: [10, 20, 30], p2: [10, 15, 25], p3: [3, 5, 10], p4: [3, 5, 10], p6: [2, 4, 6], p7: [2, 4, 8] };
 // mock tests: questions or sets per part (p7s: questions of single-document sets, p7m: double and triple sets) and
 // minutes for reading; listening goes at the pace of the recordings. The real test: 100 + 100 questions, 75 min of reading.
@@ -511,7 +525,7 @@ const CEFR_R = [["C1", 455], ["B2", 385], ["B1", 275], ["A2", 115], ["A1", 60]];
 const DEFAULTS = { theme: "auto", textSize: "m", firstSide: "en", autoAudio: true, newOrder: "mix", rate: 1,
   accents: ["us", "gb", "au", "ca"], p5Size: 20, p5Mode: "train", p5Tag: "", p2Size: 15, p2Mode: "train", p2Tag: "",
   p3Size: 5, p3Mode: "train", p3Tag: "", p4Size: 5, p4Mode: "train", p4Tag: "", p6Size: 4, p6Mode: "train", p6Tag: "",
-  p7Size: 4, p7Mode: "train", p7Tag: "", readPart: "p5", listenPart: "p2", adaptive: true, mockFormat: "full", exam: "", view: "mots",
+  p7Size: 4, p7Mode: "train", p7Tag: "", dicSize: 10, dicTag: "", readPart: "p5", listenPart: "p2", adaptive: true, mockFormat: "full", exam: "", view: "mots",
   voiceChoice: {} };
 
 /* ---------- utilities ---------- */
@@ -550,6 +564,7 @@ function dayText(n, today) {
 function blank() {
   const runs = {};
   for (const k in KINDS) runs[k] = null;
+  runs.dic = null;
   return { v: 1, settings: { ...DEFAULTS, accents: DEFAULTS.accents.slice(), voiceChoice: {} }, words: {}, q: {}, lists: {}, log: {}, seq: 0, runs,
     mock: null, mocks: [] };
 }
@@ -561,12 +576,20 @@ function cleanRun(r) {
   if (r.left != null && !(Number.isFinite(r.left) && r.left >= 0)) r.left = null;
   return r;
 }
+function cleanDicRun(r) {                          // a dictation under way: {ids, i, ans [{id, typed, pct, ok, plays}], start, tag}
+  if (!isObj(r) || !Array.isArray(r.ids) || !r.ids.length || !r.ids.every(x => typeof x === "string")) return null;
+  if (!Array.isArray(r.ans) || !Number.isInteger(r.i) || r.i < 0 || r.i >= r.ids.length || r.ans.length > r.i + 1) return null;
+  r.ans = r.ans.filter(a => isObj(a) && typeof a.id === "string" && typeof a.typed === "string" && Number.isFinite(a.pct));
+  if (r.ans.length < r.i) return null;
+  return r;
+}
 function normalizeState(s) {
   const st = blank();
   if (!isObj(s)) return st;
   const S = st.settings = { ...st.settings, ...(isObj(s.settings) ? s.settings : {}) };
   const allowed = [["theme", ["auto", "light", "dark"]], ["textSize", ["m", "l", "xl"]], ["firstSide", ["en", "fr"]],
-    ["newOrder", ["mix", "lists"]], ["rate", [0.8, 0.9, 1, 1.1]], ["readPart", TAB_KINDS.lecture], ["listenPart", TAB_KINDS.ecoute],
+    ["newOrder", ["mix", "lists"]], ["rate", [0.8, 0.9, 1, 1.1]], ["readPart", TAB_KINDS.lecture], ["listenPart", [...TAB_KINDS.ecoute, "dic"]],
+    ["dicSize", DIC_SIZES], ["dicTag", ["", "p3", "p4"]],
     ["mockFormat", Object.keys(MOCK_FORMATS)], ["view", ["mots", "lecture", "ecoute", "examen", "progres", "reglages"]]];
   for (const k in KINDS) allowed.push([k + "Mode", ["train", "exam"]], [k + "Size", SIZES[k]]);
   for (const [k, ok] of allowed) if (!ok.includes(S[k])) S[k] = DEFAULTS[k];
@@ -592,6 +615,7 @@ function normalizeState(s) {
   st.seq = Number.isFinite(s.seq) ? s.seq : 0;
   const runs = isObj(s.runs) ? s.runs : {};
   for (const k in KINDS) st.runs[k] = cleanRun(runs[k]);
+  st.runs.dic = cleanDicRun(runs.dic);
   return st;
 }
 function loadState() {
@@ -682,6 +706,13 @@ function buildBank(files, texts) {
     if (!run) continue;
     const ids = run.ids.filter((id, i) => i < run.i || (KINDS[k].sets ? SBYID.has(id) : QBYID.has(id)));
     if (ids.length !== run.ids.length) { run.ids = ids; if (run.i >= ids.length) state.runs[k] = null; }
+  }
+  DIC = null;
+  const dr = state.runs.dic;
+  if (dr) {
+    dicPool();
+    const ids = dr.ids.filter((id, i) => i < dr.ans.length || DICBYID.has(id));
+    if (ids.length !== dr.ids.length) { dr.ids = ids; if (dr.i >= ids.length) state.runs.dic = null; }
   }
   buildOrder();
 }
@@ -871,7 +902,7 @@ const speech = {
       const u = new SpeechSynthesisUtterance(plain(p.text));
       u.lang = p.voice ? p.voice.lang : "en-US";
       if (p.voice) { try { u.voice = p.voice; } catch (e) {} }
-      u.rate = state.settings.rate;
+      u.rate = state.settings.rate * (p.rate || 1);
       u.pitch = p.pitch || 1;
       u.onend = go; u.onerror = failed;
       this.keep.push(u); if (this.keep.length > 12) this.keep.shift();   // Safari: a collected utterance never ends
@@ -880,7 +911,7 @@ const speech = {
     dog = setTimeout(() => {                       // onend sometimes never comes; a network voice that stalls counts as failed
       if (net && !fired) this.netDown = Date.now();
       go();
-    }, 5000 + String(p.text).length * 110 / state.settings.rate);
+    }, 5000 + String(p.text).length * 110 / (state.settings.rate * (p.rate || 1)));
   },
   say(text, voice, btn) { this.seq([{ text, voice }], null, btn); },
 };
@@ -1018,7 +1049,7 @@ function renderCounts() {
     const { fresh, rev } = vocabCounts();
     el.innerHTML = countHTML(rev, "à revoir") + countHTML(fresh, "nouveaux");
   } else if (current === "lecture" || current === "ecoute") {
-    const st = qStats(pool(partOf(current)));
+    const k = partOf(current), st = qStats(k === "dic" ? dicPool() : pool(k));
     el.innerHTML = countHTML(st.due, st.due > 1 ? "erreurs" : "erreur") + countHTML(st.total - st.seen, "nouvelles");
   } else el.innerHTML = "";
 }
@@ -1135,6 +1166,7 @@ function browseSheet() {
 // By sets (Parts 3, 4, 6, 7): ids are set ids, ans holds one array of answers per set, sel the choices on screen.
 const live = {};                                   // what is on screen: timers, voices, the results of the last series
 for (const k in KINDS) live[k] = {};
+live.dic = {};
 function qStats(pool) {
   const today = dayNum(), tags = {};
   let seen = 0, first = 0, errs = 0, due = 0;
@@ -1226,9 +1258,12 @@ function weightedShuffle(items, weight) {          // random order where heavier
   return items.map(x => [Math.pow(Math.random(), 1 / Math.max(0.05, weight(x))), x]).sort((a, b) => b[0] - a[0]).map(p => p[1]);
 }
 function panel(kind, which) {                      // one panel on the tab: this part's home, series or results
-  for (const k of TAB_KINDS[KINDS[kind].tab]) for (const w of ["home", "run", "done"]) $(`#${k}-${w}`).hidden = !(k === kind && w === which);
+  const tab = kind === "dic" ? "ecoute" : KINDS[kind].tab;
+  for (const k of tab === "ecoute" ? [...TAB_KINDS.ecoute, "dic"] : TAB_KINDS[tab])
+    for (const w of ["home", "run", "done"]) $(`#${k}-${w}`).hidden = !(k === kind && w === which);
 }
 function renderKind(kind) {
+  if (kind === "dic") { renderDic(); return; }
   const L = live[kind];
   if (L.done) { panel(kind, "done"); $(`#${kind}-done`).innerHTML = doneHTML(kind, L.done.run, L.done.why); return; }
   if (state.runs[kind] && L.on) { show(kind); return; }
@@ -1268,9 +1303,11 @@ const MODE_HINTS = {
     p6: "Correction, explications et traduction après chaque texte.",
     p7: "Correction, explications et traduction après chaque lot." },
 };
-function partSelHTML(kind) {
-  return `<div class="seg partsel" role="group" aria-label="Partie">` + TAB_KINDS[KINDS[kind].tab].map(k =>
-    `<button type="button" data-part="${k}" aria-pressed="${String(k === kind)}">${KINDS[k].nom}</button>`).join("") + `</div>`;
+function partSelHTML(kind) {                       // the parts of the tab; Écoute also has the dictation
+  const tab = kind === "dic" ? "ecoute" : KINDS[kind].tab, parts = TAB_KINDS[tab].map(k => [k, KINDS[k].nom]);
+  if (tab === "ecoute") parts.push(["dic", "Dictée"]);
+  return `<div class="seg partsel" role="group" aria-label="Partie">` + parts.map(([k, nom]) =>
+    `<button type="button" data-part="${k}" aria-pressed="${String(k === kind)}">${nom}</button>`).join("") + `</div>`;
 }
 function renderHome(kind) {
   panel(kind, "home");
@@ -1484,6 +1521,7 @@ function finish(kind, why) {
   renderCounts();
 }
 function suspend(kind) {                           // leaving the tab or the app: the clock stops, the voice too
+  if (kind === "dic") { if (live.dic.on) speech.stop(); return; }
   const run = state.runs[kind], L = live[kind];
   if (!run || !L.on) return;
   if (run.mode === "exam" && run.left != null && !answered(kind) && L.tick) { run.left = Math.max(0, remaining(kind)); save(); }
@@ -2088,11 +2126,19 @@ function renderProgress() {
     } else h += `<p class="small">Pas encore de série.</p>`;
   }
 
+  const dst = qStats(dicPool());
+  if (dst.seen) {
+    const seen = dicPool().map(d => state.q[d.id]).filter(s => s && s.r), avg = Math.round(seen.reduce((n, s) => n + (Number(s.a) || 0), 0) / seen.length);
+    h += `<h2>Écoute · Dictée</h2><div class="stats"><span><b>${dst.seen}</b> sur ${dst.total} phrases faites</span>` +
+      `<span><b>${pct(dst.first, dst.seen)}${NB}%</b> sans faute du premier coup</span><span><b>${avg}${NB}%</b> des mots à la dernière dictée de chaque phrase</span>` +
+      `<span><b>${dst.errs}</b> dans le carnet d’erreurs</span></div>`;
+  }
+
   // activity
   const days = [];
   for (let d = today - 13; d <= today; d++) {
     const L = state.log[d] || {};
-    days.push([d, (L.n || 0) + (L.r || 0) + Object.keys(KINDS).reduce((s, k) => s + (L[k] || 0), 0)]);
+    days.push([d, (L.n || 0) + (L.r || 0) + (L.dic || 0) + Object.keys(KINDS).reduce((s, k) => s + (L[k] || 0), 0)]);
   }
   const top = Math.max(1, ...days.map(x => x[1]));
   h += `<h2>Deux dernières semaines</h2><p class="small">Cartes et questions par jour${NB}: ${days.reduce((s, x) => s + x[1], 0)} en tout.</p>` +
@@ -2179,7 +2225,7 @@ function renderSettings() {
 }
 function setSetting(key, raw) {
   const S = state.settings;
-  const val = key === "rate" || /^p\dSize$/.test(key) ? Number(raw) : raw;
+  const val = key === "rate" || /^(p\d|dic)Size$/.test(key) ? Number(raw) : raw;
   if (S[key] === val) return;
   S[key] = val;
   if (DEVICE_SETTINGS.includes(key)) store(); else save();
@@ -2532,20 +2578,326 @@ async function updateApp() {
 }
 
 /* ---------- wiring ---------- */
+/* ---------- dictation: sentences of the Parts 3 and 4 recordings, heard then typed ---------- */
+let DIC = null, DICBYID = new Map();               // the sentences, drawn from the sets when first needed
+// capital letters a sentence may have after its first word; other capitals are names, too hard to spell from hearing
+const DIC_CAPS = /^(I|I’m|I’ll|I’d|I’ve|OK|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|English)(’s)?$/;
+const DIC_SAME = { okay: ["ok"], email: ["e", "mail"], emails: ["e", "mails"] };   // written two ways
+const INTRO_DIC = "Une phrase d’une conversation ou d’un exposé, lue par une voix anglaise : écris-la. Réécoute autant que tu veux, au besoin plus lentement. La correction montre, mot à mot, ce qui a échappé à ton oreille.";
+const DIC_LEGEND = `<p class="dic-legend"><span class="dw miss">souligné</span>${NB}: mot oublié · <del>barré</del><span class="dw bad">rouge</span>${NB}: ce que tu as écrit, puis le mot dit · ` +
+  `<span class="dw near">ondulé</span>${NB}: faute d’orthographe</p>`;
+function sentencesOf(text) {                       // a line cut into sentences; Mr. and A.M. do not end one
+  const s = String(text || "").replace(/\b(Mr|Ms|Mrs|Dr|St)\./g, "$1\u0001").replace(/\b([AaPp])\.([Mm])\./g, "$1\u0001$2\u0001");
+  return (s.match(/[^.!?]+(?:[.!?]+["”’)]*|$)/g) || []).map(x => x.replace(/\u0001/g, ".").trim()).filter(Boolean);
+}
+function dicFit(text) {                            // 5 to 18 words, no figures, addresses or names
+  if (/[0-9$%@&/#()]/.test(text) || /\.\w/.test(text)) return false;
+  const words = text.split(/\s+/);
+  if (words.length < 5 || words.length > 18) return false;
+  return words.slice(1).every(w => w.split(/[-–—]+/).every(x => {
+    const c = x.replace(/^[^A-Za-z]+|[^A-Za-z’']+$/g, "");
+    return !/^[A-Z]/.test(c) || DIC_CAPS.test(c);
+  }));
+}
+function dicPool() {
+  if (DIC) return DIC;
+  DIC = []; DICBYID = new Map();
+  for (const kind of ["p3", "p4"]) for (const set of SETS[kind] || []) set.lines.forEach((line, li) => {
+    if (!Array.isArray(line)) return;
+    const who = String(line[0] || "");
+    sentencesOf(line[1]).forEach((text, si) => {   // id: set, line, sentence; never change it (the progress is kept under it)
+      if (!dicFit(text)) return;
+      const d = { id: `d:${set.id}:${li}:${si}`, kind: "dic", tag: kind, set, li, who, sex: set.speakers[who] === "m" ? "m" : "f", text };
+      DIC.push(d); DICBYID.set(d.id, d);
+    });
+  });
+  return DIC;
+}
+function dicTokens(text) {                         // the words as compared: lower case, straight apostrophes, no punctuation; wi: the written word
+  const out = [];
+  String(text || "").split(/\s+/).forEach((word, wi) => {
+    for (const part of word.split(/[-–—]+/)) {
+      const n = part.toLowerCase().replace(/[‘’`´]/g, "'").replace(/^[^a-z0-9à-ÿ]+|[^a-z0-9à-ÿ]+$/g, "");
+      if (n) for (const x of DIC_SAME[n] || [n]) out.push({ n: x, wi });
+    }
+  });
+  return out;
+}
+function editDistance(a, b) {                      // letters added, removed, changed or swapped
+  const D = [];
+  for (let i = 0; i <= a.length; i++) {
+    D[i] = [i];
+    for (let j = 1; j <= b.length; j++) {
+      D[i][j] = !i ? j : Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) D[i][j] = Math.min(D[i][j], D[i - 2][j - 2] + 1);
+    }
+  }
+  return D[a.length][b.length];
+}
+function dicNear(a, b) {                           // a spelling slip, not another word: a forgotten apostrophe, a letter off in a long word
+  if (a.replace(/'/g, "") === b.replace(/'/g, "")) return true;
+  if (Math.min(a.length, b.length) < 5 || a.startsWith(b) || b.startsWith(a)) return false;   // meeting / meetings: heard wrong
+  return editDistance(a, b) <= (Math.min(a.length, b.length) >= 8 ? 2 : 1);
+}
+function dicLike(a, b) {                           // another word, but close to it: belonging for belongings, then for than
+  return Math.min(a.length, b.length) >= 3 && (a.startsWith(b) || b.startsWith(a) || editDistance(a, b) <= Math.max(1, Math.floor(Math.min(a.length, b.length) / 2)));
+}
+function dicAlign(R, T) {                          // R, T: tokens; the cheapest edit script [op, r, t], op: ok, near, sub, miss, extra
+  // costs: the same word 0, a spelling slip 1, a close word 2, another word 3, a word left out or added 3
+  const n = R.length, m = T.length, W = m + 1, D = new Array((n + 1) * W);
+  const c = (i, j) => R[i].n === T[j].n ? 0 : dicNear(R[i].n, T[j].n) ? 1 : dicLike(R[i].n, T[j].n) ? 2 : 3;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++)
+    D[i * W + j] = !i ? 3 * j : !j ? 3 * i : Math.min(D[(i - 1) * W + j - 1] + c(i - 1, j - 1), D[(i - 1) * W + j] + 3, D[i * W + j - 1] + 3);
+  const ops = [];
+  let i = n, j = m;
+  while (i || j) {
+    const k = i && j ? c(i - 1, j - 1) : -1;
+    if (k >= 0 && D[i * W + j] === D[(i - 1) * W + j - 1] + k) { ops.push([k ? k === 1 ? "near" : "sub" : "ok", i - 1, j - 1]); i--; j--; }
+    else if (i && D[i * W + j] === D[(i - 1) * W + j] + 3) { ops.push(["miss", i - 1, -1]); i--; }
+    else { ops.push(["extra", -1, j - 1]); j--; }
+  }
+  return ops.reverse();
+}
+function dicCheck(d, typed) {                      // right: every word heard (spelling slips allowed); pct: words heard
+  const R = dicTokens(d.text), T = dicTokens(typed), ops = dicAlign(R, T), n = { ok: 0, near: 0, sub: 0, miss: 0, extra: 0 };
+  for (const [op] of ops) n[op]++;
+  return { R, T, ops, n, ok: !n.sub && !n.miss && !n.extra, pct: R.length ? Math.round(100 * (n.ok + n.near) / (R.length + n.extra)) : 0 };
+}
+function dicDiffHTML(d, typed) {                   // the sentence, each word as heard: right, misspelt, wrong (what was typed struck out before it) or missing
+  const res = dicCheck(d, typed), words = d.text.split(/\s+/), rank = { ok: 0, near: 1, sub: 2, miss: 2 };
+  const W = words.map(() => ({ s: "ok", typed: [], before: [] }));
+  let extra = [];
+  for (const [op, ri, ti] of res.ops) {
+    if (op === "extra") { extra.push(res.T[ti].n); continue; }
+    const w = W[res.R[ri].wi];
+    w.before.push(...extra); extra = [];
+    if (rank[op] > rank[w.s]) w.s = op;
+    if (op === "sub" || op === "near") w.typed.push(res.T[ti].n);
+  }
+  const cls = { ok: "", near: " near", sub: " bad", miss: " miss" }, sr = { near: "orthographe", sub: "mal compris", miss: "oublié" };
+  const struck = a => `<del><span class="sr">en trop${NB}: </span>${esc(a.join(" "))}</del>`;
+  let html = words.map((word, i) => {
+    const w = W[i];
+    return (w.before.length ? struck(w.before) : "") +
+      (w.typed.length && w.s !== "ok" ? `<del><span class="sr">écrit${NB}: </span>${esc(w.typed.join(" "))}</del>` : "") +
+      `<span class="dw${cls[w.s]}">${esc(word)}</span>${w.s !== "ok" ? `<span class="sr"> (${sr[w.s]})</span>` : ""}`;
+  }).join(" ");
+  if (extra.length) html += " " + struck(extra);
+  return { html, res };
+}
+function dicPick(n, tag) {                         // the mistakes due first (half at most while there are new sentences), new ones, then the oldest
+  const today = dayNum(), errs = [], fresh = [], old = [];
+  for (const d of dicPool()) {
+    if (tag && d.tag !== tag) continue;
+    const s = state.q[d.id];
+    if (!s || !s.r) fresh.push(d.id);
+    else if (s.e >= 1) { if (s.d <= today) errs.push([s.d, s.t || 0, d.id]); }
+    else old.push([s.t || 0, s.at || 0, d.id]);
+  }
+  const by = (a, b) => a[0] - b[0] || a[1] - b[1];
+  errs.sort(by); old.sort(by);
+  fresh.sort((a, b) => hash(a) - hash(b));         // always the same order, and not a whole conversation in a row
+  const E = errs.map(x => x[2]), k = fresh.length ? Math.ceil(n / 2) : n;
+  return [...E.slice(0, k), ...fresh, ...E.slice(k), ...old.map(x => x[2])].slice(0, n);
+}
+function renderDic() {
+  const L = live.dic;
+  if (L.done) { panel("dic", "done"); $("#dic-done").innerHTML = dicDoneHTML(L.done.run, L.done.why); return; }
+  if (state.runs.dic && L.on) { dicShow(false); return; }
+  panel("dic", "home");
+  const S = state.settings, P = dicPool(), st = qStats(P), run = state.runs.dic;
+  let h = partSelHTML("dic") + `<h2>Dictée · phrases des Parts 3 et 4</h2><p class="intro">${frTypo(INTRO_DIC)}</p>`;
+  if (!P.length) return void ($("#dic-home").innerHTML = h + `<div class="empty"><strong>Pas encore de phrases</strong>Les fichiers des Parts 3 et 4 n’ont pas pu être lus.</div>`);
+  h += `<div class="stats"><span><b>${st.seen}</b> sur ${st.total} phrases faites</span>` +
+    (st.seen ? `<span><b>${pct(st.first, st.seen)}${NB}%</b> sans faute du premier coup</span>` : "") + `</div>`;
+  if (st.errs) h += `<p class="small">Carnet d’erreurs${NB}: ${plural(st.errs, "phrase", "phrases")}, dont <b>${st.due}</b> à refaire aujourd’hui. Elles passent en premier.</p>`;
+  if (run) {
+    h += `<div class="box"><b>Dictée en cours</b><p class="small">Phrase ${Math.min(run.i + 1, run.ids.length)} sur ${run.ids.length}</p>` +
+      `<div class="row" id="dic-runbtns"><button type="button" class="btn primary" data-act="resume">Reprendre</button><button type="button" class="btn" data-act="drop">Abandonner</button></div></div>`;
+  } else {
+    h += `<div class="field"><span class="lbl">Nombre de phrases</span>${segHTML("dicSize", DIC_SIZES.map(n => [n, String(n)]))}</div>`;
+    h += `<div class="field"><span class="lbl">Phrases</span><div class="chips">` + [["", "Toutes"], ["p3", "Conversations"], ["p4", "Exposés"]].map(([t, label]) =>
+      `<button type="button" class="chip" data-tag="${t}" aria-pressed="${String(S.dicTag === t)}">${label}</button>`).join("") + `</div></div>`;
+    const ok = speech.has();
+    h += ok ? voiceLine() : `<p class="hint">${!speech.ok || speech.loaded ? "Aucune voix anglaise sur cet appareil" : "Recherche des voix anglaises…"} La dictée en demande une.</p>`;
+    h += `<button type="button" class="btn primary big" data-act="start"${ok ? "" : " disabled"}>Commencer</button>`;
+  }
+  $("#dic-home").innerHTML = h;
+}
+function dicStart() {
+  const S = state.settings, ids = dicPick(S.dicSize, S.dicTag);
+  if (!ids.length) { toast("Aucune phrase pour ce choix."); return; }
+  state.runs.dic = { ids, i: 0, ans: [], start: Date.now(), tag: S.dicTag };
+  live.dic = {};
+  store();
+  dicShow(true);
+  renderCounts();
+}
+function dicShow(play) {                           // the sentence on screen: to type, or corrected; play: say it at once
+  const run = state.runs.dic;
+  if (!run) { renderDic(); return; }
+  if (run.i >= run.ids.length) { dicFinish("end"); return; }
+  const d = DICBYID.get(run.ids[run.i]), a = run.ans[run.i] || null;
+  if (!d) {                                        // gone from the bank meanwhile
+    run.ids.splice(run.i, 1); run.ans.length = Math.min(run.ans.length, run.i);
+    if (!run.ids.length) { state.runs.dic = null; live.dic = {}; store(); renderDic(); return; }
+    store(); dicShow(play); return;
+  }
+  panel("dic", "run");
+  const L = live.dic.on && live.dic.id === d.id ? live.dic
+    : (live.dic = { on: true, id: d.id, shownAt: Date.now(), plays: 0, draft: "", cast: castVoices({ [d.who]: d.sex })[d.who] });
+  const n = run.ids.length, last = run.i + 1 >= n;
+  let h = `<div class="runbar"><span class="pos">Phrase ${run.i + 1} sur ${n}</span><button type="button" class="btn small" data-act="stop">Arrêter</button></div>` +
+    `<div class="track"><i style="width:${pct(run.i + (a ? 1 : 0), n)}%"></i></div>` +
+    `<div class="listen"><div class="wave" id="dic-wave" aria-hidden="true"><i></i><i></i><i></i></div><div class="msg" id="dic-msg"></div></div>` +
+    `<div class="row dic-play"><button type="button" class="btn" data-act="play">Réécouter</button><button type="button" class="btn" data-act="slow">Plus lentement</button></div>` +
+    `<textarea id="dic-input" lang="en" rows="3" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Ce que tu entends"` +
+    ` placeholder="Écris ce que tu entends"${a ? " readonly" : ""}>${esc(a ? a.typed : L.draft)}</textarea>`;
+  if (!a) h += `<button type="button" class="btn primary big" data-act="check">Vérifier</button>` +
+    `<p class="keys"><kbd>Entrée</kbd> vérifier · <kbd>Échap</kbd> réécouter</p>`;
+  else {
+    const { html, res } = dicDiffHTML(d, a.typed), K = KINDS[d.tag];
+    h += `<div class="feedback" id="dic-fb"><div class="fb-head ${a.ok ? "ok" : "ko"}">` +
+      `${a.ok ? (res.n.near ? "Tout entendu, orthographe à revoir" : "Sans faute") : `${a.pct}${NB}% des mots`}<span class="t">${plural(a.plays, "écoute", "écoutes")}</span></div>` +
+      `<p class="dic-diff" lang="en">${html}</p>` + (a.ok && !res.n.near ? "" : DIC_LEGEND) +
+      (d.set.lines_fr[d.li] ? `<p class="trad">${frHTML(d.set.lines_fr[d.li])}</p>` : "") +
+      `<p class="small">${K.nom}, ${K.unit[0]} ${esc(d.set.id)}${Object.keys(d.set.speakers).length > 1 ? " · " + (SPEAKER_NAMES[d.who] || esc(d.who)) : ""}</p></div>` +
+      `<button type="button" class="btn primary big" data-act="next">${last ? "Voir le bilan" : "Phrase suivante"}</button>` +
+      `<p class="keys"><kbd>Entrée</kbd> suivante · <kbd>R</kbd> réécouter · <kbd>L</kbd> plus lentement</p>`;
+  }
+  $("#dic-run").innerHTML = h;
+  const input = $("#dic-input"), fine = matchMedia("(pointer: fine)").matches;
+  if (!a) {
+    input.addEventListener("input", () => { L.draft = input.value; });
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); dicSubmit(); }
+      else if (e.key === "Escape") { e.preventDefault(); dicPlay(false); }
+    });
+  }
+  if (!speech.has()) setListen(false, "Pas de voix", "Aucune voix anglaise sur cet appareil : la dictée en demande une.", "dic");
+  else if (a) setListen(false, a.ok ? "Bien entendu" : "Compare", "Réécoute la phrase en suivant la correction.", "dic");
+  else if (play) dicPlay(false);
+  else setListen(false, "À toi", "Écoute la phrase, puis écris-la.", "dic");
+  if (fine) (a ? $('#dic-run [data-act="next"]') : input).focus({ preventScroll: true });
+}
+function dicPlay(slow) {
+  const run = state.runs.dic, L = live.dic;
+  if (!run || !L.on || !speech.has()) return;
+  const d = DICBYID.get(run.ids[run.i]);
+  if (!d) return;
+  if (!L.cast || !L.cast.voice) L.cast = castVoices({ [d.who]: d.sex })[d.who];   // the voices came after the sentence
+  const after = run.ans.length > run.i;
+  if (!after) L.plays++;
+  setListen(true, slow ? "Écoute, plus lentement…" : "Écoute…", "", "dic");
+  speech.seq([{ text: d.text, voice: L.cast.voice, pitch: L.cast.pitch, rate: slow ? DIC_SLOW : 1 }], () => {
+    if (live.dic === L) setListen(false, after ? "Compare" : "À toi", after ? "Réécoute la phrase en suivant la correction." : "Écris la phrase, puis vérifie. Tu peux réécouter.", "dic");
+  }, $(`#dic-run [data-act="${slow ? "slow" : "play"}"]`));
+}
+function dicSubmit() {
+  const run = state.runs.dic, L = live.dic;
+  if (!run || !L.on || run.ans.length > run.i) return;
+  const d = DICBYID.get(run.ids[run.i]), typed = $("#dic-input").value.trim().slice(0, 400);
+  if (!d) return;
+  if (!dicTokens(typed).length) { toast("Écris d’abord ce que tu as entendu."); return; }
+  const res = dicCheck(d, typed);
+  speech.stop();
+  run.ans.push({ id: d.id, typed, pct: res.pct, ok: res.ok, plays: L.plays });
+  recordAnswer(d, res.ok, Date.now() - L.shownAt, res.pct);   // the notebook of mistakes: back tomorrow, then in 7 and 30 days
+  L.draft = "";
+  save();
+  dicShow(false);
+  renderCounts();
+}
+function dicNext() {
+  const run = state.runs.dic;
+  if (!run || run.ans.length <= run.i) return;
+  if (run.i + 1 >= run.ids.length) { dicFinish("end"); return; }
+  run.i++;
+  store();
+  dicShow(true);
+  $("#main").scrollTop = 0;
+}
+function dicFinish(why) {
+  const run = state.runs.dic;
+  speech.stop();
+  state.runs.dic = null;
+  live.dic = run && run.ans.length ? { done: { run, why } } : {};
+  store();
+  renderDic();
+  renderCounts();
+  $("#main").scrollTop = 0;
+}
+function dicDoneHTML(run, why) {
+  const A = run.ans.filter(a => DICBYID.has(a.id)), n = A.length;
+  let h = `<h2>${why === "stop" ? "Dictée arrêtée" : "Dictée terminée"}</h2>`;
+  if (n) {
+    const avg = Math.round(A.reduce((s, a) => s + a.pct, 0) / n), wrong = A.filter(a => !a.ok), missed = new Map();
+    h += `<div class="stats"><span><b>${n - wrong.length}</b> sur ${plural(n, "phrase", "phrases")} sans faute</span><span><b>${avg}${NB}%</b> des mots en moyenne</span></div>`;
+    for (const a of wrong) {
+      const r = dicCheck(DICBYID.get(a.id), a.typed);
+      for (const [op, ri] of r.ops) if (op === "sub" || op === "miss") missed.set(r.R[ri].n, (missed.get(r.R[ri].n) || 0) + 1);
+    }
+    if (missed.size) h += `<p class="small">Mots qui t’ont échappé${NB}: <span lang="en">${[...missed.entries()].sort((x, y) => y[1] - x[1])
+      .slice(0, 30).map(([w]) => esc(w)).join(", ")}</span>.</p>`;
+    if (wrong.length) h += `<h3>À refaire</h3><p class="hint">Ces phrases reviendront dans tes dictées${NB}: demain, puis dans 7 et 30 jours.</p>` +
+      wrong.map(a => `<div class="box"><p class="dic-diff" lang="en">${dicDiffHTML(DICBYID.get(a.id), a.typed).html}</p>` +
+        `<button type="button" class="btn small" data-say-dic="${esc(a.id)}">Écouter</button></div>`).join("") + DIC_LEGEND;
+    else h += `<p>${frTypo("Toutes les phrases sans faute : bravo !")}</p>`;
+  } else h += `<p class="small">Aucune phrase vérifiée.</p>`;
+  return h + `<div class="row"><button type="button" class="btn primary" data-act="again">Nouvelle dictée</button><button type="button" class="btn" data-act="home">Retour</button></div>`;
+}
+function onDicClick(e) {
+  const t = e.target;
+  const say = t.closest("[data-say-dic]");
+  if (say) {
+    const d = DICBYID.get(say.dataset.sayDic);
+    if (d) { const c = castVoices({ [d.who]: d.sex })[d.who]; speech.seq([{ text: d.text, voice: c.voice, pitch: c.pitch }], null, say); }
+    return;
+  }
+  const set = t.closest("[data-set]");
+  if (set) { setSetting(set.dataset.set, set.dataset.v); return; }
+  const tag = t.closest("[data-tag]");
+  if (tag) { state.settings.dicTag = tag.dataset.tag; save(); renderDic(); return; }
+  const act = t.closest("[data-act]");
+  if (!act) return;
+  const a = act.dataset.act;
+  if (a === "start" || a === "again") dicStart();
+  else if (a === "resume") { live.dic = {}; dicShow(true); }
+  else if (a === "drop") {
+    $("#dic-runbtns").innerHTML = `<p class="small" style="flex-basis:100%">Abandonner cette dictée${NB}? Les phrases déjà vérifiées restent comptées.</p>` +
+      `<button type="button" class="btn danger" data-act="drop-yes">Abandonner</button><button type="button" class="btn" data-act="home">Garder</button>`;
+  } else if (a === "drop-yes") { state.runs.dic = null; live.dic = {}; store(); renderDic(); renderCounts(); }
+  else if (a === "home") { live.dic = {}; renderDic(); $("#main").scrollTop = 0; }
+  else if (a === "stop") {
+    if (state.runs.dic && state.runs.dic.ans.length) dicFinish("stop");
+    else { speech.stop(); state.runs.dic = null; live.dic = {}; store(); renderDic(); renderCounts(); }
+  } else if (a === "play" || a === "slow") dicPlay(a === "slow");
+  else if (a === "check") dicSubmit();
+  else if (a === "next") dicNext();
+}
+function dicKey(e, k, go, btn) {                   // outside the text box: R and L say the sentence again, Enter goes on
+  const run = state.runs.dic;
+  if (!run || $("#dic-run").hidden) return;
+  const done = run.ans.length > run.i;
+  if (k === "r") { e.preventDefault(); dicPlay(false); }
+  else if (k === "l") { e.preventDefault(); dicPlay(true); }
+  else if (go && !btn) { e.preventDefault(); if (done) dicNext(); else $("#dic-input").focus(); }
+}
 function onKindClick(kind, e) {
   const t = e.target;
   const part = t.closest("[data-part]");
   if (part) {                                      // another part of the tab (Part 5, 6, 7 or Part 2, 3, 4)
     const to = part.dataset.part;
-    if (to !== kind && KINDS[to]) {
+    if (to !== kind && (KINDS[to] || to === "dic")) {
       suspend(kind);
-      state.settings[KINDS[to].tab === "lecture" ? "readPart" : "listenPart"] = to;
+      state.settings[to !== "dic" && KINDS[to].tab === "lecture" ? "readPart" : "listenPart"] = to;
       store();
       renderKind(to);
       renderCounts();
     }
     return;
   }
+  if (kind === "dic") { onDicClick(e); return; }
   if (KINDS[kind].sets && !$(`#${kind}-run`).hidden && onSetClick(kind, e)) return;
   const opt = t.closest(".opt[data-c]");
   if (opt && !opt.disabled) { choose(kind, Number(opt.dataset.c)); return; }
@@ -2704,6 +3056,7 @@ function onKey(e) {
     return;
   }
   const kind = partOf(current);
+  if (kind === "dic") { dicKey(e, k, go, btn); return; }
   if (!kind || !state.runs[kind] || $(`#${kind}-run`).hidden) return;
   if (KINDS[kind].sets) { onSetKey(kind, e, k, go); return; }
   const n = kind === "p5" ? 4 : 3;
@@ -2718,7 +3071,7 @@ function onVisibility() {                          // the app in the background:
   if (document.hidden) { if (kind) suspend(kind); speech.stop(); if (syncPending()) syncNow(); return; }
   syncSoon(1000);
   speech.load();
-  if (kind && state.runs[kind] && live[kind].on && !$(`#${kind}-run`).hidden) show(kind);
+  if (kind && kind !== "dic" && state.runs[kind] && live[kind].on && !$(`#${kind}-run`).hidden) show(kind);
   if (swReg && Date.now() - swChecked > 30 * 60e3) { swChecked = Date.now(); swReg.update().catch(() => {}); }
   if (current === "mots" && !vstudy.turned) vShow();
   renderCounts();
@@ -2742,6 +3095,7 @@ async function init() {
   }
   $("#loading").hidden = true;
   for (const k in KINDS) if (state.runs[k]) live[k] = {};   // a series saved before: offered on its tab
+  live.dic = {};
   showView(state.settings.view);
   if (missingFiles.length) toast(`Fichiers non lus${NB}: ${missingFiles.join(", ")}.`, 4000);
   syncNow();

@@ -9,7 +9,7 @@ Elle couvre :
 - **Mots** : le vocabulaire du TOEIC au niveau B2+ à C1, en cartes à seaux, avec la voix ;
 - **Lecture** : Part 5 (phrases à trous), Part 6 (textes à trous), Part 7 (documents simples, doubles, triples) ;
 - **Écoute** : Part 2 (question-réponse), Part 3 (conversations), Part 4 (exposés), lues par les voix anglaises de
-  l’appareil.
+  l’appareil, et une dictée de phrases tirées des Parts 3 et 4.
 
 Chaque partie se fait en entraînement ou en examen chronométré. La Part 1 (photos) n’est pas proposée.
 
@@ -113,6 +113,26 @@ d’erreurs, et leur lot revient en priorité dans les séries suivantes.
 Au clavier : 1 à 4 (ou A à D) répond à la première question encore libre, Entrée valide puis passe au lot
 suivant, R réécoute.
 
+## 4 bis bis. Dictée
+
+Dans l’onglet Écoute, **Dictée** (à côté des Parts 2, 3 et 4) : une phrase d’une conversation ou d’un exposé est
+lue, tu l’écris. Les phrases retenues ont de 5 à 18 mots, sans chiffre ni nom propre, pour que tout se joue à
+l’oreille. Choisis le nombre de phrases (5, 10 ou 20) et leur source : toutes, les conversations ou les exposés.
+
+- **Réécouter** autant que tu veux, ou **Plus lentement** (0,7 fois ta vitesse de lecture) ; le nombre d’écoutes
+  est noté.
+- **Vérifier** compare mot à mot, sans tenir compte des majuscules ni de la ponctuation (« okay » vaut « OK »,
+  « e-mail » vaut « email ») : un mot oublié est souligné en pointillés, un mot mal compris est en rouge avec ce que
+  tu as écrit barré devant, une simple faute d’orthographe (une lettre de trop, en moins, inversée ; deux dans un mot
+  long) est soulignée d’une vague et ne compte pas comme une erreur. Un mot au pluriel ou au singulier, ou à une
+  autre forme (*meeting* / *meetings*), est une erreur : c’est l’oreille qui a manqué la fin du mot. Sous la
+  correction, la traduction de la réplique.
+- Une phrase ratée entre au carnet d’erreurs : elle revient demain, puis dans 7 et 30 jours. Le bilan donne la part
+  des mots entendus, les mots qui t’ont échappé et les phrases à refaire, chacune avec **Écouter**.
+
+Au clavier : Entrée vérifie, Échap réécoute ; après la correction, Entrée passe à la suivante, R réécoute, L relit
+plus lentement. Une dictée commencée est gardée, comme une série.
+
 ## 4 ter. Examen blanc
 
 L’onglet **Examen** enchaîne les parties dans les conditions du test, puis donne un **score estimé** sur 990 (ou
@@ -151,6 +171,7 @@ côté pour la série.
 - pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
   d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
   repère C1 (90 % de réussite, une estimation : ETS ne publie pas sa table de conversion) ;
+- la dictée : phrases faites, sans faute du premier coup, part des mots entendus, carnet d’erreurs ;
 - l’activité des deux dernières semaines.
 
 ## 6. Sauvegarde et mises à jour
