@@ -1,0 +1,1631 @@
+{
+  "sets": [
+    {
+      "id": "7d-001",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Call for Presenters: Northeast Facilities Management Summit",
+          "text": "The Northeast Facilities Management Summit will take place April 22–24 at the Brandt Convention Center in Lakemont. The organizing committee invites proposals for 45-minute sessions on any aspect of building operations, including energy efficiency, maintenance planning, workplace safety, and the management of service contracts. This year, the committee is particularly interested in case studies of projects completed within the last two years.\n\nProposals should include a title, a summary of no more than 300 words, and a short biography of each presenter. Sessions with more than two presenters will not be considered. The deadline for submissions is January 15, and applicants will be notified of the committee’s decision by February 10.\n\nSelected presenters receive free registration for all three days of the summit, a $650 value, but are responsible for their own travel and accommodation.",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Summit Program Committee\nFrom: Hiroshi Tanaka\nDate: January 12\nSubject: Session proposal\n\nDear Committee Members,\n\nPlease find attached my proposal for a session entitled “Cutting Energy Use in Older Office Buildings.” It describes the eighteen-month project my team completed last March at the Fairmont Building, a 1960s tower in downtown Carrow, where we reduced electricity consumption by 31 percent without replacing the building’s original windows.\n\nI will be co-presenting with my colleague Adaeze Okoro, who managed the installation of the new heating controls. The building’s owner, Gerald Whitcombe, has also expressed interest in joining us to describe the project from an investor’s point of view. Before we finalize our plans, could you tell me whether this would be permitted?\n\nFinally, I would be grateful to know whether presenters may bring printed materials to hand out to the audience.\n\nBest regards,\n\nHiroshi Tanaka\nSenior Engineer, Lumen Building Services",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Appel à intervenants : Northeast Facilities Management Summit\n\nLe Northeast Facilities Management Summit aura lieu du 22 au 24 avril au Brandt Convention Center de Lakemont. Le comité d’organisation lance un appel à propositions pour des séances de 45 minutes sur tout aspect de l’exploitation des bâtiments, notamment l’efficacité énergétique, la planification de la maintenance, la sécurité au travail et la gestion des contrats de services. Cette année, le comité s’intéresse tout particulièrement aux études de cas portant sur des projets achevés au cours des deux dernières années.\n\nLes propositions doivent comprendre un titre, un résumé de 300 mots au plus et une courte biographie de chaque intervenant. Les séances de plus de deux intervenants ne seront pas retenues. La date limite de dépôt est le 15 janvier, et les candidats seront informés de la décision du comité d’ici le 10 février.\n\nLes intervenants retenus bénéficient d’une inscription gratuite pour les trois jours du congrès, d’une valeur de 650 $, mais leurs frais de déplacement et d’hébergement restent à leur charge.",
+        "À : comité du programme du congrès\nDe : Hiroshi Tanaka\nDate : 12 janvier\nObjet : proposition de séance\n\nMesdames et Messieurs les membres du comité,\n\nVous trouverez ci-joint ma proposition de séance intitulée « Réduire la consommation d’énergie des immeubles de bureaux anciens ». Elle présente le projet de dix-huit mois que mon équipe a achevé en mars dernier au Fairmont Building, une tour des années 1960 du centre de Carrow, où nous avons réduit la consommation d’électricité de 31 % sans remplacer les fenêtres d’origine.\n\nJe présenterai la séance avec ma collègue Adaeze Okoro, qui a dirigé l’installation des nouvelles commandes de chauffage. Le propriétaire de l’immeuble, Gerald Whitcombe, a aussi exprimé le souhait de se joindre à nous pour présenter le projet du point de vue de l’investisseur. Avant d’arrêter nos plans, pourriez-vous me dire si ce serait autorisé ?\n\nEnfin, je vous serais reconnaissant de m’indiquer si les intervenants peuvent apporter des documents imprimés à distribuer au public.\n\nCordialement,\n\nHiroshi Tanaka\nIngénieur principal, Lumen Building Services"
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the announcement?",
+          "opts": [
+            "To advertise a newly built convention center",
+            "To invite submissions for a professional event",
+            "To announce the winners of an industry award",
+            "To recruit maintenance staff for an office tower"
+          ],
+          "ans": "B",
+          "type": "idee",
+          "expl": "*The organizing committee invites proposals for 45-minute sessions* : l’annonce appelle à proposer des interventions pour un congrès. Le centre de congrès n’est que le lieu de l’événement.",
+          "q_fr": "Quel est l’objet de l’annonce ?"
+        },
+        {
+          "q": "Why is Mr. Tanaka’s proposal likely to appeal to the committee?",
+          "opts": [
+            "It focuses mainly on safety in the workplace.",
+            "It deals with a recently completed project.",
+            "It concerns a newly constructed building.",
+            "It was submitted long before the deadline."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Le comité cherche des études de cas de projets achevés depuis moins de deux ans (annonce) ; le projet de M. Tanaka a été terminé en mars dernier (courriel). L’immeuble date des années 1960, et la proposition arrive trois jours avant la date limite.",
+          "q_fr": "Pourquoi la proposition de M. Tanaka a-t-elle des chances d’intéresser le comité ?"
+        },
+        {
+          "q": "What problem would arise if Mr. Whitcombe joined the session?",
+          "opts": [
+            "The proposal would arrive after the deadline.",
+            "The session would run longer than 45 minutes.",
+            "Mr. Whitcombe would have to write a separate summary.",
+            "The session would have too many presenters."
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Avec M. Tanaka et Mme Okoro, M. Whitcombe serait le troisième intervenant (courriel) ; or les séances de plus de deux intervenants sont refusées (annonce). C’est sans doute pourquoi M. Tanaka pose la question.",
+          "q_fr": "Quel problème se poserait si M. Whitcombe se joignait à la séance ?"
+        },
+        {
+          "q": "What did Mr. Tanaka’s team accomplish at the Fairmont Building?",
+          "opts": [
+            "It reduced the building’s use of electricity.",
+            "It replaced the building’s original windows.",
+            "It completed the work in less than a year.",
+            "It turned the building into apartments."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*We reduced electricity consumption by 31 percent* : l’équipe a réduit la consommation d’électricité. Elle l’a fait justement sans changer les fenêtres, et le projet a duré dix-huit mois.",
+          "q_fr": "Qu’a accompli l’équipe de M. Tanaka au Fairmont Building ?"
+        },
+        {
+          "q": "If his proposal is accepted, what will Mr. Tanaka most likely have to pay for?",
+          "opts": [
+            "His registration for the summit",
+            "His accommodation in Lakemont",
+            "The committee’s review of his proposal",
+            "Ms. Okoro’s registration fee"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Les intervenants retenus sont inscrits gratuitement mais paient leur hébergement (annonce). M. Tanaka travaille à Carrow et le congrès a lieu à Lakemont : il devra payer son hôtel. Mme Okoro, intervenante elle aussi, serait inscrite gratuitement.",
+          "q_fr": "Si sa proposition est retenue, que devra probablement payer M. Tanaka ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-002",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Glenmore Lodge: Meeting Packages",
+          "text": "Hold your next meeting or retreat in the peaceful setting of Lake Glenmore. All packages require a minimum of 12 participants. Groups of 30 or more receive a complimentary room upgrade for the event organizer.\n\nOutdoor team-building activities, such as guided hikes and kayaking on the lake, can be added to any package for $25 per person (available May through September only).",
+          "table": {
+            "title": "Packages (price per person, per day)",
+            "rows": [
+              [
+                "Package",
+                "Includes",
+                "Price"
+              ],
+              [
+                "Essential",
+                "Meeting room, projector, coffee breaks",
+                "$45"
+              ],
+              [
+                "Standard",
+                "Essential package plus buffet lunch",
+                "$68"
+              ],
+              [
+                "Premium",
+                "Standard package plus dinner and evening reception",
+                "$110"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Events Office, Glenmore Lodge\nFrom: Sofia Castellanos, Pemberton Insurance\nDate: March 3\nSubject: Leadership retreat\n\nHello,\n\nI’m organizing a two-day retreat for 24 of our managers on April 16 and 17. We will need a meeting room with a projector on both days, as well as lunch, and we would like to have dinner together on the first evening only. Could you suggest the most economical way to arrange this?\n\nSeveral participants have also asked about kayaking. Would that be possible?\n\nThank you,\n\nSofia Castellanos",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Sofia Castellanos\nFrom: Liam Doherty, Glenmore Lodge\nDate: March 4\nSubject: RE: Leadership retreat\n\nDear Ms. Castellanos,\n\nThank you for your interest in Glenmore Lodge. For your group, I would recommend booking our Standard package for both days and adding a dinner on April 16, which we can offer at $32 per person. This would cost less than booking the Premium package for the first day.\n\nUnfortunately, our outdoor activities do not start until later in the season. However, our guides lead a two-hour nature walk around the lake every morning at 7:00 A.M., free of charge for hotel guests, and your managers would be welcome to join.\n\nI have placed a hold on the Birchwood Room for your dates until March 14. Please let me know by then if you would like to confirm.\n\nBest regards,\n\nLiam Doherty\nEvents Manager",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Glenmore Lodge : formules séminaires\n\nOrganisez votre prochaine réunion ou votre prochain séminaire dans le cadre paisible du lac Glenmore. Toutes les formules exigent au moins 12 participants. Les groupes de 30 personnes ou plus bénéficient d’un surclassement gratuit de la chambre de l’organisateur.\n\nDes activités de cohésion d’équipe en plein air, comme des randonnées guidées et du kayak sur le lac, peuvent être ajoutées à toute formule pour 25 $ par personne (de mai à septembre seulement).\n\nFormules (prix par personne et par jour : formule, contenu, prix) :\nEssentielle, salle de réunion, vidéoprojecteur, pauses café, 45 $\nStandard, formule Essentielle plus déjeuner-buffet, 68 $\nPremium, formule Standard plus dîner et cocktail du soir, 110 $",
+        "À : service des événements, Glenmore Lodge\nDe : Sofia Castellanos, Pemberton Insurance\nDate : 3 mars\nObjet : séminaire de direction\n\nBonjour,\n\nJ’organise un séminaire de deux jours pour 24 de nos cadres les 16 et 17 avril. Il nous faudra une salle de réunion avec vidéoprojecteur les deux jours, ainsi que le déjeuner, et nous aimerions dîner ensemble le premier soir seulement. Pourriez-vous m’indiquer la façon la plus économique d’organiser cela ?\n\nPlusieurs participants ont aussi demandé s’il était possible de faire du kayak. Est-ce envisageable ?\n\nMerci,\n\nSofia Castellanos",
+        "À : Sofia Castellanos\nDe : Liam Doherty, Glenmore Lodge\nDate : 4 mars\nObjet : RE : séminaire de direction\n\nMadame Castellanos,\n\nMerci de l’intérêt que vous portez au Glenmore Lodge. Pour votre groupe, je vous conseille de réserver notre formule Standard pour les deux jours et d’ajouter un dîner le 16 avril, que nous pouvons vous proposer à 32 $ par personne. Cela vous coûterait moins cher que la formule Premium pour le premier jour.\n\nMalheureusement, nos activités de plein air ne commencent que plus tard dans la saison. Nos guides proposent toutefois chaque matin à 7 h une balade nature de deux heures autour du lac, gratuite pour les clients de l’hôtel, à laquelle vos cadres seraient les bienvenus.\n\nJ’ai posé une option sur la salle Birchwood pour vos dates jusqu’au 14 mars. Merci de me dire d’ici là si vous souhaitez confirmer.\n\nCordialement,\n\nLiam Doherty\nResponsable des événements"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about Glenmore Lodge’s meeting packages?",
+          "opts": [
+            "They require a minimum number of people.",
+            "They all include a buffet lunch.",
+            "They include outdoor activities all year.",
+            "They cost less for groups of 30 or more."
+          ],
+          "ans": "A",
+          "type": "vrai-faux",
+          "expl": "*All packages require a minimum of 12 participants* : il faut un groupe d’une taille minimale. La formule Essentielle ne comprend pas de déjeuner, les activités de plein air sont en supplément de mai à septembre, et les grands groupes reçoivent un surclassement, pas une réduction.",
+          "q_fr": "Qu’apprend-on au sujet des formules séminaires du Glenmore Lodge ?"
+        },
+        {
+          "q": "Why will Ms. Castellanos not receive a room upgrade?",
+          "opts": [
+            "She will confirm after March 14.",
+            "She is booking the Standard package.",
+            "She will not be staying at the lodge.",
+            "Her group is not large enough."
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Le surclassement est réservé aux groupes d’au moins 30 personnes (page web) ; Mme Castellanos en amène 24 (premier courriel). La formule choisie n’entre pas en compte.",
+          "q_fr": "Pourquoi Mme Castellanos n’aura-t-elle pas de surclassement ?"
+        },
+        {
+          "q": "How much per person will the retreat most likely cost for April 16?",
+          "opts": [
+            "$68",
+            "$110",
+            "$93",
+            "$100"
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "M. Doherty conseille la formule Standard (68 $ d’après la page web) plus un dîner à 32 $ : 100 $ par personne, moins que la formule Premium à 110 $. 93 $ correspondrait à la formule Standard avec le kayak, impossible en avril.",
+          "q_fr": "Combien le séminaire coûtera-t-il probablement par personne pour le 16 avril ?"
+        },
+        {
+          "q": "What does Mr. Doherty suggest instead of kayaking?",
+          "opts": [
+            "Renting boats at a discount",
+            "Booking an afternoon hike",
+            "Joining a free guided walk",
+            "Taking a tour of the lodge"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Les activités de plein air ne commencent qu’en mai, mais les clients peuvent suivre gratuitement la balade nature guidée de 7 h (*free of charge for hotel guests*).",
+          "q_fr": "Que propose M. Doherty à la place du kayak ?"
+        },
+        {
+          "q": "What does Mr. Doherty ask Ms. Castellanos to do?",
+          "opts": [
+            "Choose between two meeting rooms",
+            "Pay a deposit before April 16",
+            "Confirm the reservation within ten days",
+            "Send him a list of participants"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Il garde la salle Birchwood en option jusqu’au 14 mars et lui demande de confirmer d’ici là, soit dix jours après son courriel du 4 mars. Aucun acompte ni liste de participants n’est demandé.",
+          "q_fr": "Que demande M. Doherty à Mme Castellanos ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-003",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Pellham Bikes to Open Factory in Dunmore",
+          "text": "DUNMORE (May 2) — Pellham Bikes, which makes electric bicycles for city commuters, will open its first factory outside its home state in Dunmore this fall. The 60,000-square-foot plant in the Riverside Business Park will assemble frames and batteries and is expected to create 140 jobs within two years.\n\n“Dunmore offered us a skilled workforce and good rail connections to our suppliers,” said company founder Ruth Ellingham.\n\nHiring for supervisory positions will begin in July. Production staff will be recruited in September through a series of job fairs at Dunmore Community College, which has agreed to develop a training course in battery assembly for future employees.",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Anjali Rao, Human Resources, Pellham Bikes\nFrom: Marcus Webb, Dunmore Community College\nDate: July 21\nSubject: Battery assembly course\n\nDear Ms. Rao,\n\nFollowing our meeting last week, I am pleased to confirm that our battery assembly course will run for six weeks, beginning September 15. Classes will be held on Tuesday and Thursday evenings so that participants who are currently employed can attend. There is room for 25 students in the first session, and, as agreed, Pellham will cover the tuition of any participant it hires within three months of completing the course.\n\nI would also like to propose that the first job fair, on September 10, take place in our main gymnasium rather than in the student center, which can hold only about 150 people at a time. Please let me know whether you agree.\n\nBest regards,\n\nMarcus Webb\nDirector of Continuing Education",
+          "table": null
+        },
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Anjali Rao (4:15 P.M.): Marcus Webb wants to move the first job fair to the college gym.\nRuth Ellingham (4:17 P.M.): Makes sense if we expect a crowd. Do we?\nAnjali Rao (4:18 P.M.): The local paper ran our story on the front page. We’ve had more than 600 inquiries already.\nRuth Ellingham (4:19 P.M.): Then the gym it is. Could we push the date back a week, though? I’d like to be there, and I’m in Denver until the 12th.\nAnjali Rao (4:21 P.M.): I’ll ask him. A later date would also give us time to print more application forms.\nRuth Ellingham (4:22 P.M.): Good point.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Pellham Bikes va ouvrir une usine à Dunmore\n\nDUNMORE (2 mai) — Pellham Bikes, qui fabrique des vélos électriques pour les citadins qui se rendent au travail, ouvrira cet automne à Dunmore sa première usine hors de son État d’origine. L’usine de 60 000 pieds carrés, située dans le parc d’activités de Riverside, assemblera des cadres et des batteries et devrait créer 140 emplois en deux ans.\n\n« Dunmore nous offrait une main-d’œuvre qualifiée et de bonnes liaisons ferroviaires avec nos fournisseurs », a déclaré la fondatrice de l’entreprise, Ruth Ellingham.\n\nLe recrutement des encadrants commencera en juillet. Le personnel de production sera recruté en septembre lors d’une série de forums de l’emploi au Dunmore Community College, qui a accepté de créer une formation à l’assemblage de batteries pour les futurs salariés.",
+        "À : Anjali Rao, ressources humaines, Pellham Bikes\nDe : Marcus Webb, Dunmore Community College\nDate : 21 juillet\nObjet : formation à l’assemblage de batteries\n\nMadame Rao,\n\nÀ la suite de notre réunion de la semaine dernière, j’ai le plaisir de vous confirmer que notre formation à l’assemblage de batteries durera six semaines à partir du 15 septembre. Les cours auront lieu le mardi et le jeudi soir, pour que les participants qui travaillent déjà puissent les suivre. La première session peut accueillir 25 étudiants et, comme convenu, Pellham prendra en charge les frais de scolarité de tout participant qu’elle embauchera dans les trois mois suivant la fin de la formation.\n\nJe vous propose aussi que le premier forum de l’emploi, le 10 septembre, ait lieu dans notre grand gymnase plutôt qu’au centre étudiant, qui ne peut accueillir qu’environ 150 personnes à la fois. Merci de me dire si vous êtes d’accord.\n\nCordialement,\n\nMarcus Webb\nDirecteur de la formation continue",
+        "Anjali Rao (16 h 15) : Marcus Webb veut déplacer le premier forum de l’emploi au gymnase du college.\nRuth Ellingham (16 h 17) : logique si on attend du monde. C’est le cas ?\nAnjali Rao (16 h 18) : le journal local a mis notre article en une. On a déjà reçu plus de 600 demandes de renseignements.\nRuth Ellingham (16 h 19) : alors va pour le gymnase. On pourrait quand même repousser la date d’une semaine ? J’aimerais être là, et je suis à Denver jusqu’au 12.\nAnjali Rao (16 h 21) : je vais lui demander. Une date plus tardive nous laisserait aussi le temps d’imprimer davantage de formulaires de candidature.\nRuth Ellingham (16 h 22) : bonne remarque."
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "opts": [
+            "The launch of a new line of electric bicycles for commuters",
+            "A manufacturer’s expansion into a new location",
+            "A shortage of skilled workers in Dunmore",
+            "The opening of a new community college campus"
+          ],
+          "ans": "B",
+          "type": "idee",
+          "expl": "L’article annonce la première usine de Pellham hors de son État d’origine, à Dunmore. Aucun nouveau modèle n’est présenté, et Dunmore est choisie justement pour sa main-d’œuvre qualifiée.",
+          "q_fr": "Sur quoi porte principalement l’article ?"
+        },
+        {
+          "q": "According to Ms. Ellingham, what is one reason Pellham chose Dunmore?",
+          "opts": [
+            "The low cost of land in the business park",
+            "The large number of cyclists in the city",
+            "Its transportation links to suppliers",
+            "An existing battery plant in the area"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Good rail connections to our suppliers* : de bonnes liaisons de transport avec les fournisseurs. L’autre raison citée est la main-d’œuvre qualifiée ; le prix des terrains n’est pas évoqué.",
+          "q_fr": "D’après Mme Ellingham, quelle est l’une des raisons du choix de Dunmore ?"
+        },
+        {
+          "q": "What has Pellham agreed to do?",
+          "opts": [
+            "Hire all the students in the first session",
+            "Provide instructors for the evening classes",
+            "Pay the course fees of trainees it later employs",
+            "Build a training center in the business park"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Pellham will cover the tuition of any participant it hires within three months* : l’entreprise paiera la formation des participants qu’elle embauchera. Elle ne s’engage pas à recruter les 25 étudiants.",
+          "q_fr": "À quoi Pellham s’est-elle engagée ?"
+        },
+        {
+          "q": "Why will the gymnasium most likely be needed?",
+          "opts": [
+            "The student center will be used for the evening classes.",
+            "Too many people are expected for the student center.",
+            "The student center is closed for renovation in September.",
+            "Ms. Ellingham plans to give a speech to the students."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Le centre étudiant accueille environ 150 personnes (courriel), alors que Pellham a déjà reçu plus de 600 demandes (textos) : la foule attendue ne tiendrait pas dans le centre étudiant.",
+          "q_fr": "Pourquoi aura-t-on probablement besoin du gymnase ?"
+        },
+        {
+          "q": "At 4:19 P.M., what does Ms. Ellingham mean when she writes, “Then the gym it is”?",
+          "opts": [
+            "She would like to visit the gym.",
+            "She accepts Mr. Webb’s proposal.",
+            "She thinks the gym is too large.",
+            "She has already reserved the gym."
+          ],
+          "ans": "B",
+          "type": "intention",
+          "expl": "Apprenant qu’il y a plus de 600 demandes, elle accepte de tenir le forum au gymnase, comme le propose M. Webb dans son courriel. Elle ne demande ensuite qu’un changement de date.",
+          "q_fr": "À 16 h 19, que veut dire Mme Ellingham quand elle écrit « *Then the gym it is* » ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-004",
+      "docs": [
+        {
+          "kind": "formulaire",
+          "title": "Order Confirmation",
+          "text": "Hollins Office Supply\nOrder no. 55102\nOrder date: October 2\nCustomer: Brightwater Dental Clinic, attention Maeve Donnelly\n\nStandard delivery: 3 to 5 business days, free of charge on orders over $200.\nItems marked with an asterisk (*) are shipped directly from the manufacturer and may arrive separately.",
+          "table": {
+            "title": "Items ordered",
+            "rows": [
+              [
+                "Item",
+                "Quantity",
+                "Unit price",
+                "Total"
+              ],
+              [
+                "Printer paper, case of 10 reams",
+                "3",
+                "$42.00",
+                "$126.00"
+              ],
+              [
+                "Toner cartridge, black, model T-52*",
+                "2",
+                "$58.00",
+                "$116.00"
+              ],
+              [
+                "Appointment cards, blue, pack of 500",
+                "4",
+                "$9.50",
+                "$38.00"
+              ],
+              [
+                "Subtotal",
+                "",
+                "",
+                "$280.00"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Customer Service, Hollins Office Supply\nFrom: Maeve Donnelly, Brightwater Dental Clinic\nDate: October 7\nSubject: Order no. 55102\n\nHello,\n\nOur order of October 2 arrived yesterday, but only in part. We received the paper and the appointment cards, but the toner cartridges were missing, and the packing slip makes no mention of them.\n\nAlso, the appointment cards are not the ones we use. We ordered our usual blue cards, but these are white. Our receptionist has already started using them, so I will not send them back, but please make sure the color is right on future orders.\n\nCould you let me know when the toner will arrive? We have only one cartridge left. If it cannot be delivered by Friday, please cancel that part of the order and credit the amount to our account.\n\nThank you,\n\nMaeve Donnelly\nOffice Manager",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Confirmation de commande\n\nHollins Office Supply\nCommande n° 55102\nDate de commande : 2 octobre\nClient : Brightwater Dental Clinic, à l’attention de Maeve Donnelly\n\nLivraison standard : 3 à 5 jours ouvrés, gratuite pour les commandes de plus de 200 $.\nLes articles marqués d’un astérisque (*) sont expédiés directement par le fabricant et peuvent arriver séparément.\n\nArticles commandés (article, quantité, prix unitaire, total) :\nPapier pour imprimante, carton de 10 ramettes, 3, 42,00 $, 126,00 $\nCartouche de toner noir, modèle T-52*, 2, 58,00 $, 116,00 $\nCartes de rendez-vous bleues, paquet de 500, 4, 9,50 $, 38,00 $\nSous-total : 280,00 $",
+        "À : service clients, Hollins Office Supply\nDe : Maeve Donnelly, Brightwater Dental Clinic\nDate : 7 octobre\nObjet : commande n° 55102\n\nBonjour,\n\nNotre commande du 2 octobre est arrivée hier, mais en partie seulement. Nous avons reçu le papier et les cartes de rendez-vous, mais les cartouches de toner manquaient, et le bon de livraison n’en fait pas mention.\n\nPar ailleurs, les cartes de rendez-vous ne sont pas celles que nous utilisons. Nous avions commandé nos cartes bleues habituelles, mais celles-ci sont blanches. Notre réceptionniste a déjà commencé à les utiliser, je ne vous les renverrai donc pas, mais veillez à ce que la couleur soit la bonne lors des prochaines commandes.\n\nPourriez-vous me dire quand le toner arrivera ? Il ne nous reste qu’une cartouche. S’il ne peut pas être livré d’ici vendredi, merci d’annuler cette partie de la commande et d’en porter le montant au crédit de notre compte.\n\nMerci,\n\nMaeve Donnelly\nResponsable administrative"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated on the order confirmation?",
+          "opts": [
+            "The order was placed by a dentist.",
+            "All the items will be delivered together.",
+            "The paper is sold by the single ream.",
+            "The order qualifies for free delivery."
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "Le sous-total, 280 $, dépasse les 200 $ au-delà desquels la livraison est gratuite. La commande est passée par la responsable administrative, le toner peut arriver à part, et le papier est vendu par carton de dix ramettes.",
+          "q_fr": "Qu’apprend-on par la confirmation de commande ?"
+        },
+        {
+          "q": "Why did Ms. Donnelly write the e-mail?",
+          "opts": [
+            "To place an additional order for toner",
+            "To return a box of appointment cards",
+            "To change the clinic’s delivery address",
+            "To report problems with a delivery"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "Elle signale un toner manquant et des cartes de la mauvaise couleur. Elle garde justement les cartes, et ne commande rien de plus.",
+          "q_fr": "Pourquoi Mme Donnelly a-t-elle écrit ce courriel ?"
+        },
+        {
+          "q": "What is the most likely reason the toner cartridges did not arrive with the rest of the order?",
+          "opts": [
+            "They were out of stock at Hollins.",
+            "They were left off the order by mistake.",
+            "They are shipped from a different location.",
+            "They were delivered to the wrong clinic."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Sur la confirmation, le toner porte un astérisque : il est expédié par le fabricant et peut arriver séparément. Il figure bien sur la commande, et rien n’indique une rupture de stock.",
+          "q_fr": "Quelle est la raison la plus probable pour laquelle les cartouches de toner ne sont pas arrivées avec le reste de la commande ?"
+        },
+        {
+          "q": "How much will be credited to the clinic’s account if the toner is canceled?",
+          "opts": [
+            "$58.00",
+            "$116.00",
+            "$126.00",
+            "$280.00"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Mme Donnelly demande d’annuler le toner et d’en créditer le montant (courriel) ; d’après la confirmation, les deux cartouches coûtent 116 $. 58 $ n’est le prix que d’une cartouche.",
+          "q_fr": "Quel montant sera crédité sur le compte du cabinet si le toner est annulé ?"
+        },
+        {
+          "q": "What is suggested about Brightwater Dental Clinic?",
+          "opts": [
+            "It plans to change the color of its cards.",
+            "It has completely run out of toner.",
+            "It received its order on October 2.",
+            "It has bought appointment cards before."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "*We ordered our usual blue cards* : le cabinet commande ces cartes habituellement. Il lui reste une cartouche, et la commande, passée le 2 octobre, est arrivée le 6.",
+          "q_fr": "Que laisse entendre le courriel au sujet du cabinet Brightwater ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-005",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Now Hiring: Assistant Editor",
+          "text": "Harborline, a monthly magazine for business travelers, is seeking an assistant editor for its Westbridge office. Responsibilities include editing articles submitted by freelance writers, checking facts, and writing short news items for our Web site.\n\nCandidates should have at least two years of editing experience and an excellent command of English; knowledge of a second language is an advantage. Some travel is required, mainly to industry trade shows.\n\nTo apply, send a cover letter, a résumé, and two writing samples to Peter Lindgren, managing editor, by March 31. Candidates selected for an interview will be asked to complete a two-hour editing test.",
+          "table": null
+        },
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "March 18\n\nDear Mr. Lindgren,\n\nI am writing to apply for the position of assistant editor advertised on your Web site. For the past three years, I have been a copy editor at Meridian Press, where I edit nonfiction books on business and economics. Before that, I spent two years in Spain teaching English, and I now speak Spanish fluently.\n\nAlthough most of my experience is with books rather than magazines, I have also written a regular column of hotel reviews for the Sunday travel section of the Westbridge Chronicle since last year. Two of those columns are enclosed as samples, along with my résumé.\n\nI would welcome the chance to discuss how my skills could contribute to Harborline. I am available for an interview at any time except the week of April 7, when I will be attending a publishing conference in Chicago.\n\nSincerely,\n\nThea Marsh",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Thea Marsh\nFrom: Peter Lindgren\nDate: April 2\nSubject: Your application\n\nDear Ms. Marsh,\n\nThank you for your application. We would like to invite you to an interview at our Westbridge office. I have set aside 10:00 A.M. on April 9 for you; the interview will be followed by the editing test in the afternoon.\n\nIf this date is not convenient, please suggest another day before April 18, when we hope to make our final decision.\n\nPlease bring a form of photo identification to the reception desk on the ground floor.\n\nRegards,\n\nPeter Lindgren\nManaging Editor",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Recrutement : assistant de rédaction\n\nHarborline, magazine mensuel destiné aux voyageurs d’affaires, recherche un assistant de rédaction pour son bureau de Westbridge. Ses tâches comprendront la révision des articles envoyés par des rédacteurs indépendants, la vérification des faits et la rédaction de brèves pour notre site web.\n\nLes candidats doivent avoir au moins deux ans d’expérience en révision de textes et une excellente maîtrise de l’anglais ; la connaissance d’une deuxième langue est un atout. Quelques déplacements sont à prévoir, surtout pour des salons professionnels.\n\nPour postuler, envoyez une lettre de motivation, un CV et deux exemples de textes à Peter Lindgren, rédacteur en chef adjoint, d’ici le 31 mars. Les candidats retenus pour un entretien devront passer une épreuve de révision de deux heures.",
+        "Le 18 mars\n\nMonsieur,\n\nJe vous écris pour poser ma candidature au poste d’assistante de rédaction publié sur votre site. Depuis trois ans, je suis correctrice chez Meridian Press, où je révise des essais sur l’entreprise et l’économie. Auparavant, j’ai passé deux ans en Espagne à enseigner l’anglais, et je parle aujourd’hui couramment l’espagnol.\n\nMême si l’essentiel de mon expérience porte sur des livres plutôt que sur des magazines, je tiens aussi depuis l’an dernier une chronique régulière de critiques d’hôtels dans les pages voyage du dimanche du Westbridge Chronicle. Vous trouverez ci-joints deux de ces chroniques, comme exemples, ainsi que mon CV.\n\nJe serais heureuse de pouvoir vous expliquer ce que mes compétences pourraient apporter à Harborline. Je suis disponible pour un entretien à tout moment, sauf la semaine du 7 avril, où j’assisterai à un congrès de l’édition à Chicago.\n\nVeuillez agréer, Monsieur, mes salutations distinguées.\n\nThea Marsh",
+        "À : Thea Marsh\nDe : Peter Lindgren\nDate : 2 avril\nObjet : votre candidature\n\nMadame,\n\nMerci pour votre candidature. Nous souhaitons vous inviter à un entretien dans notre bureau de Westbridge. Je vous ai réservé le 9 avril à 10 h ; l’entretien sera suivi de l’épreuve de révision l’après-midi.\n\nSi cette date ne vous convient pas, merci de proposer un autre jour avant le 18 avril, date à laquelle nous espérons prendre notre décision finale.\n\nMerci de vous présenter à l’accueil, au rez-de-chaussée, avec une pièce d’identité avec photo.\n\nCordialement,\n\nPeter Lindgren\nRédacteur en chef adjoint"
+      ],
+      "questions": [
+        {
+          "q": "According to the advertisement, what is one of the assistant editor’s duties?",
+          "opts": [
+            "Recruiting freelance writers",
+            "Organizing industry trade shows",
+            "Designing the magazine’s Web site",
+            "Verifying the accuracy of information"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Checking facts* : vérifier l’exactitude des informations. Le poste consiste à réviser les textes des indépendants, pas à les recruter, à se rendre aux salons, pas à les organiser, et à écrire des brèves pour le site, pas à le concevoir.",
+          "q_fr": "D’après l’annonce, quelle est l’une des tâches de l’assistant de rédaction ?"
+        },
+        {
+          "q": "Which of Ms. Marsh’s qualifications is described as an advantage in the advertisement?",
+          "opts": [
+            "Her experience teaching English",
+            "Her ability to speak Spanish",
+            "Her column of hotel reviews",
+            "Her work on books about economics"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "L’annonce présente la connaissance d’une deuxième langue comme un atout (*an advantage*) ; Mme Marsh parle couramment l’espagnol (lettre). Son expérience de révision est une condition exigée, pas un simple atout.",
+          "q_fr": "Laquelle des compétences de Mme Marsh l’annonce présente-t-elle comme un atout ?"
+        },
+        {
+          "q": "In the letter, the word “regular” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "periodic",
+            "ordinary",
+            "standard",
+            "symmetrical"
+          ],
+          "ans": "A",
+          "type": "vocab",
+          "expl": "*A regular column* : une chronique qui paraît à intervalles réguliers, chaque dimanche. *Ordinary* correspond à *a regular guy* (un type ordinaire), *standard* à *regular size* et *symmetrical* à *regular features* (des traits réguliers).",
+          "q_fr": "Dans la lettre, le mot *regular*, au paragraphe 2, a le sens le plus proche de"
+        },
+        {
+          "q": "Why will Ms. Marsh most likely ask for a different interview date?",
+          "opts": [
+            "She is not available in the mornings.",
+            "She will be away at a professional event.",
+            "She needs time to prepare for the editing test.",
+            "She has not sent all the required documents."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "L’entretien est fixé au 9 avril (courriel), en pleine semaine du 7 avril, où Mme Marsh sera à un congrès à Chicago (lettre). Elle a envoyé tous les documents demandés : lettre, CV et deux textes.",
+          "q_fr": "Pourquoi Mme Marsh demandera-t-elle probablement une autre date d’entretien ?"
+        },
+        {
+          "q": "What is Ms. Marsh asked to bring to the interview?",
+          "opts": [
+            "Additional samples of her writing",
+            "Another copy of her résumé",
+            "A document that proves who she is",
+            "Her completed editing test"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Please bring a form of photo identification* : une pièce d’identité avec photo. L’épreuve de révision se passera sur place, l’après-midi.",
+          "q_fr": "Que demande-t-on à Mme Marsh d’apporter à l’entretien ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-006",
+      "docs": [
+        {
+          "kind": "programme",
+          "title": "Highland Rail Journeys: Three-Day Valley Explorer",
+          "text": "Price: $890 per person, including rail travel, two nights’ accommodation in double rooms, breakfasts, and guided visits. Lunches and dinners are not included, except on Day 1. Single-room supplement: $120.",
+          "table": {
+            "title": "Itinerary",
+            "rows": [
+              [
+                "Day",
+                "Highlights",
+                "Overnight"
+              ],
+              [
+                "Day 1 (Friday)",
+                "Departure from Kingsbury Station at 8:15 A.M.; lunch in Ardmore; afternoon tour of Ardmore Castle; welcome dinner",
+                "Ardmore Inn"
+              ],
+              [
+                "Day 2 (Saturday)",
+                "Morning boat trip on Lake Fenn; free afternoon in Glenhaven; evening concert of traditional music",
+                "Glenhaven Hotel"
+              ],
+              [
+                "Day 3 (Sunday)",
+                "Visit to the Tullach Woolen Mill; return to Kingsbury Station by 6:30 P.M.",
+                "—"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Bookings, Highland Rail Journeys\nFrom: Beatriz Moura\nDate: September 20\nSubject: Booking for October 10\n\nHello,\n\nMy husband and I booked the Valley Explorer for the weekend of October 10. Unfortunately, he has had to cancel because of a work commitment, but I would still like to travel. Could you change my booking to a single room? I understand there is an extra charge.\n\nAlso, I am unable to eat wheat. Would it be possible to provide a suitable meal at lunch on the first day?\n\nThank you,\n\nBeatriz Moura",
+          "table": null
+        },
+        {
+          "kind": "critique",
+          "title": "A lovely trip, with one disappointment",
+          "text": "Posted by Beatriz Moura, October 14\nRating: 4 out of 5\n\nI traveled alone on the Valley Explorer last weekend and enjoyed nearly every moment. The guides were knowledgeable, the hotels comfortable, and the scenery along the line spectacular. The lunch in Ardmore was delicious, and the staff had prepared a special meal for me without any fuss.\n\nMy only disappointment came on Saturday morning, when high winds forced the cancellation of the boat trip. The company organized a bus tour of the lakeshore instead, which was pleasant but no real substitute. To its credit, Highland Rail Journeys refunded $40 to each passenger the following week.\n\nI would recommend this trip to anyone, though I’d suggest packing warm clothes.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Highland Rail Journeys : Valley Explorer, trois jours\n\nPrix : 890 $ par personne, comprenant le voyage en train, deux nuits en chambre double, les petits-déjeuners et les visites guidées. Les déjeuners et les dîners ne sont pas compris, sauf le premier jour. Supplément chambre individuelle : 120 $.\n\nItinéraire (jour, temps forts, nuit) :\nJour 1 (vendredi) : départ de la gare de Kingsbury à 8 h 15 ; déjeuner à Ardmore ; visite du château d’Ardmore l’après-midi ; dîner de bienvenue. Nuit à l’Ardmore Inn\nJour 2 (samedi) : promenade en bateau sur le lac Fenn le matin ; après-midi libre à Glenhaven ; concert de musique traditionnelle le soir. Nuit au Glenhaven Hotel\nJour 3 (dimanche) : visite de la filature de laine de Tullach ; retour à la gare de Kingsbury vers 18 h 30",
+        "À : réservations, Highland Rail Journeys\nDe : Beatriz Moura\nDate : 20 septembre\nObjet : réservation du 10 octobre\n\nBonjour,\n\nMon mari et moi avons réservé le Valley Explorer pour le week-end du 10 octobre. Malheureusement, il a dû annuler à cause d’une obligation professionnelle, mais je souhaite tout de même partir. Pourriez-vous passer ma réservation en chambre individuelle ? Je crois comprendre que cela entraîne un supplément.\n\nPar ailleurs, je ne peux pas manger de blé. Serait-il possible de me servir un repas adapté au déjeuner du premier jour ?\n\nMerci,\n\nBeatriz Moura",
+        "Un beau voyage, avec une déception\n\nPublié par Beatriz Moura, le 14 octobre\nNote : 4 sur 5\n\nJ’ai fait le Valley Explorer seule le week-end dernier et j’en ai apprécié presque chaque instant. Les guides connaissaient bien leur sujet, les hôtels étaient confortables et les paysages le long de la ligne, spectaculaires. Le déjeuner à Ardmore était délicieux, et le personnel m’avait préparé un repas spécial sans faire d’histoires.\n\nMa seule déception est venue le samedi matin, quand des vents violents ont fait annuler la promenade en bateau. L’agence a organisé à la place un tour du lac en car, agréable mais qui ne la remplaçait pas vraiment. Il faut reconnaître que Highland Rail Journeys a remboursé 40 $ à chaque voyageur la semaine suivante.\n\nJe recommanderais ce voyage à tout le monde, mais je conseille d’emporter des vêtements chauds."
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the Valley Explorer?",
+          "opts": [
+            "It includes three nights in hotels.",
+            "It includes every meal during the trip.",
+            "It departs on a Saturday morning.",
+            "It ends at the station where it begins."
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "Le voyage part de la gare de Kingsbury le premier jour et y revient le troisième. Il compte deux nuits, et seuls les repas du premier jour et les petits-déjeuners sont compris ; le départ est un vendredi.",
+          "q_fr": "Qu’apprend-on au sujet du Valley Explorer ?"
+        },
+        {
+          "q": "How much extra will Ms. Moura most likely have to pay for her change?",
+          "opts": [
+            "$40",
+            "$890",
+            "$1,010",
+            "$120"
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Elle demande une chambre individuelle (courriel) ; le programme indique un supplément de 120 $. 40 $ est le remboursement reçu après le voyage, et 1 010 $ serait le prix total avec le supplément, pas le supplément lui-même.",
+          "q_fr": "Combien Mme Moura devra-t-elle probablement payer en plus pour sa modification ?"
+        },
+        {
+          "q": "What is suggested about the lunch in Ardmore?",
+          "opts": [
+            "It suited Ms. Moura’s dietary needs.",
+            "It was not included in the tour price.",
+            "It was served on board a boat.",
+            "It was replaced by a bus tour."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Mme Moura avait demandé un repas sans blé pour le déjeuner du premier jour (courriel) ; dans sa critique, elle dit qu’on lui avait préparé un repas spécial. Ce déjeuner est compris, comme tous les repas du premier jour.",
+          "q_fr": "Que laisse entendre le texte au sujet du déjeuner à Ardmore ?"
+        },
+        {
+          "q": "Why did Highland Rail Journeys give passengers a refund?",
+          "opts": [
+            "A hotel did not have enough rooms available.",
+            "A guide was unable to accompany the group.",
+            "Bad weather forced a change of program.",
+            "A train arrived at the station several hours late."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Les vents violents ont fait annuler la promenade en bateau, et l’agence a remboursé 40 $ par voyageur. Le tour en car l’a remplacée, sans compenser tout à fait.",
+          "q_fr": "Pourquoi Highland Rail Journeys a-t-elle remboursé les voyageurs ?"
+        },
+        {
+          "q": "In the review, the word “line” in paragraph 1 is closest in meaning to",
+          "opts": [
+            "queue",
+            "railway",
+            "row",
+            "border"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "*The scenery along the line* : les paysages le long de la voie ferrée. *Queue* correspond à *wait in line*, *row* à *a line of trees* et *border* à la ligne qui sépare deux pays.",
+          "q_fr": "Dans la critique, le mot *line*, au paragraphe 1, a le sens le plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7d-007",
+      "docs": [
+        {
+          "kind": "note de service",
+          "title": null,
+          "text": "To: All employees\nFrom: Facilities Department\nDate: May 26\nRe: Third-floor renovation\n\nRenovation of the third floor will begin on Monday, June 2, and is expected to last three weeks. During this time, the Accounting and Legal teams will work on the fifth floor, in the space formerly used by the training department, which has moved to our Elm Street building. Desks, telephones, and network connections will be ready by Friday, May 30.\n\nEmployees affected by the move should pack their personal belongings and files in the boxes provided by 3:00 P.M. on Thursday, May 29. The moving company will transport everything that evening. Please label each box with your name and your new desk number, which your manager will send you by e-mail.\n\nThe third-floor kitchen will be closed during the work, but the fifth-floor kitchen will remain open. Please direct any questions to Sunil Kapoor of the Facilities Department at extension 4410.",
+          "table": null
+        },
+        {
+          "kind": "discussion en ligne",
+          "title": null,
+          "text": "Lena Fischer (10:12 A.M.): Has anyone received their new desk number yet? I’d like to start labeling my boxes.\nKofi Mensah (10:14 A.M.): Not yet. Diane said she’d send them out tomorrow morning.\nLena Fischer (10:15 A.M.): That’s cutting it close. I’ll be at a client’s office all day Thursday.\nKofi Mensah (10:16 A.M.): You could pack today and leave the labels blank. I’ll add the numbers for you once they arrive.\nLena Fischer (10:17 A.M.): Would you? That would be a big help.\nRaúl Ortiz (10:20 A.M.): By the way, does anyone know whether there’s a printer on the fifth floor? Ours is staying here.\nKofi Mensah (10:22 A.M.): I’ll check with Sunil. He’ll know.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : tout le personnel\nDe : service des installations\nDate : 26 mai\nObjet : rénovation du troisième étage\n\nLa rénovation du troisième étage commencera le lundi 2 juin et devrait durer trois semaines. Pendant cette période, les équipes de la comptabilité et du service juridique travailleront au cinquième étage, dans les locaux qu’occupait le service de formation, qui s’est installé dans notre bâtiment d’Elm Street. Bureaux, téléphones et connexions au réseau seront prêts d’ici le vendredi 30 mai.\n\nLes salariés concernés par le déménagement doivent ranger leurs affaires personnelles et leurs dossiers dans les cartons fournis d’ici le jeudi 29 mai à 15 h. L’entreprise de déménagement transportera le tout le soir même. Merci d’étiqueter chaque carton avec votre nom et votre nouveau numéro de bureau, que votre responsable vous enverra par courriel.\n\nLa cuisine du troisième étage sera fermée pendant les travaux, mais celle du cinquième étage restera ouverte. Merci d’adresser vos questions à Sunil Kapoor, du service des installations, au poste 4410.",
+        "Lena Fischer (10 h 12) : quelqu’un a déjà reçu son nouveau numéro de bureau ? J’aimerais commencer à étiqueter mes cartons.\nKofi Mensah (10 h 14) : pas encore. Diane a dit qu’elle les enverrait demain matin.\nLena Fischer (10 h 15) : ça fait juste. Je serai chez un client toute la journée de jeudi.\nKofi Mensah (10 h 16) : tu pourrais faire tes cartons aujourd’hui et laisser les étiquettes vides. J’ajouterai les numéros pour toi quand ils arriveront.\nLena Fischer (10 h 17) : tu ferais ça ? Ça m’aiderait beaucoup.\nRaúl Ortiz (10 h 20) : au fait, quelqu’un sait s’il y a une imprimante au cinquième ? La nôtre reste ici.\nKofi Mensah (10 h 22) : je vais demander à Sunil. Il saura."
+      ],
+      "questions": [
+        {
+          "q": "What is the main purpose of the memo?",
+          "opts": [
+            "To explain the arrangements for a temporary move",
+            "To announce the closing of the Elm Street building",
+            "To introduce a new moving company to staff",
+            "To ask staff to clean the third-floor kitchen"
+          ],
+          "ans": "A",
+          "type": "idee",
+          "expl": "La note organise l’installation provisoire de deux équipes au cinquième étage pendant les trois semaines de travaux. Le bâtiment d’Elm Street accueille le service de formation, il ne ferme pas.",
+          "q_fr": "Quel est l’objet principal de la note ?"
+        },
+        {
+          "q": "According to the memo, where is the training department now located?",
+          "opts": [
+            "On the newly renovated third floor",
+            "On the fifth floor of the same building",
+            "In another company building",
+            "At a client’s offices"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*The training department, which has moved to our Elm Street building* : il est dans un autre bâtiment de l’entreprise. Le cinquième étage, qu’il occupait, accueille désormais la comptabilité et le service juridique.",
+          "q_fr": "D’après la note, où se trouve aujourd’hui le service de formation ?"
+        },
+        {
+          "q": "Why is Ms. Fischer worried?",
+          "opts": [
+            "Her new desk number has been given to a colleague.",
+            "She will be away when the boxes are due.",
+            "She has not received enough boxes for her files.",
+            "Her new desk does not have a telephone line."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Les cartons doivent être prêts le jeudi 29 mai à 15 h (note), et Mme Fischer sera chez un client toute la journée de jeudi (discussion). D’où la proposition de M. Mensah d’étiqueter ses cartons à sa place.",
+          "q_fr": "Pourquoi Mme Fischer est-elle inquiète ?"
+        },
+        {
+          "q": "At 10:15 A.M., what does Ms. Fischer most likely mean when she writes, “That’s cutting it close”?",
+          "opts": [
+            "The desks on the fifth floor are too close together.",
+            "There will be very little time before a deadline.",
+            "Diane has made a mistake in her calculations.",
+            "She would prefer to move after the renovation."
+          ],
+          "ans": "B",
+          "type": "intention",
+          "expl": "Les numéros arriveront mercredi matin, la veille de la date limite, alors qu’elle sera absente jeudi : il restera très peu de temps. *Cut it close* veut dire laisser une marge très étroite.",
+          "q_fr": "À 10 h 15, que veut probablement dire Mme Fischer quand elle écrit « *That’s cutting it close* » ?"
+        },
+        {
+          "q": "Whom will Mr. Mensah ask about the printer?",
+          "opts": [
+            "A member of the facilities staff",
+            "A manager in the Legal team",
+            "An employee of the moving company",
+            "A colleague in the training department"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "M. Mensah va interroger Sunil (discussion) ; d’après la note, Sunil Kapoor travaille au service des installations et répond aux questions sur le déménagement.",
+          "q_fr": "À qui M. Mensah va-t-il poser la question de l’imprimante ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-008",
+      "docs": [
+        {
+          "kind": "publicité",
+          "title": "Clearwater Window Cleaning",
+          "text": "Commercial and residential\n\nSpotless windows, inside and out. Our trained and insured crews clean office buildings up to six stories high and private homes of any size.\n\nSpring special: book any service before April 30 and receive 15 percent off. New business customers who sign a twelve-month contract also receive their first monthly cleaning free.\n\nWe also offer gutter cleaning and pressure washing of walkways and parking areas. Free estimates within 48 hours.",
+          "table": null
+        },
+        {
+          "kind": "formulaire",
+          "title": "Request for Estimate",
+          "text": "Name: Graham Holt\nBusiness: Holt & Rivera Architects\nAddress: 220 Canal Street\nBuilding: three-story office building, about 80 windows\nServices requested: window cleaning (outside only); pressure washing of the front entrance (once)\nFrequency: monthly\nPreferred day: Saturday (our office is closed)\nComments: We are new to the area and are considering a long-term agreement.\nDate submitted: April 24",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Graham Holt\nFrom: Ayesha Malik, Clearwater Window Cleaning\nDate: April 26\nSubject: Your estimate\n\nDear Mr. Holt,\n\nThank you for your request. After visiting your building yesterday, I am pleased to send you our estimate: $380 per month for exterior window cleaning and $150 for a one-time pressure washing of your front entrance. These prices already reflect our spring discount, which applies as long as you confirm by the end of the month.\n\nOur crews do work on Saturdays, but because of high demand, Saturday appointments carry a surcharge of $40. If you could schedule the cleanings on a weekday evening instead, you would avoid this charge.\n\nFinally, since you mentioned a long-term agreement, I have attached a draft contract for your review.\n\nBest regards,\n\nAyesha Malik",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Clearwater Window Cleaning\n\nEntreprises et particuliers\n\nDes vitres impeccables, dedans comme dehors. Nos équipes formées et assurées nettoient les immeubles de bureaux jusqu’à six étages et les maisons de toutes tailles.\n\nOffre de printemps : réservez n’importe quelle prestation avant le 30 avril et bénéficiez de 15 % de réduction. Les nouveaux clients professionnels qui signent un contrat de douze mois reçoivent en plus leur premier nettoyage mensuel gratuit.\n\nNous proposons aussi le nettoyage des gouttières et le lavage à haute pression des allées et des parkings. Devis gratuit sous 48 heures.",
+        "Demande de devis\n\nNom : Graham Holt\nEntreprise : Holt & Rivera Architects\nAdresse : 220 Canal Street\nBâtiment : immeuble de bureaux de trois étages, environ 80 fenêtres\nPrestations demandées : nettoyage des vitres (extérieur seulement) ; lavage à haute pression de l’entrée principale (une fois)\nFréquence : mensuelle\nJour souhaité : samedi (nos bureaux sont fermés)\nCommentaires : nous venons de nous installer dans le quartier et envisageons un accord à long terme.\nDate de la demande : 24 avril",
+        "À : Graham Holt\nDe : Ayesha Malik, Clearwater Window Cleaning\nDate : 26 avril\nObjet : votre devis\n\nMonsieur,\n\nMerci pour votre demande. À la suite de la visite de votre immeuble hier, j’ai le plaisir de vous adresser notre devis : 380 $ par mois pour le nettoyage extérieur des vitres et 150 $ pour un lavage à haute pression unique de votre entrée principale. Ces prix tiennent déjà compte de notre réduction de printemps, valable si vous confirmez d’ici la fin du mois.\n\nNos équipes travaillent bien le samedi, mais en raison d’une forte demande, les interventions du samedi font l’objet d’un supplément de 40 $. Si vous pouviez prévoir les nettoyages un soir de semaine, vous éviteriez ce supplément.\n\nEnfin, puisque vous évoquez un accord à long terme, je vous joins un projet de contrat à examiner.\n\nCordialement,\n\nAyesha Malik"
+      ],
+      "questions": [
+        {
+          "q": "What is NOT mentioned as a service offered by Clearwater?",
+          "opts": [
+            "Cleaning of gutters",
+            "Washing of parking areas",
+            "Cleaning of private homes",
+            "Painting of building exteriors"
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "La publicité cite les maisons de particuliers, les gouttières et le lavage à haute pression des allées et parkings. Elle ne parle pas de peinture.",
+          "q_fr": "Qu’est-ce qui n’est PAS mentionné parmi les prestations de Clearwater ?"
+        },
+        {
+          "q": "Why might Holt & Rivera Architects receive one cleaning free of charge?",
+          "opts": [
+            "It submitted its request before the end of April.",
+            "Its building is less than six stories high.",
+            "It may sign up for a year as a new client.",
+            "It agreed to have its windows cleaned on weekdays."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "La publicité offre le premier nettoyage aux nouveaux clients professionnels qui signent pour douze mois ; le cabinet vient de s’installer et envisage un accord à long terme (formulaire), et Mme Malik lui envoie un projet de contrat. Une demande avant fin avril donne droit aux 15 %, pas à un nettoyage gratuit.",
+          "q_fr": "Pourquoi Holt & Rivera Architects pourrait-il bénéficier d’un nettoyage gratuit ?"
+        },
+        {
+          "q": "What is suggested about Ms. Malik’s estimate?",
+          "opts": [
+            "It arrived as quickly as promised.",
+            "It includes cleaning the inside of the windows.",
+            "It does not take the spring discount into account.",
+            "It is based on a building of six stories."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "La demande date du 24 avril et le devis du 26 : il est arrivé dans les 48 heures annoncées par la publicité. Il ne porte que sur l’extérieur et intègre déjà la réduction de printemps.",
+          "q_fr": "Que laisse entendre le texte au sujet du devis de Mme Malik ?"
+        },
+        {
+          "q": "What does Ms. Malik suggest that Mr. Holt do?",
+          "opts": [
+            "Have the work done during the week",
+            "Pay for the pressure washing in advance",
+            "Book additional Saturday cleanings",
+            "Visit Clearwater’s office in person"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Elle lui conseille de prévoir les nettoyages un soir de semaine pour éviter le supplément de 40 $ du samedi.",
+          "q_fr": "Que propose Mme Malik à M. Holt ?"
+        },
+        {
+          "q": "What is indicated about Holt & Rivera Architects?",
+          "opts": [
+            "It has used Clearwater’s services in the past.",
+            "It occupies a building of six stories.",
+            "It prefers cleaning when its office is closed.",
+            "It wants its windows cleaned every week."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "Le formulaire demande le samedi parce que les bureaux sont fermés ce jour-là. Le cabinet est nouveau dans le quartier, son immeuble a trois étages, et le nettoyage est mensuel.",
+          "q_fr": "Qu’apprend-on au sujet de Holt & Rivera Architects ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-009",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Library Wing Opening Delayed",
+          "text": "CORLEY (January 14) — The opening of the new wing of the Corley Public Library, originally planned for March, has been pushed back to late June. According to library director Nadia Hosseini, a shortage of structural steel last fall delayed construction by nearly three months.\n\nThe two-story wing will house a children’s area, a computer lab with 30 workstations, and four rooms that community groups can reserve free of charge. The project is being funded by a county grant and by donations from more than 400 local residents.\n\nWhile work continues, the library’s main reading room will close from February 3 to February 28 so that crews can connect the old building to the new one. During that time, borrowers will still be able to pick up and return books at a temporary desk in the lobby.",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Library volunteers\nFrom: Nadia Hosseini\nDate: January 16\nSubject: Spring and summer plans\n\nDear volunteers,\n\nAs many of you will have read in Tuesday’s Corley Herald, our new wing will not be ready in time for the start of the Summer Reading Club on June 9. Rather than postpone the club, we have arranged to hold its first three weeks at the Maple Street Community Center, two blocks from the library. Sessions will move into the new children’s area as soon as it opens.\n\nThe community center has also agreed to host our annual volunteer training on February 12. We usually hold it in the main reading room, but that will not be possible this year.\n\nIf you plan to help with the club this summer, please reply to this message by April 25 so that we can send the center a list of volunteers.\n\nThank you, as always, for your support.\n\nNadia Hosseini\nLibrary Director",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "L’ouverture de l’aile de la bibliothèque repoussée\n\nCORLEY (14 janvier) — L’ouverture de la nouvelle aile de la bibliothèque municipale de Corley, prévue à l’origine en mars, est repoussée à fin juin. Selon la directrice de la bibliothèque, Nadia Hosseini, une pénurie d’acier de construction l’automne dernier a retardé le chantier de près de trois mois.\n\nL’aile de deux niveaux abritera un espace enfants, une salle informatique de 30 postes et quatre salles que les associations pourront réserver gratuitement. Le projet est financé par une subvention du comté et par les dons de plus de 400 habitants.\n\nPendant la suite des travaux, la grande salle de lecture sera fermée du 3 au 28 février pour permettre aux équipes de relier l’ancien bâtiment au nouveau. Pendant cette période, les lecteurs pourront toujours emprunter et rendre des livres à un comptoir provisoire installé dans le hall.",
+        "À : bénévoles de la bibliothèque\nDe : Nadia Hosseini\nDate : 16 janvier\nObjet : projets du printemps et de l’été\n\nChers bénévoles,\n\nComme beaucoup d’entre vous l’auront lu dans le Corley Herald de mardi, notre nouvelle aile ne sera pas prête pour le début du club de lecture d’été, le 9 juin. Plutôt que de repousser le club, nous avons prévu d’en tenir les trois premières semaines au centre communautaire de Maple Street, à deux rues de la bibliothèque. Les séances s’installeront dans le nouvel espace enfants dès son ouverture.\n\nLe centre communautaire a aussi accepté d’accueillir notre formation annuelle des bénévoles, le 12 février. Nous la tenons d’habitude dans la grande salle de lecture, mais ce ne sera pas possible cette année.\n\nSi vous comptez aider au club cet été, merci de répondre à ce message d’ici le 25 avril, afin que nous puissions envoyer au centre la liste des bénévoles.\n\nMerci, comme toujours, de votre soutien.\n\nNadia Hosseini\nDirectrice de la bibliothèque"
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "opts": [
+            "A delay in the completion of a building project",
+            "The opening of a new community center",
+            "A shortage of volunteers at a public library",
+            "A change to the library’s rules for borrowing books"
+          ],
+          "ans": "A",
+          "type": "idee",
+          "expl": "L’article annonce que l’ouverture de la nouvelle aile de la bibliothèque est repoussée de mars à fin juin. Le centre communautaire n’apparaît que dans le courriel, et les règles de prêt ne changent pas.",
+          "q_fr": "Sur quoi porte principalement l’article ?"
+        },
+        {
+          "q": "What is NOT mentioned as a feature of the new wing?",
+          "opts": [
+            "Rooms for local groups",
+            "Computers for public use",
+            "A café for visitors",
+            "A space for young readers"
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "L’article cite l’espace enfants, la salle informatique de 30 postes et quatre salles réservables par les associations. Il ne parle pas de café.",
+          "q_fr": "Qu’est-ce qui n’est PAS cité parmi les équipements de la nouvelle aile ?"
+        },
+        {
+          "q": "In the article, the word “house” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "shelter",
+            "lodge",
+            "protect",
+            "contain"
+          ],
+          "ans": "D",
+          "type": "vocab",
+          "expl": "*Will house a children’s area* : l’aile comprendra ces espaces. *Shelter* et *lodge* s’emploient pour loger des personnes, *protect* pour un boîtier qui protège un mécanisme.",
+          "q_fr": "Dans l’article, le mot *house*, au paragraphe 2, a le sens le plus proche de"
+        },
+        {
+          "q": "Why will the volunteer training be held at the community center?",
+          "opts": [
+            "Its usual room will be closed during building work.",
+            "The library’s lobby will be used for a temporary desk.",
+            "The new children’s area will not open until late June.",
+            "More volunteers are expected than in past years."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "La formation a lieu d’habitude dans la grande salle de lecture (courriel), fermée du 3 au 28 février pour relier l’ancien bâtiment au nouveau (article) ; le 12 février tombe pendant cette fermeture.",
+          "q_fr": "Pourquoi la formation des bénévoles aura-t-elle lieu au centre communautaire ?"
+        },
+        {
+          "q": "What are volunteers asked to do?",
+          "opts": [
+            "Attend a reading club session on June 9",
+            "Say by a certain date whether they will take part",
+            "Help the library move books into the new wing",
+            "Send their contact details to the community center"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Please reply to this message by April 25* : ceux qui veulent aider doivent se signaler avant le 25 avril. C’est la bibliothèque, pas eux, qui enverra la liste au centre.",
+          "q_fr": "Que demande-t-on aux bénévoles ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-010",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Foundry Workspace: Membership Options",
+          "text": "All memberships include high-speed Internet, coffee and tea, and up to 200 printed pages per month. Meeting rooms can be booked for $20 an hour; Resident and Studio members receive five free hours each month. A mail-handling service, which gives members a business address and accepts packages on their behalf, is available for an extra $30 per month.\n\nPay for a full year in advance and get two months free.",
+          "table": {
+            "title": "Memberships",
+            "rows": [
+              [
+                "Membership",
+                "Access",
+                "Price per month"
+              ],
+              [
+                "Flex",
+                "Up to 8 days per month, shared desks",
+                "$150"
+              ],
+              [
+                "Resident",
+                "Unlimited, shared desks",
+                "$260"
+              ],
+              [
+                "Studio",
+                "Unlimited, private office for up to 4 people",
+                "$900"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Membership, Foundry Workspace\nFrom: Imani Clarke\nDate: August 4\nSubject: Membership question\n\nHello,\n\nI’m a freelance graphic designer, and I’ve been working from home for two years. I’d now like to work somewhere with other people around, probably three days a week. Twice a month, I meet with clients for about two hours, so I would need a meeting room for those appointments.\n\nAlso, since my apartment building has no doorman, packages for me are often left outside. Is there any way I could have them delivered to you instead?\n\nWhich membership would you recommend?\n\nThank you,\n\nImani Clarke",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Imani Clarke\nFrom: Renata Szabo, Foundry Workspace\nDate: August 5\nSubject: RE: Membership question\n\nDear Ms. Clarke,\n\nThank you for your interest in Foundry. Based on your schedule, I would suggest our Resident membership. Your client meetings would be covered by the free hours it includes, and our mail-handling service would solve your package problem.\n\nBefore you decide, why not spend a day with us? Anyone can try the space free of charge on a weekday. Just let me know which day suits you, and I’ll show you around when you arrive.\n\nBest regards,\n\nRenata Szabo\nCommunity Manager",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Foundry Workspace : nos formules d’abonnement\n\nToutes les formules comprennent l’Internet haut débit, le café et le thé, et jusqu’à 200 pages imprimées par mois. Les salles de réunion se réservent à 20 $ l’heure ; les membres Resident et Studio disposent de cinq heures gratuites par mois. Un service courrier, qui donne aux membres une adresse professionnelle et réceptionne leurs colis, est proposé pour 30 $ de plus par mois.\n\nPayez une année complète d’avance et bénéficiez de deux mois gratuits.\n\nFormules (formule, accès, prix mensuel) :\nFlex, jusqu’à 8 jours par mois, bureaux partagés, 150 $\nResident, illimité, bureaux partagés, 260 $\nStudio, illimité, bureau privé jusqu’à 4 personnes, 900 $",
+        "À : abonnements, Foundry Workspace\nDe : Imani Clarke\nDate : 4 août\nObjet : question sur les abonnements\n\nBonjour,\n\nJe suis graphiste indépendante et je travaille chez moi depuis deux ans. J’aimerais maintenant travailler dans un lieu où il y a du monde, sans doute trois jours par semaine. Deux fois par mois, je reçois des clients pendant environ deux heures ; il me faudrait donc une salle de réunion pour ces rendez-vous.\n\nPar ailleurs, comme mon immeuble n’a pas de gardien, mes colis sont souvent laissés dehors. Serait-il possible de me les faire livrer chez vous ?\n\nQuelle formule me conseilleriez-vous ?\n\nMerci,\n\nImani Clarke",
+        "À : Imani Clarke\nDe : Renata Szabo, Foundry Workspace\nDate : 5 août\nObjet : RE : question sur les abonnements\n\nMadame Clarke,\n\nMerci de l’intérêt que vous portez à Foundry. Au vu de votre emploi du temps, je vous conseillerais notre formule Resident. Vos rendez-vous avec vos clients seraient couverts par les heures gratuites qu’elle comprend, et notre service courrier réglerait votre problème de colis.\n\nAvant de vous décider, pourquoi ne pas passer une journée avec nous ? Tout le monde peut essayer l’espace gratuitement en semaine. Dites-moi simplement quel jour vous convient, et je vous ferai visiter les lieux à votre arrivée.\n\nCordialement,\n\nRenata Szabo\nResponsable de la communauté"
+      ],
+      "questions": [
+        {
+          "q": "According to the Web page, what do all memberships include?",
+          "opts": [
+            "A private office for four",
+            "Five free hours of meeting rooms",
+            "Printing, up to a limit",
+            "Two free months each year"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*All memberships include… up to 200 printed pages per month* : une quantité limitée d’impressions. Les heures de salle gratuites ne concernent que les formules Resident et Studio, et les deux mois offerts supposent de payer l’année d’avance.",
+          "q_fr": "D’après la page web, que comprennent toutes les formules ?"
+        },
+        {
+          "q": "Why does Ms. Szabo most likely not recommend the Flex membership?",
+          "opts": [
+            "It does not give access to shared desks.",
+            "Ms. Clarke plans to come in too often for it.",
+            "It cannot be paid for a year in advance.",
+            "It cannot be combined with mail handling."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Trois jours par semaine font une douzaine de jours par mois (courriel de Mme Clarke), alors que la formule Flex se limite à 8 jours (page web).",
+          "q_fr": "Pourquoi Mme Szabo ne conseille-t-elle probablement pas la formule Flex ?"
+        },
+        {
+          "q": "If Ms. Clarke follows Ms. Szabo’s advice, how much will she most likely pay per month?",
+          "opts": [
+            "$260",
+            "$330",
+            "$180",
+            "$290"
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Formule Resident, 260 $, plus le service courrier, 30 $ (page web), que Mme Szabo lui conseille aussi : 290 $. Ses rendez-vous, deux fois deux heures, tiennent dans les cinq heures gratuites ; 330 $ compterait deux heures de salle payantes.",
+          "q_fr": "Si Mme Clarke suit le conseil de Mme Szabo, combien paiera-t-elle probablement par mois ?"
+        },
+        {
+          "q": "What problem does Ms. Clarke mention?",
+          "opts": [
+            "She has never worked in an office before.",
+            "Her clients find her home hard to reach.",
+            "Her building charges for deliveries.",
+            "Her packages are often left unattended."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Packages for me are often left outside* : faute de gardien, ses colis restent dehors. Elle travaille chez elle depuis deux ans, et rien n’est dit de l’accès à son domicile.",
+          "q_fr": "Quel problème Mme Clarke évoque-t-elle ?"
+        },
+        {
+          "q": "What does Ms. Szabo offer to do?",
+          "opts": [
+            "Reserve a meeting room for Ms. Clarke’s clients",
+            "Give Ms. Clarke a tour during a free visit",
+            "Lower the price of the Resident membership",
+            "Send Ms. Clarke’s packages on to her home"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Elle propose un essai gratuit d’une journée en semaine et de lui faire visiter les lieux à son arrivée (*I’ll show you around*).",
+          "q_fr": "Que propose Mme Szabo ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-011",
+      "docs": [
+        {
+          "kind": "rapport",
+          "title": "Guest Satisfaction Survey: Larchmont Hotel, January–March",
+          "text": "Results are based on 1,240 responses from guests who stayed at least one night. Each category was rated on a scale of 1 to 10.",
+          "table": {
+            "title": "Results",
+            "rows": [
+              [
+                "Category",
+                "Average score",
+                "Change from previous quarter"
+              ],
+              [
+                "Room cleanliness",
+                "8.7",
+                "+0.2"
+              ],
+              [
+                "Check-in speed",
+                "6.1",
+                "−1.4"
+              ],
+              [
+                "Breakfast",
+                "7.9",
+                "+0.1"
+              ],
+              [
+                "Internet access",
+                "5.8",
+                "−0.3"
+              ],
+              [
+                "Staff friendliness",
+                "9.1",
+                "+0.4"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "note de service",
+          "title": null,
+          "text": "To: All Larchmont Hotel staff\nFrom: Corinne Abiodun, General Manager\nDate: April 2\nRe: First-quarter survey results\n\nThe results of our latest guest survey are now available on the staff portal. Overall, they are encouraging, but they also point to two areas that need attention.\n\nThe sharpest decline is clearly linked to the reservation software we installed in January, which takes longer to process each arrival. Starting April 7, we will open a second desk at the front entrance during the evening rush, from 5:00 to 8:00 P.M., and guests will be able to check in on their phones through our app.\n\nOur lowest score concerns a problem that guests have raised for some time. A complete upgrade of the network is planned for May, once the spring conference season is over.\n\nFinally, I would like to thank all of you whose warmth and care have once again earned the hotel its highest marks.",
+          "table": null
+        },
+        {
+          "kind": "critique",
+          "title": "Great service, weak Wi-Fi",
+          "text": "Posted by Felipe Arango, April 24\nRating: 4 out of 5\n\nI stayed at the Larchmont for three nights last week while attending a conference nearby. Checking in couldn’t have been easier: I did it on my phone from the taxi and went straight up to my room. The breakfast buffet was varied, and the staff were unfailingly helpful.\n\nMy one complaint is the Internet connection, which kept dropping during my video calls. A colleague who stayed here last year had warned me, so I came prepared with a mobile hotspot, but guests who rely on the hotel’s network may be frustrated.\n\nI’ll certainly return, though perhaps later in the year.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Enquête de satisfaction : Larchmont Hotel, janvier-mars\n\nRésultats établis à partir de 1 240 réponses de clients ayant passé au moins une nuit à l’hôtel. Chaque catégorie a été notée de 1 à 10.\n\nRésultats (catégorie, note moyenne, évolution par rapport au trimestre précédent) :\nPropreté des chambres, 8,7, +0,2\nRapidité de l’enregistrement, 6,1, −1,4\nPetit-déjeuner, 7,9, +0,1\nAccès à Internet, 5,8, −0,3\nAmabilité du personnel, 9,1, +0,4",
+        "À : tout le personnel du Larchmont Hotel\nDe : Corinne Abiodun, directrice générale\nDate : 2 avril\nObjet : résultats de l’enquête du premier trimestre\n\nLes résultats de notre dernière enquête auprès des clients sont disponibles sur le portail du personnel. Dans l’ensemble, ils sont encourageants, mais ils signalent aussi deux points qui demandent notre attention.\n\nLa baisse la plus nette est clairement liée au logiciel de réservation installé en janvier, qui met plus de temps à traiter chaque arrivée. À partir du 7 avril, nous ouvrirons un second comptoir à l’entrée principale pendant l’affluence du soir, de 17 h à 20 h, et les clients pourront s’enregistrer sur leur téléphone grâce à notre application.\n\nNotre note la plus basse concerne un problème que les clients signalent depuis un certain temps. Une modernisation complète du réseau est prévue en mai, une fois passée la saison des congrès du printemps.\n\nEnfin, je tiens à remercier tous ceux d’entre vous dont la chaleur et l’attention ont valu une fois de plus à l’hôtel ses meilleures notes.",
+        "Un excellent service, un Wi-Fi décevant\n\nPublié par Felipe Arango, le 24 avril\nNote : 4 sur 5\n\nJ’ai passé trois nuits au Larchmont la semaine dernière pour un congrès tout proche. L’enregistrement n’aurait pas pu être plus simple : je l’ai fait sur mon téléphone depuis le taxi et je suis monté directement dans ma chambre. Le petit-déjeuner-buffet était varié, et le personnel toujours serviable.\n\nMon seul reproche concerne la connexion Internet, qui coupait sans cesse pendant mes visioconférences. Un collègue qui avait séjourné ici l’an dernier m’avait prévenu, et j’étais venu équipé d’un point d’accès mobile, mais les clients qui comptent sur le réseau de l’hôtel risquent d’être agacés.\n\nJe reviendrai sans aucun doute, mais peut-être plus tard dans l’année."
+      ],
+      "questions": [
+        {
+          "q": "In which category did the hotel receive its lowest score?",
+          "opts": [
+            "Check-in speed",
+            "Internet access",
+            "Breakfast",
+            "Room cleanliness"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Avec 5,8, l’accès à Internet a la note la plus basse. L’enregistrement, à 6,1, est la catégorie qui a le plus baissé, pas la plus faible.",
+          "q_fr": "Dans quelle catégorie l’hôtel a-t-il obtenu sa note la plus basse ?"
+        },
+        {
+          "q": "What is indicated about the category whose score fell the most?",
+          "opts": [
+            "It received the most responses in the survey.",
+            "Its score is expected to improve after May.",
+            "Its decline was caused by a change of software.",
+            "It is the responsibility of the housekeeping staff."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "D’après le tableau, l’enregistrement a perdu 1,4 point, la plus forte baisse ; la note de service attribue ce recul au nouveau logiciel de réservation installé en janvier. C’est le réseau qui doit être modernisé en mai.",
+          "q_fr": "Qu’apprend-on au sujet de la catégorie dont la note a le plus baissé ?"
+        },
+        {
+          "q": "In the memo, the word “rush” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "peak",
+            "hurry",
+            "dash",
+            "charge"
+          ],
+          "ans": "A",
+          "type": "vocab",
+          "expl": "*The evening rush* : l’heure de pointe du soir, où les arrivées se concentrent. *Hurry* et *dash* rendent l’idée de se précipiter, *charge* celle de foncer sur quelque chose.",
+          "q_fr": "Dans la note de service, le mot *rush*, au paragraphe 2, a le sens le plus proche de"
+        },
+        {
+          "q": "Why did Mr. Arango most likely have trouble with the Internet connection?",
+          "opts": [
+            "His mobile hotspot interfered with the network.",
+            "The planned upgrade had not yet happened.",
+            "Too many conference guests were online at once.",
+            "He had not downloaded the hotel’s app yet."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Le réseau doit être modernisé en mai (note de service) ; M. Arango a séjourné la semaine précédant le 24 avril (critique), donc avant les travaux. Son point d’accès mobile était justement sa solution de secours.",
+          "q_fr": "Pourquoi M. Arango a-t-il probablement eu des difficultés avec la connexion Internet ?"
+        },
+        {
+          "q": "What is suggested about Mr. Arango’s check-in?",
+          "opts": [
+            "It took place at the new evening desk.",
+            "It was slowed down by the new software.",
+            "It relied on a newly added option.",
+            "It was arranged by his colleague."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Depuis le 7 avril, les clients peuvent s’enregistrer sur leur téléphone (note de service) ; M. Arango l’a fait depuis son taxi (critique). Il n’est donc pas passé par le second comptoir.",
+          "q_fr": "Que laisse entendre le texte au sujet de l’enregistrement de M. Arango ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-012",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Bike Share Network to Grow by 25 Stations",
+          "text": "PORT ELLIS (May 9) — Ride Ellis, the city’s bike share program, will add 25 stations this summer, bringing its total to 85. Most of the new stations will be in the Eastgate and Hillcrest neighborhoods, which currently have none.\n\nThe $1.8 million expansion will be paid for mainly through a state transportation grant, which covers two-thirds of the cost. The rest will come from advertising on the bikes themselves.\n\nThe price of an annual membership will rise from $75 to $90 on July 1, the first increase since the program’s launch in 2019. Single rides will still cost $2 for 30 minutes.\n\nA map of the proposed locations is available on the city’s Web site, and residents may comment on them until May 31.",
+          "table": null
+        },
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "To the Editor:\n\nAs a Hillcrest resident, I was delighted to read your May 9 article about the expansion of Ride Ellis. I have been a member since the very first day, and I don’t object to paying a little more if it means our neighborhood finally gets stations.\n\nI am concerned, however, about the station proposed for Linden Square. According to the city’s map, it would take up six of the ten parking spaces in front of the pharmacy. Many of the pharmacy’s customers are elderly and cannot walk far, and they depend on those spaces.\n\nThe public library’s parking lot, just across the street, is rarely more than half full and would be a far better choice. I urge the city to reconsider before the comment period ends.\n\nElinor Haskett\nPort Ellis",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Le vélo en libre-service s’agrandit de 25 stations\n\nPORT ELLIS (9 mai) — Ride Ellis, le service municipal de vélos en libre-service, ajoutera 25 stations cet été, ce qui portera leur nombre à 85. La plupart des nouvelles stations seront situées dans les quartiers d’Eastgate et de Hillcrest, qui n’en ont aucune aujourd’hui.\n\nL’extension, d’un coût de 1,8 million de dollars, sera financée principalement par une subvention de l’État pour les transports, qui couvre les deux tiers du coût. Le reste viendra de la publicité placée sur les vélos eux-mêmes.\n\nLe prix de l’abonnement annuel passera de 75 à 90 $ le 1er juillet, première hausse depuis le lancement du service en 2019. Le trajet à l’unité coûtera toujours 2 $ la demi-heure.\n\nUne carte des emplacements proposés est consultable sur le site de la ville, et les habitants peuvent donner leur avis jusqu’au 31 mai.",
+        "Au rédacteur en chef :\n\nHabitante de Hillcrest, j’ai été ravie de lire votre article du 9 mai sur l’extension de Ride Ellis. Je suis abonnée depuis le tout premier jour, et payer un peu plus ne me dérange pas si notre quartier a enfin des stations.\n\nLa station prévue sur Linden Square m’inquiète toutefois. D’après la carte de la ville, elle occuperait six des dix places de stationnement situées devant la pharmacie. Beaucoup de clients de la pharmacie sont âgés et ne peuvent pas marcher longtemps, et ils ont besoin de ces places.\n\nLe parking de la bibliothèque, juste en face, est rarement rempli à plus de moitié et serait un bien meilleur choix. J’invite instamment la ville à revoir sa copie avant la fin de la consultation.\n\nElinor Haskett\nPort Ellis"
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "opts": [
+            "Plans to expand a city service",
+            "A new advertising campaign for bicycles",
+            "Rising parking costs in Hillcrest",
+            "A state program to build bike lanes"
+          ],
+          "ans": "A",
+          "type": "idee",
+          "expl": "L’article annonce 25 nouvelles stations pour le vélo en libre-service de la ville. La publicité ne fait que financer une partie du projet, et la subvention de l’État ne sert pas à des pistes cyclables.",
+          "q_fr": "Sur quoi porte principalement l’article ?"
+        },
+        {
+          "q": "How will most of the expansion be paid for?",
+          "opts": [
+            "With money from the state",
+            "With advertising revenue",
+            "With higher membership fees",
+            "With fees from single rides"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*A state transportation grant, which covers two-thirds of the cost* : l’État paie les deux tiers. La publicité couvre le reste, et la hausse de l’abonnement n’est pas présentée comme un financement.",
+          "q_fr": "Comment l’essentiel de l’extension sera-t-il financé ?"
+        },
+        {
+          "q": "What is suggested about Ms. Haskett?",
+          "opts": [
+            "She works at the pharmacy on Linden Square.",
+            "She plans to join the program in July.",
+            "She lives in the Eastgate neighborhood.",
+            "Her membership has always cost $75 a year."
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Elle est abonnée depuis le premier jour (lettre), et le prix de 75 $ n’a jamais augmenté depuis le lancement en 2019 (article). Elle habite Hillcrest, pas Eastgate.",
+          "q_fr": "Que laisse entendre le texte au sujet de Mme Haskett ?"
+        },
+        {
+          "q": "Why does Ms. Haskett object to the Linden Square location?",
+          "opts": [
+            "It would reduce parking that older people need.",
+            "It is too far away from the public library.",
+            "It would block the entrance to the pharmacy.",
+            "It would cost more than the other proposed sites."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "La station prendrait six des dix places devant la pharmacie, dont dépendent des clients âgés qui marchent difficilement. La bibliothèque est juste en face, et rien n’indique que l’entrée serait bloquée.",
+          "q_fr": "Pourquoi Mme Haskett s’oppose-t-elle à l’emplacement de Linden Square ?"
+        },
+        {
+          "q": "In the letter, the phrase “take up” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "begin",
+            "occupy",
+            "accept",
+            "discuss"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "*It would take up six of the ten parking spaces* : elle occuperait six places. *Take up* veut aussi dire commencer (*take up a hobby*), accepter (*take up an offer*) ou aborder (*take up a question*).",
+          "q_fr": "Dans la lettre, l’expression *take up*, au paragraphe 2, a le sens le plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7d-013",
+      "docs": [
+        {
+          "kind": "avis",
+          "title": "Harlow City Marathon: Road Closures",
+          "text": "The Harlow City Marathon will take place on Sunday, October 5. To ensure the safety of runners and spectators, the roads listed below will be closed to all traffic during the times indicated. Parking on these roads will be prohibited from 10:00 P.M. on Saturday, October 4, and vehicles left there will be towed at the owner’s expense.\n\nCity buses will follow alternative routes. For details, visit the Harlow Transit Web site.",
+          "table": {
+            "title": "Closures on Sunday, October 5",
+            "rows": [
+              [
+                "Road",
+                "Section",
+                "Closed"
+              ],
+              [
+                "Bridge Street",
+                "Entire length",
+                "6:00 A.M.–2:00 P.M."
+              ],
+              [
+                "Kendrick Avenue",
+                "3rd Street to 9th Street",
+                "6:00 A.M.–11:00 A.M."
+              ],
+              [
+                "Riverside Drive",
+                "Mill Road to Park Avenue",
+                "7:30 A.M.–1:00 P.M."
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Owen Pritchard, Kendrick Gallery\nFrom: Marisol Vega, Sage & Thyme Catering\nDate: September 29\nSubject: Sunday’s delivery\n\nDear Mr. Pritchard,\n\nI’ve just learned that this Sunday’s marathon will affect our plans for your reception. As your gallery is at 512 Kendrick Avenue, near 6th Street, our van will not be able to reach you at 10:30 A.M. as scheduled.\n\nWe could instead deliver at 11:15 A.M., which would still leave us 45 minutes to set up before your guests arrive at noon. Alternatively, a member of your staff could collect the order from our kitchen on Mill Road at any time after 9:00 A.M.\n\nPlease let me know which option you prefer.\n\nKind regards,\n\nMarisol Vega",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Marisol Vega\nFrom: Owen Pritchard\nDate: September 30\nSubject: RE: Sunday’s delivery\n\nDear Ms. Vega,\n\nThank you for letting me know. Let’s go with 11:15. In fact, there’s no need to rush: the reception starts at 1:00 P.M., not noon. I believe the earlier time came from the first draft of our invitation, which we changed in August.\n\nOne more thing: we now expect around 80 guests instead of 60. Could you increase the order accordingly and send me a revised invoice?\n\nBest,\n\nOwen Pritchard\nDirector",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Marathon de Harlow : routes fermées\n\nLe marathon de Harlow aura lieu le dimanche 5 octobre. Pour la sécurité des coureurs et des spectateurs, les routes ci-dessous seront fermées à toute circulation aux horaires indiqués. Le stationnement y sera interdit à partir du samedi 4 octobre à 22 h, et les véhicules laissés sur place seront mis en fourrière aux frais de leur propriétaire.\n\nLes bus de la ville emprunteront des itinéraires de déviation. Pour plus de détails, consultez le site de Harlow Transit.\n\nFermetures du dimanche 5 octobre (route, portion, horaires) :\nBridge Street, sur toute sa longueur, de 6 h à 14 h\nKendrick Avenue, de la 3e à la 9e Rue, de 6 h à 11 h\nRiverside Drive, de Mill Road à Park Avenue, de 7 h 30 à 13 h",
+        "À : Owen Pritchard, Kendrick Gallery\nDe : Marisol Vega, Sage & Thyme Catering\nDate : 29 septembre\nObjet : la livraison de dimanche\n\nMonsieur,\n\nJe viens d’apprendre que le marathon de ce dimanche va perturber notre organisation pour votre réception. Votre galerie étant au 512 Kendrick Avenue, près de la 6e Rue, notre camionnette ne pourra pas vous livrer à 10 h 30 comme prévu.\n\nNous pourrions livrer à 11 h 15, ce qui nous laisserait encore 45 minutes pour tout installer avant l’arrivée de vos invités à midi. Sinon, un membre de votre personnel pourrait venir chercher la commande à notre cuisine de Mill Road à partir de 9 h.\n\nMerci de me dire quelle solution vous préférez.\n\nBien cordialement,\n\nMarisol Vega",
+        "À : Marisol Vega\nDe : Owen Pritchard\nDate : 30 septembre\nObjet : RE : la livraison de dimanche\n\nMadame,\n\nMerci de m’avoir prévenu. Va pour 11 h 15. D’ailleurs, rien ne presse : la réception commence à 13 h, pas à midi. L’heure plus matinale vient sans doute de la première version de notre invitation, que nous avons modifiée en août.\n\nAutre chose : nous attendons désormais environ 80 invités au lieu de 60. Pourriez-vous augmenter la commande en conséquence et m’envoyer une facture corrigée ?\n\nBien à vous,\n\nOwen Pritchard\nDirecteur"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated in the notice?",
+          "opts": [
+            "The race will begin on Bridge Street at 6:00 A.M.",
+            "City buses will not run on Sunday.",
+            "Kendrick Avenue will be closed all day.",
+            "Some parked cars may be taken away."
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "*Vehicles left there will be towed* : les voitures garées sur ces routes seront emmenées à la fourrière. Les bus changent d’itinéraire sans s’arrêter, et Kendrick Avenue rouvre à 11 h.",
+          "q_fr": "Qu’apprend-on par l’avis ?"
+        },
+        {
+          "q": "Why can the caterer’s van not deliver at 10:30 A.M.?",
+          "opts": [
+            "The kitchen is on a road that will be closed.",
+            "The van is needed for another event that day.",
+            "The gallery’s street will not have reopened.",
+            "The gallery staff will not arrive until noon."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "La galerie est au 512 Kendrick Avenue, près de la 6e Rue (premier courriel), dans la portion fermée de 6 h à 11 h (avis). La livraison de 11 h 15 tombe après la réouverture.",
+          "q_fr": "Pourquoi la camionnette du traiteur ne peut-elle pas livrer à 10 h 30 ?"
+        },
+        {
+          "q": "What alternative does Ms. Vega suggest?",
+          "opts": [
+            "Delivering the order on Saturday",
+            "Having the gallery pick up the food",
+            "Using a smaller van for the delivery",
+            "Moving the reception to her kitchen"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*A member of your staff could collect the order from our kitchen* : quelqu’un de la galerie pourrait venir chercher la commande. Il n’est question ni du samedi ni d’un autre véhicule.",
+          "q_fr": "Quelle autre solution Mme Vega propose-t-elle ?"
+        },
+        {
+          "q": "How much time will there be between the delivery and the start of the reception?",
+          "opts": [
+            "45 minutes",
+            "Two hours and 30 minutes",
+            "One hour and 45 minutes",
+            "Three hours and 15 minutes"
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "La livraison est prévue à 11 h 15 (courriel de Mme Vega) et la réception commence à 13 h (réponse de M. Pritchard) : une heure trois quarts. Les 45 minutes partent de l’heure erronée de midi, et deux heures et demie de 10 h 30.",
+          "q_fr": "Combien de temps y aura-t-il entre la livraison et le début de la réception ?"
+        },
+        {
+          "q": "What will Ms. Vega most likely do next?",
+          "opts": [
+            "Print new invitations for the gallery",
+            "Deliver the order before 9:00 A.M.",
+            "Contact the city about the closures",
+            "Adjust the size of the order"
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "M. Pritchard attend 80 invités au lieu de 60 et lui demande d’augmenter la commande et d’envoyer une facture corrigée. Les invitations, elles, ont été modifiées en août.",
+          "q_fr": "Que va probablement faire Mme Vega ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-014",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Calloway Business Center: Available Units",
+          "text": "Rents include water, heating, and cleaning of common areas; electricity is billed separately. All tenants may use the shared conference room on the ground floor free of charge. Parking spaces in the rear lot cost $45 each per month.\n\nTo arrange a visit, contact our leasing office.",
+          "table": {
+            "title": "Units available",
+            "rows": [
+              [
+                "Unit",
+                "Floor",
+                "Size (sq. ft.)",
+                "Monthly rent",
+                "Available"
+              ],
+              [
+                "101",
+                "1",
+                "950",
+                "$2,400",
+                "Now"
+              ],
+              [
+                "104",
+                "1",
+                "1,300",
+                "$3,100",
+                "April 1"
+              ],
+              [
+                "210",
+                "2",
+                "1,250",
+                "$2,750",
+                "Now"
+              ],
+              [
+                "315",
+                "3",
+                "1,600",
+                "$3,400",
+                "February 1"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Leasing Office, Calloway Business Center\nFrom: Hannah Osei, Osei & Lowe Accounting\nDate: January 20\nSubject: Office space\n\nHello,\n\nOur firm of six accountants is looking for about 1,200 square feet of office space. Our current lease ends on February 28, so we need to move in by early March. Our budget is $3,000 a month, including parking for two cars.\n\nMany of our clients are retirees, so the office must be easy for them to reach. I would like to visit any units that might suit us this week.\n\nBest regards,\n\nHannah Osei",
+          "table": null
+        },
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Hannah Osei (2:40 P.M.): Just saw Unit 210. Bright, quiet, and a good layout.\nVictor Lowe (2:41 P.M.): Great. Any drawbacks?\nHannah Osei (2:43 P.M.): The elevator is being renovated and won’t be back in service until May.\nVictor Lowe (2:44 P.M.): That’s a problem for Mrs. Delgado. She can’t manage stairs anymore.\nHannah Osei (2:45 P.M.): We could meet her in the conference room downstairs.\nVictor Lowe (2:46 P.M.): True. And the cost?\nHannah Osei (2:47 P.M.): With our two parking spaces, we’d be a little under budget.\nVictor Lowe (2:48 P.M.): Then let’s go for it.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Calloway Business Center : locaux disponibles\n\nLes loyers comprennent l’eau, le chauffage et le nettoyage des parties communes ; l’électricité est facturée à part. Tous les locataires peuvent utiliser gratuitement la salle de conférence commune du rez-de-chaussée. Les places du parking situé à l’arrière coûtent 45 $ chacune par mois.\n\nPour organiser une visite, contactez notre service location.\n\nLocaux disponibles (lot, étage, surface en pieds carrés, loyer mensuel, disponibilité) :\n101, 1er (rez-de-chaussée), 950, 2 400 $, tout de suite\n104, 1er (rez-de-chaussée), 1 300, 3 100 $, 1er avril\n210, 2e, 1 250, 2 750 $, tout de suite\n315, 3e, 1 600, 3 400 $, 1er février",
+        "À : service location, Calloway Business Center\nDe : Hannah Osei, Osei & Lowe Accounting\nDate : 20 janvier\nObjet : bureaux\n\nBonjour,\n\nNotre cabinet de six comptables cherche environ 1 200 pieds carrés de bureaux. Notre bail actuel se termine le 28 février ; nous devons donc emménager début mars au plus tard. Notre budget est de 3 000 $ par mois, stationnement de deux voitures compris.\n\nBeaucoup de nos clients sont retraités ; les bureaux doivent donc leur être facilement accessibles. J’aimerais visiter cette semaine les locaux qui pourraient nous convenir.\n\nCordialement,\n\nHannah Osei",
+        "Hannah Osei (14 h 40) : je viens de voir le 210. Lumineux, calme, et bien agencé.\nVictor Lowe (14 h 41) : super. Des inconvénients ?\nHannah Osei (14 h 43) : l’ascenseur est en travaux et ne remarchera pas avant mai.\nVictor Lowe (14 h 44) : c’est un problème pour Mme Delgado. Elle ne peut plus monter les escaliers.\nHannah Osei (14 h 45) : on pourrait la recevoir dans la salle de conférence en bas.\nVictor Lowe (14 h 46) : c’est vrai. Et le prix ?\nHannah Osei (14 h 47) : avec nos deux places de parking, on serait un peu en dessous du budget.\nVictor Lowe (14 h 48) : alors allons-y."
+      ],
+      "questions": [
+        {
+          "q": "According to the Web page, what is included in the rent?",
+          "opts": [
+            "Electricity for each unit",
+            "One parking space per unit",
+            "A private conference room",
+            "Upkeep of shared areas"
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "*Rents include water, heating, and cleaning of common areas* : l’entretien des parties communes. L’électricité et le parking sont en plus, et la salle de conférence est partagée.",
+          "q_fr": "D’après la page web, qu’est-ce qui est compris dans le loyer ?"
+        },
+        {
+          "q": "Why is Unit 104 not suitable for Ms. Osei’s firm?",
+          "opts": [
+            "It will not be free in time for the move.",
+            "It is too small for six people.",
+            "It is on the wrong floor for clients.",
+            "Its tenants have no access to the conference room."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Le lot 104 ne sera libre que le 1er avril (page web), alors que le cabinet doit emménager début mars (courriel). Sa surface et son étage conviendraient, et tous les locataires ont accès à la salle de conférence.",
+          "q_fr": "Pourquoi le lot 104 ne convient-il pas au cabinet de Mme Osei ?"
+        },
+        {
+          "q": "At 2:45 P.M., what does Ms. Osei most likely mean when she writes, “We could meet her in the conference room downstairs”?",
+          "opts": [
+            "The conference room is larger than Unit 210.",
+            "Mrs. Delgado has already visited the building.",
+            "Mrs. Delgado would not have to climb any stairs.",
+            "The firm should rent a unit on the first floor."
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "La salle de conférence est au rez-de-chaussée (page web) : Mme Delgado, qui ne peut plus monter d’escaliers, y serait reçue sans avoir besoin de l’ascenseur en travaux.",
+          "q_fr": "À 14 h 45, que veut probablement dire Mme Osei quand elle écrit « *We could meet her in the conference room downstairs* » ?"
+        },
+        {
+          "q": "How much will the firm most likely pay each month for Unit 210 and parking?",
+          "opts": [
+            "$2,840",
+            "$2,750",
+            "$2,795",
+            "$3,000"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Loyer de 2 750 $ plus deux places à 45 $ (page web) : 2 840 $, un peu moins que le budget de 3 000 $ (courriel), comme l’écrit Mme Osei.",
+          "q_fr": "Combien le cabinet paiera-t-il probablement chaque mois pour le lot 210 et le parking ?"
+        },
+        {
+          "q": "What is suggested about Mrs. Delgado?",
+          "opts": [
+            "She most likely comes to the firm as a client.",
+            "She works in the building’s leasing office.",
+            "She is one of the firm’s six accountants.",
+            "She will move into the building in May."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Le cabinet a beaucoup de clients retraités (courriel), et M. Lowe s’inquiète pour Mme Delgado, que Mme Osei propose de « recevoir » en bas (textos) : c’est sans doute une cliente âgée.",
+          "q_fr": "Que laisse entendre le texte au sujet de Mme Delgado ?"
+        }
+      ]
+    },
+    {
+      "id": "7d-015",
+      "docs": [
+        {
+          "kind": "programme",
+          "title": "Pacific Coast Marketing Association: Spring Workshops",
+          "text": "Members who register for two or more workshops at the same time receive 10 percent off the total. Registration closes one week before each workshop. In-person workshops are held at the association’s training center in Oakridge and include lunch.",
+          "table": {
+            "title": "Workshops",
+            "rows": [
+              [
+                "Workshop",
+                "Date",
+                "Format",
+                "Fee (members / nonmembers)"
+              ],
+              [
+                "Writing for the Web",
+                "March 8",
+                "Online",
+                "$120 / $180"
+              ],
+              [
+                "Data for Marketers",
+                "March 22",
+                "In person",
+                "$260 / $340"
+              ],
+              [
+                "Brand Storytelling",
+                "April 5",
+                "In person",
+                "$220 / $300"
+              ],
+              [
+                "Social Media Advertising",
+                "April 19",
+                "Online",
+                "$150 / $210"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Daniel Kowalczyk\nFrom: Lucia Moretti\nDate: March 3\nSubject: Training request\n\nHi Daniel,\n\nI’d like to attend two of the Pacific Coast Marketing Association’s spring workshops: Data for Marketers and Social Media Advertising. Both relate directly to the campaign we’re planning for the fall, and since our company is a member of the association, we’d pay the lower rate.\n\nCould the department cover the fees? The in-person workshop would also mean a train trip to Oakridge, which costs $64 round trip.\n\nThanks,\n\nLucia",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Lucia Moretti\nFrom: Daniel Kowalczyk\nDate: March 4\nSubject: RE: Training request\n\nHi Lucia,\n\nBoth workshops are approved. Please register for them together so that we get the discount, and don’t wait too long, as places for the earlier one tend to go quickly.\n\nTravel isn’t paid from the training budget, but you can claim the train fare as an ordinary business expense. Just keep your ticket and submit it with your monthly expense report.\n\nDaniel",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Pacific Coast Marketing Association : ateliers de printemps\n\nLes membres qui s’inscrivent à deux ateliers ou plus en même temps bénéficient de 10 % de réduction sur le total. Les inscriptions ferment une semaine avant chaque atelier. Les ateliers en présentiel ont lieu au centre de formation de l’association, à Oakridge, et comprennent le déjeuner.\n\nAteliers (atelier, date, format, tarif membres / non-membres) :\nÉcrire pour le web, 8 mars, en ligne, 120 $ / 180 $\nLes données au service du marketing, 22 mars, en présentiel, 260 $ / 340 $\nRaconter une marque, 5 avril, en présentiel, 220 $ / 300 $\nPublicité sur les réseaux sociaux, 19 avril, en ligne, 150 $ / 210 $",
+        "À : Daniel Kowalczyk\nDe : Lucia Moretti\nDate : 3 mars\nObjet : demande de formation\n\nBonjour Daniel,\n\nJ’aimerais suivre deux des ateliers de printemps de la Pacific Coast Marketing Association : « Les données au service du marketing » et « Publicité sur les réseaux sociaux ». Tous deux concernent directement la campagne que nous préparons pour l’automne, et comme notre entreprise est membre de l’association, nous paierions le tarif réduit.\n\nLe service pourrait-il prendre en charge les frais ? L’atelier en présentiel supposerait aussi un trajet en train jusqu’à Oakridge, qui coûte 64 $ aller-retour.\n\nMerci,\n\nLucia",
+        "À : Lucia Moretti\nDe : Daniel Kowalczyk\nDate : 4 mars\nObjet : RE : demande de formation\n\nBonjour Lucia,\n\nLes deux ateliers sont acceptés. Inscris-toi aux deux en même temps pour que nous ayons la réduction, et n’attends pas trop, car les places pour le premier partent vite en général.\n\nLes déplacements ne sont pas payés sur le budget de formation, mais tu peux te faire rembourser le billet de train comme une dépense professionnelle ordinaire. Garde simplement ton billet et joins-le à ta note de frais du mois.\n\nDaniel"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the workshops?",
+          "opts": [
+            "They are open only to association members.",
+            "They all take place in Oakridge.",
+            "Some of them can be attended from home.",
+            "They all include a free lunch."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "Deux ateliers se déroulent en ligne (*Online*). Les non-membres peuvent s’inscrire à un tarif plus élevé, et seuls les ateliers en présentiel, à Oakridge, comprennent le déjeuner.",
+          "q_fr": "Qu’apprend-on au sujet des ateliers ?"
+        },
+        {
+          "q": "How much will the company most likely pay for the two workshops?",
+          "opts": [
+            "$369",
+            "$410",
+            "$495",
+            "$550"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Au tarif des membres (courriel de Mme Moretti), 260 $ + 150 $ = 410 $ (programme), moins 10 % pour une inscription groupée, que demande M. Kowalczyk : 369 $. 495 $ et 550 $ correspondent au tarif des non-membres.",
+          "q_fr": "Combien l’entreprise paiera-t-elle probablement pour les deux ateliers ?"
+        },
+        {
+          "q": "By what date must Ms. Moretti register if she follows Mr. Kowalczyk’s instructions?",
+          "opts": [
+            "March 15",
+            "March 22",
+            "April 12",
+            "March 8"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Elle doit s’inscrire aux deux ateliers en même temps (réponse de M. Kowalczyk) ; l’inscription ferme une semaine avant chaque atelier (programme), donc le 15 mars pour celui du 22 mars. Le 12 avril ne vaut que pour l’atelier du 19 avril.",
+          "q_fr": "Avant quelle date Mme Moretti doit-elle s’inscrire si elle suit les consignes de M. Kowalczyk ?"
+        },
+        {
+          "q": "What does Mr. Kowalczyk ask Ms. Moretti to do with her train ticket?",
+          "opts": [
+            "Send it to the association",
+            "Pay for it from the training budget",
+            "Buy it before registering",
+            "Include it with her expense report"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Keep your ticket and submit it with your monthly expense report* : elle doit le joindre à sa note de frais. Le train n’est justement pas payé sur le budget de formation.",
+          "q_fr": "Que demande M. Kowalczyk à Mme Moretti de faire de son billet de train ?"
+        },
+        {
+          "q": "In the first e-mail, the word “cover” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "protect",
+            "report on",
+            "pay for",
+            "hide"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*Could the department cover the fees?* : le service peut-il payer les frais ? *Protect*, *report on* et *hide* correspondent à d’autres emplois de *cover* : protéger, couvrir un événement en journaliste, cacher.",
+          "q_fr": "Dans le premier courriel, le mot *cover*, au paragraphe 2, a le sens le plus proche de"
+        }
+      ]
+    }
+  ]
+}

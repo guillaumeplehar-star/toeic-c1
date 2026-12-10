@@ -14,8 +14,8 @@ framework, pas de compilation : `index.html` contient tout le HTML, le CSS et le
 Version 1 : vocabulaire, Part 5, Part 2. Version 2 : Parts 3-4 (conversations et exposés, questions écrites lues
 avant l’audio) et Parts 6-7 (textes à trous ; lecture simple, double, triple). Version 3 : examens blancs (onglet
 Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faibles ; puis séries B des Parts 3, 4 et
-6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义). Idée en attente :
-relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
+6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
+(documents simples) et D (doubles et triples) de la Part 7. Idée en attente : relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
 
 ## Fichiers
 
