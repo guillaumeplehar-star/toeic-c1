@@ -1,0 +1,1580 @@
+{
+  "sets": [
+    {
+      "id": "4c-001",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Hello, this message is for Mr. Lindholm. This is Beatrice from Westbury Furniture, calling about the bookshelves you ordered on the twelfth."
+        ],
+        [
+          "W",
+          "I’m sorry to say that the manufacturer has stopped making the walnut finish you chose."
+        ],
+        [
+          "W",
+          "We do have the same model in oak, which is in stock and could be delivered as early as this Saturday. Since the mistake is ours, we would also take fifteen percent off the price."
+        ],
+        [
+          "W",
+          "Alternatively, we can cancel the order and give you a full refund."
+        ],
+        [
+          "W",
+          "Please call me back at 555-0148 before Friday, so that we can hold a delivery slot for you if you decide on the oak. Thank you, and again, I apologize for the trouble."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, ce message s’adresse à M. Lindholm. Ici Beatrice, de Westbury Furniture, au sujet des bibliothèques que vous avez commandées le 12.",
+        "J’ai le regret de vous informer que le fabricant ne produit plus la finition noyer que vous aviez choisie.",
+        "Nous avons le même modèle en chêne, en stock, qui pourrait être livré dès samedi. Comme l’erreur vient de nous, nous vous ferions aussi une remise de quinze pour cent.",
+        "Sinon, nous pouvons annuler la commande et vous rembourser intégralement.",
+        "Merci de me rappeler au 555-0148 avant vendredi, pour que nous puissions vous réserver un créneau de livraison si vous choisissez le chêne. Merci, et encore toutes nos excuses pour ce désagrément."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the speaker calling?",
+          "opts": [
+            "To confirm the date of a delivery",
+            "To report a problem with an order",
+            "To advertise a new line of bookshelves",
+            "To ask for payment of an overdue bill"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "La finition commandée n’est plus fabriquée : elle appelle pour signaler un problème sur la commande. La livraison de samedi n’est qu’une solution proposée.",
+          "q_fr": "Pourquoi l’oratrice appelle-t-elle ?"
+        },
+        {
+          "q": "What does the speaker offer?",
+          "opts": [
+            "Free delivery on Saturday",
+            "A walnut finish at no extra cost",
+            "A lower price on a similar item",
+            "A fifteen percent refund on the order"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Le même modèle en chêne, avec quinze pour cent de remise. Le remboursement proposé est intégral, pas de quinze pour cent, et la livraison n’est pas dite gratuite.",
+          "q_fr": "Que propose l’oratrice ?"
+        },
+        {
+          "q": "Why should the listener call back before Friday?",
+          "opts": [
+            "To reserve a delivery time",
+            "To receive a full refund",
+            "To choose a different color",
+            "To avoid paying a cancellation fee"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*So that we can hold a delivery slot for you* : pour qu’on lui garde un créneau de livraison. Le remboursement ne dépend d’aucune date.",
+          "q_fr": "Pourquoi l’auditeur doit-il rappeler avant vendredi ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-002",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Attention, Greenleaf Market shoppers. The store will be closing in thirty minutes, at nine o’clock. Please bring your final purchases to the registers at the front of the store."
+        ],
+        [
+          "M",
+          "Just a reminder that our self-checkout machines are being replaced this week, so only the staffed registers are open tonight. We know this means longer lines, and we appreciate your patience."
+        ],
+        [
+          "M",
+          "While you wait, take a look at our bakery counter: all bread and pastries baked today are half price until closing."
+        ],
+        [
+          "M",
+          "And starting Monday, the store will open an hour earlier, at seven A.M., for customers who like to shop on their way to work."
+        ]
+      ],
+      "lines_fr": [
+        "Votre attention, chers clients de Greenleaf Market. Le magasin fermera dans trente minutes, à vingt et une heures. Merci de vous présenter aux caisses à l’avant du magasin avec vos derniers achats.",
+        "Nous vous rappelons que nos caisses automatiques sont remplacées cette semaine ; seules les caisses avec caissier sont donc ouvertes ce soir. Nous savons que l’attente sera plus longue, et nous vous remercions de votre patience.",
+        "En attendant, jetez un œil à notre rayon boulangerie : tous les pains et viennoiseries du jour sont à moitié prix jusqu’à la fermeture.",
+        "Et à partir de lundi, le magasin ouvrira une heure plus tôt, à sept heures, pour les clients qui aiment faire leurs courses en allant au travail."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why are the self-checkout machines unavailable?",
+          "opts": [
+            "Not enough staff are working.",
+            "The store is closing early tonight.",
+            "They are being replaced.",
+            "They are reserved for members only."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Our self-checkout machines are being replaced this week* : on installe de nouvelles machines. Le magasin ferme à son heure habituelle.",
+          "q_fr": "Pourquoi les caisses automatiques sont-elles indisponibles ?"
+        },
+        {
+          "q": "Why does the speaker say, “we appreciate your patience”?",
+          "opts": [
+            "To acknowledge that shoppers may wait",
+            "To thank shoppers for answering a survey",
+            "To apologize for a mistake in some prices",
+            "To announce that the store will close late"
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Avec les seules caisses tenues par du personnel, l’attente sera plus longue : il remercie d’avance les clients de patienter. Il n’est question ni d’enquête ni d’erreur de prix.",
+          "q_fr": "Pourquoi l’orateur dit-il « nous vous remercions de votre patience » ?"
+        },
+        {
+          "q": "What will change on Monday?",
+          "opts": [
+            "The price of bakery items",
+            "The number of staffed registers",
+            "The store’s closing time",
+            "The store’s opening time"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Starting Monday, the store will open an hour earlier* : il ouvrira à sept heures. La demi-prix de la boulangerie ne vaut que ce soir.",
+          "q_fr": "Qu’est-ce qui changera lundi ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-003",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "In business news, two of the region’s largest dairy cooperatives, Valley Fresh and Hartmoor Farms, announced today that they will merge."
+        ],
+        [
+          "W",
+          "The new company, which will keep the Valley Fresh name, will be owned by more than nine hundred farming families."
+        ],
+        [
+          "W",
+          "Executives say the merger will allow the two groups to share processing plants and trucks, saving around twelve million dollars a year."
+        ],
+        [
+          "W",
+          "Some farmers, however, are worried that the Hartmoor plant in Kelso, which employs two hundred people, could close."
+        ],
+        [
+          "W",
+          "Company officials said today that no decision has been made about the plant, and that they will meet with workers there next week."
+        ]
+      ],
+      "lines_fr": [
+        "Dans l’actualité économique, deux des plus grandes coopératives laitières de la région, Valley Fresh et Hartmoor Farms, ont annoncé aujourd’hui leur fusion.",
+        "La nouvelle entreprise, qui gardera le nom de Valley Fresh, appartiendra à plus de neuf cents familles d’agriculteurs.",
+        "Selon leurs dirigeants, la fusion permettra aux deux groupes de partager usines de transformation et camions, et d’économiser environ douze millions de dollars par an.",
+        "Certains agriculteurs craignent toutefois la fermeture de l’usine Hartmoor de Kelso, qui emploie deux cents personnes.",
+        "Les responsables de l’entreprise ont déclaré aujourd’hui qu’aucune décision n’avait été prise au sujet de l’usine, et qu’ils rencontreraient les salariés sur place la semaine prochaine."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the report mainly about?",
+          "opts": [
+            "The opening of a new dairy plant",
+            "A rise in the price of milk products",
+            "The creation of a trucking company",
+            "Two businesses joining together"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Deux coopératives laitières annoncent leur fusion (*they will merge*). Les usines et les camions seront partagés, aucune ouverture n’est annoncée.",
+          "q_fr": "Sur quoi porte principalement le bulletin ?"
+        },
+        {
+          "q": "According to the speaker, what is one expected benefit of the merger?",
+          "opts": [
+            "Higher prices for farmers",
+            "More jobs in Kelso",
+            "Lower costs",
+            "A better-known brand name"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Partager usines et camions doit faire économiser douze millions de dollars par an. L’usine de Kelso, elle, pourrait au contraire fermer.",
+          "q_fr": "D’après l’oratrice, quel avantage attend-on de la fusion ?"
+        },
+        {
+          "q": "What will company officials do next week?",
+          "opts": [
+            "Announce the closing of a plant",
+            "Choose a name for the company",
+            "Meet with staff at a plant",
+            "Visit several farming families"
+          ],
+          "ans": "C",
+          "type": "action",
+          "expl": "*They will meet with workers there next week* : ils rencontreront les salariés de l’usine de Kelso. Aucune décision de fermeture n’est prise, et le nom est déjà choisi.",
+          "q_fr": "Que feront les responsables de l’entreprise la semaine prochaine ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-004",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Welcome to the Corbin Print Museum. I’m Malcolm, and I’ll be your guide this morning."
+        ],
+        [
+          "M",
+          "This building was a working print shop for more than a hundred years, and the presses you see around you printed the town’s newspaper until 1974."
+        ],
+        [
+          "M",
+          "In a moment, we’ll go downstairs for a demonstration on our oldest press. Please be aware that the stairs are steep and fairly narrow. There’s an elevator at the end of this hall."
+        ],
+        [
+          "M",
+          "At the end of the tour, each of you will have a chance to set your own name in metal type and print it on a card to take home."
+        ],
+        [
+          "M",
+          "Now, if you’ll follow me, we’ll start with the room where the newspaper was written."
+        ]
+      ],
+      "lines_fr": [
+        "Bienvenue au musée de l’imprimerie Corbin. Je m’appelle Malcolm, et je serai votre guide ce matin.",
+        "Ce bâtiment a été une imprimerie en activité pendant plus de cent ans, et les presses que vous voyez autour de vous ont imprimé le journal de la ville jusqu’en 1974.",
+        "Dans un instant, nous descendrons assister à une démonstration sur notre plus ancienne presse. Attention, l’escalier est raide et assez étroit. Il y a un ascenseur au bout de ce couloir.",
+        "À la fin de la visite, chacun de vous pourra composer son nom en caractères de plomb et l’imprimer sur une carte à emporter.",
+        "Maintenant, si vous voulez bien me suivre, nous allons commencer par la salle où le journal était rédigé."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What was the building used for in the past?",
+          "opts": [
+            "Making metal type",
+            "Training young printers",
+            "Selling greeting cards",
+            "Producing a newspaper"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "C’était une imprimerie dont les presses tiraient le journal de la ville jusqu’en 1974. Les caractères de plomb servent seulement à l’atelier de fin de visite.",
+          "q_fr": "À quoi servait autrefois le bâtiment ?"
+        },
+        {
+          "q": "Why does the speaker say, “the stairs are steep and fairly narrow”?",
+          "opts": [
+            "To explain why the tour is so short",
+            "To point some visitors to another way down",
+            "To ask visitors to walk down in pairs",
+            "To warn that the elevator is out of order"
+          ],
+          "ans": "B",
+          "type": "intention",
+          "expl": "Il prévient que l’escalier est difficile et indique aussitôt l’ascenseur au bout du couloir : une autre façon de descendre pour ceux qui le souhaitent.",
+          "q_fr": "Pourquoi l’orateur dit-il « l’escalier est raide et assez étroit » ?"
+        },
+        {
+          "q": "What will visitors be able to do at the end of the tour?",
+          "opts": [
+            "Buy copies of an old newspaper",
+            "Operate the museum’s oldest press",
+            "Make a personalized souvenir",
+            "Visit a modern printing plant"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Chacun imprimera son nom sur une carte à emporter : un souvenir personnalisé. La plus ancienne presse ne fait l’objet que d’une démonstration.",
+          "q_fr": "Que pourront faire les visiteurs à la fin de la visite ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-005",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "OK, everyone, before you start your shift, I want to go over a change to our safety procedures."
+        ],
+        [
+          "W",
+          "Starting today, anyone driving a forklift must sound the horn twice before backing out of an aisle. We’ve had two near-accidents this month, and both happened when someone walked behind a forklift that was reversing."
+        ],
+        [
+          "W",
+          "To help you remember, we’ve put signs at the end of every aisle."
+        ],
+        [
+          "W",
+          "Also, safety vests are now required for everyone on the floor, including visitors and office staff. There’s a box of spare vests by the main door."
+        ],
+        [
+          "W",
+          "If you have any questions, Jamal from the safety committee is here all day."
+        ]
+      ],
+      "lines_fr": [
+        "Bon, tout le monde, avant que vous commenciez votre poste, je voudrais revenir sur un changement dans nos consignes de sécurité.",
+        "À partir d’aujourd’hui, tout conducteur de chariot élévateur doit klaxonner deux fois avant de sortir d’une allée en marche arrière. Nous avons eu deux accidents évités de justesse ce mois-ci, chaque fois quand quelqu’un est passé derrière un chariot qui reculait.",
+        "Pour vous aider à vous en souvenir, nous avons mis des panneaux au bout de chaque allée.",
+        "Par ailleurs, le gilet de sécurité est désormais obligatoire pour tous ceux qui circulent dans l’entrepôt, y compris les visiteurs et le personnel des bureaux. Il y a une boîte de gilets de rechange près de la porte principale.",
+        "Si vous avez des questions, Jamal, du comité de sécurité, est là toute la journée."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Where does the speaker most likely work?",
+          "opts": [
+            "At a driving school",
+            "At a car dealership",
+            "In an office building",
+            "In a warehouse"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Chariots élévateurs, allées, équipes qui prennent leur poste : c’est un entrepôt. Le personnel des bureaux n’est cité que parmi ceux qui doivent porter le gilet.",
+          "q_fr": "Où l’oratrice travaille-t-elle sans doute ?"
+        },
+        {
+          "q": "Why was the new procedure introduced?",
+          "opts": [
+            "Visitors complained about the noise.",
+            "People were nearly hit by vehicles.",
+            "Some forklifts broke down this month.",
+            "The signs in the aisles were unclear."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Deux accidents ont été évités de justesse, quand des personnes passaient derrière un chariot qui reculait. Les panneaux sont nouveaux et servent de rappel.",
+          "q_fr": "Pourquoi la nouvelle consigne a-t-elle été mise en place ?"
+        },
+        {
+          "q": "According to the speaker, where can listeners find extra vests?",
+          "opts": [
+            "At the end of each aisle",
+            "In the safety committee office",
+            "Inside the forklifts",
+            "Near the main entrance"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*There’s a box of spare vests by the main door* : près de la porte principale. Au bout des allées, il y a les panneaux.",
+          "q_fr": "D’après l’oratrice, où les auditeurs trouveront-ils des gilets de rechange ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-006",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Growing fast? Or just not sure how big your team will be next year? Then don’t buy office furniture. Rent it from Flexspace Interiors."
+        ],
+        [
+          "M",
+          "We offer desks, chairs, and meeting tables from leading designers, delivered and installed within five working days."
+        ],
+        [
+          "M",
+          "Need more? We’ll add pieces as you hire. Downsizing? We’ll take them back, no questions asked. And unlike most rental companies, we don’t ask you to sign up for a year: our contracts run month to month."
+        ],
+        [
+          "M",
+          "Visit our showroom on Prescott Avenue this month and receive a free ergonomic assessment of your workspace."
+        ],
+        [
+          "M",
+          "Flexspace Interiors: furniture that grows with you."
+        ]
+      ],
+      "lines_fr": [
+        "Votre entreprise grandit vite ? Ou vous ne savez pas quelle taille aura votre équipe l’an prochain ? Alors n’achetez pas vos meubles de bureau : louez-les chez Flexspace Interiors.",
+        "Nous proposons bureaux, chaises et tables de réunion de grands designers, livrés et installés en cinq jours ouvrés.",
+        "Besoin de plus ? Nous ajoutons des meubles au fil de vos embauches. Vous réduisez vos effectifs ? Nous les reprenons, sans discuter. Et contrairement à la plupart des loueurs, nous ne vous demandons pas de vous engager pour un an : nos contrats sont au mois.",
+        "Venez ce mois-ci dans notre salle d’exposition de Prescott Avenue et bénéficiez d’un bilan ergonomique gratuit de votre espace de travail.",
+        "Flexspace Interiors : des meubles qui grandissent avec vous."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is being advertised?",
+          "opts": [
+            "A school of office design",
+            "A furniture rental service",
+            "A moving company",
+            "A recruitment agency"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "*Don’t buy office furniture. Rent it from Flexspace Interiors* : un service de location de meubles. Les embauches ne sont évoquées que pour dire qu’on peut ajouter des meubles.",
+          "q_fr": "Qu’est-ce qui fait l’objet de la publicité ?"
+        },
+        {
+          "q": "Why does the speaker say, “no questions asked”?",
+          "opts": [
+            "To say that customers need no references",
+            "To explain that delivery is free of charge",
+            "To stress that returns are simple",
+            "To show that the company is new"
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Une entreprise qui réduit ses effectifs peut rendre les meubles sans justification ni formalité : le retour est facile.",
+          "q_fr": "Pourquoi l’orateur dit-il « sans discuter » ?"
+        },
+        {
+          "q": "What can customers receive this month?",
+          "opts": [
+            "A discount on designer chairs",
+            "An evaluation of their work area",
+            "A free month of furniture rental",
+            "Installation within one working day"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Un bilan ergonomique gratuit de leur espace de travail (*a free ergonomic assessment*) pour qui visite la salle d’exposition. L’installation prend cinq jours ouvrés.",
+          "q_fr": "Que peuvent obtenir les clients ce mois-ci ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-007",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good afternoon, everyone, and welcome to the final session of the Coastal Tourism Forum. I’m delighted to introduce our next speaker, Dr. Henrik Solheim."
+        ],
+        [
+          "W",
+          "Dr. Solheim spent fifteen years managing hotels along the northern coast before joining Marlow University, where he now leads research on sustainable travel."
+        ],
+        [
+          "W",
+          "His recent study of small seaside towns found that visitors who stay longer spend less per day, but far more in total. That’s something many of us in this room have suspected for years, but never been able to prove."
+        ],
+        [
+          "W",
+          "After his talk, Dr. Solheim will be signing copies of his new book in the lobby. Please join me in welcoming him."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour à tous, et bienvenue à la dernière séance du Coastal Tourism Forum. J’ai le grand plaisir de vous présenter notre prochain intervenant, M. Henrik Solheim.",
+        "M. Solheim a dirigé des hôtels sur la côte nord pendant quinze ans avant de rejoindre l’université de Marlow, où il dirige aujourd’hui des recherches sur le tourisme durable.",
+        "Sa récente étude sur les petites villes balnéaires montre que les visiteurs qui restent plus longtemps dépensent moins par jour, mais beaucoup plus au total. Beaucoup d’entre nous, dans cette salle, s’en doutaient depuis des années sans jamais pouvoir le prouver.",
+        "Après son intervention, M. Solheim dédicacera son nouveau livre dans le hall. Je vous invite à l’accueillir avec moi."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the main purpose of the talk?",
+          "opts": [
+            "To open a new hotel",
+            "To present the results of a study",
+            "To introduce a presenter",
+            "To announce the winner of a prize"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Elle présente l’intervenant suivant, M. Solheim. L’étude est évoquée, mais c’est lui qui en présentera les résultats.",
+          "q_fr": "Quel est l’objet principal de l’intervention ?"
+        },
+        {
+          "q": "What does the speaker imply when she says, “That’s something many of us in this room have suspected for years”?",
+          "opts": [
+            "The results surprised most experts.",
+            "The audience disagrees with the study.",
+            "The study has not been published yet.",
+            "The study confirms a common belief."
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Les professionnels présents pressentaient déjà ce résultat ; l’étude leur donne enfin une preuve. Elle ne les surprend donc pas.",
+          "q_fr": "Que laisse entendre l’oratrice quand elle dit « beaucoup d’entre nous, dans cette salle, s’en doutaient depuis des années » ?"
+        },
+        {
+          "q": "What will Dr. Solheim do after his talk?",
+          "opts": [
+            "Sign copies of a book",
+            "Lead a tour of a seaside town",
+            "Answer questions online",
+            "Meet with hotel managers"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "*Dr. Solheim will be signing copies of his new book in the lobby* : il dédicacera son livre. La direction d’hôtels, c’était avant sa carrière universitaire.",
+          "q_fr": "Que fera M. Solheim après son intervention ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-008",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "You’ve reached the Halden Electric outage information line. This morning’s storm brought down power lines in four parts of the county, and our crews have been working since dawn to restore service."
+        ],
+        [
+          "M",
+          "Estimated restoration times for each area are posted on our Web site. We do have good news for some customers: repairs in one area were completed ahead of schedule, and power has now been restored to all eight hundred homes there."
+        ],
+        [
+          "M",
+          "If your power is still out, please do not approach fallen lines. To report one, press two."
+        ],
+        [
+          "M",
+          "If someone in your home uses medical equipment that needs electricity, press three to speak with an agent immediately."
+        ]
+      ],
+      "lines_fr": [
+        "Vous êtes sur la ligne d’information sur les coupures de Halden Electric. La tempête de ce matin a abattu des lignes électriques dans quatre secteurs du comté, et nos équipes travaillent depuis l’aube à rétablir le courant.",
+        "Les heures de rétablissement prévues pour chaque secteur sont publiées sur notre site. Nous avons une bonne nouvelle pour certains clients : les réparations sont terminées en avance dans un secteur, et le courant y est désormais rétabli dans les huit cents foyers.",
+        "Si vous êtes toujours privé de courant, ne vous approchez pas des lignes tombées. Pour en signaler une, tapez deux.",
+        "Si une personne de votre foyer utilise un appareil médical qui fonctionne à l’électricité, tapez trois pour parler immédiatement à un conseiller."
+      ],
+      "graphic": {
+        "title": "Estimated restoration times",
+        "rows": [
+          [
+            "Area",
+            "Homes affected",
+            "Power restored by"
+          ],
+          [
+            "Millbrook",
+            "1,200",
+            "2:00 P.M."
+          ],
+          [
+            "Eastfield",
+            "3,400",
+            "5:00 P.M."
+          ],
+          [
+            "Oak Hollow",
+            "800",
+            "8:00 P.M."
+          ],
+          [
+            "Riverside",
+            "2,100",
+            "11:00 P.M."
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "What caused the power outage?",
+          "opts": [
+            "An equipment failure",
+            "A fire at a power station",
+            "Severe weather",
+            "Road construction work"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*This morning’s storm brought down power lines* : c’est la tempête. Aucune panne de matériel ni aucun incendie n’est évoqué.",
+          "q_fr": "Qu’est-ce qui a provoqué la coupure de courant ?"
+        },
+        {
+          "q": "Look at the graphic. In which area has power already been restored?",
+          "opts": [
+            "Millbrook",
+            "Eastfield",
+            "Riverside",
+            "Oak Hollow"
+          ],
+          "ans": "D",
+          "type": "graphique",
+          "expl": "Le courant est revenu dans les huit cents foyers d’un secteur ; d’après le tableau, c’est Oak Hollow, où il n’était pourtant prévu que pour 20 h.",
+          "q_fr": "Regardez le graphique. Dans quel secteur le courant est-il déjà rétabli ?"
+        },
+        {
+          "q": "Why should some listeners press three?",
+          "opts": [
+            "They rely on medical equipment.",
+            "They want to report a fallen line.",
+            "They want to hear restoration times.",
+            "They are asking for a refund."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "La touche trois est réservée aux foyers où quelqu’un utilise un appareil médical électrique. Pour signaler une ligne tombée, c’est la touche deux.",
+          "q_fr": "Pourquoi certains auditeurs doivent-ils taper trois ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-009",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good evening, ladies and gentlemen, and welcome to the Ridgeway Concert Hall. Tonight’s performance will begin in about ten minutes."
+        ],
+        [
+          "W",
+          "Please note a change to the program. Because of illness, the pianist Alina Vasquez is unable to perform this evening. We are very grateful to Thomas Reinholt, who agreed only this afternoon to take her place. Mr. Reinholt has performed with orchestras across the country, and we are delighted to welcome him to our stage for the first time."
+        ],
+        [
+          "W",
+          "The program itself remains the same."
+        ],
+        [
+          "W",
+          "Anyone who would prefer a refund may request one at the box office until the end of the intermission."
+        ],
+        [
+          "W",
+          "As a reminder, photography and recording are not permitted during the performance. Thank you, and enjoy the concert."
+        ]
+      ],
+      "lines_fr": [
+        "Bonsoir, mesdames et messieurs, et bienvenue à la salle de concert Ridgeway. Le concert de ce soir commencera dans une dizaine de minutes.",
+        "Veuillez noter une modification du programme. Souffrante, la pianiste Alina Vasquez ne peut pas jouer ce soir. Nous remercions chaleureusement Thomas Reinholt, qui a accepté cet après-midi même de la remplacer. M. Reinholt s’est produit avec des orchestres dans tout le pays, et nous sommes ravis de l’accueillir pour la première fois sur notre scène.",
+        "Le programme lui-même reste inchangé.",
+        "Les spectateurs qui préféreraient être remboursés peuvent en faire la demande à la billetterie jusqu’à la fin de l’entracte.",
+        "Nous vous rappelons que les photos et les enregistrements sont interdits pendant le concert. Merci, et bon concert."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What change does the speaker announce?",
+          "opts": [
+            "A different pianist will perform.",
+            "The concert will start later.",
+            "The program has been shortened.",
+            "Some seats have been moved."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Alina Vasquez, malade, est remplacée par Thomas Reinholt. Le concert commence comme prévu et le programme ne change pas.",
+          "q_fr": "Quel changement l’oratrice annonce-t-elle ?"
+        },
+        {
+          "q": "Why does the speaker say, “The program itself remains the same”?",
+          "opts": [
+            "To apologize for a mistake in the printing",
+            "To explain why tickets cost more tonight",
+            "To introduce a second performer",
+            "To reassure the audience about the music"
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Après l’annonce du remplacement, elle précise que les œuvres jouées ne changent pas : le public entendra bien la musique prévue.",
+          "q_fr": "Pourquoi l’oratrice dit-elle « le programme lui-même reste inchangé » ?"
+        },
+        {
+          "q": "What can listeners do at the box office?",
+          "opts": [
+            "Buy a recording of the concert",
+            "Meet the new performer",
+            "Exchange their seats",
+            "Ask for their money back"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Anyone who would prefer a refund may request one at the box office* : ils peuvent s’y faire rembourser jusqu’à l’entracte. Les enregistrements sont justement interdits.",
+          "q_fr": "Que peuvent faire les auditeurs à la billetterie ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-010",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "OK, welcome to the beginners’ pottery workshop. Before anyone touches the clay, let me explain how today will work."
+        ],
+        [
+          "M",
+          "First, I’ll show you how to center the clay on the wheel. That’s the hardest part, so don’t worry if it takes a few tries."
+        ],
+        [
+          "M",
+          "Then each of you will make a small bowl. Your bowls need to dry for about a week before they go into the kiln, so you won’t be taking them home today. We’ll e-mail you when they’re ready to be picked up."
+        ],
+        [
+          "M",
+          "One more thing: the clay can stain clothes, so please put on one of the aprons hanging by the sink before you sit down at your wheel."
+        ]
+      ],
+      "lines_fr": [
+        "Bon, bienvenue à l’atelier de poterie pour débutants. Avant que quiconque touche l’argile, laissez-moi vous expliquer comment va se passer la journée.",
+        "D’abord, je vais vous montrer comment centrer l’argile sur le tour. C’est le plus difficile, alors ne vous inquiétez pas s’il faut plusieurs essais.",
+        "Ensuite, chacun de vous fera un petit bol. Vos bols doivent sécher environ une semaine avant d’aller au four ; vous ne les emporterez donc pas aujourd’hui. Nous vous enverrons un courriel quand vous pourrez venir les chercher.",
+        "Encore une chose : l’argile peut tacher les vêtements, alors mettez l’un des tabliers accrochés près de l’évier avant de vous installer à votre tour."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who most likely are the listeners?",
+          "opts": [
+            "Professional potters",
+            "New pottery students",
+            "Restaurant kitchen staff",
+            "Visitors to an art gallery"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "C’est un atelier de poterie pour débutants (*the beginners’ pottery workshop*) : les auditeurs apprennent à centrer l’argile.",
+          "q_fr": "Qui sont probablement les auditeurs ?"
+        },
+        {
+          "q": "Why does the speaker say, “don’t worry if it takes a few tries”?",
+          "opts": [
+            "To encourage them before a hard step",
+            "To explain why the class lasts all day",
+            "To warn them that the wheels are old",
+            "To ask them to share the equipment"
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Il vient de dire que centrer l’argile est l’étape la plus difficile : il rassure les débutants à l’avance si les premiers essais échouent.",
+          "q_fr": "Pourquoi l’orateur dit-il « ne vous inquiétez pas s’il faut plusieurs essais » ?"
+        },
+        {
+          "q": "What are the listeners asked to do before sitting down?",
+          "opts": [
+            "Wash their hands at the sink",
+            "Put on protective clothing",
+            "Give their e-mail addresses",
+            "Choose a design for their bowls"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*Please put on one of the aprons* : ils doivent mettre un tablier pour protéger leurs vêtements. L’évier sert seulement à situer les tabliers.",
+          "q_fr": "Que demande-t-on aux auditeurs de faire avant de s’installer ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-011",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good morning, this is Rosalind Avery with your weekend events guide on Radio Kelby."
+        ],
+        [
+          "W",
+          "It’s a busy weekend in town, but there’s one change to the schedule posted on our Web site. With heavy rain in the forecast for Saturday, the organizers of Saturday’s outdoor event have decided to move it indoors, to the Kelby Community Center on Mill Road. The start time hasn’t changed."
+        ],
+        [
+          "W",
+          "On Sunday, the weather should clear up in time for the charity run. If you’d like to take part, remember that registration closes at noon on Friday, and you won’t be able to sign up on the day."
+        ],
+        [
+          "W",
+          "All the money raised goes to the children’s ward at Kelby General Hospital. Stay tuned: after the news, we’ll be talking to some of the runners."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, ici Rosalind Avery avec votre guide des sorties du week-end sur Radio Kelby.",
+        "Le week-end sera chargé en ville, mais il y a un changement au programme publié sur notre site. De fortes pluies étant annoncées pour samedi, les organisateurs de l’événement de plein air de samedi ont décidé de le déplacer à l’intérieur, au centre socioculturel de Kelby, sur Mill Road. L’heure de début ne change pas.",
+        "Dimanche, le temps devrait s’éclaircir à temps pour la course caritative. Si vous voulez y participer, n’oubliez pas que les inscriptions ferment vendredi à midi, et qu’il ne sera pas possible de s’inscrire le jour même.",
+        "Tout l’argent récolté ira au service de pédiatrie de l’hôpital général de Kelby. Restez avec nous : après les informations, nous parlerons avec quelques coureurs."
+      ],
+      "graphic": {
+        "title": "This weekend in Kelby",
+        "rows": [
+          [
+            "Event",
+            "Day",
+            "Place"
+          ],
+          [
+            "Craft fair",
+            "Saturday",
+            "Town hall"
+          ],
+          [
+            "Jazz concert",
+            "Saturday",
+            "Elm Park"
+          ],
+          [
+            "Charity run",
+            "Sunday",
+            "Riverside path"
+          ],
+          [
+            "Farmers market",
+            "Sunday",
+            "Station square"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "What is the broadcast mainly about?",
+          "opts": [
+            "A new radio program",
+            "A hospital fund-raising dinner",
+            "Local events",
+            "The opening of a community center"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Elle présente le guide des sorties du week-end à Kelby. Le centre socioculturel existe déjà : il accueille seulement l’événement déplacé.",
+          "q_fr": "Sur quoi porte principalement l’émission ?"
+        },
+        {
+          "q": "Look at the graphic. Which event has been moved?",
+          "opts": [
+            "Jazz concert",
+            "Craft fair",
+            "Charity run",
+            "Farmers market"
+          ],
+          "ans": "A",
+          "type": "graphique",
+          "expl": "C’est l’événement de plein air du samedi qui passe à l’intérieur. Le samedi, la foire artisanale a lieu à la mairie, déjà à l’abri : il s’agit donc du concert de jazz d’Elm Park.",
+          "q_fr": "Regardez le graphique. Quel événement a été déplacé ?"
+        },
+        {
+          "q": "What does the speaker remind listeners about?",
+          "opts": [
+            "A new start time for an event",
+            "A road closure near the hospital",
+            "Ticket sales at the community center",
+            "A deadline to register for a race"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Registration closes at noon on Friday* : les inscriptions à la course caritative ferment vendredi à midi. L’heure de début, elle, ne change pas.",
+          "q_fr": "Que rappelle l’oratrice aux auditeurs ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-012",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Hello, Ms. Rahman, this is Desmond Ferrell, events coordinator at the Bayview Hotel. I’m calling about the thirty rooms we’re holding for your company’s sales conference next month."
+        ],
+        [
+          "M",
+          "So far, your colleagues have booked twenty-two of them. Under our agreement, any rooms that haven’t been reserved by this Friday will be released to the public, and the conference rate will no longer apply."
+        ],
+        [
+          "M",
+          "If you expect more people to attend, you may want to send a reminder to your team this week."
+        ],
+        [
+          "M",
+          "Also, our kitchen would like a list of any dietary requirements for the conference dinner by the end of the month. You can send it to me directly. My number is 555-0172. Thanks, and I look forward to hearing from you."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, madame Rahman, ici Desmond Ferrell, coordinateur des événements de l’hôtel Bayview. Je vous appelle au sujet des trente chambres que nous gardons pour la conférence commerciale de votre entreprise le mois prochain.",
+        "Pour l’instant, vos collègues en ont réservé vingt-deux. Selon notre accord, les chambres non réservées d’ici vendredi seront remises en vente au public, et le tarif de la conférence ne s’appliquera plus.",
+        "Si vous attendez davantage de participants, vous pourriez envoyer un rappel à votre équipe cette semaine.",
+        "Par ailleurs, notre cuisine aimerait recevoir d’ici la fin du mois la liste des régimes alimentaires particuliers pour le dîner de la conférence. Vous pouvez me l’envoyer directement. Mon numéro est le 555-0172. Merci, et à bientôt."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the speaker calling?",
+          "opts": [
+            "To confirm the date of a conference",
+            "To offer a discount on a dinner",
+            "To ask for payment of a deposit",
+            "To give an update on a booking"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Il fait le point sur les trente chambres réservées pour la conférence : vingt-deux sont prises. La date de la conférence n’est pas en question.",
+          "q_fr": "Pourquoi l’orateur appelle-t-il ?"
+        },
+        {
+          "q": "What will happen on Friday?",
+          "opts": [
+            "Unbooked rooms will be released.",
+            "The sales conference will begin.",
+            "The hotel will send a new contract.",
+            "The conference dinner will be held."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les chambres non réservées vendredi seront remises en vente au public. La conférence a lieu le mois prochain.",
+          "q_fr": "Que se passera-t-il vendredi ?"
+        },
+        {
+          "q": "What does the speaker ask Ms. Rahman to send?",
+          "opts": [
+            "Details of special diets",
+            "A list of conference speakers",
+            "A signed copy of the contract",
+            "The number of guests for dinner"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "La cuisine veut la liste des *dietary requirements*, c’est-à-dire des régimes alimentaires particuliers. Le nombre de convives n’est pas demandé.",
+          "q_fr": "Que demande l’orateur à Mme Rahman d’envoyer ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-013",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Thank you all for coming. As most of you know, this year we launched our first line of outdoor furniture, and I’m happy to report that it has already brought in more than we expected for the entire year."
+        ],
+        [
+          "W",
+          "I won’t pretend everything went smoothly. Our first shipments arrived late, and the customer service team handled a lot of difficult calls. Thank you for your patience."
+        ],
+        [
+          "W",
+          "To make sure we can keep up with demand next spring, we’ll be opening a second warehouse in Dalton in February, and we’ll be hiring thirty people to work there. If you know anyone who might be interested, please encourage them to apply."
+        ],
+        [
+          "W",
+          "Finally, because of these results, every employee will receive a bonus in their December paycheck."
+        ]
+      ],
+      "lines_fr": [
+        "Merci à tous d’être venus. Comme la plupart d’entre vous le savent, nous avons lancé cette année notre première gamme de mobilier d’extérieur, et j’ai le plaisir de vous annoncer qu’elle a déjà rapporté plus que ce que nous attendions pour l’année entière.",
+        "Je ne vais pas prétendre que tout s’est passé sans accroc. Nos premières livraisons sont arrivées en retard, et le service client a dû gérer beaucoup d’appels difficiles. Merci de votre patience.",
+        "Pour être sûrs de suivre la demande au printemps prochain, nous allons ouvrir un second entrepôt à Dalton en février, et nous recruterons trente personnes pour y travailler. Si vous connaissez des personnes intéressées, encouragez-les à postuler.",
+        "Enfin, grâce à ces résultats, chaque salarié recevra une prime sur sa paie de décembre."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What does the speaker say about the outdoor furniture line?",
+          "opts": [
+            "It is sold only online.",
+            "Its sales beat forecasts.",
+            "It was launched last spring.",
+            "It will be redesigned next year."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "La gamme a déjà rapporté plus que ce qui était prévu pour toute l’année. C’est la demande du printemps prochain qu’on prépare, pas un lancement.",
+          "q_fr": "Que dit l’oratrice de la gamme de mobilier d’extérieur ?"
+        },
+        {
+          "q": "Why does the speaker say, “I won’t pretend everything went smoothly”?",
+          "opts": [
+            "To announce that a product will be delayed",
+            "To criticize the customer service team",
+            "To explain why sales were lower than expected",
+            "To admit there were some problems"
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Elle reconnaît des difficultés (livraisons en retard, appels difficiles) et remercie le service client au lieu de le critiquer. Les ventes ont dépassé les attentes.",
+          "q_fr": "Pourquoi l’oratrice dit-elle « je ne vais pas prétendre que tout s’est passé sans accroc » ?"
+        },
+        {
+          "q": "What will happen in February?",
+          "opts": [
+            "Employees will receive a bonus.",
+            "Outdoor furniture will go on sale.",
+            "A new facility will open.",
+            "The customer service team will move."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Un second entrepôt ouvrira à Dalton en février. La prime sera versée sur la paie de décembre.",
+          "q_fr": "Que se passera-t-il en février ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-014",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "You are now standing in front of Harbor at Dawn, painted by Lionel Ashby in 1883. Ashby spent most of his life in this fishing town, and he painted its harbor more than forty times, at every hour of the day."
+        ],
+        [
+          "M",
+          "Look closely at the right side of the painting. When the museum had the work cleaned in 2019, experts discovered that Ashby had originally included a lighthouse there, but later painted over it. No one knows exactly why."
+        ],
+        [
+          "M",
+          "Some believe he simply preferred the open sky; others think a buyer asked him to remove it."
+        ],
+        [
+          "M",
+          "To see some of the sketches Ashby made while planning this painting, continue to room eight, on your left. To hear more about the artist’s life, press four."
+        ]
+      ],
+      "lines_fr": [
+        "Vous êtes maintenant devant « Le port à l’aube », peint par Lionel Ashby en 1883. Ashby a passé la plus grande partie de sa vie dans cette ville de pêcheurs, et il en a peint le port plus de quarante fois, à toutes les heures de la journée.",
+        "Regardez attentivement la partie droite du tableau. Quand le musée a fait nettoyer l’œuvre en 2019, les experts ont découvert qu’Ashby y avait d’abord peint un phare, avant de le recouvrir. Personne ne sait exactement pourquoi.",
+        "Certains pensent qu’il préférait simplement un ciel dégagé ; d’autres, qu’un acheteur lui a demandé de l’enlever.",
+        "Pour voir quelques-uns des croquis qu’Ashby a faits en préparant ce tableau, continuez vers la salle huit, sur votre gauche. Pour en savoir plus sur la vie de l’artiste, tapez quatre."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Where would the talk most likely be heard?",
+          "opts": [
+            "At a fishing harbor",
+            "In an art museum",
+            "At a lighthouse",
+            "In an art school"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "C’est un audioguide : on est devant un tableau, le musée l’a fait nettoyer et on invite à passer en salle huit. Le port et le phare sont ce que montre le tableau.",
+          "q_fr": "Où entendrait-on sans doute cet enregistrement ?"
+        },
+        {
+          "q": "What did experts discover in 2019?",
+          "opts": [
+            "The painting had been damaged by water.",
+            "Part of the painting had been covered.",
+            "The painting was not by Ashby.",
+            "The painting had been sold twice."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Ashby avait d’abord peint un phare à droite, puis l’avait recouvert (*painted over it*). Rien n’indique de dégât ni de doute sur l’auteur.",
+          "q_fr": "Qu’ont découvert les experts en 2019 ?"
+        },
+        {
+          "q": "What can listeners find in room eight?",
+          "opts": [
+            "Preparatory drawings",
+            "A photograph of the lighthouse",
+            "Other paintings of the harbor",
+            "Portraits of the artist"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "La salle huit présente les croquis (*sketches*) faits pour préparer le tableau. Pour la vie de l’artiste, il faut taper quatre.",
+          "q_fr": "Que peuvent trouver les auditeurs dans la salle huit ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-015",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good evening, and thank you for coming to this information session about the renovation of the Linwood Public Library."
+        ],
+        [
+          "W",
+          "As you can see on the schedule, the work will be done one floor at a time, so the library will stay open throughout."
+        ],
+        [
+          "W",
+          "I know many of you are students preparing for exams this spring, so I’ll point out that the study rooms will be closed for two weeks. During that time, you’re welcome to use the community room next to the main entrance, which will be set up with extra tables."
+        ],
+        [
+          "W",
+          "And if the book you need is on a floor that’s closed, just ask at the front desk. A staff member will bring it down to you."
+        ]
+      ],
+      "lines_fr": [
+        "Bonsoir, et merci d’être venus à cette réunion d’information sur la rénovation de la bibliothèque municipale de Linwood.",
+        "Comme vous le voyez sur le calendrier, les travaux se feront un étage après l’autre, et la bibliothèque restera donc ouverte tout du long.",
+        "Je sais que beaucoup d’entre vous sont des étudiants qui préparent des examens ce printemps ; je signale donc que les salles de travail seront fermées pendant deux semaines. Pendant cette période, vous pourrez utiliser la salle polyvalente près de l’entrée principale, qui sera équipée de tables supplémentaires.",
+        "Et si le livre qu’il vous faut se trouve à un étage fermé, il suffit de le demander à l’accueil. Un membre du personnel vous l’apportera."
+      ],
+      "graphic": {
+        "title": "Renovation schedule",
+        "rows": [
+          [
+            "Floor",
+            "Section",
+            "Closed"
+          ],
+          [
+            "1",
+            "Children’s books",
+            "March 3–14"
+          ],
+          [
+            "2",
+            "Fiction",
+            "March 17–28"
+          ],
+          [
+            "3",
+            "Reference and study rooms",
+            "March 31–April 11"
+          ],
+          [
+            "4",
+            "Local history archive",
+            "April 14–25"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "What does the speaker say about the library?",
+          "opts": [
+            "It will move to a temporary building.",
+            "It will stay open during the work.",
+            "It will close for two weeks.",
+            "It will extend its opening hours."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Les travaux se font étage par étage, donc la bibliothèque reste ouverte. Ce sont seulement les salles de travail qui ferment deux semaines.",
+          "q_fr": "Que dit l’oratrice de la bibliothèque ?"
+        },
+        {
+          "q": "Look at the graphic. When will students most likely need the community room?",
+          "opts": [
+            "Starting March 31",
+            "Starting March 3",
+            "Starting March 17",
+            "Starting April 14"
+          ],
+          "ans": "A",
+          "type": "graphique",
+          "expl": "La salle polyvalente remplace les salles de travail pendant leur fermeture ; d’après le calendrier, elles sont au troisième étage, fermé du 31 mars au 11 avril.",
+          "q_fr": "Regardez le graphique. À partir de quand les étudiants auront-ils sans doute besoin de la salle polyvalente ?"
+        },
+        {
+          "q": "According to the speaker, what will staff members do?",
+          "opts": [
+            "Set up extra study rooms",
+            "Extend the hours of the front desk",
+            "Help students prepare for exams",
+            "Fetch books from closed floors"
+          ],
+          "ans": "D",
+          "type": "action",
+          "expl": "*A staff member will bring it down to you* : le personnel ira chercher les livres des étages fermés. Les tables supplémentaires vont dans la salle polyvalente.",
+          "q_fr": "D’après l’oratrice, que fera le personnel ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-016",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Welcome back from the break, everyone. This afternoon we’re going to focus on how you sound on the phone."
+        ],
+        [
+          "M",
+          "Studies show that customers can hear the difference when you’re smiling. So, when you pick up a call, smile. I know, I know—they can’t see you. But try it, and you’ll notice that your voice becomes warmer and friendlier."
+        ],
+        [
+          "M",
+          "The second thing is speed. When we’re busy, we tend to talk too fast, and customers end up asking us to repeat things, which only makes the call longer."
+        ],
+        [
+          "M",
+          "Now, I’m going to play a few recorded calls from last month. As you listen, write down anything the agent could have done differently."
+        ]
+      ],
+      "lines_fr": [
+        "Bon retour de pause, tout le monde. Cet après-midi, nous allons travailler sur la façon dont vous sonnez au téléphone.",
+        "Des études montrent que les clients entendent la différence quand vous souriez. Alors, quand vous décrochez, souriez. Je sais, je sais : ils ne vous voient pas. Mais essayez, et vous remarquerez que votre voix devient plus chaleureuse et plus aimable.",
+        "Le deuxième point, c’est le débit. Quand on est débordé, on a tendance à parler trop vite, et les clients finissent par nous faire répéter, ce qui ne fait qu’allonger l’appel.",
+        "Maintenant, je vais vous faire écouter quelques appels enregistrés le mois dernier. Pendant l’écoute, notez tout ce que le conseiller aurait pu faire autrement."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who most likely are the listeners?",
+          "opts": [
+            "Radio presenters",
+            "Store managers",
+            "Call center staff",
+            "Television actors"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "La formation porte sur la façon de parler aux clients au téléphone, avec des appels enregistrés de conseillers : ce sont des employés d’un centre d’appels.",
+          "q_fr": "Qui sont probablement les auditeurs ?"
+        },
+        {
+          "q": "Why does the speaker say, “I know, I know—they can’t see you”?",
+          "opts": [
+            "To remind listeners to turn on their cameras",
+            "To explain why customers often hang up",
+            "To complain about the phone equipment",
+            "To admit that his advice may seem odd"
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Sourire à quelqu’un qui ne vous voit pas peut paraître inutile : il devance l’objection, puis explique que la voix devient plus chaleureuse.",
+          "q_fr": "Pourquoi l’orateur dit-il « je sais, je sais : ils ne vous voient pas » ?"
+        },
+        {
+          "q": "What will the listeners do next?",
+          "opts": [
+            "Listen to some recordings",
+            "Take a short break",
+            "Practice answering calls",
+            "Fill out a customer survey"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "*I’m going to play a few recorded calls* : ils vont écouter des appels enregistrés et prendre des notes. La pause vient de se terminer.",
+          "q_fr": "Que vont faire les auditeurs ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-017",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "A leaking faucet, a door that won’t close, a dishwasher that just stopped working: whatever needs fixing in your home, call FixRight Home Repair."
+        ],
+        [
+          "W",
+          "Our technicians are trained to repair all major brands of appliances. They’re available seven days a week, and in most cases, they can be at your door within twenty-four hours."
+        ],
+        [
+          "W",
+          "We charge a forty-nine-dollar fee for each visit, but if we repair the problem during that visit, you won’t pay it. You only pay for the work."
+        ],
+        [
+          "W",
+          "And this month only, customers who book online at fixright.com will save ten percent on any repair. FixRight: we’ll get it working again."
+        ]
+      ],
+      "lines_fr": [
+        "Un robinet qui fuit, une porte qui ne ferme plus, un lave-vaisselle qui vient de tomber en panne : quoi qu’il faille réparer chez vous, appelez FixRight Home Repair.",
+        "Nos techniciens sont formés à réparer les appareils de toutes les grandes marques. Ils sont disponibles sept jours sur sept et, dans la plupart des cas, peuvent être chez vous en vingt-quatre heures.",
+        "Nous facturons quarante-neuf dollars par déplacement, mais si nous réparons la panne lors de ce déplacement, vous ne les payez pas. Vous ne payez que l’intervention.",
+        "Et ce mois-ci seulement, les clients qui réservent en ligne sur fixright.com économisent dix pour cent sur toute réparation. FixRight : on remet tout en marche."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What kind of business is being advertised?",
+          "opts": [
+            "An appliance store",
+            "A plumbing supply company",
+            "A home repair service",
+            "A cleaning service"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "FixRight envoie des techniciens réparer à domicile robinets, portes et appareils. Elle ne vend pas d’appareils.",
+          "q_fr": "Quel type d’entreprise fait l’objet de la publicité ?"
+        },
+        {
+          "q": "According to the speaker, when is the visit fee not charged?",
+          "opts": [
+            "If the customer books online",
+            "If the technician arrives late",
+            "If the customer buys a new appliance",
+            "If the problem is fixed on the spot"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Les quarante-neuf dollars ne sont pas facturés si la panne est réparée pendant le déplacement. Réserver en ligne donne une autre remise, de dix pour cent.",
+          "q_fr": "D’après l’oratrice, quand les frais de déplacement ne sont-ils pas facturés ?"
+        },
+        {
+          "q": "How can customers get a discount this month?",
+          "opts": [
+            "By calling before the end of the month",
+            "By paying the visit fee in advance",
+            "By making a booking on the Web site",
+            "By booking two repairs at once"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Customers who book online … will save ten percent* : il faut réserver sur le site. Appeler ne donne droit à aucune remise.",
+          "q_fr": "Comment les clients peuvent-ils obtenir une remise ce mois-ci ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-018",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "In local news, the Brenton City Council approved next year’s budget last night after a long debate."
+        ],
+        [
+          "M",
+          "The largest increase goes to road repairs: eight million dollars, nearly twice this year’s amount. Council members said residents had complained about potholes more than anything else in this year’s city survey."
+        ],
+        [
+          "M",
+          "To pay for the repairs, however, the council has postponed the expansion of the central library by at least two years. That decision was criticized by several residents at the meeting, who pointed out that the library’s reading rooms are already overcrowded."
+        ],
+        [
+          "M",
+          "The mayor said the library project would be reconsidered next fall. We’ll have more on the budget after the weather."
+        ]
+      ],
+      "lines_fr": [
+        "Dans l’actualité locale, le conseil municipal de Brenton a adopté hier soir le budget de l’an prochain, après un long débat.",
+        "La plus forte hausse va à la réfection des routes : huit millions de dollars, presque le double de cette année. Les élus ont expliqué que les nids-de-poule étaient la première plainte des habitants dans l’enquête municipale de cette année.",
+        "Pour financer ces travaux, le conseil a toutefois repoussé d’au moins deux ans l’agrandissement de la bibliothèque centrale. Plusieurs habitants présents à la séance ont critiqué cette décision, en rappelant que les salles de lecture sont déjà surchargées.",
+        "Le maire a déclaré que le projet de bibliothèque serait réexaminé l’automne prochain. Nous reviendrons sur le budget après la météo."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the report mainly about?",
+          "opts": [
+            "A new city survey",
+            "A city’s spending plan",
+            "The election of a mayor",
+            "The opening of a library"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "Le reportage porte sur le budget de l’an prochain, adopté par le conseil municipal. L’enquête n’est citée que pour justifier les routes.",
+          "q_fr": "Sur quoi porte principalement le reportage ?"
+        },
+        {
+          "q": "Why will more money be spent on roads?",
+          "opts": [
+            "Residents have asked for it.",
+            "Several roads were damaged by storms.",
+            "The library project was canceled.",
+            "Traffic in the city has increased."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les nids-de-poule étaient la première plainte des habitants dans l’enquête. Le projet de bibliothèque est repoussé, pas annulé.",
+          "q_fr": "Pourquoi dépensera-t-on davantage pour les routes ?"
+        },
+        {
+          "q": "What is suggested about the central library?",
+          "opts": [
+            "It will close for two years.",
+            "It was paid for by the state.",
+            "It is too small for its users.",
+            "It will be sold next fall."
+          ],
+          "ans": "C",
+          "type": "inference",
+          "expl": "Des habitants rappellent que ses salles de lecture sont déjà surchargées (*overcrowded*) : elle manque de place. Son agrandissement est repoussé, mais elle ne ferme pas.",
+          "q_fr": "Que laisse entendre le reportage au sujet de la bibliothèque centrale ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-019",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good afternoon, everyone, and welcome aboard. My name is Svetlana, and I’ll be your guide for this afternoon’s city tour."
+        ],
+        [
+          "W",
+          "There’s one change to the schedule in your brochure. The castle is closed today for a private event, so we won’t be stopping there. Instead, we’ll drive past it slowly so you can take pictures from the bus, and we’ll reach the stop after it earlier than planned. That gives you an extra hour to explore there."
+        ],
+        [
+          "W",
+          "Please remember to take your belongings with you whenever you leave the bus, as the driver will park in a different place at each stop. We’ll set off in two minutes."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour à tous, et bienvenue à bord. Je m’appelle Svetlana, et je serai votre guide pour la visite de la ville cet après-midi.",
+        "Il y a un changement par rapport au programme de votre brochure. Le château est fermé aujourd’hui pour un événement privé, nous ne nous y arrêterons donc pas. Nous passerons devant lentement pour que vous puissiez le photographier depuis le car, et nous arriverons plus tôt que prévu à l’arrêt suivant. Vous aurez ainsi une heure de plus pour le découvrir.",
+        "N’oubliez pas d’emporter vos affaires chaque fois que vous descendez du car : le chauffeur se garera à un endroit différent à chaque arrêt. Nous partons dans deux minutes."
+      ],
+      "graphic": {
+        "title": "Afternoon city tour",
+        "rows": [
+          [
+            "Stop",
+            "Arrival"
+          ],
+          [
+            "Old Town Square",
+            "1:30"
+          ],
+          [
+            "Castle Hill",
+            "2:30"
+          ],
+          [
+            "Rose Garden",
+            "3:45"
+          ],
+          [
+            "Harbor Market",
+            "4:45"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Why has the schedule changed?",
+          "opts": [
+            "A building is unavailable.",
+            "The bus needs repairs.",
+            "The weather is too bad.",
+            "There is heavy traffic downtown."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Le château est fermé pour un événement privé : on ne peut pas le visiter. Le car et la météo ne posent aucun problème.",
+          "q_fr": "Pourquoi le programme a-t-il changé ?"
+        },
+        {
+          "q": "Look at the graphic. Where will the listeners have more time than planned?",
+          "opts": [
+            "Rose Garden",
+            "Old Town Square",
+            "Castle Hill",
+            "Harbor Market"
+          ],
+          "ans": "A",
+          "type": "graphique",
+          "expl": "Le groupe arrivera plus tôt à l’arrêt qui suit le château, et y aura une heure de plus. D’après le programme, après Castle Hill vient la roseraie.",
+          "q_fr": "Regardez le graphique. Où les auditeurs auront-ils plus de temps que prévu ?"
+        },
+        {
+          "q": "What does the speaker ask listeners to do?",
+          "opts": [
+            "Take pictures from the bus",
+            "Keep their things with them",
+            "Return to the bus in two minutes",
+            "Buy tickets for the castle"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*Take your belongings with you whenever you leave the bus* : ils doivent emporter leurs affaires à chaque arrêt. Les photos depuis le car sont seulement possibles, pas demandées.",
+          "q_fr": "Que demande l’oratrice aux auditeurs ?"
+        }
+      ]
+    },
+    {
+      "id": "4c-020",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Hello, Ms. Nakagawa, this is Gordon Ellery from Brightpath Recruitment. I’m calling with good news: Tennant Logistics would like to interview you for the operations manager position you applied for."
+        ],
+        [
+          "M",
+          "They’ve suggested next Tuesday at ten A.M., at their head office in Carlisle. I know that’s quite a drive from where you are, so I asked whether a video call would be possible, and they said yes, for the first interview at least."
+        ],
+        [
+          "M",
+          "Let me know which you prefer. If you do go in person, they’ll cover your travel costs."
+        ],
+        [
+          "M",
+          "Could you call me back by Friday so I can confirm the arrangements? You can reach me at 555-0193. Talk to you soon."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, madame Nakagawa, ici Gordon Ellery, de Brightpath Recruitment. Je vous appelle avec une bonne nouvelle : Tennant Logistics aimerait vous recevoir en entretien pour le poste de responsable des opérations auquel vous avez postulé.",
+        "Ils proposent mardi prochain à dix heures, à leur siège de Carlisle. Je sais que ça fait une bonne route depuis chez vous, alors j’ai demandé si un entretien en visioconférence serait possible, et ils ont accepté, du moins pour le premier entretien.",
+        "Dites-moi ce que vous préférez. Si vous y allez en personne, ils prendront en charge vos frais de déplacement.",
+        "Pourriez-vous me rappeler d’ici vendredi, pour que je puisse confirmer l’organisation ? Vous pouvez me joindre au 555-0193. À bientôt."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who most likely is the speaker?",
+          "opts": [
+            "An operations manager",
+            "A recruitment agent",
+            "A delivery driver",
+            "A travel agent"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "Il travaille pour Brightpath Recruitment et organise l’entretien d’une candidate : c’est un recruteur. Le poste de responsable des opérations est celui qu’elle vise.",
+          "q_fr": "Qui est probablement l’orateur ?"
+        },
+        {
+          "q": "Why does the speaker say, “I know that’s quite a drive from where you are”?",
+          "opts": [
+            "To suggest that the listener should take a train",
+            "To apologize for moving the interview to Tuesday",
+            "To explain why he asked for a remote option",
+            "To warn that the company may relocate"
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Le siège est loin de chez elle : c’est pourquoi il a demandé un entretien en visioconférence, qui a été accepté.",
+          "q_fr": "Pourquoi l’orateur dit-il « je sais que ça fait une bonne route depuis chez vous » ?"
+        },
+        {
+          "q": "What will the company do if the listener goes in person?",
+          "opts": [
+            "Provide a hotel room",
+            "Pay for her travel",
+            "Send a car to pick her up",
+            "Hold the interview in the afternoon"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*They’ll cover your travel costs* : l’entreprise paiera ses frais de déplacement. L’entretien est prévu à dix heures du matin.",
+          "q_fr": "Que fera l’entreprise si l’auditrice se déplace ?"
+        }
+      ]
+    }
+  ]
+}
