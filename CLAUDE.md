@@ -54,9 +54,10 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   absent : Automatique), `data-text` (`m`, `l`, `xl` → `--tz`) et la couleur des `<meta name="theme-color">`.
 - **Constantes** : `KEY = "cap945.v1"` (état ; **ne jamais renommer**), `DELAYS = [1,3,7,14,30,60]` (seaux 1 à 6),
   `TOP`, `GAP = 4` (un mot raté revient après au moins 4 autres cartes), `ERR_DELAYS = [1,7,30]` (carnet d’erreurs),
-  `P5_SECONDS = 20`, `P6_SECONDS = 40`, `P7_SECONDS = 60` (rythme visé par question, et chronomètre de l’examen),
+  `P5_SECONDS = 20`, `P6_SECONDS = 40`, `P7_SECONDS = 60` (rythme visé par question, et chronomètre de l’examen : `pace` de
+  `KINDS`),
   `P2_WINDOW = 5000`, `P34_WINDOW = 8000` (par question, +4 s avec un graphique), `PREREAD = 3000` (lecture des
-  questions avant l’audio, par question), `C1_MARK = 90`, `P5_TAGS`, `P2_TYPES`, `P34_TYPES`, `P6_TYPES`, `P7_TYPES`,
+  questions avant l’audio, par question), `MIN_N = 5` (premières réponses pour donner un taux), `C1_MARK = 90`, `P5_TAGS`, `P2_TYPES`, `P34_TYPES`, `P6_TYPES`, `P7_TYPES`,
   **`KINDS`** (les six parties `p2` … `p7` et les exercices `fm` familles de mots, `rf` reformulations : onglet, nom,
   types de questions, `filtre` (titre du filtre), `sets` pour les parties par lots, `listen`, `unit`, `pace`, `extra`
   pour un exercice hors du test), `TAB_KINDS` (les parties de chaque onglet), `TAB_EXTRAS` (les exercices : Lecture
@@ -69,7 +70,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `lists[id] = {on}` (thème activé ou non par l’utilisateur ; sinon `actif` de banque.json). `log[jour] = {n nouveaux
   mots, r révisions, <partie> questions, <partie>ok, <partie>ms (lecture), <partie>lots (lots corrigés : Parts 3, 4, 6,
   7), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
-  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, rev, why}], done}` (`cleanPlan`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
+  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, why}], done}` (`cleanPlan`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
   série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms)}`,
   enregistrée à chaque réponse. `normalizeState` nettoie tout (sauvegardes importées comprises).
 - **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; question =
@@ -85,12 +86,17 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   avec `frTypo`).
 - **Séries** (Part 5 `p5`, Part 2 `p2`, familles de mots `fm`, reformulations `rf` : même code ; tout ce qui n’est
   pas `p2` se lit, quatre propositions) : `qStats(pool)`, `pickSeries(kind, size, tag)` (erreurs dues
-  d’abord, la moitié au plus tant qu’il reste du neuf, puis nouvelles, puis les plus anciennes), `startRun`,
+  d’abord, la moitié au plus tant qu’il reste du neuf, puis nouvelles, puis les plus anciennes, puis les erreurs pas
+  encore dues : `drawOrder`, partagé avec la dictée), `startRun` (`startBlocked` : partie d’écoute en examen sans voix),
   `showQuestion` (une question déjà répondue revient corrigée, jamais posée deux fois), `choose`, `recordAnswer`
   (carnet : × → `e = 1`, `d` = demain ; √ dans le carnet → 7 puis 30 jours, puis sortie), `showFeedback`, `next`,
   `finish(kind, why)` (`end`, `stop`, `time`) → `doneHTML`, `suspend` (onglet quitté ou appli en arrière-plan :
   chronomètre arrêté, voix coupée ; au retour `showQuestion`). `live[kind]` : ce qui est à l’écran (minuteries,
-  voix de l’item, `done` = résultats de la dernière série). Panneaux `#p5-home`/`#p5-run`/`#p5-done` (`panel`).
+  voix de l’item, `done` = résultats de la dernière série). Panneaux `#p5-home`/`#p5-run`/`#p5-done` (`panel`) ; ceux
+  de série de `p5`, `fm` et `rf` sont écrits par `soloRunHTML` au démarrage (`bind`). `tabOf(kind)`, `setPart(kind)`
+  (partie montrée dans son onglet), `openPart(kind, on)`. Accueil : `chipsHTML` (filtres), `segHTML`, `dropAskHTML`
+  (confirmation « Abandonner », aussi pour la dictée et l’examen blanc) ; `onKindClick` traite `data-set` et `data-tag`
+  pour toutes les parties et la dictée.
   `questionHTML(q, done)` : phrase à trou (`sentenceHTML`), ou pour `rf` le contexte `.rf-ctx`, la phrase de départ
   `.rf-src` avec un bouton `[data-say-text]` (`sayText` : une voix de `voicePair`) et la question `.rf-ask`.
   `famHTML(q)` : la famille du mot (colonne `famille`) dans la correction et le bilan. Sélecteur : `partSelHTML`
@@ -113,10 +119,12 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   coupent pas) qui passent `dicFit` (5 à 18 mots, ni chiffre, ni symbole, ni majuscule après le premier mot hors
   `DIC_CAPS` : I, jours, mois…) ; id `d:<lot>:<réplique>:<phrase>` (**ne pas changer** : la progression y est, dans
   `state.q` comme une question, `a` = pourcentage) ; `DICBYID`. Correction : `dicTokens` (minuscules, ’ → ', tirets
-  coupés, `DIC_SAME` : okay, email), `dicAlign` (alignement de coût minimal : même mot 0, `dicNear` faute
-  d’orthographe 1, `dicLike` mot proche 2, autre mot, oubli, ajout 3), `dicCheck` (`ok` sans mot mal compris, oublié
+  coupés, `DIC_SAME` : okay, email), `dicAlign` (alignement de coût minimal, `wordCost` : même mot 0, faute
+  d’orthographe 1 (apostrophe oubliée, une lettre dans un mot long), mot proche 2 (meeting pour meetings, then pour
+  than), autre mot 3 ; oubli, ajout 3), `dicCheck` (`ok` sans mot mal compris, oublié
   ni ajouté ; `pct` = mots entendus / (mots + ajouts)), `dicDiffHTML` (classes `.dw.near/.bad/.miss`, saisi barré en
-  `<del>`, texte pour lecteur d’écran en `.sr`). `dicPick(n, tag)` comme `pickSeries`. `state.runs.dic = {ids, i, ans
+  `<del>`, texte pour lecteur d’écran en `.sr` ; rend `{html, res}`). `dicPick(n, tag)` : `drawOrder` comme `pickSeries`, les
+  phrases nouvelles dans l’ordre de `dicPool` (mêlé une fois par `hash(id)`), sans mélange final. `dicVoice(d)`. `state.runs.dic = {ids, i, ans
   [{id, typed, pct, ok, plays}], start, tag}` (sur l’appareil, `cleanDicRun`), `live.dic = {on, id, shownAt, plays,
   draft, cast}` ou `{done}`. `renderDic`, `dicStart`, `dicShow`, `dicPlay(slow)` (`DIC_SLOW` : la partie `rate` de
   `speech.seq`), `dicSubmit` (`recordAnswer` : carnet d’erreurs, `log.dic`/`dicok`), `dicNext`, `dicFinish`,
@@ -124,8 +132,9 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
 - **Tirage selon les points faibles** (`settings.adaptive`, vrai par défaut) : dans `pickSeries`, sans filtre de
   compétence, les questions ou lots nouveaux sont mélangés par `weightedShuffle` avec le poids `tagWeights(kind)` de
   leur type (0,4 + 2,5 × taux d’échec au premier essai, ramené vers 80 % de réussite quand il y a peu de réponses ;
-  moyenne des types pour un lot) ; les erreurs dues passent toujours d’abord. `weakTags` : les deux types les plus
-  faibles (5 réponses au moins), affichés à l’accueil de la partie.
+  moyenne des types pour un lot) ; les erreurs dues passent toujours d’abord. `weakTags(kind)` : les types sous `C1_MARK`
+  avec `MIN_N` premières réponses, du plus faible au moins faible (`[tag, %]`) ; les deux premiers à l’accueil de la
+  partie, le premier pour le plan du jour.
 - **Examens blancs** (onglet `#view-examen`, `renderExam`) : `MOCK_FORMATS` (`full`, `half`, `listen`, `read` :
   nombre de questions ou de lots par partie, `p7s` questions de documents simples, `p7m` lots doubles et triples,
   `reading` minutes de lecture). `state.mock` `{format, stages [{kind, ids}], stage, res, leftR, saved}` : chaque
@@ -166,13 +175,13 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `voicePair()` (deux voix différentes pour la Part 2, sinon hauteur plus basse), `p2Parts`, `p2Play` (sans voix :
   texte dans `#p2-read`), `replayItem`.
 - **Plan du jour** (section « the plan of the day », en tête de Progrès) : `makePlan(today)` (mots : `vocabCounts`, nouveaux
-  selon la date d’examen, 5 à 30 ; `p5` sur `weakTag` sous `C1_MARK` avec `PLAN_MIN_N` premières réponses ; `p7` ;
+  selon la date d’examen, 5 à 30 ; `p5` sur `weakTags("p5")[0]` ; `p7` ;
   `weakKind` parmi p2/p3/p4 puis fm/rf/p6 : une partie sans taux d’abord, à tour de rôle selon le jour, sinon la plus
-  faible ; tailles `PLAN_SIZE`), `planToday` (refait quand le jour change), `planState` (fait d’après `log` du jour),
+  faible ; tailles : la plus petite de `SIZES`), `planToday` (refait quand le jour change), `planState` (fait d’après `log` du jour),
   `planNext`, `planName`, `planTick` (après `recordAnswer` et `applyGrade` : toast des mots faits dans Mots, plan fini :
-  `log.plan`, toast), `planGo(i)` (`startRun(kind, {tag, size, plan: true})`, ou reprend la série en cours ; examen
-  blanc en cours : onglet Examen), `planHTML` (`PLAN_SECONDS` pour la durée annoncée), `doneBtns(run)` (« Suite du
-  plan », `data-act="plan"`), `#v-empty` (bouton `data-plan`), `dayCount(L)`, `regularityHTML` (`.cal`, quatre semaines
+  `log.plan`, toast), `planGo(i)` (`openPart`, puis `startRun(kind, {tag, size, plan: true})` sauf `startBlocked`, ou reprend
+  la série en cours ; examen blanc en cours : onglet Examen), `planHTML` (`PLAN_SECONDS` pour la durée annoncée), `doneBtns(run)` et `#v-empty` (« Suite du
+  plan » : `planBtnHTML`, `data-plan`, un seul écouteur sur `#main`), `dayCount(L)`, `regularityHTML` (`.cal`, quatre semaines
   du lundi, `.l1`-`.l3`, `.pl`, `.today` ; `.legend`).
 - **Vues** : `showView`, `renderView`, `renderCounts`, `renderHome(kind)`, `renderProgress`, `renderSettings`,
   `setSetting` ; sauvegarde `exportBackup` (partage de fichier, sinon téléchargement), `importBackup` (confirmation
@@ -217,7 +226,8 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
 
 - Textes de l’interface en français, tutoiement, majuscule en début de phrase seulement. Typographie : espace fine
   insécable (`NB`) avant `: ; ! ?` (les données gardent une espace ordinaire : `frTypo` à l’affichage), apostrophe
-  `’`, guillemets « », nombre et nom liés (`plural`).
+  `’`, guillemets « », nombre et nom liés (`plural(n, un, plusieurs, html)` : html met le nombre en gras ; jamais de pluriel écrit
+  à la main).
 - Couleurs uniquement par jetons CSS définis dans chaque bloc de thème (`:root`, `prefers-color-scheme` sur
   `:root:not([data-theme])`, `:root[data-theme="dark"]`) ; texte courant d’au moins 4,5 : 1 sur `--page` et `--bg`.
 - Tailles de police en `calc(Npx * var(--tz))` (sauf en-tête et menu) ; champs en 16 px au moins (sinon Safari zoome).

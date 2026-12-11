@@ -26,13 +26,7 @@ HEADERS = {
     "familles": ["id", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "famille", "explication", "traduction"],
     "reformulations": ["id", "contexte", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "explication", "traduction"],
 }
-REQUIRED = {
-    "mots": ["anglais", "nature", "francais", "exemple", "traduction"],
-    "part5": HEADERS["part5"],
-    "part2": HEADERS["part2"],
-    "familles": HEADERS["familles"],
-    "reformulations": HEADERS["reformulations"],
-}
+REQUIRED = {**HEADERS, "mots": ["anglais", "nature", "francais", "exemple", "traduction"]}   # columns never empty
 PREFIX = {"part5": "5", "part2": "2", "familles": "f", "reformulations": "r"}   # ids : 5a-001, fa-001, ra-001
 FM_TAGS = {"nom", "adjectif", "adverbe", "verbe", "participe"}
 RF_TAGS = {"synonyme", "general", "structure", "implicite"}
@@ -40,6 +34,9 @@ NATURES = {"nom", "verbe", "adjectif", "adverbe", "verbe à particule", "express
 COMPETENCES = {"forme", "verbe", "vocab", "lien", "prep", "pronom", "compar"}
 NIVEAUX = {"B2", "C1"}
 TYPES = {"wh", "oui-non", "choix", "neg-tag", "demande", "affirm"}
+# the sentence questions: tags allowed (column competence) and the message for another, fewest words in the sentence, a gap or not
+SENTENCES = {"part5": (COMPETENCES, "compétence inconnue", 10, True), "familles": (FM_TAGS, "nature inconnue", 10, True),
+             "reformulations": (RF_TAGS, "type inconnu", 6, False)}
 FRENCH = {"mots": ["francais", "traduction", "note"], "part5": ["explication", "traduction"],
           "part2": ["explication", "tq", "ta", "tb", "tc"], "familles": ["famille", "explication", "traduction"],
           "reformulations": ["contexte", "explication", "traduction"]}
@@ -101,7 +98,7 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
     local_words = {}
     prefix = None
     if kind != "mots":
-        m = re.match(r"(?:part[52]|familles|reformulations)-([a-z]+)\.tsv$", name)
+        m = re.match(r"(?:%s)-([a-z]+)\.tsv$" % "|".join(PREFIX), name)
         prefix = (PREFIX[kind] + m.group(1) + "-") if m else None
 
     def err(n, msg):
@@ -155,64 +152,48 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
             if prefix and not re.fullmatch(re.escape(prefix) + r"\d{3}", qid):
                 err(n, "id %s : attendu %s000" % (qid, prefix))
             letters = "ABC" if kind == "part2" else "ABCD"
-            if r["reponse"] not in letters or len(r["reponse"]) != 1:
+            ans = letters.index(r["reponse"]) if len(r["reponse"]) == 1 and r["reponse"] in letters else None
+            if ans is None:
                 err(n, "réponse %s : attendu %s" % (r["reponse"], "/".join(letters)))
             stats["rep"][r["reponse"]] += 1
             opts = [r[x] for x in letters.lower()]
             if len({o.lower() for o in opts}) != len(opts):
                 err(n, "deux propositions identiques")
-            if r["reponse"] in letters:
+            if ans is not None:
                 stats["nlong"] = stats.get("nlong", 0) + 1
-                stats["long"] = stats.get("long", 0) + longest(opts, letters.index(r["reponse"]))
+                stats["long"] = stats.get("long", 0) + longest(opts, ans)
                 stats["nopts"] = len(letters)
-            if kind == "part5":
-                if r["phrase"].count("-------") != 1 or "--------" in r["phrase"]:
+            if kind in SENTENCES:
+                tags, unknown, fewest, gap = SENTENCES[kind]
+                if gap and (r["phrase"].count("-------") != 1 or "--------" in r["phrase"]):
                     err(n, "la phrase doit contenir un seul trou -------")
-                if r["competence"] not in COMPETENCES:
-                    err(n, "compétence inconnue : %s" % r["competence"])
+                if not gap and "-------" in r["phrase"]:
+                    err(n, "pas de trou dans une phrase à reformuler")
+                if r["competence"] not in tags:
+                    err(n, "%s : %s" % (unknown, r["competence"]))
                 if r["niveau"] not in NIVEAUX:
                     err(n, "niveau inconnu : %s" % r["niveau"])
                 stats["tag"][r["competence"]] += 1
                 stats["lvl"][r["niveau"]] += 1
-                if not 10 <= words(r["phrase"]) <= 40:
+                if not fewest <= words(r["phrase"]) <= 40:
                     warn(n, "phrase de %d mots" % words(r["phrase"]))
-            elif kind == "familles":
-                if r["phrase"].count("-------") != 1 or "--------" in r["phrase"]:
-                    err(n, "la phrase doit contenir un seul trou -------")
-                if r["competence"] not in FM_TAGS:
-                    err(n, "nature inconnue : %s" % r["competence"])
-                if r["niveau"] not in NIVEAUX:
-                    err(n, "niveau inconnu : %s" % r["niveau"])
-                stats["tag"][r["competence"]] += 1
-                stats["lvl"][r["niveau"]] += 1
-                if not 10 <= words(r["phrase"]) <= 40:
-                    warn(n, "phrase de %d mots" % words(r["phrase"]))
+            if kind == "familles":
                 fam = {w.lower() for w in re.findall(r"\*([^*]+)\*", r["famille"])}
                 for x, o in zip(letters, opts):
                     if o.lower() not in fam:
                         err(n, "proposition %s « %s » absente de la famille (mots entre astérisques)" % (x, o))
             elif kind == "reformulations":
-                if "-------" in r["phrase"]:
-                    err(n, "pas de trou dans une phrase à reformuler")
-                if r["competence"] not in RF_TAGS:
-                    err(n, "type inconnu : %s" % r["competence"])
-                if r["niveau"] not in NIVEAUX:
-                    err(n, "niveau inconnu : %s" % r["niveau"])
-                stats["tag"][r["competence"]] += 1
-                stats["lvl"][r["niveau"]] += 1
-                if not 6 <= words(r["phrase"]) <= 40:
-                    warn(n, "phrase de %d mots" % words(r["phrase"]))
                 for x, o in zip(letters, opts):
                     if not 4 <= words(o) <= 24:
                         warn(n, "proposition %s de %d mots" % (x, words(o)))
-                if r["reponse"] in letters:          # the right answer says it in other words; the traps reuse the sentence's
-                    src = content_words(r["phrase"])
-                    share = [len(content_words(o) & src) / max(1, len(content_words(o))) for o in opts]
-                    right = share[letters.index(r["reponse"])]
+                if ans is not None:                  # the right answer says it in other words; the traps reuse the sentence's
+                    src, cw = content_words(r["phrase"]), [content_words(o) for o in opts]
+                    share = [len(c & src) / max(1, len(c)) for c in cw]
+                    right = share[ans]
                     if right >= 0.5:
                         warn(n, "la bonne réponse reprend %d %% des mots de la phrase" % (100 * right))
-                    stats["same"] = stats.get("same", 0) + (right >= max(s for i, s in enumerate(share) if i != letters.index(r["reponse"])))
-            else:
+                    stats["same"] = stats.get("same", 0) + (right >= max(x for i, x in enumerate(share) if i != ans))
+            elif kind == "part2":
                 if r["type"] not in TYPES:
                     err(n, "type inconnu : %s" % r["type"])
                 stats["tag"][r["type"]] += 1
@@ -517,7 +498,7 @@ def doubles():
     config = load_config()
     items = []
     for entry in config.get("listes", []):
-        if entry.get("type") not in ("part5", "part2", "familles", "reformulations"):
+        if entry.get("type") not in PREFIX:
             continue
         path = os.path.join(BANQUE, entry["fichier"])
         if not os.path.exists(path):

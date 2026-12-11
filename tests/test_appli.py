@@ -372,6 +372,52 @@ def dictation(page, errors):
     page.click('#dic-home [data-act="start"]')
     page.click('#dic-run [data-act="stop"]')
     check(page.is_visible("#dic-home") and not page.evaluate("() => state.runs.dic"), "Arrêter sans réponse : retour à l'accueil")
+    costs = page.evaluate("""() => [wordCost("meetings", "meeting"), wordCost("don't", "dont"), wordCost("than", "then"),
+      wordCost("accommodation", "acommodation"), wordCost("receive", "recieve"), wordCost("cat", "dog"), wordCost("a", "the")]""")
+    check(costs == [2, 1, 2, 1, 1, 3, 3], "écart entre deux mots : mal entendu 2, faute d'orthographe 1, autre mot 3", costs)
+    res = page.evaluate("""() => [["It's okay to send the email today.", "it's ok to send the e-mail today"],
+      ["We don't need it now.", "we dont need it now"], ["We need it now.", "we really need it now"]]
+      .map(([text, typed]) => { const r = dicCheck({ text }, typed); return [r.ok, r.pct, r.n.near, r.n.extra]; })""")
+    check(res[0] == [True, 100, 0, 0], "okay = OK, email = e-mail", res[0])
+    check(res[1] == [True, 100, 1, 0], "apostrophe oubliée : faute d'orthographe, la phrase reste juste", res[1])
+    check(res[2] == [False, 80, 0, 1], "un mot en trop : phrase ratée", res[2])
+    html = page.evaluate("() => dicDiffHTML({ text: 'We need it now.' }, 'we really need it now').html")
+    check("<del>" in html and "really" in html and "en trop" in html, "le mot en trop est barré", html)
+    later = page.evaluate("""() => { const P = dicPool(), id = P.find(d => !state.q[d.id]).id;
+      state.q[id] = { r: 1, ok: 0, l: 1, e: 1, f: 0, d: dayNum() + 5, t: dayNum() };
+      const all = dicPick(P.length, ""); delete state.q[id]; return [id, all.at(-1), all.length === P.length]; }""")
+    check(later[0] == later[1] and later[2], "une phrase ratée pas encore à refaire passe en dernier", later)
+    page.click('#dic-home [data-act="start"]')
+    page.evaluate("() => { live.dic = {}; renderDic(); }")   # back on the home, the dictation under way
+    page.click('#dic-runbtns [data-act="drop"]')
+    check("Abandonner cette dictée" in nb(page.inner_text("#dic-runbtns")), "Abandonner demande confirmation")
+    page.click('#dic-runbtns [data-act="home"]')
+    check(page.evaluate("() => !!state.runs.dic") and page.is_visible('#dic-runbtns [data-act="resume"]'), "Garder : la dictée reste")
+    page.click('#dic-runbtns [data-act="drop"]')
+    page.click('#dic-runbtns [data-act="drop-yes"]')
+    check(page.evaluate("() => state.runs.dic") is None and page.is_visible('#dic-home [data-act="start"]'), "Abandonner : plus de dictée en cours")
+    page.click('#dic-home [data-act="start"]')
+    d3 = page.evaluate("() => DICBYID.get(state.runs.dic.ids[0]).text")
+    page.wait_for_function("t => window.__said.some(s => s.text === t)", arg=d3, timeout=5000)
+    n = page.evaluate("() => window.__said.length")
+    page.focus("#dic-input")
+    page.keyboard.press("Escape")
+    page.wait_for_function("n => window.__said.length > n", arg=n, timeout=5000)
+    check(page.evaluate("() => window.__said.at(-1).text") == d3, "Échap dans la case : la phrase est relue")
+    page.fill("#dic-input", d3)
+    page.click('#dic-run [data-act="check"]')
+    n = page.evaluate("() => window.__said.length")
+    page.keyboard.press("l")
+    page.wait_for_function("n => window.__said.length > n", arg=n, timeout=5000)
+    said = page.evaluate("() => [window.__said.at(-1).text, window.__said.at(-1).rate, state.settings.rate]")
+    check(said[0] == d3 and abs(said[1] - said[2] * 0.7) < 1e-6, "L après la correction : relue plus lentement", said)
+    gone = page.evaluate("""() => { const r = state.runs.dic; r.ids.splice(1, 0, "d:disparu:0:0"); store();
+      return r.ids.length; }""")
+    page.click('#dic-run [data-act="next"]')
+    left = page.evaluate("() => [state.runs.dic.ids.includes('d:disparu:0:0'), state.runs.dic.ids.length, state.runs.dic.i]")
+    check(left == [False, gone - 1, 1] and "Phrase 2 sur 5" in page.inner_text("#dic-run"), "une phrase sortie de la banque est sautée", left)
+    page.click('#dic-run [data-act="stop"]')
+    page.click('#dic-done [data-act="home"]')
     page.click('.tab[data-view="progres"]')
     check("Écoute · Dictée" in page.inner_text("#view-progres"), "Progrès : la dictée")
     page.click('.tab[data-view="ecoute"]')
@@ -402,7 +448,7 @@ def listening_exam(browser, url, errors):
 
 def answer_current(page, kind):
     """Répond juste à la question ou au lot à l'écran (mode examen : passe ensuite tout seul)."""
-    if kind in ("p5", "p2"):
+    if kind in ("p2", "p5", "fm", "rf"):
         q = page.evaluate("k => curQ(k)", kind)
         page.click('#%s-opts .opt[data-c="%d"]' % (kind, q["ans"]))
     else:
@@ -670,9 +716,9 @@ def exercises(page, errors):
     check(page.locator("#rf-text .gap").count() == 0, "pas de trou")
     said = page.evaluate("() => window.__said.length")
     page.click('#rf-text [data-say-text]')
-    page.wait_for_timeout(300)
+    page.wait_for_function("n => window.__said.length > n", arg=said)
     q = page.evaluate("() => curQ('rf')")
-    check(page.evaluate("() => window.__said.length") > said and page.evaluate("() => window.__said.at(-1).text") == q["text"],
+    check(page.evaluate("() => window.__said.at(-1).text") == q["text"],
           "« Écouter » lit la phrase de départ")
     shot(page, "reformulations-question", full=True)
     page.click('#rf-opts .opt[data-c="%d"]' % ((q["ans"] + 2) % 4))
@@ -685,9 +731,28 @@ def exercises(page, errors):
     check("Par type de reformulation" in done and nb(page.inner_text("#rf-done .errlist summary")) == nb(q["text"]),
           "bilan : la phrase de départ de l'erreur", done[:200])
     page.click('#rf-done [data-act="home"]')
+    page.click('#rf-home [data-set="rfMode"][data-v="exam"]')
+    check("30 s par question au chronomètre" in nb(page.inner_text("#rf-home")), "reformulations en examen : 30 s par question")
+    page.click('#rf-home [data-set="rfMode"][data-v="train"]')
+    page.click('#rf-home [data-part="fm"]')
+    page.click('#fm-home [data-set="fmMode"][data-v="exam"]')
+    page.click('#fm-home [data-act="start"]')
+    check(page.evaluate("() => state.runs.fm.left") == 10 * 15000, "familles en examen : 15 s par question, une seule horloge")
+    answer_current(page, "fm")
+    page.wait_for_function("() => state.runs.fm.i === 1")
+    check(page.is_hidden("#fm-fb"), "pas de correction pendant l'examen")
+    page.click("#fm-stop")
+    done = nb(page.inner_text("#fm-done"))
+    check("1 / 1" in done and "objectif : 15 s" in done, "bilan de l'examen, avec l'allure visée", done[:200])
+    page.click('#fm-done [data-act="home"]')
+    page.click('#fm-home [data-set="fmMode"][data-v="train"]')
     page.click('.tab[data-view="progres"]')
     prog = page.inner_text("#view-progres")
     check("Familles de mots" in prog and "Reformulations" in prog, "Progrès compte les deux exercices")
+    page.click('.tab[data-view="reglages"]')
+    app = nb(page.inner_text("#view-reglages"))
+    n = page.evaluate("() => [QS.fm.length, QS.rf.length]")
+    check("familles de mots : %d" % n[0] in app and "reformulations : %d" % n[1] in app, "Réglages › Appli compte les deux exercices", n)
 
 
 def plan_du_jour(page, errors):
@@ -703,10 +768,9 @@ def plan_du_jour(page, errors):
     run = page.evaluate("() => state.runs.p5")
     check(page.evaluate("() => current") == "lecture" and len(run["ids"]) == 10 and run.get("plan") is True, "Part 5 du plan : série de 10", run["ids"])
     for i in range(10):
-        q = page.evaluate("() => curQ('p5')")
-        page.click('#p5-opts .opt[data-c="%d"]' % q["ans"])
+        answer_current(page, "p5")
         page.click('#p5-fb [data-act="next"]')
-    btn = page.locator('#p5-done [data-act="plan"]')
+    btn = page.locator('#p5-done [data-plan]')
     check(btn.count() == 1 and "Suite du plan : Mots" in nb(btn.inner_text()), "fin de série : suite du plan", page.inner_text("#p5-done")[-200:])
     btn.click()
     check(page.evaluate("() => current") == "mots", "la suite du plan ouvre les mots")
@@ -720,15 +784,20 @@ def plan_du_jour(page, errors):
     page.click('#view-progres [data-plan="2"]')
     run = page.evaluate("() => state.runs.p7")
     check(len(run["ids"]) == 2 and run.get("plan") is True, "Part 7 du plan : deux lots", run["ids"])
-    s = page.evaluate("() => curSet('p7')")
-    for i, q in enumerate(s["qs"]):
-        page.click('#p7-run .opt[data-qi="%d"][data-c="%d"]' % (i, q["ans"]))
-    page.click('#p7-run [data-act="check"]')
+    answer_current(page, "p7")
     check(page.evaluate("() => state.log[dayNum()].p7lots") == 1, "un lot corrigé compte pour le plan")
     plan = page.evaluate("() => JSON.stringify(state.plan.items)")
     page.click('.tab[data-view="progres"]')
     check(page.evaluate("() => JSON.stringify(state.plan.items)") == plan, "le plan reste le même toute la journée")
     check("Reprendre" in page.inner_text('#view-progres .prow:nth-child(3)'), "série du plan en cours : Reprendre")
+    view = page.evaluate("""() => { const r = state.runs.p7; state.runs.p7 = { ...r, mock: true };
+      planGo(2); state.runs.p7 = r; return current; }""")
+    check(view == "examen", "suite du plan pendant un examen blanc : l'onglet Examen")
+    m = page.evaluate("""() => { const S = state.settings, t = dayNum(), was = S.exam;
+      S.exam = new Date((t + 130) * 864e5).toISOString().slice(0, 10);
+      const it = makePlan(t).items[0], fresh = vocabCounts().fresh; S.exam = was; return { n: it.n, why: it.why, fresh }; }""")
+    check(m["n"] == min(m["fresh"], max(5, min(30, -(-m["fresh"] // 100)))) and "un mois avant" in m["why"],
+          "examen dans 130 jours : assez de nouveaux mots par jour pour les voir tous un mois avant", m)
 
     # the weak points: a Part 5 skill below the C1 mark, the weakest part of listening
     page.evaluate("""() => {
@@ -762,6 +831,49 @@ def plan_du_jour(page, errors):
     shot(page, "plan-du-jour", full=True)
 
 
+def plan_after_words(page, errors):
+    print("\n— plan du jour : la suite depuis « Tout est revu »")
+    page.evaluate("""() => { const t = dayNum();
+      for (const w of WORDS) state.words[w.id] = { b: 1, d: t + 1, r: 1, l: 0, t, s: t };
+      state.plan = { day: t, items: [{ k: "mots", tag: "", n: 0, why: "" }, { k: "p5", tag: "", n: 10, why: "" }], done: [false, false] };
+      save(); }""")
+    page.reload()
+    wait_ready(page)
+    page.click('.tab[data-view="mots"]')
+    btn = page.locator('#v-empty [data-plan="1"]')
+    check(page.is_visible("#v-empty") and "Tout est revu" in page.inner_text("#v-empty") and btn.count() == 1, "mots finis : la suite du plan",
+          page.inner_text("#v-empty"))
+    btn.click()
+    run = page.evaluate("() => state.runs.p5")
+    check(page.evaluate("() => current") == "lecture" and run and run.get("plan") is True and len(run["ids"]) == 10, "elle lance la Part 5 du plan")
+
+
+def damaged_state(page, errors):
+    print("\n— état enregistré abîmé")
+    r = page.evaluate("""() => {
+      const norm = (dic, plan) => { const s = normalizeState({ runs: { dic }, plan }); return [s.runs.dic, s.plan]; };
+      return [norm({ ids: ["a"], i: 3, ans: [] })[0], norm({ ids: [1, 2], i: 0, ans: [] })[0],
+        norm({ ids: ["a", "b"], i: 1, ans: [{ id: "a", typed: "x", pct: 50, ok: false }, "junk"] })[0],
+        norm({ ids: ["a", "b"], i: 1, ans: ["junk"] })[0],
+        norm(null, { day: 5, items: [{ k: "p5", n: 10 }, { k: "zz", n: 1 }, { k: "mots", n: -1 }, "x"], done: [1, 0] })[1],
+        norm(null, "plan")[1], norm(null, { day: 5.5, items: [] })[1]];
+    }""")
+    check(r[0] is None and r[1] is None, "dictée en cours mal formée : oubliée", r[:2])
+    check(r[2] is not None and len(r[2]["ans"]) == 1 and "mode" not in r[2], "dictée en cours : les réponses abîmées retirées", r[2])
+    check(r[3] is None, "dictée sans la réponse d'une phrase passée : oubliée", r[3])
+    check(r[4] == {"day": 5, "items": [{"k": "p5", "n": 10}], "done": [True, False]}, "plan du jour : les éléments inconnus retirés", r[4])
+    check(r[5] is None and r[6] is None, "plan du jour mal formé : refait", r[5:])
+
+
+def on_new_page(browser, url, errors, test, **kw):
+    """Le test sur une page neuve (appli prête), fermée ensuite."""
+    ctx, page = new_page(browser, errors, **kw)
+    page.goto(url)
+    wait_ready(page)
+    test(page, errors)
+    ctx.close()
+
+
 def main():
     errors = []
     site = fresh_copy("site")
@@ -781,6 +893,7 @@ def main():
         scores_and_draw(page, errors)
         progress_settings(page, errors)
         backup(page, errors)
+        damaged_state(page, errors)
         print("\n— hors ligne")
         page.evaluate("() => navigator.serviceWorker.ready")
         page.reload()
@@ -795,6 +908,7 @@ def main():
         listening_exam(browser, url, errors)
         mock_listening(browser, url, errors)
         voice_choice(browser, url, errors)
+        on_new_page(browser, url, errors, plan_after_words)
 
         print("\n— sans voix")
         ctx, page = new_page(browser, errors, voices=[])
@@ -805,6 +919,9 @@ def main():
         check("Aucune voix anglaise" in page.inner_text("#p2-home"), "sans voix : message")
         page.click('[data-set="p2Mode"][data-v="exam"]')
         check(page.is_disabled('#p2-home [data-act="start"]'), "sans voix : pas de mode examen")
+        page.click('#p2-home [data-part="dic"]')
+        check("Aucune voix anglaise" in page.inner_text("#dic-home") and page.is_disabled('#dic-home [data-act="start"]'), "sans voix : pas de dictée")
+        page.click('#dic-home [data-part="p2"]')
         page.click('[data-set="p2Mode"][data-v="train"]')
         page.click('#p2-home [data-act="start"]')
         check(page.is_visible("#p2-read") and page.evaluate("() => curQ('p2').text") in page.inner_text("#p2-read"), "sans voix : le texte à lire")
@@ -863,16 +980,8 @@ def main():
         check(page.is_visible("#p5-text .gap"), "une série de Part 5 démarre sur la vraie banque")
         shot(page, "vraie-banque-p5")
         ctx.close()
-        ctx, page = new_page(browser, errors)
-        page.goto(url2)
-        wait_ready(page)
-        exercises(page, errors)
-        ctx.close()
-        ctx, page = new_page(browser, errors)
-        page.goto(url2)
-        wait_ready(page)
-        plan_du_jour(page, errors)
-        ctx.close()
+        on_new_page(browser, url2, errors, exercises)
+        on_new_page(browser, url2, errors, plan_du_jour)
         httpd2.shutdown()
         browser.close()
     httpd.shutdown()
