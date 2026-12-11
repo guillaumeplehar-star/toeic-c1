@@ -12,7 +12,8 @@ Elle couvre :
 - **Écoute** : Part 2 (question-réponse), Part 3 (conversations), Part 4 (exposés), lues par les voix anglaises de
   l’appareil, et une dictée de phrases tirées des Parts 3 et 4.
 
-Chaque partie se fait en entraînement ou en examen chronométré. La Part 1 (photos) n’est pas proposée.
+Chaque partie se fait en entraînement ou en examen chronométré. La Part 1 (photos) n’est pas proposée. Chaque jour,
+**Progrès** propose un plan d’une demi-heure environ, choisi selon tes points faibles.
 
 ## 1. Installer l’appli sur l’iPhone
 
@@ -181,6 +182,27 @@ côté pour la série.
 
 ## 5. Progrès
 
+**Aujourd’hui** : le plan du jour, refait chaque matin (à 4 h) et le même toute la journée sur cet appareil :
+
+- **Mots** : les révisions du jour et quelques nouveaux mots (10 ; avec une date d’examen, assez pour avoir tout vu un
+  mois avant, entre 5 et 30) ;
+- **Part 5** : 10 questions, sur ta compétence la plus faible si l’une est sous le repère C1 (au moins cinq premières
+  réponses), sinon une série mêlée ;
+- **Part 7** : 2 lots ;
+- **Écoute** : la partie la plus faible au premier essai parmi les Parts 2, 3 et 4 (une partie encore peu faite
+  passe d’abord) : 10 questions ou 3 conversations ou exposés, sur ton type de question le plus faible en Part 2 ;
+- **un exercice** : le plus faible parmi les familles de mots, les reformulations et la Part 6, de même.
+
+**Commencer** lance la série du plan (ou reprend celle en cours) ; à la fin, **Suite du plan** passe à l’élément
+suivant. Un élément est coché dès que le travail du jour suffit, d’où qu’il vienne : une autre série de la même
+partie, un examen blanc, l’autre appareil. Quand les mots du jour sont faits, un message le dit ; quand tout est
+fait, le jour est noté.
+
+**Régularité** : les quatre dernières semaines, un carré par jour, plus foncé avec plus de cartes et de questions,
+vert quand le plan du jour a été fini ; la série de jours d’affilée et le nombre de jours actifs.
+
+Puis :
+
 - le compte à rebours jusqu’à l’examen (date à régler dans Réglages) et la courbe des scores estimés de tes examens
   blancs ;
 - les mots vus, leur répartition dans les seaux, ton rythme de nouveaux mots et le rythme qu’il faudrait pour avoir
@@ -190,7 +212,7 @@ côté pour la série.
   repère C1 (90 % de réussite, une estimation : ETS ne publie pas sa table de conversion) ;
 - les familles de mots et les reformulations, comme une partie, par nature du mot ou par procédé ;
 - la dictée : phrases faites, sans faute du premier coup, part des mots entendus, carnet d’erreurs ;
-- l’activité des deux dernières semaines.
+- l’activité des deux dernières semaines, jour par jour.
 
 ## 6. Sauvegarde et mises à jour
 

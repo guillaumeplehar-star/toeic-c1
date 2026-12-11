@@ -15,8 +15,8 @@ Version 1 : vocabulaire, Part 5, Part 2. Version 2 : Parts 3-4 (conversations et
 avant l’audio) et Parts 6-7 (textes à trous ; lecture simple, double, triple). Version 3 : examens blancs (onglet
 Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faibles ; puis séries B des Parts 3, 4 et
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
-(documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture). Idées en
-attente : plan du jour, relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
+(documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
+et régularité (Progrès). Idée en attente : relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
 
 ## Fichiers
 
@@ -62,11 +62,13 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `fm`, `rf` ; Écoute `dic`), `FM_TAGS`, `RF_TAGS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
   (voix fantaisie d’Apple écartées), `FEMALE_VOICES`/`MALE_VOICES` (sexe d’une voix d’après son nom), `SIZES`,
   `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `dicSize`, `dicTag`, `readPart`, `listenPart`), `BUILD`.
-- **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks}`. `words[id]` = carte de vocabulaire (absente = jamais
+- **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks, plan}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
   `{r réponses, ok, l, f 1 si réussie au premier essai, e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
   `lists[id] = {on}` (thème activé ou non par l’utilisateur ; sinon `actif` de banque.json). `log[jour] = {n nouveaux
-  mots, r révisions, p5, p5ok, p5ms, p2, p2ok}`. `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
+  mots, r révisions, <partie> questions, <partie>ok, <partie>ms (lecture), <partie>lots (lots corrigés : Parts 3, 4, 6,
+  7), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
+  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, rev, why}], done}` (`cleanPlan`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
   série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms)}`,
   enregistrée à chaque réponse. `normalizeState` nettoie tout (sauvegardes importées comprises).
 - **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; question =
@@ -162,6 +164,15 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   minuterie de secours car Safari ne signale pas toujours la fin ; `stop`). `wordVoice(id)` (une voix fixe par mot),
   `voicePair()` (deux voix différentes pour la Part 2, sinon hauteur plus basse), `p2Parts`, `p2Play` (sans voix :
   texte dans `#p2-read`), `replayItem`.
+- **Plan du jour** (section « the plan of the day », en tête de Progrès) : `makePlan(today)` (mots : `vocabCounts`, nouveaux
+  selon la date d’examen, 5 à 30 ; `p5` sur `weakTag` sous `C1_MARK` avec `PLAN_MIN_N` premières réponses ; `p7` ;
+  `weakKind` parmi p2/p3/p4 puis fm/rf/p6 : une partie sans taux d’abord, à tour de rôle selon le jour, sinon la plus
+  faible ; tailles `PLAN_SIZE`), `planToday` (refait quand le jour change), `planState` (fait d’après `log` du jour),
+  `planNext`, `planName`, `planTick` (après `recordAnswer` et `applyGrade` : toast des mots faits dans Mots, plan fini :
+  `log.plan`, toast), `planGo(i)` (`startRun(kind, {tag, size, plan: true})`, ou reprend la série en cours ; examen
+  blanc en cours : onglet Examen), `planHTML` (`PLAN_SECONDS` pour la durée annoncée), `doneBtns(run)` (« Suite du
+  plan », `data-act="plan"`), `#v-empty` (bouton `data-plan`), `dayCount(L)`, `regularityHTML` (`.cal`, quatre semaines
+  du lundi, `.l1`-`.l3`, `.pl`, `.today` ; `.legend`).
 - **Vues** : `showView`, `renderView`, `renderCounts`, `renderHome(kind)`, `renderProgress`, `renderSettings`,
   `setSetting` ; sauvegarde `exportBackup` (partage de fichier, sinon téléchargement), `importBackup` (confirmation
   dans une feuille) ; `openSheet`/`closeSheet`, `toast`, `updateApp`. Clavier : `onKey`. Écran d’ordinateur

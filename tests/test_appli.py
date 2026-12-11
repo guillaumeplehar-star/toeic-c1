@@ -690,6 +690,78 @@ def exercises(page, errors):
     check("Familles de mots" in prog and "Reformulations" in prog, "Progrès compte les deux exercices")
 
 
+def plan_du_jour(page, errors):
+    print("\n— Progrès : plan du jour et régularité (vraie banque)")
+    page.click('.tab[data-view="progres"]')
+    text = nb(page.inner_text("#view-progres"))
+    items = page.evaluate("() => state.plan.items.map(it => it.k)")
+    check("Aujourd’hui" in text and "selon tes points faibles" in text and page.locator("#view-progres .prow").count() == len(items),
+          "Progrès commence par le plan du jour", text[:200])
+    check(items[:3] == ["mots", "p5", "p7"] and items[3] in ("p2", "p3", "p4") and items[4] in ("fm", "rf", "p6"),
+          "plan : mots, Part 5, Part 7, une partie d'écoute, un exercice", items)
+    page.click('#view-progres [data-plan="1"]')
+    run = page.evaluate("() => state.runs.p5")
+    check(page.evaluate("() => current") == "lecture" and len(run["ids"]) == 10 and run.get("plan") is True, "Part 5 du plan : série de 10", run["ids"])
+    for i in range(10):
+        q = page.evaluate("() => curQ('p5')")
+        page.click('#p5-opts .opt[data-c="%d"]' % q["ans"])
+        page.click('#p5-fb [data-act="next"]')
+    btn = page.locator('#p5-done [data-act="plan"]')
+    check(btn.count() == 1 and "Suite du plan : Mots" in nb(btn.inner_text()), "fin de série : suite du plan", page.inner_text("#p5-done")[-200:])
+    btn.click()
+    check(page.evaluate("() => current") == "mots", "la suite du plan ouvre les mots")
+    for i in range(10):
+        page.click("#v-turn")
+        page.click('#v-grades .grade[data-g="1"]')
+    check("Mots du jour faits" in page.inner_text("#toast"), "mots du jour faits : message", page.inner_text("#toast"))
+    page.click('.tab[data-view="progres"]')
+    text = nb(page.inner_text("#view-progres"))
+    check(page.locator("#view-progres .prow.done").count() == 2 and "2 faits sur 5" in text, "Progrès : deux éléments faits", text[:300])
+    page.click('#view-progres [data-plan="2"]')
+    run = page.evaluate("() => state.runs.p7")
+    check(len(run["ids"]) == 2 and run.get("plan") is True, "Part 7 du plan : deux lots", run["ids"])
+    s = page.evaluate("() => curSet('p7')")
+    for i, q in enumerate(s["qs"]):
+        page.click('#p7-run .opt[data-qi="%d"][data-c="%d"]' % (i, q["ans"]))
+    page.click('#p7-run [data-act="check"]')
+    check(page.evaluate("() => state.log[dayNum()].p7lots") == 1, "un lot corrigé compte pour le plan")
+    plan = page.evaluate("() => JSON.stringify(state.plan.items)")
+    page.click('.tab[data-view="progres"]')
+    check(page.evaluate("() => JSON.stringify(state.plan.items)") == plan, "le plan reste le même toute la journée")
+    check("Reprendre" in page.inner_text('#view-progres .prow:nth-child(3)'), "série du plan en cours : Reprendre")
+
+    # the weak points: a Part 5 skill below the C1 mark, the weakest part of listening
+    page.evaluate("""() => {
+      const t = dayNum(); let i = 0;
+      for (const q of P5.filter(q => q.tag === "prep").slice(0, 8)) state.q[q.id] = { r: 1, ok: 0, l: 1, e: 0, f: i++ < 2 ? 1 : 0, t: t - 2 };
+      for (const q of P2.slice(0, 10)) state.q[q.id] = { r: 1, ok: 1, l: 0, e: 0, f: 1, t: t - 2 };
+      for (const q of QS.p3.slice(0, 10)) state.q[q.id] = { r: 1, ok: 1, l: 0, e: 0, f: 1, t: t - 2 };
+      for (const q of QS.p4.slice(0, 10)) state.q[q.id] = { r: 1, ok: 0, l: 1, e: 0, f: 0, t: t - 2 };
+      state.plan = null; renderProgress();
+    }""")
+    it = page.evaluate("() => state.plan.items")
+    check(it[1]["tag"] == "prep" and "prépositions" in nb(it[1]["why"]), "Part 5 sur la compétence la plus faible", it[1])
+    check(it[3]["k"] == "p4" and "la plus faible" in it[3]["why"], "écoute : la partie la plus faible", it[3])
+    page.evaluate("() => planGo(1)")                 # the Part 5 of the plan is already done: no button left
+    check(page.evaluate("() => state.runs.p5 && state.runs.p5.tag") == "prep", "la série du plan suit la compétence choisie")
+    page.click('.tab[data-view="progres"]')
+
+    # the plan done, and the four weeks
+    page.evaluate("""() => {
+      const t = dayNum(), L = state.log[t];
+      for (const it of state.plan.items) if (it.k === "mots") L.n = Math.max(L.n || 0, it.n);
+        else L[KINDS[it.k].sets ? it.k + "lots" : it.k] = it.n;
+      state.log[t - 1] = { p5: 30 }; state.log[t - 2] = { n: 5 }; delete state.log[t - 3];
+      planTick(); renderProgress();
+    }""")
+    text = nb(page.inner_text("#view-progres"))
+    check(page.evaluate("() => state.log[dayNum()].plan") == 1 and "Plan du jour terminé" in nb(page.inner_text("#toast")), "plan terminé : noté et annoncé")
+    check("Plan du jour terminé" in text and page.locator("#view-progres .prow .btn").count() == 0, "Progrès : plan terminé")
+    check("Série en cours : 3 jours" in text and "1 plan du jour fini" in text, "régularité : série de jours, plans finis", text[text.find("Régularité"):][:200])
+    check(page.locator(".cal i").count() == 28 and page.locator(".cal i.today.pl").count() == 1, "quatre semaines, aujourd'hui en vert")
+    shot(page, "plan-du-jour", full=True)
+
+
 def main():
     errors = []
     site = fresh_copy("site")
@@ -795,6 +867,11 @@ def main():
         page.goto(url2)
         wait_ready(page)
         exercises(page, errors)
+        ctx.close()
+        ctx, page = new_page(browser, errors)
+        page.goto(url2)
+        wait_ready(page)
+        plan_du_jour(page, errors)
         ctx.close()
         httpd2.shutdown()
         browser.close()

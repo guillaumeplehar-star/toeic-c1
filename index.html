@@ -307,6 +307,29 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .brow .bt i.good{background:var(--ok)}
 .brow .bt u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55;text-decoration:none}
 .brow .v{color:var(--pencil);font-variant-numeric:tabular-nums}
+.plan{padding:4px 16px}
+.prow{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--rule)}
+.prow:first-child{border-top:0}
+.prow .pck{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--rule);display:grid;place-items:center;
+  font-size:calc(13px * var(--tz));font-weight:700;color:var(--pencil)}
+.prow.done .pck{background:var(--ok);border-color:var(--ok);color:var(--page)}
+.prow .pck svg{width:17px;height:17px}
+.prow .txt{flex:1;min-width:0}
+.prow .txt small{display:block;color:var(--faint);font-size:calc(13px * var(--tz));margin-top:1px}
+.prow .txt small.got{color:var(--pencil)}
+.prow.done .txt b{color:var(--pencil)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:300px;margin:10px 0 6px}
+.cal span{text-align:center;font-size:calc(12px * var(--tz));color:var(--faint);text-transform:uppercase}
+.cal i,.legend i{display:block;aspect-ratio:1;border-radius:6px;background:var(--page);border:1px solid var(--rule)}
+.cal i.l1,.legend i.l1{background:color-mix(in srgb,var(--bar) 42%,var(--page));border-color:color-mix(in srgb,var(--bar) 60%,var(--page))}
+.cal i.l2,.legend i.l2{background:color-mix(in srgb,var(--bar) 72%,var(--page));border-color:transparent}
+.cal i.l3,.legend i.l3{background:var(--bar);border-color:transparent}
+.cal i.pl,.legend i.pl{background:var(--ok);border-color:transparent}
+.cal i.fut{background:none;border-style:dashed;opacity:.55}
+.cal i.today{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:calc(13px * var(--tz));color:var(--faint);margin:4px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px}
 .cols{display:grid;grid-template-columns:repeat(var(--n,7),1fr);gap:6px;align-items:end;height:120px;margin:12px 0 4px}
 .cols .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
 .cols .c i{display:block;width:100%;max-width:36px;border-radius:5px 5px 0 0;background:var(--bar);min-height:2px}
@@ -474,7 +497,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "11 décembre 2026 à 1 h 08";
+const BUILD = "11 décembre 2026 à 1 h 22";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -599,7 +622,7 @@ function blank() {
   for (const k in KINDS) runs[k] = null;
   runs.dic = null;
   return { v: 1, settings: { ...DEFAULTS, accents: DEFAULTS.accents.slice(), voiceChoice: {} }, words: {}, q: {}, lists: {}, log: {}, seq: 0, runs,
-    mock: null, mocks: [] };
+    mock: null, mocks: [], plan: null };
 }
 function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
 function cleanRun(r) {
@@ -615,6 +638,11 @@ function cleanDicRun(r) {                          // a dictation under way: {id
   r.ans = r.ans.filter(a => isObj(a) && typeof a.id === "string" && typeof a.typed === "string" && Number.isFinite(a.pct));
   if (r.ans.length < r.i) return null;
   return r;
+}
+function cleanPlan(P) {                           // the plan of the day: {day, items [{k, tag, n, why, rev}], done}
+  if (!isObj(P) || !Number.isInteger(P.day) || !Array.isArray(P.items)) return null;
+  const items = P.items.filter(it => isObj(it) && (it.k === "mots" || KINDS[it.k]) && Number.isInteger(it.n) && it.n >= 0);
+  return { day: P.day, items, done: Array.isArray(P.done) ? P.done.map(Boolean) : [] };
 }
 function normalizeState(s) {
   const st = blank();
@@ -647,6 +675,7 @@ function normalizeState(s) {
   }
   for (const [id, q] of Object.entries(st.q)) if (!isObj(q) || !Number.isFinite(q.r)) delete st.q[id];
   st.seq = Number.isFinite(s.seq) ? s.seq : 0;
+  st.plan = cleanPlan(s.plan);
   const runs = isObj(s.runs) ? s.runs : {};
   for (const k in KINDS) st.runs[k] = cleanRun(runs[k]);
   st.runs.dic = cleanDicRun(runs.dic);
@@ -829,6 +858,7 @@ function applyGrade(id, ok) {
   state.words[id] = c;
   state.seq++;
   logAdd(first ? "n" : "r");
+  planTick();
 }
 
 /* ---------- speech: the device's English voices ---------- */
@@ -1128,7 +1158,9 @@ function renderVocab(fresh) {
       let next = null, n = 0;
       for (const id of ORDER) { const c = card(id); if (c && c.b > 0 && (next == null || c.d < next)) next = c.d; }
       if (next != null) for (const id of ORDER) { const c = card(id); if (c && c.b > 0 && c.d === next) n++; }
-      empty.innerHTML = `<strong>Tout est revu</strong>` + (next != null ? `Prochaine révision ${dayText(next, today)}${NB}: ${plural(n, "mot", "mots")}.` : "");
+      const nx = planNext();
+      empty.innerHTML = `<strong>Tout est revu</strong>` + (next != null ? `Prochaine révision ${dayText(next, today)}${NB}: ${plural(n, "mot", "mots")}.` : "") +
+        (nx != null && state.plan.items[nx].k !== "mots" ? `<p style="margin-top:16px"><button type="button" class="btn primary" data-plan="${nx}">Suite du plan${NB}: ${esc(planName(state.plan.items[nx]))}</button></p>` : "");
     }
     return;
   }
@@ -1232,6 +1264,7 @@ function recordAnswer(q, ok, ms, choice) {
   logAdd(q.kind);
   if (ok) logAdd(q.kind + "ok");
   if ((KINDS[q.kind] || {}).tab === "lecture") logAdd(q.kind + "ms", Math.round(ms));
+  planTick();
 }
 function pickSeries(kind, size, tag) {
   // questions (Parts 2 and 5) or sets (the others, whose questions are all answered together): the mistakes due
@@ -1394,15 +1427,16 @@ function avgTime(kind) {                           // seconds per question over 
   for (let d = today - 6; d <= today; d++) { const L = state.log[d]; if (L && L[kind] && L[kind + "ms"]) { n += L[kind]; ms += L[kind + "ms"]; } }
   return n ? Math.round(ms / n / 1000) : null;
 }
-function startRun(kind) {
-  const S = state.settings, K = KINDS[kind];
-  const ids = pickSeries(kind, S[kind + "Size"], S[kind + "Tag"]);
+function startRun(kind, o = {}) {                  // o: {tag, size, plan} of a series started from the plan of the day
+  const S = state.settings, K = KINDS[kind], tag = o.tag != null ? o.tag : S[kind + "Tag"];
+  const ids = pickSeries(kind, o.size || S[kind + "Size"], tag);
   if (!ids.length) { toast("Aucune question pour ce choix."); return; }
   const exam = S[kind + "Mode"] === "exam";
   const nq = K.sets ? ids.reduce((n, id) => n + SBYID.get(id).qs.length, 0) : ids.length;
   const pace = kind === "p5" ? P5_SECONDS : K.listen ? 0 : K.pace || 0;   // reading exam: one clock for the whole series
-  state.runs[kind] = { mode: exam ? "exam" : "train", tag: S[kind + "Tag"], ids, i: 0, ans: [], start: Date.now(),
+  state.runs[kind] = { mode: exam ? "exam" : "train", tag, ids, i: 0, ans: [], start: Date.now(),
     left: exam && pace ? nq * pace * 1000 : null };
+  if (o.plan) state.runs[kind].plan = true;
   live[kind] = { on: true };
   save();
   show(kind);
@@ -1590,7 +1624,7 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
   const base = why === "stop" ? answers.length : answers.length + missed.length;
   const ok = answers.filter(a => a.ok).length;
   let h = embedded ? "" : `<h2>${why === "time" ? "Temps écoulé" : why === "stop" ? "Série arrêtée" : "Série terminée"}</h2>`;
-  if (!base) return h + `<p class="intro">Aucune réponse dans cette série.</p>` + (embedded ? "" : doneBtns());
+  if (!base) return h + `<p class="intro">Aucune réponse dans cette série.</p>` + (embedded ? "" : doneBtns(run));
   if (!embedded) h += `<div class="score"><b class="num">${ok} / ${base}</b><span>${pct(ok, base)}${NB}% de bonnes réponses · repère C1${NB}: environ ${C1_MARK}${NB}%</span></div>`;
   const pace = p5 ? P5_SECONDS : K.listen ? 0 : K.pace || 0;
   if (pace) {
@@ -1616,15 +1650,19 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
             `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "")
           : transcriptHTML(q, a)) + `</div></details>`).join("") + `</div>`;
   } else h += `<p class="intro" style="text-align:center">Aucune erreur. Bravo${NB}!</p>`;
-  return h + (embedded ? "" : doneBtns());
+  return h + (embedded ? "" : doneBtns(run));
 }
 function setErrTitle(q) {                          // a question of a set, in the list of mistakes
   const set = SBYID.get(q.set), K = KINDS[q.kind];
   const where = `${K.unit[0][0].toUpperCase() + K.unit[0].slice(1)} ${set ? set.id : ""}`;
   return `<span class="small">${esc(where)} · </span>` + (q.text ? `<span lang="en">${esc(q.text)}</span>` : `trou ${q.qi + 1}`);
 }
-function doneBtns() {
-  return `<div class="row" style="margin-top:18px"><button type="button" class="btn" data-act="home">Terminer</button><button type="button" class="btn primary" data-act="again">Nouvelle série</button></div>`;
+function doneBtns(run) {
+  const nx = run && run.plan ? planNext() : null, last = run && run.plan && nx == null && state.plan && state.plan.day === dayNum();
+  return (last ? `<p class="intro" style="text-align:center">Plan du jour terminé${NB}: à demain${NB}!</p>` : "") +
+    `<div class="row" style="margin-top:18px"><button type="button" class="btn" data-act="home">Terminer</button>` +
+    `<button type="button" class="btn${nx == null ? " primary" : ""}" data-act="again">Nouvelle série</button>` +
+    (nx != null ? `<button type="button" class="btn primary" data-act="plan" data-i="${nx}">Suite du plan${NB}: ${esc(planName(state.plan.items[nx]))}</button>` : "") + `</div>`;
 }
 function barHTML(label, ok, n) {
   const p = pct(ok, n);
@@ -1825,6 +1863,7 @@ function checkSet(kind, last) {                    // last: the exam's time is o
   if (K.listen) speech.stop();
   const total = K.listen ? (L.heardAt ? now - L.heardAt : 0) : now - L.shownAt;
   const ms = total / set.qs.length;
+  logAdd(kind + "lots");                           // the sets of the day, for the plan
   run.ans.push(set.qs.map((q, i) => {
     const c = Number.isInteger(run.sel && run.sel[i]) ? run.sel[i] : -1, ok = c === q.ans;
     recordAnswer(q, ok, ms, c);
@@ -2129,7 +2168,7 @@ function renderExam() {
 /* ---------- progress ---------- */
 function renderProgress() {
   const today = dayNum(), S = state.settings;
-  let h = `<h2>Examen</h2>`;
+  let h = planHTML() + regularityHTML(today) + `<h2>Examen</h2>`;
   const ex = dayOfISO(S.exam);
   if (ex == null) h += `<p class="intro">Règle la date de l’examen dans Réglages pour suivre ton rythme.</p>`;
   else if (ex < today) h += `<p class="intro">Examen passé le ${dateText(ex)}.</p>`;
@@ -2192,13 +2231,156 @@ function renderProgress() {
   const days = [];
   for (let d = today - 13; d <= today; d++) {
     const L = state.log[d] || {};
-    days.push([d, (L.n || 0) + (L.r || 0) + (L.dic || 0) + Object.keys(KINDS).reduce((s, k) => s + (L[k] || 0), 0)]);
+    days.push([d, dayCount(L)]);
   }
   const top = Math.max(1, ...days.map(x => x[1]));
   h += `<h2>Deux dernières semaines</h2><p class="small">Cartes et questions par jour${NB}: ${days.reduce((s, x) => s + x[1], 0)} en tout.</p>` +
     `<div class="cols" style="--n:14;height:90px">` + days.map(([d, x]) => `<div class="c"><span>${x || ""}</span><i style="height:${Math.round(100 * x / top)}%"></i></div>`).join("") + `</div>` +
     `<div class="axis" style="--n:14">` + days.map(([d]) => `<span>${fmtWd.format(dateOfDay(d))}</span>`).join("") + `</div>`;
   $("#view-progres").innerHTML = h;
+}
+
+/* ---------- the plan of the day ---------- */
+// Made the first time Progrès is shown each day, kept on this device: the words due and some new ones, a Part 5 series
+// (on the weakest skill when one is below the C1 mark), two Part 7 sets, the weakest part of listening, and the weakest
+// of the other exercises. An item is done by what the day's log counts, wherever the work was done (another series, the
+// other device): cards, questions, or sets for Parts 3, 4, 6 and 7 (log key <kind>lots). The log notes a plan done (plan).
+const PLAN_SIZE = { p2: 10, p3: 3, p4: 3, p5: 10, p6: 2, p7: 2, fm: 10, rf: 10 };
+const PLAN_MIN_N = 5;                              // first answers below which a part or a skill has no rate yet
+const PLAN_SECONDS = { mots: 10, p2: 25, p3: 80, p4: 80, p5: 25, p6: 200, p7: 240, fm: 20, rf: 35 };   // per card, question or set
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function rateOf(kind) { const st = qStats(pool(kind)); return st.seen >= PLAN_MIN_N ? pct(st.first, st.seen) : null; }
+function weakTag(kind) {                           // the skill furthest below the C1 mark, with enough first answers
+  const tags = qStats(pool(kind)).tags;
+  let best = null;
+  for (const t in KINDS[kind].tags) {
+    const T = tags[t];
+    if (T && T.n >= PLAN_MIN_N && pct(T.ok, T.n) < C1_MARK && (!best || pct(T.ok, T.n) < best.rate)) best = { tag: t, rate: pct(T.ok, T.n) };
+  }
+  return best;
+}
+function weakKind(kinds, today) {                  // a part not tried enough first (in turn from one day to the next), else the lowest rate
+  const ks = kinds.filter(k => pool(k).length);
+  const fresh = ks.filter(k => rateOf(k) == null);
+  if (fresh.length) return fresh[today % fresh.length];
+  return ks.length ? ks.reduce((a, b) => rateOf(b) < rateOf(a) ? b : a) : null;
+}
+function makePlan(today) {
+  const S = state.settings, items = [], ex = dayOfISO(S.exam);
+  if (ORDER.length) {
+    const { fresh, rev } = vocabCounts(), late = ex != null && ex - 30 > today;
+    const n = Math.min(fresh, Math.max(5, Math.min(30, late ? Math.ceil(fresh / (ex - 30 - today)) : 10)));
+    items.push({ k: "mots", n, rev, why: n && late ? "Assez de nouveaux mots pour les avoir tous vus un mois avant l’examen" : "" });
+  }
+  const add = (k, tag, why) => { if (k && pool(k).length) items.push({ k, tag: tag || "", n: PLAN_SIZE[k], why }); };
+  const tagName = (k, w) => { const t = KINDS[k].tags[w.tag]; return t[0].toLowerCase() + t.slice(1); };
+  const w5 = weakTag("p5");
+  add("p5", w5 && w5.tag, w5 ? `Sur ta compétence la plus faible${NB}: ${tagName("p5", w5)} (${w5.rate}${NB}% au premier essai)` :
+    S.adaptive ? "Série mêlée, plus de questions là où tu rates le plus" : "Série mêlée");
+  add("p7", "", "54 questions sur 100 de la lecture à l’examen");
+  for (const [kinds, what] of [[["p2", "p3", "p4"], "Ta partie d’écoute la plus faible"], [["fm", "rf", "p6"], "Ton exercice le plus faible"]]) {
+    const k = weakKind(kinds, today);
+    if (!k) continue;
+    const r = rateOf(k), w = KINDS[k].sets ? null : weakTag(k);
+    add(k, w && w.tag, r == null ? "Pas encore assez de réponses pour mesurer ton niveau" :
+      `${what}${NB}: ${r}${NB}% au premier essai` + (w ? ` · sur ${tagName(k, w)} (${w.rate}${NB}%)` : ""));
+  }
+  return { day: today, items, done: [] };
+}
+function planToday() {
+  const today = dayNum();
+  if (!state.plan || state.plan.day !== today) {
+    state.plan = makePlan(today);
+    state.plan.done = planState(state.plan).map(s => s.done);
+    store();
+  }
+  return state.plan;
+}
+function planState(P) {                            // each item: done, and what is left
+  const L = state.log[P.day] || {}, vc = P.items.some(it => it.k === "mots") ? vocabCounts() : null;
+  return P.items.map(it => {
+    if (it.k === "mots") {
+      const left = Math.min(vc.fresh, Math.max(0, it.n - (L.n || 0)));
+      return { done: !vc.rev && !left, rev: vc.rev, left };
+    }
+    const got = Math.min(it.n, (KINDS[it.k].sets ? L[it.k + "lots"] : L[it.k]) || 0);
+    return { done: got >= it.n, got };
+  });
+}
+function planNext() {                              // the first item left of today's plan, or null
+  const P = state.plan;
+  if (!P || P.day !== dayNum()) return null;
+  const i = planState(P).findIndex(s => !s.done);
+  return i < 0 ? null : i;
+}
+function planName(it) { return it.k === "mots" ? "Mots" : KINDS[it.k].nom; }
+function planTick() {                              // after a card or an answer: the words of the day done, the plan done
+  const P = state.plan, today = dayNum();
+  if (!P || P.day !== today || !P.items.length) return;
+  const st = planState(P), was = P.done || [];
+  P.done = st.map(s => s.done);
+  if (st.every(s => s.done)) {
+    if (was.length === st.length && was.every(Boolean)) return;
+    if (!(state.log[today] || {}).plan) logAdd("plan");
+    toast(`Plan du jour terminé${NB}: bravo${NB}!`);
+  } else if (current === "mots" && P.items.some((it, i) => it.k === "mots" && st[i].done && !was[i]))
+    toast(`Mots du jour faits. La suite du plan est dans Progrès.`, 4000);
+}
+function planGo(i) {
+  const P = planToday(), it = P.items[i];
+  if (!it) return;
+  if (it.k === "mots") { showView("mots"); return; }
+  const K = KINDS[it.k], run = state.runs[it.k];
+  if (run && run.mock) { showView("examen"); return; }
+  state.settings[K.tab === "lecture" ? "readPart" : "listenPart"] = it.k;
+  store();
+  live[it.k] = run ? { on: true } : {};
+  showView(K.tab);                                 // a series under way goes on; otherwise a new one, unless the tab cannot start one
+  const start = $(`#${it.k}-home [data-act="start"]`);
+  if (!run && !(start && start.disabled)) startRun(it.k, { tag: it.tag, size: it.n, plan: true });
+}
+function planHTML() {
+  const P = planToday(), st = planState(P);
+  if (!P.items.length) return "";
+  const left = st.filter(s => !s.done).length, next = st.findIndex(s => !s.done);
+  let sec = 0;
+  P.items.forEach((it, i) => {
+    const s = st[i];
+    if (!s.done) sec += it.k === "mots" ? (s.rev + s.left) * PLAN_SECONDS.mots : (it.n - s.got) * PLAN_SECONDS[it.k];
+  });
+  const min = Math.max(5, Math.round(sec / 300) * 5);
+  const done = st.length - left;
+  let h = `<h2>Aujourd’hui</h2><p class="small">` + (!left ? `Plan du jour terminé${NB}: le suivant t’attend demain.` :
+    (done ? `${done} ${done > 1 ? "faits" : "fait"} sur ${st.length}, il reste` : `Ton plan du jour, selon tes points faibles${NB}:`) + ` environ ${min}${NB}min.`) + `</p>`;
+  h += `<div class="box plan">` + P.items.map((it, i) => {
+    const s = st[i], K = KINDS[it.k], run = it.k !== "mots" && state.runs[it.k];
+    const what = it.k === "mots" ? (s.done ? "Fait" : [s.rev ? plural(s.rev, "mot à revoir", "mots à revoir") : "", s.left ? plural(s.left, "nouveau mot", "nouveaux mots") : ""].filter(Boolean).join(", "))
+      : s.done ? "Fait" : `${s.got} / ${plural(it.n, K.sets ? K.unit[0] : "question", K.sets ? K.unit[1] : "questions")}`;
+    return `<div class="prow${s.done ? " done" : ""}"><span class="pck">${s.done ? CHECK : i + 1}</span><div class="txt"><b>${esc(planName(it))}</b>` +
+      `<small class="got">${what}</small>${it.why ? `<small>${esc(it.why)}</small>` : ""}</div>` +
+      (s.done ? "" : `<button type="button" class="btn small${i === next ? " primary" : ""}" data-plan="${i}">${run ? "Reprendre" : "Commencer"}</button>`) + `</div>`;
+  }).join("") + `</div>`;
+  return h;
+}
+function dayCount(L) { return L ? (L.n || 0) + (L.r || 0) + (L.dic || 0) + Object.keys(KINDS).reduce((s, k) => s + (L[k] || 0), 0) : 0; }
+function regularityHTML(today) {
+  // four calendar weeks, Monday first, today's the last: darker with more cards and questions, green when the plan was done
+  const first = today - (dateOfDay(today).getDay() + 6) % 7 - 21;
+  let active = 0, plans = 0, streak = 0;
+  for (let d = today - 27; d <= today; d++) { if (dayCount(state.log[d])) active++; if ((state.log[d] || {}).plan) plans++; }
+  for (let d = dayCount(state.log[today]) ? today : today - 1; dayCount(state.log[d]); d--) streak++;
+  let cells = "";
+  for (let d = first; d < first + 28; d++) {
+    const L = state.log[d], n = dayCount(L);
+    const cls = d > today ? "fut" : L && L.plan ? "pl" : !n ? "" : n < 20 ? "l1" : n < 60 ? "l2" : "l3";
+    cells += `<i class="${cls}${d === today ? " today" : ""}"${d <= today ? ` title="${esc(dateText(d))}${NB}: ${n}${L && L.plan ? ", plan du jour fait" : ""}"` : ""}></i>`;
+  }
+  const head = Array.from({ length: 7 }, (_, i) => `<span>${fmtWd.format(dateOfDay(first + i))}</span>`).join("");
+  return `<h2>Régularité</h2><div class="stats"><span>Série en cours${NB}: <b>${plural(streak, "jour", "jours")}</b></span>` +
+    `<span><b>${active}</b> ${active > 1 ? "jours actifs" : "jour actif"} sur les 28 derniers</span><span><b>${plans}</b> ${plans > 1 ? "plans du jour finis" : "plan du jour fini"}</span></div>` +
+    `<div class="cal" role="img" aria-label="Quatre dernières semaines${NB}: ${active} ${active > 1 ? "jours actifs" : "jour actif"}, ${plural(plans, "plan du jour fini", "plans du jour finis")}">${head}${cells}</div>` +
+    `<p class="legend"><span><i></i>rien</span><span><i class="l1"></i>moins de 20</span><span><i class="l2"></i>moins de 60</span><span><i class="l3"></i>60 et plus</span><span><i class="pl"></i>plan du jour fait</span></p>` +
+    `<p class="hint">Cartes et questions par jour.</p>`;
 }
 
 /* ---------- settings ---------- */
@@ -2970,6 +3152,7 @@ function onKindClick(kind, e) {
   if (a === "start" || a === "again") { live[kind] = {}; startRun(kind); }
   else if (a === "resume") { live[kind] = { on: true }; show(kind); }
   else if (a === "to-exam") showView("examen");
+  else if (a === "plan") planGo(Number(act.dataset.i));
   else if (a === "drop") {
     $(`#${kind}-runbtns`).innerHTML = `<p class="small" style="flex-basis:100%">Abandonner cette série${NB}? Tes réponses déjà données restent comptées.</p>` +
       `<button type="button" class="btn danger" data-act="drop-yes">Abandonner</button><button type="button" class="btn" data-act="home">Garder</button>`;
@@ -2987,6 +3170,7 @@ function bind() {
   });
   $("#v-grades").addEventListener("click", e => { const g = e.target.closest(".grade"); if (g) vGrade(g.dataset.g === "1"); });
   $("#v-browse").addEventListener("click", browseSheet);
+  for (const el of [$("#v-empty"), $("#view-progres")]) el.addEventListener("click", e => { const b = e.target.closest("[data-plan]"); if (b) planGo(Number(b.dataset.plan)); });
   for (const tab of ["lecture", "ecoute"]) $(`#view-${tab}`).addEventListener("click", e => onKindClick(partOf(tab), e));
   for (const kind of ["p5", "p2", "fm", "rf"]) $(`#${kind}-stop`).addEventListener("click", () => stopRun(kind));
   $("#view-examen").addEventListener("click", e => {
