@@ -16,7 +16,8 @@ avant l’audio) et Parts 6-7 (textes à trous ; lecture simple, double, triple)
 Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faibles ; puis séries B des Parts 3, 4 et
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
 (documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
-et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes). La Part 1 (photos)
+et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
+(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples). La Part 1 (photos)
 est laissée de côté.
 
 ## Fichiers

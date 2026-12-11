@@ -21,6 +21,7 @@
     { "id": "3a", "type": "part3", "nom": "Part 3, série A", "fichier": "part3-a.json" },
     { "id": "3b", "type": "part3", "nom": "Part 3, série B", "fichier": "part3-b.json" },
     { "id": "3c", "type": "part3", "nom": "Part 3, série C", "fichier": "part3-c.json" },
+    { "id": "3d", "type": "part3", "nom": "Part 3, série D", "fichier": "part3-d.json" },
     { "id": "4a", "type": "part4", "nom": "Part 4, série A", "fichier": "part4-a.json" },
     { "id": "4b", "type": "part4", "nom": "Part 4, série B", "fichier": "part4-b.json" },
     { "id": "4c", "type": "part4", "nom": "Part 4, série C", "fichier": "part4-c.json" },
@@ -30,6 +31,7 @@
     { "id": "7b", "type": "part7", "nom": "Part 7, documents multiples, série B", "fichier": "part7-b.json" },
     { "id": "7c", "type": "part7", "nom": "Part 7, documents simples, série C", "fichier": "part7-c.json" },
     { "id": "7d", "type": "part7", "nom": "Part 7, documents multiples, série D", "fichier": "part7-d.json" },
+    { "id": "7e", "type": "part7", "nom": "Part 7, documents simples, série E", "fichier": "part7-e.json" },
     { "id": "fa", "type": "familles", "nom": "Familles de mots, série A", "fichier": "familles-a.tsv" },
     { "id": "ra", "type": "reformulations", "nom": "Reformulations, série A", "fichier": "reformulations-a.tsv" }
   ]

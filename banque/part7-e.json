@@ -1,0 +1,1535 @@
+{
+  "sets": [
+    {
+      "id": "7e-001",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Old Textile Mill to Become Business Hub",
+          "text": "BRANFORD (March 18) — The Kessler Mill, a brick textile factory that has stood empty since 2009, will reopen next year as a center for small manufacturers and start-ups, the Branford Economic Development Council announced on Monday. [1]\n\nThe council purchased the building last fall for $2.1 million. Renovation work, scheduled to begin in May, will divide the mill’s three floors into 40 workshops of different sizes, along with shared meeting rooms, a loading area, and a café on the ground floor. [2] Rents will start at $350 a month for the smallest spaces, well below the rates charged for comparable space in the city center.\n\nCouncil chair Miriam Osei said the project is aimed at businesses that have outgrown home garages and kitchens but cannot yet afford a commercial lease. “We hear from bakers, furniture makers, and electronics firms that there is simply nowhere for them to go,” she said. [3]\n\nTenants will also have access to equipment that few small firms could buy on their own, including a laser cutter and an industrial kitchen. Training on the equipment will be provided by instructors from Branford Technical College. [4]\n\nApplications for workshop space will open on September 1. Priority will be given to businesses that are based in Branford County and that plan to hire local workers.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "L’ancienne filature va devenir un pôle d’entreprises\n\nBRANFORD (18 mars) — La filature Kessler, une usine textile en brique vide depuis 2009, rouvrira l’an prochain comme centre pour petits fabricants et jeunes pousses, a annoncé lundi le conseil de développement économique de Branford. [1]\n\nLe conseil a acheté le bâtiment l’automne dernier pour 2,1 millions de dollars. Les travaux de rénovation, qui doivent commencer en mai, diviseront les trois étages de la filature en 40 ateliers de tailles différentes, avec des salles de réunion communes, une aire de chargement et un café au rez-de-chaussée. [2] Les loyers commenceront à 350 dollars par mois pour les plus petits espaces, bien en dessous des tarifs de locaux comparables en centre-ville.\n\nLa présidente du conseil, Miriam Osei, a déclaré que le projet vise les entreprises devenues trop grandes pour un garage ou une cuisine, mais qui n’ont pas encore les moyens d’un bail commercial. « Des boulangers, des fabricants de meubles, des entreprises d’électronique nous disent qu’ils n’ont tout simplement nulle part où aller », a-t-elle expliqué. [3]\n\nLes locataires auront aussi accès à des équipements que peu de petites entreprises pourraient acheter seules, dont une découpeuse laser et une cuisine professionnelle. La formation à ces équipements sera assurée par des enseignants du Branford Technical College. [4]\n\nLes candidatures pour un atelier ouvriront le 1er septembre. La priorité ira aux entreprises installées dans le comté de Branford qui prévoient d’embaucher sur place."
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "opts": [
+            "The closing of a long-established textile company",
+            "The opening of a new technical college campus",
+            "A rise in commercial rents in the city center",
+            "The reuse of an empty factory by small businesses"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "L’usine textile vide depuis 2009 va rouvrir comme centre pour petits fabricants : tout l’article porte sur cette reconversion. L’usine a fermé il y a longtemps, le college ne fait qu’assurer des formations, et les loyers du centre ne servent que de comparaison.",
+          "ev": [
+            "BRANFORD (March 18) — The Kessler Mill, a brick textile factory"
+          ],
+          "q_fr": "Sur quoi porte principalement l’article ?"
+        },
+        {
+          "q": "What is indicated about the rents at the Kessler Mill?",
+          "opts": [
+            "They will be lower than downtown rents.",
+            "They will increase after the first year of the lease.",
+            "They include the cost of equipment training.",
+            "They are the same for every workshop."
+          ],
+          "ans": "A",
+          "type": "vrai-faux",
+          "expl": "*Well below the rates charged for comparable space in the city center* : les loyers seront nettement plus bas qu’en centre-ville. Ils dépendent de la taille (*start at $350 … for the smallest spaces*), et rien n’annonce de hausse.",
+          "ev": [
+            "Rents will start at $350 a month for the"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet des loyers de la filature Kessler ?"
+        },
+        {
+          "q": "What is suggested about the equipment at the mill?",
+          "opts": [
+            "It would be costly for a small firm to buy.",
+            "It was left behind by the textile company.",
+            "It will be sold to tenants at a discount.",
+            "Only college students will be allowed to use it."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "*Equipment that few small firms could buy on their own* : ce matériel serait trop cher pour une petite entreprise seule. Le college assure la formation, mais les locataires, et pas seulement les étudiants, utiliseront ces équipements.",
+          "ev": [
+            "Tenants will also have access to equipment that few"
+          ],
+          "q_fr": "Que laisse entendre l’article au sujet des équipements de la filature ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Her office has already received inquiries from more than 60 such businesses.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*Her office* renvoie à Miriam Osei, et *such businesses* aux boulangers, ébénistes et entreprises d’électronique qu’elle vient de citer : la phrase se place juste après sa citation, en [3]. Avant, Mme Osei n’est pas encore nommée ; en [4], *her* ne renverrait à personne.",
+          "ev": [
+            "We hear from bakers, furniture makers, and electronics firms"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Son service a déjà reçu des demandes de plus de 60 entreprises de ce genre. »"
+        }
+      ]
+    },
+    {
+      "id": "7e-002",
+      "docs": [
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Farah Nasser (6:52 P.M.): Bad news. My flight to Minneapolis has been canceled because of the storm. The next one isn’t until tomorrow at noon.\nLeo Brandt (6:55 P.M.): Oh no. The Halvorsen presentation is at ten tomorrow morning.\nFarah Nasser (6:56 P.M.): I know. I could join by video, but the Wi-Fi at this airport hotel is terrible.\nLeo Brandt (6:58 P.M.): I could present the pricing section myself. I built most of those slides anyway.\nFarah Nasser (7:01 P.M.): That would be a huge help. Could you also take the questions on delivery times? Mr. Halvorsen always asks about them.\nLeo Brandt (7:02 P.M.): Consider it done. Send me your notes on the shipping schedule tonight if you can.\nFarah Nasser (7:03 P.M.): Will do. I’ll e-mail Mr. Halvorsen now to explain why I won’t be there in person.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Farah Nasser (18 h 52) : mauvaise nouvelle. Mon vol pour Minneapolis est annulé à cause de la tempête. Le prochain ne part que demain à midi.\nLeo Brandt (18 h 55) : oh non. La présentation chez Halvorsen est demain à dix heures.\nFarah Nasser (18 h 56) : je sais. Je pourrais participer en visio, mais le wifi de cet hôtel d’aéroport est épouvantable.\nLeo Brandt (18 h 58) : je pourrais présenter moi-même la partie sur les prix. C’est moi qui ai fait la plupart de ces diapositives, de toute façon.\nFarah Nasser (19 h 01) : ça m’aiderait énormément. Pourrais-tu aussi répondre aux questions sur les délais de livraison ? M. Halvorsen en pose toujours.\nLeo Brandt (19 h 02) : c’est comme si c’était fait. Envoie-moi tes notes sur le calendrier des expéditions ce soir si tu peux.\nFarah Nasser (19 h 03) : promis. J’écris tout de suite à M. Halvorsen pour lui expliquer pourquoi je ne serai pas là en personne."
+      ],
+      "questions": [
+        {
+          "q": "What problem does Ms. Nasser have?",
+          "opts": [
+            "Bad weather has disrupted her travel plans.",
+            "She has lost the slides for a presentation.",
+            "Her hotel reservation has been canceled.",
+            "A client has postponed a meeting."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*My flight to Minneapolis has been canceled because of the storm* : la tempête a fait annuler son vol. Ses diapositives existent (Leo en a fait la plupart), et la réunion avec le client a toujours lieu demain à dix heures.",
+          "ev": [
+            "My flight to Minneapolis has been canceled because of the storm."
+          ],
+          "q_fr": "Quel problème Mme Nasser rencontre-t-elle ?"
+        },
+        {
+          "q": "At 7:02 P.M., what does Mr. Brandt most likely mean when he writes, “Consider it done”?",
+          "opts": [
+            "He will handle questions about deliveries.",
+            "He has already sent the slides to the client.",
+            "He has finished reading Ms. Nasser’s notes.",
+            "He has booked Ms. Nasser a new flight."
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Il répond à la demande de 19 h 01, *Could you also take the questions on delivery times?* : il accepte de répondre aux questions sur les livraisons. Il n’a pas encore reçu les notes de Farah, qu’il lui demande juste après.",
+          "ev": [
+            "Could you also take the questions on delivery times?",
+            "Consider it done."
+          ],
+          "q_fr": "À 19 h 02, que veut sans doute dire M. Brandt quand il écrit « c’est comme si c’était fait » ?"
+        },
+        {
+          "q": "What will Ms. Nasser most likely do next?",
+          "opts": [
+            "Look for a better Internet connection",
+            "Write to a client",
+            "Book a seat on an earlier flight",
+            "Revise the pricing slides"
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "*I’ll e-mail Mr. Halvorsen now* : elle va écrire au client pour expliquer son absence. Elle renonce à la visio, et c’est Leo qui s’occupe des diapositives sur les prix.",
+          "ev": [
+            "I’ll e-mail Mr. Halvorsen now to explain why I"
+          ],
+          "q_fr": "Que va sans doute faire Mme Nasser ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-003",
+      "docs": [
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Danielle Okoro\nFrom: Marcus Reyes, Group Sales, Harbor Point Hotel\nDate: August 4\nSubject: Your room block for the Northwest Pharmacy Conference\n\nDear Ms. Okoro,\n\nThank you for choosing Harbor Point Hotel for your conference attendees. As agreed, we are holding 45 rooms for the nights of October 14 and 15 at a group rate of $139 per night, breakfast included.\n\nPlease note that rooms in the block that have not been reserved by September 14 will be released for sale to the general public, and the group rate will no longer be guaranteed after that date. Attendees can book through the link in our earlier message or by calling our reservations team and mentioning the code NPC24.\n\nYou also asked about holding your welcome reception on our rooftop terrace. The terrace is available on the evening of October 14, but because the weather in October can be unpredictable, we would set up the Bayview Room indoors as a backup at no extra charge.\n\nFinally, I have attached a revised contract reflecting the reduction from 50 to 45 rooms that you requested. Please sign and return it by August 11.\n\nBest regards,\nMarcus Reyes",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : Danielle Okoro\nDe : Marcus Reyes, ventes aux groupes, Harbor Point Hotel\nDate : 4 août\nObjet : Votre bloc de chambres pour la Northwest Pharmacy Conference\n\nMadame,\n\nMerci d’avoir choisi le Harbor Point Hotel pour les participants à votre congrès. Comme convenu, nous réservons 45 chambres pour les nuits du 14 et du 15 octobre, au tarif de groupe de 139 dollars la nuit, petit-déjeuner compris.\n\nVeuillez noter que les chambres du bloc qui n’auront pas été réservées au 14 septembre seront remises en vente au grand public, et que le tarif de groupe ne sera plus garanti après cette date. Les participants peuvent réserver par le lien de notre précédent message ou en appelant notre service de réservation avec le code NPC24.\n\nVous nous avez aussi interrogés sur la possibilité d’organiser votre cocktail d’accueil sur notre terrasse panoramique. La terrasse est libre le soir du 14 octobre, mais comme le temps peut être capricieux en octobre, nous installerions sans supplément la salle Bayview, à l’intérieur, en solution de repli.\n\nEnfin, vous trouverez en pièce jointe un contrat révisé, qui tient compte de la réduction de 50 à 45 chambres que vous avez demandée. Merci de le signer et de nous le renvoyer d’ici le 11 août.\n\nCordialement,\nMarcus Reyes"
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Reyes write to Ms. Okoro?",
+          "opts": [
+            "To announce the opening of a rooftop terrace",
+            "To apologize for an error in an invoice",
+            "To invite her to a welcome reception",
+            "To confirm the details of a group booking"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "Il rappelle les 45 chambres réservées, le tarif, la date limite et le contrat révisé : il confirme les conditions d’une réservation de groupe. Le cocktail est celui que Mme Okoro organise ; il n’est question ni d’ouverture ni d’erreur de facture.",
+          "ev": [
+            "Thank you for choosing Harbor Point Hotel for your conference attendees.",
+            "As agreed, we are holding 45 rooms for the nights"
+          ],
+          "q_fr": "Pourquoi M. Reyes a-t-il écrit à Mme Okoro ?"
+        },
+        {
+          "q": "In the e-mail, the word “released” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "set loose",
+            "published",
+            "made available",
+            "dismissed"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "Les chambres non réservées seront *released for sale to the general public* : remises en vente, rendues disponibles. *Set free* (libérer un prisonnier), *published* (un livre) et *let go* (un employé) sont d’autres sens de *release*.",
+          "ev": [
+            "Please note that rooms in the block that have"
+          ],
+          "q_fr": "Dans le courriel, le mot *released*, au paragraphe 2, a le sens le plus proche de"
+        },
+        {
+          "q": "What is indicated about the welcome reception?",
+          "opts": [
+            "It will take place on the evening of October 15.",
+            "Using the terrace requires an additional payment.",
+            "It must be confirmed by the middle of September.",
+            "An indoor space will be available as a backup."
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "La terrasse est libre le 14 au soir, et l’hôtel installera *the Bayview Room indoors as a backup at no extra charge* : une salle intérieure en cas de mauvais temps, sans supplément. Le 14 septembre est la date limite des chambres, pas du cocktail.",
+          "ev": [
+            "The terrace is available on the evening of October 14"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet du cocktail d’accueil ?"
+        },
+        {
+          "q": "What is suggested about the original contract?",
+          "opts": [
+            "It was for a larger number of rooms.",
+            "It did not include breakfast.",
+            "It had to be signed by September 14.",
+            "It offered a lower nightly rate."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "Le contrat révisé tient compte de *the reduction from 50 to 45 rooms* : le contrat d’origine portait donc sur 50 chambres. Le petit-déjeuner est compris, et le 14 septembre concerne les réservations des participants.",
+          "ev": [
+            "Finally, I have attached a revised contract reflecting the"
+          ],
+          "q_fr": "Que peut-on déduire au sujet du contrat d’origine ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-004",
+      "docs": [
+        {
+          "kind": "formulaire",
+          "title": "Facility Rental Application",
+          "text": "Greenhill Community Center\n\nApplicant: Tomoko Hayashi\nOrganization: Greenhill Small Business Association\nEvent: Quarterly networking breakfast\nRoom requested: Maple Hall\nDate requested: Thursday, November 6\nTime: 7:00 A.M. to 9:30 A.M.\nExpected attendance: 60\n\nSpecial requests: We will bring our own food from a caterer. Please have the room open by 6:15 A.M. so the caterer can set up. We would also like to use the center’s projector for a short presentation.\n\nOffice use only\nApproved by: R. Delgado\nNotes: The building normally opens at 7:00 A.M. A custodian is available for early opening for a fee. The projector is reserved for the youth coding club until 8:00 A.M. on Thursdays.",
+          "table": {
+            "title": "Charges",
+            "rows": [
+              [
+                "Item",
+                "Amount"
+              ],
+              [
+                "Maple Hall, 2.5 hours at $60",
+                "$150"
+              ],
+              [
+                "Early opening (custodian)",
+                "$40"
+              ],
+              [
+                "Nonprofit discount (10%)",
+                "–$19"
+              ],
+              [
+                "Total due",
+                "$171"
+              ]
+            ]
+          }
+        }
+      ],
+      "docs_fr": [
+        "Demande de location de salle\n\nCentre communautaire de Greenhill\n\nDemandeuse : Tomoko Hayashi\nOrganisme : Greenhill Small Business Association\nÉvénement : petit-déjeuner trimestriel de réseautage\nSalle demandée : Maple Hall\nDate demandée : jeudi 6 novembre\nHoraire : de 7 h à 9 h 30\nParticipants attendus : 60\n\nDemandes particulières : nous apporterons notre propre repas, préparé par un traiteur. Merci d’ouvrir la salle dès 6 h 15 pour que le traiteur puisse s’installer. Nous aimerions aussi utiliser le projecteur du centre pour une courte présentation.\n\nRéservé à l’administration\nApprouvé par : R. Delgado\nRemarques : le bâtiment ouvre normalement à 7 h. Un agent d’entretien peut ouvrir plus tôt, moyennant un supplément. Le projecteur est réservé au club de programmation des jeunes jusqu’à 8 h le jeudi.\n\nFrais (prestation, montant) :\nMaple Hall, 2 h 30 à 60 $, 150 $\nOuverture anticipée (agent d’entretien), 40 $\nRéduction association à but non lucratif (10 %), –19 $\nTotal à payer : 171 $"
+      ],
+      "questions": [
+        {
+          "q": "Why does Ms. Hayashi want the room to open early?",
+          "opts": [
+            "So that she can rehearse a presentation",
+            "So that guests can arrive before work",
+            "So that food can be prepared in time",
+            "So that the youth club can finish"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Please have the room open by 6:15 A.M. so the caterer can set up* : le traiteur doit avoir le temps de s’installer. Elle ne parle pas de répéter sa présentation, et le club des jeunes concerne le projecteur.",
+          "ev": [
+            "Please have the room open by 6:15 A.M. so"
+          ],
+          "q_fr": "Pourquoi Mme Hayashi veut-elle que la salle ouvre tôt ?"
+        },
+        {
+          "q": "What is suggested about the projector?",
+          "opts": [
+            "It must be rented for an extra fee.",
+            "It belongs to the business association.",
+            "It may be in use when the breakfast begins.",
+            "It will be set up by the caterer before 7:00 A.M."
+          ],
+          "ans": "C",
+          "type": "inference",
+          "expl": "Le petit-déjeuner commence à 7 h, mais le projecteur est réservé au club des jeunes *until 8:00 A.M. on Thursdays* : il ne sera disponible qu’en cours de réunion. Aucun frais de projecteur n’apparaît dans le tableau.",
+          "ev": [
+            "The projector is reserved for the youth coding club"
+          ],
+          "q_fr": "Que laisse entendre le formulaire au sujet du projecteur ?"
+        },
+        {
+          "q": "What is indicated about the Greenhill Small Business Association?",
+          "opts": [
+            "It holds a breakfast every month.",
+            "It was given a reduced rate.",
+            "It will pay the custodian directly.",
+            "It has rented Maple Hall before."
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "Le tableau des frais comporte une *Nonprofit discount (10%)* : l’association bénéficie d’un tarif réduit. Le petit-déjeuner est trimestriel (*Quarterly*), l’ouverture anticipée figure dans le total à payer au centre, et rien ne dit qu’elle a déjà loué la salle.",
+          "ev": [
+            "Nonprofit discount (10%)"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet de la Greenhill Small Business Association ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-005",
+      "docs": [
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "Westmark Savings Bank\n18 Commerce Street\nLindale, OH 43102\n\nJune 2\n\nMr. Arturo Benítez\nBenítez Hardware\n412 Pine Avenue\nLindale, OH 43102\n\nDear Mr. Benítez,\n\nWe are writing to let you know that our Pine Avenue branch will close permanently on August 29. [1] Your accounts will not be affected in any way, and your account numbers, cards, and checks will remain valid.\n\nOver the past three years, the number of customers visiting the Pine Avenue branch has fallen by nearly half, as more people manage their money online. [2] We have therefore decided to combine it with our Commerce Street branch, which is less than two miles away and recently added Saturday hours.\n\nWe understand that, as a business owner, you deposit cash regularly. [3] For your convenience, a 24-hour deposit machine will remain in operation at the Pine Avenue location until the end of the year. After that, you may use the night deposit box at Commerce Street or arrange for our armored-car pickup service, which is free for business customers for the first six months.\n\nIf you have any questions, please contact your business banking advisor, Helen Tsao, at 555-0192. [4]\n\nSincerely,\n\nDaniel Mbeki\nRegional Manager",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Westmark Savings Bank\n18 Commerce Street\nLindale, OH 43102\n\n2 juin\n\nM. Arturo Benítez\nBenítez Hardware\n412 Pine Avenue\nLindale, OH 43102\n\nMonsieur,\n\nNous vous informons que notre agence de Pine Avenue fermera définitivement le 29 août. [1] Vos comptes ne seront en rien touchés, et vos numéros de compte, cartes et chèques restent valables.\n\nAu cours des trois dernières années, le nombre de clients venant à l’agence de Pine Avenue a baissé de près de moitié, de plus en plus de gens gérant leur argent en ligne. [2] Nous avons donc décidé de la regrouper avec notre agence de Commerce Street, située à moins de trois kilomètres et ouverte depuis peu le samedi.\n\nNous savons qu’en tant que chef d’entreprise, vous déposez régulièrement des espèces. [3] Pour votre commodité, un automate de dépôt accessible 24 heures sur 24 restera en service à Pine Avenue jusqu’à la fin de l’année. Ensuite, vous pourrez utiliser le coffre de nuit de Commerce Street ou faire appel à notre service de collecte par transport de fonds, gratuit pour les clients professionnels pendant les six premiers mois.\n\nPour toute question, contactez votre conseillère clientèle professionnelle, Helen Tsao, au 555-0192. [4]\n\nVeuillez agréer nos salutations distinguées.\n\nDaniel Mbeki\nDirecteur régional"
+      ],
+      "questions": [
+        {
+          "q": "Why was the letter written?",
+          "opts": [
+            "To announce a branch closure",
+            "To offer a business loan",
+            "To announce new opening hours",
+            "To request updated contact details"
+          ],
+          "ans": "A",
+          "type": "idee",
+          "expl": "*Our Pine Avenue branch will close permanently on August 29* : la banque prévient un client de la fermeture de son agence. Les horaires du samedi de Commerce Street ne sont qu’un détail ; il n’est question ni de prêt ni de mise à jour des coordonnées.",
+          "ev": [
+            "We are writing to let you know that our Pine"
+          ],
+          "q_fr": "Pourquoi cette lettre a-t-elle été écrite ?"
+        },
+        {
+          "q": "According to the letter, why is the branch closing?",
+          "opts": [
+            "The building needs major repairs.",
+            "The lease on the building has expired.",
+            "Its staff are moving to another city.",
+            "Fewer customers are coming in person."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Le nombre de clients venant à l’agence a presque baissé de moitié (*has fallen by nearly half*), car on gère son argent en ligne : la banque regroupe donc les deux agences. Ni travaux ni bail ne sont évoqués.",
+          "ev": [
+            "Over the past three years, the number of customers"
+          ],
+          "q_fr": "D’après la lettre, pourquoi l’agence ferme-t-elle ?"
+        },
+        {
+          "q": "What is NOT mentioned as a way for Mr. Benítez to deposit cash?",
+          "opts": [
+            "A machine at the current location",
+            "A mobile banking application",
+            "A box at another branch",
+            "A collection service"
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "La lettre cite l’automate de Pine Avenue, le coffre de nuit de Commerce Street et la collecte par transport de fonds (*armored-car pickup*). La banque en ligne n’est évoquée que pour expliquer la baisse de fréquentation, pas comme moyen de déposer des espèces.",
+          "ev": [
+            "For your convenience, a 24-hour deposit machine will remain",
+            "After that, you may use the night deposit box"
+          ],
+          "q_fr": "Quel moyen de déposer des espèces n’est PAS mentionné pour M. Benítez ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Ms. Tsao can also visit your store if that would be more convenient for you.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "D",
+          "type": "insertion",
+          "expl": "*Ms. Tsao* renvoie à Helen Tsao, la conseillère nommée juste avant [4] : la phrase complète l’invitation à la contacter. Aux autres positions, Mme Tsao n’a pas encore été présentée.",
+          "ev": [
+            "If you have any questions, please contact your business"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Mme Tsao peut aussi venir à votre magasin si cela vous convient mieux. »"
+        }
+      ]
+    },
+    {
+      "id": "7e-006",
+      "docs": [
+        {
+          "kind": "publicité",
+          "title": "Movewell Office Relocation",
+          "text": "Moving your business? Don’t lose a single working day.\n\nFor over twenty years, Movewell has helped companies of every size move to new offices across the region. Our crews work evenings and weekends, so your staff can leave on Friday and start work in the new space on Monday morning.\n\nOur services include:\n• Packing, transport, and unpacking of furniture, files, and equipment\n• Disconnecting and reconnecting computers, printers, and phone systems\n• Removal and recycling of old furniture you no longer need\n\nEvery move begins with a free visit from one of our planners, who will measure your current and new spaces and give you a fixed price in writing. There are no surprises on moving day.\n\nSpecial offer: businesses that book a move before March 31 will receive 30 days of free storage for any items that will not fit in their new offices right away.\n\nCall 555-0174 or visit movewell.com to schedule your free visit.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Movewell Office Relocation\n\nVous déménagez votre entreprise ? Ne perdez pas un seul jour de travail.\n\nDepuis plus de vingt ans, Movewell aide les entreprises de toutes tailles à s’installer dans de nouveaux bureaux dans toute la région. Nos équipes travaillent le soir et le week-end : votre personnel peut partir le vendredi et se mettre au travail dans les nouveaux locaux dès le lundi matin.\n\nNos services comprennent :\n• l’emballage, le transport et le déballage des meubles, des dossiers et du matériel ;\n• le débranchement et le rebranchement des ordinateurs, des imprimantes et des standards téléphoniques ;\n• l’enlèvement et le recyclage des vieux meubles dont vous n’avez plus besoin.\n\nChaque déménagement commence par la visite gratuite de l’un de nos chargés de projet, qui mesure vos locaux actuels et futurs et vous remet un prix ferme par écrit. Aucune surprise le jour du déménagement.\n\nOffre spéciale : les entreprises qui réservent un déménagement avant le 31 mars bénéficieront de 30 jours de stockage gratuit pour les articles qui ne trouvent pas tout de suite leur place dans les nouveaux bureaux.\n\nAppelez le 555-0174 ou rendez-vous sur movewell.com pour programmer votre visite gratuite."
+      ],
+      "questions": [
+        {
+          "q": "For whom is the advertisement most likely intended?",
+          "opts": [
+            "Business owners",
+            "Families buying a house",
+            "Furniture manufacturers",
+            "Recycling companies"
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "L’annonce s’adresse aux entreprises qui déménagent (*Moving your business?*), avec leur personnel, leurs dossiers et leur standard téléphonique. Le recyclage n’est qu’un des services proposés.",
+          "ev": [
+            "Moving your business?"
+          ],
+          "q_fr": "À qui l’annonce s’adresse-t-elle sans doute ?"
+        },
+        {
+          "q": "What is the purpose of the free visit?",
+          "opts": [
+            "To pack fragile equipment",
+            "To choose new office furniture",
+            "To inspect a storage facility",
+            "To agree on the cost of a move"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Le chargé de projet mesure les locaux et donne *a fixed price in writing* : la visite sert à fixer le prix du déménagement. L’emballage a lieu le jour du déménagement.",
+          "ev": [
+            "Every move begins with a free visit from one"
+          ],
+          "q_fr": "À quoi sert la visite gratuite ?"
+        },
+        {
+          "q": "How can a business receive free storage?",
+          "opts": [
+            "By moving on a weekend",
+            "By recycling old furniture",
+            "By reserving early",
+            "By calling 555-0174 before a move"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Businesses that book a move before March 31* ont droit à 30 jours de stockage gratuit : il faut réserver tôt, avant une date limite. Le numéro sert à prendre rendez-vous, sans condition de date.",
+          "ev": [
+            "Special offer: businesses that book a move before March"
+          ],
+          "q_fr": "Comment une entreprise peut-elle bénéficier du stockage gratuit ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-007",
+      "docs": [
+        {
+          "kind": "note de service",
+          "title": "Memo",
+          "text": "To: All warehouse staff\nFrom: Gloria Mendes, Operations Manager\nDate: January 9\nRe: New scanning system\n\nStarting Monday, January 20, we will replace our handheld barcode scanners with wrist-mounted scanners that leave both hands free. [1] The new devices are lighter and connect directly to the inventory system, so stock levels will be updated the moment an item is scanned. [2]\n\nEach employee must complete a 45-minute training session before using the new scanners. Sessions will be held in the break room on January 15, 16, and 17, at 7:00 A.M. and 2:00 P.M. [3] Please sign up for one session with your shift supervisor by Friday. Staff on the night shift may instead complete the training online through the employee portal.\n\nThe old scanners will remain available until January 31 in case of any problems during the changeover. [4] After that date, they will be collected and recycled.\n\nThank you for your cooperation.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Note de service\n\nÀ : tout le personnel de l’entrepôt\nDe : Gloria Mendes, responsable des opérations\nDate : 9 janvier\nObjet : nouveau système de lecture des codes-barres\n\nÀ partir du lundi 20 janvier, nous remplacerons nos lecteurs de codes-barres portatifs par des lecteurs portés au poignet, qui laissent les deux mains libres. [1] Les nouveaux appareils sont plus légers et se connectent directement au système d’inventaire : les niveaux de stock seront mis à jour dès qu’un article est scanné. [2]\n\nChaque employé doit suivre une formation de 45 minutes avant d’utiliser les nouveaux lecteurs. Les séances auront lieu dans la salle de pause les 15, 16 et 17 janvier, à 7 h et à 14 h. [3] Merci de vous inscrire à une séance auprès de votre chef d’équipe d’ici vendredi. Le personnel de nuit peut suivre la formation en ligne, sur le portail des employés.\n\nLes anciens lecteurs resteront disponibles jusqu’au 31 janvier, en cas de problème pendant la transition. [4] Après cette date, ils seront récupérés et recyclés.\n\nMerci de votre coopération."
+      ],
+      "questions": [
+        {
+          "q": "What is one advantage of the new scanners?",
+          "opts": [
+            "They can read several barcodes at once.",
+            "They have a longer battery life.",
+            "They can be used outdoors in any kind of weather.",
+            "They update stock records instantly."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Les lecteurs se connectent au système d’inventaire, et *stock levels will be updated the moment an item is scanned* : la mise à jour est immédiate. Ils sont aussi plus légers et laissent les mains libres ; la batterie n’est pas évoquée.",
+          "ev": [
+            "The new devices are lighter and connect directly to"
+          ],
+          "q_fr": "Quel est l’un des avantages des nouveaux lecteurs ?"
+        },
+        {
+          "q": "What are employees asked to do by Friday?",
+          "opts": [
+            "Return their old scanners",
+            "Sign up for training",
+            "Complete an online course",
+            "Test the new devices for a week"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Please sign up for one session with your shift supervisor by Friday* : il faut s’inscrire à une formation. Les anciens lecteurs restent disponibles jusqu’au 31 janvier, et la formation en ligne n’est qu’une option pour l’équipe de nuit.",
+          "ev": [
+            "Please sign up for one session with your shift supervisor by Friday."
+          ],
+          "q_fr": "Que demande-t-on aux employés de faire d’ici vendredi ?"
+        },
+        {
+          "q": "What is indicated about night-shift workers?",
+          "opts": [
+            "They will receive their scanners first.",
+            "They must attend the 7:00 A.M. session.",
+            "They can be trained over the Internet.",
+            "They will keep using the old scanners."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "*Staff on the night shift may instead complete the training online* : ils peuvent se former en ligne au lieu de venir à une séance. Rien ne leur réserve les anciens lecteurs, qui seront recyclés après le 31 janvier.",
+          "ev": [
+            "Staff on the night shift may instead complete the"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet du personnel de nuit ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “This should also reduce the number of counting errors.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "B",
+          "type": "insertion",
+          "expl": "*This* renvoie à la mise à jour automatique des stocks dès qu’un article est scanné : moins de comptage à la main, donc moins d’erreurs. La phrase se place en [2], juste après cette explication.",
+          "ev": [
+            "The new devices are lighter and connect directly to"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Cela devrait aussi réduire le nombre d’erreurs de comptage. »"
+        }
+      ]
+    },
+    {
+      "id": "7e-008",
+      "docs": [
+        {
+          "kind": "critique",
+          "title": "Exhibition Review: “Built to Last” at the Corwin Museum of Design",
+          "text": "“Built to Last,” which opened on Saturday at the Corwin Museum of Design, brings together more than 150 everyday objects designed to be repaired rather than thrown away. The items range from a 1950s radio that can be taken apart with a single screwdriver to a modern smartphone whose battery can be changed in under a minute.\n\nThe exhibition’s biggest draw is a working repair bench in the final room, where museum staff fix visitors’ small appliances and explain each step as they go. On the afternoon I visited, a line had already formed by two o’clock.\n\nThe objects themselves are well chosen, and many can be handled. My main complaint concerns the labels. They are printed in small, pale type and placed low on the walls, so that reading them often means bending down in a crowded room.\n\n“Built to Last” runs until January 18. Admission is included with a regular museum ticket. Visitors who want to bring an appliance to the repair bench must register online, as only twenty spots are offered each day.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Critique d’exposition : « Built to Last » au Corwin Museum of Design\n\n« Built to Last », qui a ouvert samedi au Corwin Museum of Design, réunit plus de 150 objets du quotidien conçus pour être réparés plutôt que jetés. Ils vont d’une radio des années 1950 qu’on peut démonter avec un seul tournevis à un smartphone récent dont la batterie se change en moins d’une minute.\n\nLe principal attrait de l’exposition est un atelier de réparation en activité, dans la dernière salle, où des employés du musée réparent les petits appareils des visiteurs en expliquant chaque étape. L’après-midi de ma visite, une file s’était déjà formée à quatorze heures.\n\nLes objets eux-mêmes sont bien choisis, et beaucoup peuvent être manipulés. Mon principal reproche concerne les cartels. Ils sont imprimés en petits caractères pâles et placés bas sur les murs : pour les lire, il faut souvent se baisser dans une salle bondée.\n\n« Built to Last » est présentée jusqu’au 18 janvier. L’entrée est comprise dans le billet ordinaire du musée. Les visiteurs qui veulent apporter un appareil à l’atelier de réparation doivent s’inscrire en ligne, car seules vingt places sont proposées chaque jour."
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the objects in the exhibition?",
+          "opts": [
+            "They were all made in the 1950s.",
+            "They are kept behind glass.",
+            "They were made to be fixed.",
+            "They are for sale in the gift shop."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "Les objets sont *designed to be repaired rather than thrown away* : conçus pour être réparés. Ils vont des années 1950 à aujourd’hui, et beaucoup peuvent être manipulés, donc ils ne sont pas tous sous vitrine.",
+          "ev": [
+            "“Built to Last,” which opened on Saturday at the"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet des objets de l’exposition ?"
+        },
+        {
+          "q": "In the review, the word “draw” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "sketch",
+            "tie",
+            "selection",
+            "attraction"
+          ],
+          "ans": "D",
+          "type": "vocab",
+          "expl": "*The exhibition’s biggest draw* : ce qui attire le plus le public, son principal attrait. *Sketch* (dessiner), *tie* (match nul) et *selection* (tirage au sort) sont d’autres sens de *draw*.",
+          "ev": [
+            "The exhibition’s biggest draw is a working repair bench"
+          ],
+          "q_fr": "Dans la critique, le mot *draw*, au paragraphe 2, a le sens le plus proche de"
+        },
+        {
+          "q": "What does the reviewer criticize?",
+          "opts": [
+            "The way information is displayed",
+            "The price of admission",
+            "The choice of objects",
+            "The skill of the repair staff"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les cartels sont *printed in small, pale type and placed low on the walls* : c’est la présentation des informations qui pose problème. Le choix des objets est jugé bon, et l’entrée est comprise dans le billet.",
+          "ev": [
+            "My main complaint concerns the labels.",
+            "They are printed in small, pale type and placed"
+          ],
+          "q_fr": "Que reproche l’auteur de la critique ?"
+        },
+        {
+          "q": "What is suggested about the repair bench?",
+          "opts": [
+            "It is open only on weekends.",
+            "It charges a fee for each repair.",
+            "It will remain after January 18.",
+            "It is very popular with visitors."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "C’est l’attraction principale, une file s’était formée dès quatorze heures, et seules vingt places sont offertes par jour : l’atelier a beaucoup de succès. Rien n’indique un prix ni des jours d’ouverture limités.",
+          "ev": [
+            "On the afternoon I visited, a line had already formed by two o’clock."
+          ],
+          "q_fr": "Que laisse entendre la critique au sujet de l’atelier de réparation ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-009",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Greenleaf Grocery Delivery: Frequently Asked Questions",
+          "text": "When will my groceries arrive?\nYou choose a two-hour delivery window when you place your order. Same-day delivery is available for orders placed before noon.\n\nIs there a minimum order?\nYes. Orders must total at least $35 before delivery fees. New customers who enter the code FIRSTBAG at checkout pay no delivery fee on their first order.\n\nWhat happens if an item is out of stock?\nOur shoppers will replace it with a similar product of equal or greater value at no extra cost. If you prefer, you can choose “No substitutions” for any item when you place your order.\n\nWhat is Greenleaf Plus?\nFor $9.99 a month, Greenleaf Plus members receive free delivery on all orders over $50 and early access to weekly specials. Standard customers pay a delivery fee of $5.95 per order.\n\nHow do I cancel Greenleaf Plus?\nMemberships renew automatically each month. You can cancel at any time from the Account page, but you must do so at least two days before your renewal date to avoid being charged for the next month.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Greenleaf Grocery Delivery : questions fréquentes\n\nQuand mes courses arriveront-elles ?\nVous choisissez un créneau de livraison de deux heures au moment de commander. La livraison le jour même est possible pour les commandes passées avant midi.\n\nY a-t-il un montant minimal de commande ?\nOui. Les commandes doivent atteindre au moins 35 dollars, hors frais de livraison. Les nouveaux clients qui saisissent le code FIRSTBAG au moment de payer ne paient pas de frais de livraison sur leur première commande.\n\nQue se passe-t-il si un article est en rupture de stock ?\nNos préparateurs le remplacent par un produit semblable, de valeur égale ou supérieure, sans supplément. Si vous préférez, vous pouvez choisir « Pas de remplacement » pour n’importe quel article au moment de commander.\n\nQu’est-ce que Greenleaf Plus ?\nPour 9,99 dollars par mois, les membres Greenleaf Plus bénéficient de la livraison gratuite pour toute commande de plus de 50 dollars et d’un accès en avant-première aux promotions de la semaine. Les clients ordinaires paient 5,95 dollars de frais de livraison par commande.\n\nComment résilier Greenleaf Plus ?\nLes abonnements se renouvellent automatiquement chaque mois. Vous pouvez résilier à tout moment depuis la page Compte, mais au moins deux jours avant la date de renouvellement pour ne pas être facturé le mois suivant."
+      ],
+      "questions": [
+        {
+          "q": "How can new customers avoid paying for their first delivery?",
+          "opts": [
+            "By ordering before noon",
+            "By using a special code",
+            "By spending more than $50",
+            "By choosing “No substitutions”"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*New customers who enter the code FIRSTBAG at checkout pay no delivery fee* : il suffit de saisir un code. Le seuil de 50 dollars ne vaut que pour les membres Plus, et midi concerne la livraison le jour même.",
+          "ev": [
+            "New customers who enter the code FIRSTBAG at checkout"
+          ],
+          "q_fr": "Comment les nouveaux clients peuvent-ils ne pas payer leur première livraison ?"
+        },
+        {
+          "q": "What is NOT available to standard customers?",
+          "opts": [
+            "Same-day delivery",
+            "Early access to special offers",
+            "Replacement of missing items",
+            "A choice of delivery times"
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "L’accès en avant-première aux promotions (*early access to weekly specials*) est réservé aux membres Plus. La livraison le jour même, le remplacement des articles manquants et le choix du créneau valent pour tous.",
+          "ev": [
+            "For $9.99 a month, Greenleaf Plus members receive free"
+          ],
+          "q_fr": "Qu’est-ce qui n’est PAS proposé aux clients ordinaires ?"
+        },
+        {
+          "q": "What is suggested about canceling a Greenleaf Plus membership?",
+          "opts": [
+            "It requires a phone call.",
+            "It involves a cancellation fee.",
+            "It is possible only once a year.",
+            "It should be done before the renewal date."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "Il faut résilier *at least two days before your renewal date* pour ne pas payer le mois suivant. La résiliation se fait sur la page Compte, sans frais, et l’abonnement est mensuel.",
+          "ev": [
+            "You can cancel at any time from the Account"
+          ],
+          "q_fr": "Que laisse entendre la page au sujet de la résiliation de Greenleaf Plus ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-010",
+      "docs": [
+        {
+          "kind": "discussion en ligne",
+          "title": null,
+          "text": "Priya Raman (9:14 A.M.): Morning, both. The client in Lisbon just moved the product demo from the 22nd to the 18th.\nOwen Kirkland (9:15 A.M.): The 18th? The new dashboard won’t be finished by then.\nPriya Raman (9:16 A.M.): I know. They want to see it before their board meets on the 20th.\nSofia Lindqvist (9:18 A.M.): We could show them the parts that already work, the reports and the alerts, and walk them through the rest with mock-ups.\nOwen Kirkland (9:19 A.M.): That could work. The mobile view is the only part that’s really unfinished.\nPriya Raman (9:20 A.M.): Sofia, can you prepare the mock-ups? I’ll let the client know what to expect.\nSofia Lindqvist (9:21 A.M.): Sure. I’ll have a first draft by tomorrow afternoon.\nOwen Kirkland (9:22 A.M.): I’ll make sure the demo server is running the latest version by Monday.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Priya Raman (9 h 14) : bonjour à tous les deux. Le client de Lisbonne vient d’avancer la démonstration du produit du 22 au 18.\nOwen Kirkland (9 h 15) : le 18 ? Le nouveau tableau de bord ne sera pas fini d’ici là.\nPriya Raman (9 h 16) : je sais. Ils veulent le voir avant la réunion de leur conseil d’administration, le 20.\nSofia Lindqvist (9 h 18) : on pourrait leur montrer ce qui fonctionne déjà, les rapports et les alertes, et leur présenter le reste avec des maquettes.\nOwen Kirkland (9 h 19) : ça pourrait marcher. La version mobile est la seule partie vraiment pas finie.\nPriya Raman (9 h 20) : Sofia, tu peux préparer les maquettes ? Je préviens le client de ce qui l’attend.\nSofia Lindqvist (9 h 21) : bien sûr. J’aurai un premier jet demain après-midi.\nOwen Kirkland (9 h 22) : je m’assure que le serveur de démonstration tourne avec la dernière version d’ici lundi."
+      ],
+      "questions": [
+        {
+          "q": "Why has the demonstration been moved?",
+          "opts": [
+            "The dashboard was completed ahead of schedule.",
+            "Ms. Raman will be traveling on the 22nd.",
+            "The client has a board meeting on the 20th.",
+            "The client’s office in Lisbon will be closed."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*They want to see it before their board meets on the 20th* : le client veut voir le produit avant la réunion de son conseil. Le tableau de bord n’est justement pas fini.",
+          "ev": [
+            "They want to see it before their board meets on the 20th."
+          ],
+          "q_fr": "Pourquoi la démonstration a-t-elle été déplacée ?"
+        },
+        {
+          "q": "At 9:19 A.M., what does Mr. Kirkland mean when he writes, “That could work”?",
+          "opts": [
+            "He agrees with Ms. Lindqvist’s proposal.",
+            "He thinks the dashboard can be finished in time.",
+            "He believes the client will accept a later date.",
+            "He expects the mobile view to be ready soon."
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Il répond à Sofia, qui propose de montrer ce qui marche et de présenter le reste avec des maquettes : il approuve sa solution. Il ajoute que seule la version mobile n’est pas finie, ce qui va dans son sens.",
+          "ev": [
+            "We could show them the parts that already work,",
+            "That could work."
+          ],
+          "q_fr": "À 9 h 19, que veut dire M. Kirkland quand il écrit « ça pourrait marcher » ?"
+        },
+        {
+          "q": "What will Ms. Lindqvist do next?",
+          "opts": [
+            "Contact the client in Lisbon",
+            "Update the demonstration server",
+            "Prepare some mock-ups",
+            "Finish the mobile version of the dashboard"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Priya lui demande de préparer les maquettes (*mock-ups*) des parties non terminées, et elle promet un premier jet demain. Priya prévient le client ; Owen s’occupe du serveur.",
+          "ev": [
+            "Sofia, can you prepare the mock-ups?",
+            "I’ll have a first draft by tomorrow afternoon."
+          ],
+          "q_fr": "Que va faire Mme Lindqvist ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-011",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Job Opening: Customer Success Coordinator",
+          "text": "Fairmount Health Software, a provider of scheduling systems for medical clinics, is looking for a Customer Success Coordinator to join its team in Raleigh.\n\nThe coordinator will help new clients set up our software, answer questions by phone and video call, and organize online training sessions for clinic staff. The position also involves gathering feedback from clients and passing it on to our product team.\n\nRequirements:\n• At least two years of experience in customer service or technical support\n• Excellent written and spoken communication skills\n• Comfort learning new software quickly\n\nExperience in a medical office is a plus but not required. The position is based in our Raleigh office, with the option to work from home two days a week. Occasional travel to client sites, about four times a year, is expected.\n\nTo apply, send a résumé and a short cover letter to careers@fairmounthealth.com by May 12. Please mention in your letter a time you helped a frustrated customer.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Offre d’emploi : coordinateur ou coordinatrice de la réussite client\n\nFairmount Health Software, éditeur de logiciels de prise de rendez-vous pour les cabinets médicaux, cherche un coordinateur ou une coordinatrice de la réussite client pour rejoindre son équipe à Raleigh.\n\nLa personne recrutée aidera les nouveaux clients à installer notre logiciel, répondra à leurs questions par téléphone et en visioconférence, et organisera des formations en ligne pour le personnel des cabinets. Le poste consiste aussi à recueillir l’avis des clients et à le transmettre à notre équipe produit.\n\nProfil recherché :\n• au moins deux ans d’expérience dans le service client ou l’assistance technique ;\n• d’excellentes qualités de communication, à l’écrit comme à l’oral ;\n• de la facilité à apprendre rapidement un nouveau logiciel.\n\nUne expérience en cabinet médical est un plus, mais n’est pas exigée. Le poste est basé dans nos bureaux de Raleigh, avec la possibilité de télétravailler deux jours par semaine. Des déplacements occasionnels chez les clients, environ quatre fois par an, sont à prévoir.\n\nPour postuler, envoyez un CV et une courte lettre de motivation à careers@fairmounthealth.com d’ici le 12 mai. Merci d’évoquer dans votre lettre une occasion où vous avez aidé un client mécontent."
+      ],
+      "questions": [
+        {
+          "q": "What is NOT mentioned as a duty of the coordinator?",
+          "opts": [
+            "Helping clients set up a product",
+            "Running training sessions online",
+            "Collecting opinions from clients",
+            "Writing user guides"
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "L’annonce cite l’installation chez les nouveaux clients, les formations en ligne et le recueil des avis transmis à l’équipe produit. Rédiger des modes d’emploi n’est pas évoqué.",
+          "ev": [
+            "The coordinator will help new clients set up our",
+            "The position also involves gathering feedback from clients and"
+          ],
+          "q_fr": "Quelle tâche du coordinateur n’est PAS mentionnée ?"
+        },
+        {
+          "q": "What is indicated about the position?",
+          "opts": [
+            "It requires a medical background.",
+            "It allows some remote work.",
+            "It involves traveling every month.",
+            "It is a temporary contract."
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "*With the option to work from home two days a week* : une part de télétravail est possible. L’expérience médicale est un plus, pas une exigence, et les déplacements ont lieu environ quatre fois par an.",
+          "ev": [
+            "The position is based in our Raleigh office, with"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet du poste ?"
+        },
+        {
+          "q": "What are applicants asked to include in their cover letter?",
+          "opts": [
+            "A list of software programs they have used",
+            "The names of two references",
+            "A story about helping a customer",
+            "Their preferred start date"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Please mention in your letter a time you helped a frustrated customer* : il faut raconter une situation où l’on a aidé un client mécontent. Ni références ni date de début ne sont demandées.",
+          "ev": [
+            "Please mention in your letter a time you helped"
+          ],
+          "q_fr": "Que demande-t-on aux candidats d’inclure dans leur lettre de motivation ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-012",
+      "docs": [
+        {
+          "kind": "avis",
+          "title": "Notice to Residents of Calloway Towers",
+          "text": "The water supply to all apartments will be shut off on Tuesday, October 7, from 9:00 A.M. to approximately 3:00 P.M. while contractors replace the main valve in the basement. This work is required by the city following last month’s inspection.\n\nDuring this time, taps, toilets, and washing machines will not work. Residents are advised to store some water for drinking and cooking before 9:00 A.M. Bottled water will also be available free of charge in the lobby throughout the day.\n\nWhen the water is turned back on, it may look slightly brown for a few minutes. This is normal. Let the cold tap run until the water is clear before using it.\n\nThe laundry room and the fitness center will remain closed until 5:00 P.M.\n\nIf you have a medical need for running water on that day, please contact the building office at 555-0128 by Friday, October 3, so that we can make arrangements for you.\n\nWe apologize for the inconvenience.\nCalloway Towers Management",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Avis aux résidents de Calloway Towers\n\nL’alimentation en eau de tous les appartements sera coupée le mardi 7 octobre, de 9 h à 15 h environ, pendant que des entreprises remplacent la vanne principale au sous-sol. Ces travaux sont exigés par la ville à la suite de l’inspection du mois dernier.\n\nPendant ce temps, robinets, toilettes et lave-linge ne fonctionneront pas. Nous conseillons aux résidents de mettre de l’eau de côté pour boire et cuisiner avant 9 h. De l’eau en bouteille sera aussi distribuée gratuitement dans le hall toute la journée.\n\nQuand l’eau sera rétablie, elle pourra paraître légèrement brune pendant quelques minutes. C’est normal. Laissez couler le robinet d’eau froide jusqu’à ce que l’eau soit claire avant de l’utiliser.\n\nLa buanderie et la salle de sport resteront fermées jusqu’à 17 h.\n\nSi vous avez besoin d’eau courante ce jour-là pour raison médicale, merci de contacter le bureau de l’immeuble au 555-0128 d’ici le vendredi 3 octobre, afin que nous puissions prendre des dispositions pour vous.\n\nNous vous prions de nous excuser pour la gêne occasionnée.\nLa gérance de Calloway Towers"
+      ],
+      "questions": [
+        {
+          "q": "Why will the water be shut off?",
+          "opts": [
+            "Some equipment is being replaced.",
+            "The building failed a city inspection.",
+            "The water tanks are being cleaned.",
+            "A pipe burst in the basement last month."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les entreprises remplacent *the main valve in the basement* : une pièce de la plomberie. Les travaux sont exigés après l’inspection, mais rien ne dit que l’immeuble l’a ratée, et aucune canalisation n’a éclaté.",
+          "ev": [
+            "The water supply to all apartments will be shut"
+          ],
+          "q_fr": "Pourquoi l’eau sera-t-elle coupée ?"
+        },
+        {
+          "q": "What are residents advised to do when the water returns?",
+          "opts": [
+            "Call the building office",
+            "Use only bottled water",
+            "Wait until 5:00 P.M.",
+            "Let the water run"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Let the cold tap run until the water is clear* : laisser couler l’eau un moment. 17 h est l’heure de réouverture de la buanderie et de la salle de sport, pas une consigne sur l’eau.",
+          "ev": [
+            "Let the cold tap run until the water is clear before using it."
+          ],
+          "q_fr": "Que conseille-t-on aux résidents de faire quand l’eau revient ?"
+        },
+        {
+          "q": "Who should contact the office by October 3?",
+          "opts": [
+            "Residents who want free bottled water",
+            "Residents with medical needs",
+            "Residents who plan to use the laundry room",
+            "Residents who will be away on October 7"
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "*If you have a medical need for running water on that day*, il faut appeler le bureau avant le 3 octobre. L’eau en bouteille est distribuée à tous, sans inscription.",
+          "ev": [
+            "If you have a medical need for running water"
+          ],
+          "q_fr": "Qui doit contacter le bureau d’ici le 3 octobre ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-013",
+      "docs": [
+        {
+          "kind": "facture",
+          "title": "Invoice No. 4471",
+          "text": "Coastline Print & Sign\n88 Harbor Road, Bayport\n\nBill to: Verde Market (attn. Luis Ortega)\nInvoice date: April 3\nPayment due: May 3\n\nNotes: The outdoor banner was originally quoted at $240 but was printed on weather-resistant vinyl at the customer’s request, which added $60. Five hundred flyers were delivered on March 29; the remaining 500 will be delivered on April 10, once a misprinted price on the back has been corrected. The delivery charge for the second shipment has been waived. A 2% discount applies if this invoice is paid within 10 days.",
+          "table": {
+            "title": "Items",
+            "rows": [
+              [
+                "Item",
+                "Quantity",
+                "Amount"
+              ],
+              [
+                "Outdoor banner, weather-resistant vinyl",
+                "1",
+                "$300.00"
+              ],
+              [
+                "Flyers, full color",
+                "1,000",
+                "$180.00"
+              ],
+              [
+                "Window decals",
+                "4",
+                "$96.00"
+              ],
+              [
+                "Delivery",
+                "2",
+                "$25.00"
+              ],
+              [
+                "Total",
+                "",
+                "$601.00"
+              ]
+            ]
+          }
+        }
+      ],
+      "docs_fr": [
+        "Facture n° 4471\n\nCoastline Print & Sign\n88 Harbor Road, Bayport\n\nFacturé à : Verde Market (à l’attention de Luis Ortega)\nDate de facture : 3 avril\nÉchéance : 3 mai\n\nRemarques : la banderole extérieure avait été chiffrée à 240 $, mais elle a été imprimée sur vinyle résistant aux intempéries à la demande du client, ce qui a ajouté 60 $. Cinq cents prospectus ont été livrés le 29 mars ; les 500 autres seront livrés le 10 avril, une fois corrigé un prix mal imprimé au verso. Les frais de livraison du second envoi sont offerts. Une remise de 2 % s’applique si cette facture est réglée sous 10 jours.\n\nArticles (article, quantité, montant) :\nBanderole extérieure, vinyle résistant aux intempéries, 1, 300,00 $\nProspectus en couleur, 1 000, 180,00 $\nAutocollants pour vitrine, 4, 96,00 $\nLivraison, 2, 25,00 $\nTotal : 601,00 $"
+      ],
+      "questions": [
+        {
+          "q": "Why does the banner cost more than first quoted?",
+          "opts": [
+            "It is made of a sturdier material.",
+            "It was made larger than first planned.",
+            "It had to be reprinted.",
+            "It was delivered separately."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "La banderole a été imprimée *on weather-resistant vinyl at the customer’s request* : un matériau plus résistant, d’où les 60 dollars de plus. Ni la taille ni une réimpression ne sont en cause.",
+          "ev": [
+            "The outdoor banner was originally quoted at $240 but"
+          ],
+          "q_fr": "Pourquoi la banderole coûte-t-elle plus cher que prévu ?"
+        },
+        {
+          "q": "What is suggested about the flyers?",
+          "opts": [
+            "Half of them have not been delivered.",
+            "They were printed in black and white.",
+            "They were delivered on April 10.",
+            "Their price has been reduced."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "500 prospectus ont été livrés le 29 mars, et *the remaining 500 will be delivered on April 10* : une partie reste à livrer. Ils sont en couleur, et le prix corrigé est celui imprimé au verso, pas celui des prospectus.",
+          "ev": [
+            "Five hundred flyers were delivered on March 29; the"
+          ],
+          "q_fr": "Que laisse entendre la facture au sujet des prospectus ?"
+        },
+        {
+          "q": "What error does the invoice most likely contain?",
+          "opts": [
+            "A wrong quantity of window decals",
+            "An incorrect payment due date",
+            "A missing discount on the banner",
+            "An unnecessary delivery fee"
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "Les remarques disent que la livraison du second envoi est offerte (*has been waived*), mais le tableau facture deux livraisons pour 25 dollars : une livraison gratuite a été comptée. Rien n’indique d’erreur sur les autocollants ou l’échéance.",
+          "ev": [
+            "The delivery charge for the second shipment has been waived.",
+            "$25.00"
+          ],
+          "q_fr": "Quelle erreur la facture contient-elle sans doute ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-014",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Grocery Chain Brings Back Staffed Checkouts",
+          "text": "ASHBY (June 2) — Fenwick Markets will remove the self-checkout machines from 12 of its 40 stores starting July 1, replacing them with traditional checkout lanes staffed by cashiers, the company announced yesterday. [1]\n\nFenwick installed the machines four years ago to shorten lines and reduce labor costs. However, many older shoppers have complained that the machines are difficult to use and that there is often no employee nearby to help. [2] The company has also found that scanning errors at the machines cost more than expected.\n\n“We want shopping at Fenwick to feel personal again,” said spokesperson Dana Whitfield. “The twelve stores are a trial. If customers respond well, we will consider making the change in all our locations.” [3]\n\nFenwick plans to hire about 90 additional cashiers for the trial stores. Prices will not change. However, the express lane in each trial store will be limited to customers with 15 items or fewer. [4] A list of the trial stores is available on the company’s Web site.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Une chaîne de supermarchés rétablit les caisses tenues par des employés\n\nASHBY (2 juin) — Fenwick Markets retirera les caisses automatiques de 12 de ses 40 magasins à partir du 1er juillet, pour les remplacer par des caisses traditionnelles tenues par des caissiers, a annoncé l’entreprise hier. [1]\n\nFenwick avait installé ces machines il y a quatre ans pour réduire les files d’attente et les coûts de personnel. Mais beaucoup de clients âgés se sont plaints que les machines sont difficiles à utiliser et qu’il n’y a souvent aucun employé à proximité pour les aider. [2] L’entreprise a aussi constaté que les erreurs de lecture aux machines coûtent plus cher que prévu.\n\n« Nous voulons que faire ses courses chez Fenwick redevienne une expérience humaine », a déclaré la porte-parole, Dana Whitfield. « Les douze magasins sont un essai. Si les clients réagissent bien, nous envisagerons d’étendre le changement à tous nos magasins. » [3]\n\nFenwick prévoit d’embaucher environ 90 caissiers supplémentaires pour les magasins de l’essai. Les prix ne changent pas. En revanche, la caisse express de chaque magasin de l’essai sera réservée aux clients qui ont 15 articles ou moins. [4] La liste des magasins concernés est disponible sur le site de l’entreprise."
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "opts": [
+            "The opening of new grocery stores",
+            "A rise in food prices",
+            "The closing of several stores",
+            "A change at some stores’ checkouts"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "Fenwick remplace les caisses automatiques de 12 magasins par des caisses tenues par des employés : c’est un changement aux caisses. Aucun magasin n’ouvre ni ne ferme, et les prix ne changent pas.",
+          "ev": [
+            "ASHBY (June 2) — Fenwick Markets will remove the self-checkout"
+          ],
+          "q_fr": "Sur quoi porte principalement l’article ?"
+        },
+        {
+          "q": "Who has complained about the self-checkout machines?",
+          "opts": [
+            "Store cashiers",
+            "Product suppliers",
+            "Some older customers",
+            "Company managers"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Many older shoppers have complained* : des clients âgés trouvent les machines difficiles à utiliser. Les caissiers, eux, vont être embauchés ; les responsables ont seulement constaté le coût des erreurs.",
+          "ev": [
+            "However, many older shoppers have complained that the machines"
+          ],
+          "q_fr": "Qui s’est plaint des caisses automatiques ?"
+        },
+        {
+          "q": "What is indicated about the change?",
+          "opts": [
+            "It may be extended to every store.",
+            "It will lead to higher prices.",
+            "It will remove all express lanes.",
+            "It will begin in four years."
+          ],
+          "ans": "A",
+          "type": "vrai-faux",
+          "expl": "C’est un essai : *If customers respond well, we will consider making the change in all our locations*. Les prix ne changent pas, la caisse express est seulement limitée à 15 articles, et le changement commence le 1er juillet.",
+          "ev": [
+            "If customers respond well, we will consider making the"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet de ce changement ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Some said they had started shopping at other stores as a result.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "B",
+          "type": "insertion",
+          "expl": "*Some* renvoie aux clients âgés qui se sont plaints des machines, et *as a result* à ces difficultés : la phrase se place en [2], juste après leurs plaintes.",
+          "ev": [
+            "However, many older shoppers have complained that the machines"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Certains ont dit être allés faire leurs courses ailleurs pour cette raison. »"
+        }
+      ]
+    },
+    {
+      "id": "7e-015",
+      "docs": [
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Hassan Idrissi (11:03 A.M.): I’m at the convention center for the trade show. Our booth is at the very back of Hall C, behind the food court.\nMaya Fitzgerald (11:05 A.M.): We paid for a corner booth near the main entrance. Did you show them our contract?\nHassan Idrissi (11:06 A.M.): Yes. They say another exhibitor was given our spot by mistake, and it’s already set up.\nMaya Fitzgerald (11:08 A.M.): That’s not acceptable. Is there anything else near the entrance?\nHassan Idrissi (11:10 A.M.): There’s a larger booth next to the registration desk, but it costs $200 more per day.\nMaya Fitzgerald (11:11 A.M.): Tell them we’ll take it at the price we agreed. It’s their mistake, not ours.\nHassan Idrissi (11:15 A.M.): Done. The organizer agreed, and she’s also giving us two extra badges for both days.\nMaya Fitzgerald (11:16 A.M.): Great work. Please send me a photo of the booth so I can update the e-mail to our clients.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Hassan Idrissi (11 h 03) : je suis au parc des expositions pour le salon. Notre stand est tout au fond du hall C, derrière l’espace restauration.\nMaya Fitzgerald (11 h 05) : nous avons payé pour un stand d’angle près de l’entrée principale. Tu leur as montré notre contrat ?\nHassan Idrissi (11 h 06) : oui. Ils disent qu’un autre exposant a reçu notre emplacement par erreur, et qu’il est déjà installé.\nMaya Fitzgerald (11 h 08) : ce n’est pas acceptable. Il y a autre chose près de l’entrée ?\nHassan Idrissi (11 h 10) : il y a un stand plus grand à côté de l’accueil des inscriptions, mais il coûte 200 dollars de plus par jour.\nMaya Fitzgerald (11 h 11) : dis-leur qu’on le prend au prix convenu. C’est leur erreur, pas la nôtre.\nHassan Idrissi (11 h 15) : c’est fait. L’organisatrice a accepté, et elle nous donne aussi deux badges de plus pour les deux jours.\nMaya Fitzgerald (11 h 16) : beau travail. Envoie-moi une photo du stand, que je mette à jour le courriel à nos clients."
+      ],
+      "questions": [
+        {
+          "q": "What problem does Mr. Idrissi report?",
+          "opts": [
+            "The trade show has been postponed.",
+            "Their booth is in a poor location.",
+            "Their contract has been lost.",
+            "The food court is closed."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Leur stand est *at the very back of Hall C, behind the food court*, alors qu’ils avaient payé un stand d’angle près de l’entrée : il est mal placé. Le contrat existe, et le salon a bien lieu.",
+          "ev": [
+            "Our booth is at the very back of Hall C, behind the food court."
+          ],
+          "q_fr": "Quel problème M. Idrissi signale-t-il ?"
+        },
+        {
+          "q": "At 11:11 A.M., why does Ms. Fitzgerald write, “It’s their mistake, not ours”?",
+          "opts": [
+            "To explain why they should not pay extra",
+            "To admit that she signed the wrong contract",
+            "To suggest leaving the trade show early",
+            "To ask Mr. Idrissi to file a complaint"
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Le grand stand coûte 200 dollars de plus par jour ; Maya veut le prendre au prix convenu, car ce sont les organisateurs qui se sont trompés : elle refuse de payer le supplément. L’organisatrice accepte ensuite.",
+          "ev": [
+            "Tell them we’ll take it at the price we agreed.",
+            "It’s their mistake, not ours."
+          ],
+          "q_fr": "À 11 h 11, pourquoi Mme Fitzgerald écrit-elle « c’est leur erreur, pas la nôtre » ?"
+        },
+        {
+          "q": "What will Mr. Idrissi most likely do next?",
+          "opts": [
+            "Write to some clients",
+            "Print two extra badges",
+            "Photograph the booth",
+            "Move to the back of Hall C"
+          ],
+          "ans": "C",
+          "type": "inference",
+          "expl": "Maya lui demande *a photo of the booth* : il va photographier le nouveau stand. C’est elle qui écrira aux clients, et les badges sont donnés par l’organisatrice.",
+          "ev": [
+            "Please send me a photo of the booth so I"
+          ],
+          "q_fr": "Que va sans doute faire M. Idrissi ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-016",
+      "docs": [
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Nadia Zielinski\nFrom: Customer Support, Cedar Valley Internet\nDate: November 14\nSubject: Your service request #58213\n\nDear Ms. Zielinski,\n\nThank you for contacting us about the slow Internet connection at your home office. We are sorry for the trouble this has caused.\n\nOur tests show that the problem is most likely in the cable that connects your building to our network, not in your equipment. A technician will need to replace it. We can offer you two appointments: Tuesday, November 18, between 8:00 A.M. and noon, or Thursday, November 20, between 1:00 and 5:00 P.M.\n\nThe cable can be reached from outside, so you do not need to be at home during the visit. Please simply reply to this e-mail and let us know which time you prefer.\n\nAs an apology, we have also added a credit of $20 to your account, which will be applied automatically to your next monthly bill.\n\nSincerely,\nTheo Mwangi\nCustomer Support Team",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : Nadia Zielinski\nDe : assistance clientèle, Cedar Valley Internet\nDate : 14 novembre\nObjet : votre demande d’assistance n° 58213\n\nMadame,\n\nMerci de nous avoir contactés au sujet de la connexion Internet lente de votre bureau à domicile. Nous sommes désolés de la gêne occasionnée.\n\nNos tests montrent que le problème vient très probablement du câble qui relie votre immeuble à notre réseau, et non de votre matériel. Un technicien devra le remplacer. Nous pouvons vous proposer deux rendez-vous : le mardi 18 novembre, entre 8 h et midi, ou le jeudi 20 novembre, entre 13 h et 17 h.\n\nLe câble est accessible de l’extérieur : vous n’avez donc pas besoin d’être chez vous pendant l’intervention. Répondez simplement à ce courriel pour nous indiquer l’horaire que vous préférez.\n\nPour nous excuser, nous avons aussi crédité votre compte de 20 dollars, qui seront déduits automatiquement de votre prochaine facture mensuelle.\n\nCordialement,\nTheo Mwangi\nÉquipe d’assistance clientèle"
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Mwangi write to Ms. Zielinski?",
+          "opts": [
+            "To confirm a new order",
+            "To respond to a complaint",
+            "To announce a price increase",
+            "To ask for an overdue payment"
+          ],
+          "ans": "B",
+          "type": "idee",
+          "expl": "Il répond au message de Mme Zielinski sur sa connexion lente (*Thank you for contacting us about the slow Internet connection*) et propose une solution. Il ne s’agit ni d’une commande ni d’un paiement.",
+          "ev": [
+            "Thank you for contacting us about the slow Internet"
+          ],
+          "q_fr": "Pourquoi M. Mwangi a-t-il écrit à Mme Zielinski ?"
+        },
+        {
+          "q": "What is NOT mentioned in the e-mail?",
+          "opts": [
+            "The probable cause of the problem",
+            "A new modem for Ms. Zielinski",
+            "A choice of appointment times",
+            "A reduction on a future bill"
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "Le courriel cite la cause probable (le câble de l’immeuble), deux rendez-vous et un crédit de 20 dollars sur la prochaine facture. Le matériel de Mme Zielinski n’est pas en cause : aucun nouveau modem n’est proposé.",
+          "ev": [
+            "Our tests show that the problem is most likely",
+            "We can offer you two appointments: Tuesday, November 18,",
+            "As an apology, we have also added a credit"
+          ],
+          "q_fr": "Qu’est-ce qui n’est PAS mentionné dans le courriel ?"
+        },
+        {
+          "q": "What is Ms. Zielinski asked to do?",
+          "opts": [
+            "Select a time for a visit",
+            "Be at home for the repair",
+            "Test her own equipment",
+            "Call the support team"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*Please simply reply to this e-mail and let us know which time you prefer* : elle doit choisir l’horaire du rendez-vous. Elle n’a pas besoin d’être chez elle, car le câble est accessible de l’extérieur.",
+          "ev": [
+            "Please simply reply to this e-mail and let us"
+          ],
+          "q_fr": "Que demande-t-on à Mme Zielinski ?"
+        },
+        {
+          "q": "In the e-mail, the word “applied” in paragraph 4 is closest in meaning to",
+          "opts": [
+            "requested",
+            "spread",
+            "used",
+            "attached"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "Le crédit *will be applied automatically to your next monthly bill* : il sera utilisé, déduit de la prochaine facture. *Requested* (faire une demande, *apply for*), *spread* (appliquer une crème) et *attached* sont d’autres sens.",
+          "ev": [
+            "As an apology, we have also added a credit"
+          ],
+          "q_fr": "Dans le courriel, le mot *applied*, au paragraphe 4, a le sens le plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7e-017",
+      "docs": [
+        {
+          "kind": "programme",
+          "title": "Lakeshore Logistics Forum",
+          "text": "Thursday, September 18, Hargrove Conference Center\n\nAll sessions take place in the Main Hall unless otherwise noted. Lunch is included in the registration fee and will be served in the Atrium. Attendees who registered for the afternoon site visit should meet the bus at the north entrance at 1:15 P.M.; the visit replaces the 1:30 and 3:00 sessions for those participants.\n\nPlease note: Dr. Esther Agyeman, originally scheduled to speak at 3:00 P.M., will now give the opening talk at 9:00 A.M. because of a change in her travel plans. The two speakers have simply exchanged places.",
+          "table": {
+            "title": "Schedule",
+            "rows": [
+              [
+                "Time",
+                "Session",
+                "Speaker"
+              ],
+              [
+                "9:00 A.M.",
+                "Opening talk: Warehouses that think for themselves",
+                "Dr. Esther Agyeman"
+              ],
+              [
+                "10:30 A.M.",
+                "Panel: Hiring and keeping drivers",
+                "Several speakers"
+              ],
+              [
+                "12:00 P.M.",
+                "Lunch",
+                ""
+              ],
+              [
+                "1:30 P.M.",
+                "Cutting fuel costs on regional routes",
+                "Ines Carvalho"
+              ],
+              [
+                "3:00 P.M.",
+                "Last-mile delivery in growing cities",
+                "Paul Whitaker"
+              ]
+            ]
+          }
+        }
+      ],
+      "docs_fr": [
+        "Forum de la logistique de Lakeshore\n\nJeudi 18 septembre, centre de conférences Hargrove\n\nToutes les séances ont lieu dans la grande salle, sauf indication contraire. Le déjeuner est compris dans les frais d’inscription et sera servi dans l’atrium. Les participants inscrits à la visite de site de l’après-midi ont rendez-vous au car, à l’entrée nord, à 13 h 15 ; pour eux, la visite remplace les séances de 13 h 30 et de 15 h.\n\nÀ noter : Mme Esther Agyeman, qui devait intervenir à 15 h, fera finalement la conférence d’ouverture à 9 h, en raison d’un changement dans ses projets de voyage. Les deux intervenants ont simplement échangé leurs places.\n\nProgramme (heure, séance, intervenant) :\n9 h, conférence d’ouverture : des entrepôts qui pensent par eux-mêmes, Mme Esther Agyeman\n10 h 30, table ronde : recruter et garder des chauffeurs, plusieurs intervenants\n12 h, déjeuner\n13 h 30, réduire les coûts de carburant sur les lignes régionales, Ines Carvalho\n15 h, la livraison du dernier kilomètre dans les villes en croissance, Paul Whitaker"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about lunch?",
+          "opts": [
+            "It will be served in the Main Hall.",
+            "It must be reserved in advance.",
+            "It is included in the fee.",
+            "It will be followed by a panel."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "*Lunch is included in the registration fee* : il est compris dans le prix de l’inscription. Il est servi dans l’atrium, et la table ronde a lieu avant, à 10 h 30.",
+          "ev": [
+            "Lunch is included in the registration fee and will"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet du déjeuner ?"
+        },
+        {
+          "q": "Who was originally scheduled to give the opening talk?",
+          "opts": [
+            "Paul Whitaker",
+            "Ines Carvalho",
+            "Esther Agyeman",
+            "Several speakers"
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "Mme Agyeman devait parler à 15 h et passe à 9 h, et *The two speakers have simply exchanged places* : la personne qui parle désormais à 15 h, Paul Whitaker, devait ouvrir la journée.",
+          "ev": [
+            "The two speakers have simply exchanged places.",
+            "Paul Whitaker"
+          ],
+          "q_fr": "Qui devait faire la conférence d’ouverture à l’origine ?"
+        },
+        {
+          "q": "What session will people on the site visit be able to attend?",
+          "opts": [
+            "The talk on fuel costs",
+            "The talk on deliveries in cities",
+            "The panel on hiring drivers",
+            "None of the sessions"
+          ],
+          "ans": "C",
+          "type": "inference",
+          "expl": "La visite remplace les séances de 13 h 30 et de 15 h ; les participants peuvent donc encore assister à la table ronde de 10 h 30 sur le recrutement des chauffeurs (et à la conférence d’ouverture).",
+          "ev": [
+            "Attendees who registered for the afternoon site visit should",
+            "Panel: Hiring and keeping drivers"
+          ],
+          "q_fr": "À quelle séance les participants de la visite de site pourront-ils assister ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-018",
+      "docs": [
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "Ashford Public Library Foundation\n240 Elm Street\nAshford, VT 05401\n\nMarch 22\n\nMs. Rachel Whitcombe\nWhitcombe Engineering Group\n15 Canal Street\nAshford, VT 05401\n\nDear Ms. Whitcombe,\n\nOn behalf of the Ashford Public Library Foundation, I would like to thank Whitcombe Engineering Group for its generous gift of $15,000. [1]\n\nAs you requested, your donation will be used for our new homework center for secondary school students. The center will open in September in the room on the second floor that is currently used for storage. [2] It will offer ten computers, a quiet study area, and free tutoring in math and science on weekday afternoons.\n\nWe were also delighted to hear that several of your engineers would like to volunteer as tutors. [3] Our volunteer coordinator, Ben Achterberg, will contact you next month to discuss training and scheduling.\n\nWith your permission, we would like to list your company on the plaque at the entrance to the center. [4] Please let me know whether you would prefer that your gift remain anonymous.\n\nWith sincere thanks,\n\nGwen Halloran\nExecutive Director",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Ashford Public Library Foundation\n240 Elm Street\nAshford, VT 05401\n\n22 mars\n\nMme Rachel Whitcombe\nWhitcombe Engineering Group\n15 Canal Street\nAshford, VT 05401\n\nMadame,\n\nAu nom de la fondation de la bibliothèque municipale d’Ashford, je tiens à remercier Whitcombe Engineering Group pour son généreux don de 15 000 dollars. [1]\n\nComme vous l’avez demandé, votre don servira à notre nouveau centre d’aide aux devoirs pour les collégiens et lycéens. Le centre ouvrira en septembre dans la salle du premier étage qui sert actuellement de réserve. [2] Il proposera dix ordinateurs, un espace de travail au calme et un soutien gratuit en mathématiques et en sciences les après-midi de semaine.\n\nNous avons aussi été ravis d’apprendre que plusieurs de vos ingénieurs souhaitent donner des cours bénévolement. [3] Notre coordinateur des bénévoles, Ben Achterberg, vous contactera le mois prochain pour parler de la formation et des horaires.\n\nAvec votre accord, nous aimerions inscrire le nom de votre entreprise sur la plaque à l’entrée du centre. [4] Merci de me faire savoir si vous préférez que votre don reste anonyme.\n\nAvec nos sincères remerciements,\n\nGwen Halloran\nDirectrice générale"
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the letter?",
+          "opts": [
+            "To ask a company for funding",
+            "To announce a library’s new hours",
+            "To invite engineers to a lecture",
+            "To thank a company for a donation"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "*I would like to thank Whitcombe Engineering Group for its generous gift* : la fondation remercie l’entreprise de son don. Le don est déjà fait ; la lettre ne demande pas de fonds.",
+          "ev": [
+            "On behalf of the Ashford Public Library Foundation, I would"
+          ],
+          "q_fr": "Quel est l’objet de la lettre ?"
+        },
+        {
+          "q": "What is suggested about the homework center?",
+          "opts": [
+            "Its room now serves another purpose.",
+            "It will be open on weekends.",
+            "It will charge a small fee for each tutoring session.",
+            "It was Ms. Halloran’s idea."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "Le centre ouvrira dans une salle *currently used for storage* : elle sert aujourd’hui de réserve. Le soutien est gratuit et a lieu en semaine ; c’est l’entreprise qui a choisi l’usage du don.",
+          "ev": [
+            "The center will open in September in the room"
+          ],
+          "q_fr": "Que laisse entendre la lettre au sujet du centre d’aide aux devoirs ?"
+        },
+        {
+          "q": "What will Mr. Achterberg do next month?",
+          "opts": [
+            "Train some new tutors",
+            "Install computers in the center",
+            "Order a plaque for the entrance",
+            "Get in touch with Ms. Whitcombe"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Ben Achterberg, will contact you next month* : il contactera Mme Whitcombe pour parler de formation et d’horaires. La formation elle-même viendra après.",
+          "ev": [
+            "Our volunteer coordinator, Ben Achterberg, will contact you next"
+          ],
+          "q_fr": "Que fera M. Achterberg le mois prochain ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Their experience will be a great help to students interested in technical careers.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*Their experience* renvoie aux ingénieurs qui veulent être tuteurs, cités juste avant [3]. Aux autres positions, rien ne permet de savoir à qui renvoie *Their*.",
+          "ev": [
+            "We were also delighted to hear that several of"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Leur expérience sera d’une grande aide pour les élèves qui s’intéressent aux métiers techniques. »"
+        }
+      ]
+    },
+    {
+      "id": "7e-019",
+      "docs": [
+        {
+          "kind": "discussion en ligne",
+          "title": null,
+          "text": "Diego Salazar (2:31 P.M.): Quick question. The supplier says the new packaging labels will arrive Friday, not Wednesday.\nAiko Moriyama (2:32 P.M.): That’s cutting it close. The first shipment to Westbury Foods goes out Monday morning.\nDiego Salazar (2:33 P.M.): Exactly. If the labels come Friday afternoon, someone has to put them on over the weekend.\nRuth Okafor (2:35 P.M.): I can come in on Saturday. I’d need one more person, though. It’s about 600 boxes.\nAiko Moriyama (2:36 P.M.): I’ll ask on the warehouse team chat. Overtime is approved for this.\nDiego Salazar (2:37 P.M.): Thanks, both. I’ll also ask the supplier if they can ship half on Wednesday.\nRuth Okafor (2:38 P.M.): Even better. Let me know what they say.\nDiego Salazar (2:52 P.M.): Good news. They’ll send 300 labels Wednesday and the rest Friday.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Diego Salazar (14 h 31) : petite question. Le fournisseur dit que les nouvelles étiquettes d’emballage arriveront vendredi, et non mercredi.\nAiko Moriyama (14 h 32) : c’est juste. Le premier envoi pour Westbury Foods part lundi matin.\nDiego Salazar (14 h 33) : justement. Si les étiquettes arrivent vendredi après-midi, il faudra que quelqu’un les pose pendant le week-end.\nRuth Okafor (14 h 35) : je peux venir samedi. Il me faudrait une personne de plus, cela dit. Il y a environ 600 cartons.\nAiko Moriyama (14 h 36) : je demande sur la messagerie de l’équipe de l’entrepôt. Les heures supplémentaires sont approuvées pour ça.\nDiego Salazar (14 h 37) : merci à toutes les deux. Je vais aussi demander au fournisseur s’il peut en envoyer la moitié mercredi.\nRuth Okafor (14 h 38) : encore mieux. Tiens-moi au courant.\nDiego Salazar (14 h 52) : bonne nouvelle. Ils enverront 300 étiquettes mercredi et le reste vendredi."
+      ],
+      "questions": [
+        {
+          "q": "At 2:32 P.M., what does Ms. Moriyama mean when she writes, “That’s cutting it close”?",
+          "opts": [
+            "The labels are small.",
+            "Time will be short.",
+            "The supplier is reliable.",
+            "The shipment has left."
+          ],
+          "ans": "B",
+          "type": "intention",
+          "expl": "Les étiquettes arriveront vendredi, et le premier envoi part lundi matin : il restera très peu de temps pour les poser. *Cutting it close* : il s’en faut de peu.",
+          "ev": [
+            "That’s cutting it close.",
+            "The first shipment to Westbury Foods goes out Monday morning."
+          ],
+          "q_fr": "À 14 h 32, que veut dire Mme Moriyama quand elle écrit « c’est juste » ?"
+        },
+        {
+          "q": "What does Ms. Moriyama say she will do?",
+          "opts": [
+            "Call Westbury Foods",
+            "Contact the supplier",
+            "Approve a new budget",
+            "Find a helper"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Ruth a besoin d’une personne de plus samedi, et Aiko va demander sur la messagerie de l’équipe : elle cherche un autre volontaire. C’est Diego qui contacte le fournisseur.",
+          "ev": [
+            "I’ll ask on the warehouse team chat."
+          ],
+          "q_fr": "Que dit Mme Moriyama qu’elle va faire ?"
+        },
+        {
+          "q": "What is most likely true about the weekend work?",
+          "opts": [
+            "It will be canceled because of the supplier’s offer.",
+            "It will involve fewer boxes.",
+            "It will be done by Mr. Salazar alone.",
+            "It will begin on Friday morning."
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "La moitié des étiquettes (300) arrivera mercredi : il en restera environ 300 à poser le week-end au lieu de 600. Le travail du week-end diminue, mais il n’est pas annulé.",
+          "ev": [
+            "It’s about 600 boxes.",
+            "They’ll send 300 labels Wednesday and the rest Friday."
+          ],
+          "q_fr": "Que peut-on dire du travail du week-end ?"
+        }
+      ]
+    },
+    {
+      "id": "7e-020",
+      "docs": [
+        {
+          "kind": "communiqué de presse",
+          "title": "Corbin Heating to Open Training Center",
+          "text": "GLENWOOD (August 8) — Corbin Heating & Cooling, which installs and services heating systems in more than 30,000 homes and businesses in the region, will open a training center at its Glenwood headquarters this fall.\n\nThe center will offer a free twelve-week course for adults who want to become heating technicians. Participants will learn how to install and repair furnaces and heat pumps, follow safety rules, and use modern testing equipment. Classes will take place on weekday evenings, so that people who already have jobs can attend.\n\n“Finding skilled technicians has become our biggest challenge,” said Corbin operations director Elena Vasquez. “Rather than compete with other companies for the few experienced people available, we decided to train new ones ourselves.”\n\nGraduates of the course will be guaranteed a job interview at Corbin, though they are free to work elsewhere. The first group of 16 participants will begin on October 6. Applications are due by September 12 and can be submitted at corbinheating.com/train.\n\nMedia contact: Leah Brightwater, 555-0163",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Corbin Heating va ouvrir un centre de formation\n\nGLENWOOD (8 août) — Corbin Heating & Cooling, qui installe et entretient les systèmes de chauffage de plus de 30 000 logements et entreprises de la région, ouvrira cet automne un centre de formation à son siège de Glenwood.\n\nCe centre proposera une formation gratuite de douze semaines aux adultes qui veulent devenir techniciens en chauffage. Les participants apprendront à installer et à réparer chaudières et pompes à chaleur, à respecter les règles de sécurité et à utiliser du matériel de mesure moderne. Les cours auront lieu en soirée, en semaine, pour que les personnes qui travaillent déjà puissent y assister.\n\n« Trouver des techniciens qualifiés est devenu notre principal défi », a déclaré la directrice des opérations de Corbin, Elena Vasquez. « Plutôt que de disputer à d’autres entreprises les rares personnes expérimentées disponibles, nous avons décidé d’en former nous-mêmes. »\n\nLes diplômés de la formation auront la garantie d’un entretien d’embauche chez Corbin, mais restent libres de travailler ailleurs. Le premier groupe de 16 participants commencera le 6 octobre. Les candidatures sont à déposer d’ici le 12 septembre sur corbinheating.com/train.\n\nContact presse : Leah Brightwater, 555-0163"
+      ],
+      "questions": [
+        {
+          "q": "Why is Corbin Heating starting the course?",
+          "opts": [
+            "Qualified workers are scarce.",
+            "It has bought new equipment.",
+            "Its customers want lower prices.",
+            "A new law requires training."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*Finding skilled technicians has become our biggest challenge* : l’entreprise peine à recruter des techniciens qualifiés et décide donc de les former. Aucune loi ni aucun achat de matériel n’est évoqué.",
+          "ev": [
+            "Finding skilled technicians has become our biggest challenge,"
+          ],
+          "q_fr": "Pourquoi Corbin Heating lance-t-elle cette formation ?"
+        },
+        {
+          "q": "Why will classes be held in the evening?",
+          "opts": [
+            "To avoid disturbing customers",
+            "To suit people who are employed",
+            "To match the instructors’ schedules",
+            "To save on energy costs"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Les cours ont lieu le soir *so that people who already have jobs can attend* : pour les personnes qui travaillent déjà. Les clients et les formateurs ne sont pas évoqués.",
+          "ev": [
+            "Classes will take place on weekday evenings, so that"
+          ],
+          "q_fr": "Pourquoi les cours auront-ils lieu le soir ?"
+        },
+        {
+          "q": "What is indicated about the course graduates?",
+          "opts": [
+            "They must work at Corbin for a year.",
+            "They may accept jobs at other companies.",
+            "They will receive a payment from Corbin.",
+            "They will train the next group."
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "Ils ont un entretien garanti chez Corbin, *though they are free to work elsewhere* : ils peuvent travailler ailleurs. Aucun engagement d’un an ni aucun paiement n’est prévu ; la formation est gratuite.",
+          "ev": [
+            "Graduates of the course will be guaranteed a job"
+          ],
+          "q_fr": "Qu’est-il indiqué au sujet des diplômés de la formation ?"
+        },
+        {
+          "q": "In the press release, the word “free” in paragraph 4 is closest in meaning to",
+          "opts": [
+            "available",
+            "without cost",
+            "allowed",
+            "loose"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*They are free to work elsewhere* : ils ont le droit, la liberté de travailler ailleurs. *Without cost* est le sens de *free* au paragraphe 2 (formation gratuite) ; *available* (libre, disponible) et *loose* (détaché) ne conviennent pas ici.",
+          "ev": [
+            "Graduates of the course will be guaranteed a job"
+          ],
+          "q_fr": "Dans le communiqué, le mot *free*, au paragraphe 4, a le sens le plus proche de"
+        }
+      ]
+    }
+  ]
+}
