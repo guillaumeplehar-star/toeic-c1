@@ -115,14 +115,24 @@ toutes leurs questions. Tu réponds aux questions dans l’ordre que tu veux, pu
   woman », une voix d’homme pour « the man » (quand l’appareil en a). Certaines questions s’appuient sur un
   graphique (programme, liste de prix…) affiché avec elles.
   - Entraînement : tu peux réécouter ; après Valider, la transcription (qui dit quoi), la traduction et
-    l’explication de chaque question.
+    l’explication de chaque question. Touche une réplique de la transcription pour la réentendre seule, avec la
+    voix de la personne ; « Plus lentement » la fait lire plus lentement.
+  - La **preuve** : la phrase qui donne chaque réponse est surlignée dans la transcription (ou la ligne du
+    graphique), avec le numéro de la question ; elle est aussi citée sous l’explication, et « Voir dans la
+    transcription » y conduit. Les questions ratées du bilan la citent aussi.
   - Examen : comme le jour de l’épreuve, quelques secondes pour lire les questions, une seule écoute, puis
     8 secondes par question ; le lot se valide de lui-même.
 - **Part 6** : un texte à quatre trous, dont une phrase entière à choisir. Le mot choisi s’écrit dans le texte ;
   touche un trou pour aller à sa question. Objectif : 40 secondes par trou.
 - **Part 7** : un, deux ou trois documents (courriels, articles, formulaires, textos, factures…). Le filtre
   « Un document » / « Plusieurs » choisit les lots. Objectif : une minute par question, le rythme qu’il faut pour
-  finir la Part 7.
+  finir la Part 7. Après Valider, la preuve de chaque réponse est surlignée dans les documents et citée sous
+  l’explication (« Voir dans le texte »).
+  - **Trouver la preuve** (interrupteur sur l’accueil de la Part 7, en entraînement) : sous chaque question, un
+    bouton « Preuve » ; touche-le (ou réponds à la question), puis touche dans le texte la phrase qui prouve ta
+    réponse. Elle se souligne avec le numéro de la question ; la toucher de nouveau l’enlève. Après Valider, la
+    correction dit si ta preuve était la bonne, et le bilan compte les preuves trouvées. La preuve ne change pas
+    le score.
 
 En examen, les Parts 6 et 7 ont un seul chronomètre pour toute la série ; quand il arrive à zéro, ce qui est coché
 sur le lot en cours compte, et les lots restants comptent comme faux. Les questions ratées entrent au carnet
@@ -280,6 +290,8 @@ py outils\banque.py verifier
 `py outils\banque.py stats` donne la répartition des réponses et des compétences par fichier,
 `py outils\banque.py doublons` liste les questions trop proches d’une série à l’autre,
 `py outils\banque.py corriger` remplace les apostrophes droites par ’.
+Dans les Parts 3, 4 et 7, chaque question porte sa preuve (`ev` : les extraits exacts qui donnent la réponse) ;
+`verifier` signale une question sans preuve et refuse un extrait introuvable ou présent deux fois dans le lot.
 
 Ne change jamais l’`id` d’une question ou d’un lot, ni l’ordre des questions d’un lot, ni le mot anglais d’une carte
 déjà apprise : la progression y est attachée.

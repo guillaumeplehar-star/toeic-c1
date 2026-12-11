@@ -47,6 +47,10 @@
           "ans": "B",
           "type": "sujet",
           "expl": "Elle accueille les visiteurs et annonce *the tour* : c’est une guide.",
+          "ev": [
+            "welcome to the Harbor Museum",
+            "The tour lasts about an hour"
+          ],
           "q_fr": "Qui est sans doute l’oratrice ?"
         },
         {
@@ -60,6 +64,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Photography is allowed in every gallery except the map room.*",
+          "ev": [
+            "except the map room"
+          ],
           "q_fr": "Où est-il interdit de photographier ?"
         },
         {
@@ -73,6 +80,9 @@
           "ans": "C",
           "type": "intention",
           "expl": "Elle répond à *If you need a break* : elle rassure ceux qui seraient fatigués.",
+          "ev": [
+            "If you need a break at any point"
+          ],
           "q_fr": "Pourquoi l’oratrice dit-elle « il y a des bancs dans chaque salle » ?"
         }
       ]

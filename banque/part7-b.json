@@ -32,6 +32,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "Dans l’annonce (paragraphe 1) : *prepare weekly performance reports for senior management*, repris par *compiling regular reports for executives*. Les responsables d’entrepôt (*warehouse managers*) sont des interlocuteurs, pas des personnes à recruter.",
+          "ev": [
+            "The successful candidate will schedule carrier pickups, resolve"
+          ],
           "q_fr": "D’après l’annonce, de quoi le coordinateur sera-t-il chargé ?"
         },
         {
@@ -45,6 +48,9 @@
           "ans": "B",
           "type": "vocab",
           "expl": "*An asset but not a requirement* : un atout, un avantage, pas une exigence. *Property*, *possession* et *capital* traduisent *asset* au sens matériel ou financier (un bien, un actif), qui ne convient pas ici.",
+          "ev": [
+            "Fluency in Spanish is an asset but not a requirement."
+          ],
           "q_fr": "Dans l’annonce, le mot « asset » au paragraphe 3 a le sens le plus proche de"
         },
         {
@@ -58,6 +64,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "Dans son courriel, il dit ne pas parler couramment l’espagnol, qualité que l’annonce (paragraphe 3) cite comme un atout. Il a cinq ans d’expérience (trois sont exigés), a mis en place un système de planification d’itinéraires et se déplace déjà chaque semaine.",
+          "ev": [
+            "Fluency in Spanish is an asset but not a requirement.",
+            "I should mention that, although I studied Spanish"
+          ],
           "q_fr": "Laquelle des qualités citées dans l’annonce manque à M. Wierzbicki ?"
         },
         {
@@ -71,6 +81,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "L’annonce offre une aide au déménagement (*relocation allowance*) aux candidats qui habitent à plus de 100 miles de Tacoma ; or M. Wierzbicki quitterait Sacramento, à environ 700 miles de Tacoma (courriel, dernier paragraphe). Voiture, cours d’espagnol et prime ne sont cités nulle part.",
+          "ev": [
+            "The position is full-time and includes a relocation",
+            "Should I be offered the position, my family"
+          ],
           "q_fr": "Que recevra sans doute M. Wierzbicki s’il est embauché ?"
         },
         {
@@ -84,6 +98,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Les entretiens ont lieu la semaine du 24 mars (annonce, dernier paragraphe), et il sera à un salon du 23 au 26 mars (courriel). Il écrit le 10 mars, donc avant la date limite du 14.",
+          "ev": [
+            "Interviews will be held during the week of March 24.",
+            "Please note that I will be away at"
+          ],
           "q_fr": "Quel problème d’emploi du temps pourrait gêner la candidature de M. Wierzbicki ?"
         }
       ]
@@ -203,6 +221,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "Le programme précise que les ateliers de la salle 210 sont limités à 30 personnes et qu’il faut réserver sa place à l’inscription. Ils ont deux intervenants différents, à 10 h 30 et à 14 h 45, et sont compris dans le pass pour tout le congrès.",
+          "ev": [
+            "Because the workshops in Room 210 are limited"
+          ],
           "q_fr": "Qu’apprend-on sur les ateliers de la salle 210 ?"
         },
         {
@@ -216,6 +237,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Le formulaire indique une réservation pour l’atelier de 14 h 45 ; d’après le programme, c’est *Managing your online reputation* : protéger l’image de l’hôtel sur Internet. La table ronde sur le personnel de réception n’est pas un atelier.",
+          "ev": [
+            "Workshop: Managing your online reputation",
+            "I registered last week for a Thursday day"
+          ],
           "q_fr": "Quel est le thème de l’atelier que Mme Quintero a réservé ?"
         },
         {
@@ -229,6 +254,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "Courriel, paragraphe 1 : son directeur lui a demandé d’assurer le service du matin à la réception (*cover the morning shift*). Le *general manager* est cité, mais elle n’a pas de réunion avec lui.",
+          "ev": [
+            "Unfortunately, our general manager has just asked me"
+          ],
           "q_fr": "Pourquoi Mme Quintero arrivera-t-elle en retard jeudi ?"
         },
         {
@@ -242,6 +270,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "Elle regrette l’allocution d’ouverture (courriel, paragraphe 1) ; d’après le programme, elle commence à 9 h et c’est celle de Priya Natarajan. Mme Quintero n’arrivera pas avant midi.",
+          "ev": [
+            "Opening talk: What today’s guests expect",
+            "My workshop won’t be affected, but I will"
+          ],
           "q_fr": "Quelle intervention Mme Quintero regrette-t-elle de manquer ?"
         },
         {
@@ -255,6 +287,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "Ses collègues partent à l’heure du déjeuner (courriel, paragraphe 2) et veulent l’atelier qui convient à cet horaire : d’après le programme, le seul atelier du matin est celui de 10 h 30 sur le prix des chambres. La table ronde et le cocktail ont lieu l’après-midi.",
+          "ev": [
+            "Workshop: Pricing rooms for peak seasons",
+            "My two colleagues are facing the opposite problem:"
+          ],
           "q_fr": "À quelle séance les collègues de Mme Quintero souhaitent-ils maintenant assister ?"
         }
       ]
@@ -331,6 +367,10 @@
           "ans": "A",
           "type": "idee",
           "expl": "Le courriel relève deux erreurs de facturation et demande une facture corrigée (dernier paragraphe). Elle félicite bien l’équipe de livraison, mais ce n’est pas le but du message ; la quantité de classeurs a déjà été réduite le 28 avril.",
+          "ev": [
+            "However, I noticed two problems with the invoice.",
+            "Could you send a corrected invoice before the end of the month?"
+          ],
           "q_fr": "Pourquoi Mme Mokoena a-t-elle écrit ce courriel ?"
         },
         {
@@ -344,6 +384,9 @@
           "ans": "C",
           "type": "vocab",
           "expl": "*Complimentary* signifie ici gratuit, offert, comme le confirme la facture (*Assembly is free*). *Flattering* correspond à l’autre sens (élogieux) ; *matching* traduit *complementary*, mot de forme proche.",
+          "ev": [
+            "First, we were charged for assembly, even though,"
+          ],
           "q_fr": "Dans le courriel, le mot « complimentary » au paragraphe 1 a le sens le plus proche de"
         },
         {
@@ -357,6 +400,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "Le courriel renvoie aux conditions imprimées sur la facture : le montage y est gratuit pour toute commande de plus de 2 000 $, et celle-ci dépasse 3 000 $. Mme Mokoena dit au contraire que l’équipe du vendeur a bien monté les meubles.",
+          "ev": [
+            "Assembly is free on all orders over $2,000.",
+            "First, we were charged for assembly, even though,"
+          ],
           "q_fr": "Pourquoi Mme Mokoena estime-t-elle que les frais de montage sont une erreur ?"
         },
         {
@@ -370,6 +417,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Le courriel dit que deux classeurs ont été livrés au lieu des quatre facturés ; d’après la facture, chacun coûte 129 $, soit 258 $ de trop. 516 $ est le montant facturé pour les quatre.",
+          "ev": [
+            "Mobile filing cabinet",
+            "Second, only two filing cabinets were delivered, yet"
+          ],
           "q_fr": "Quelle somme a été facturée en trop à Delgado and Hart pour les classeurs ?"
         },
         {
@@ -383,6 +434,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Courriel, paragraphe 2 : elle garderait le bureau rayé contre une remise raisonnable, sinon elle demande un remplacement. Le délai de 30 jours vient de la facture et concerne le retour d’articles non utilisés.",
+          "ev": [
+            "We are willing to keep it if you"
+          ],
           "q_fr": "Que propose Mme Mokoena au sujet du bureau abîmé ?"
         }
       ]
@@ -455,6 +509,10 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "L’avis d’expédition cite un entrepôt principal et un site de Riverside. Les gobelets plus grands sont fournis sans supplément (*at no additional charge*), et une partie de la commande arrivera après le 22 août.",
+          "ev": [
+            "Package 2: The 12-ounce cups you ordered are",
+            "They will ship from our Riverside facility on"
+          ],
           "q_fr": "Qu’apprend-on sur Mendoza Restaurant Supply ?"
         },
         {
@@ -468,6 +526,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "*Fair point* : « c’est juste » ; elle reconnaît que l’objection de M. Paredes sur les couvercles est fondée et annule aussitôt les gobelets. *Fair* ne renvoie ici ni à un prix ni à une conduite honnête.",
+          "ev": [
+            "Our lids only fit the smaller size, and",
+            "Fair point."
+          ],
           "q_fr": "À 9 h 18, que veut sans doute dire Mme Achebe quand elle écrit « Fair point » ?"
         },
         {
@@ -481,6 +543,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Les couvercles de la boulangerie ne vont que sur la petite taille (textos, 9 h 17) : celle commandée au départ, 12 onces d’après le bon de commande. Les gobelets de 16 onces sont ceux que le fournisseur proposait en remplacement (avis d’expédition).",
+          "ev": [
+            "Our lids only fit the smaller size, and",
+            "I can pick up a few cases at"
+          ],
           "q_fr": "Quelle taille de gobelets M. Paredes va-t-il sans doute acheter ?"
         },
         {
@@ -494,6 +560,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Mme Achebe annule les gobelets (textos, 9 h 18) ; l’avis d’expédition promet alors le remboursement intégral de l’article, qui coûte 156 $ d’après le bon de commande. Les autres montants sont ceux d’articles livrés vendredi.",
+          "ev": [
+            "Disposable coffee cups, 12-ounce, case of 500",
+            "If you prefer not to accept this substitution,"
+          ],
           "q_fr": "Quelle somme la boulangerie Fennwick Street va-t-elle sans doute se faire rembourser ?"
         },
         {
@@ -507,6 +577,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Textos, 9 h 21 : *keep the receipt*, pour l’ajouter aux dépenses du mois. C’est elle-même qui appellera le fournisseur.",
+          "ev": [
+            "Just keep the receipt so I can add"
+          ],
           "q_fr": "Que demande Mme Achebe à M. Paredes ?"
         }
       ]
@@ -543,6 +616,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "L’article rapporte le vote du conseil (6 voix contre 3) qui fait de l’ancienne gare de triage abandonnée un parc. La fermeture de la ligne et le marché ne sont que des détails, et la subvention ne fait l’objet d’aucun désaccord.",
+          "ev": [
+            "MILLBROOK, April 3 — The Millbrook City Council"
+          ],
           "q_fr": "De quoi parle surtout l’article ?"
         },
         {
@@ -556,6 +632,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "Article, paragraphe 1 : une scène en plein air, des sentiers et un marché le week-end. Aucune aire de jeux n’est citée.",
+          "ev": [
+            "MILLBROOK, April 3 — The Millbrook City Council"
+          ],
           "q_fr": "Quel élément n’est PAS cité parmi les équipements du futur parc ?"
         },
         {
@@ -569,6 +648,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*Draw visitors to nearby businesses* : attirer des visiteurs vers les commerces voisins. *Sketch* (dessiner), *withdraw* (retirer de l’argent) et *choose* (tirer au sort) correspondent à d’autres sens de *draw*.",
+          "ev": [
+            "Council member Ruth Adeyemi, who introduced the proposal,"
+          ],
           "q_fr": "Dans l’article, le mot « draw » au paragraphe 3 a le sens le plus proche de"
         },
         {
@@ -582,6 +664,11 @@
           "ans": "B",
           "type": "croise",
           "expl": "L’article parle de 200 places de stationnement ; d’après la lettre, ce chiffre ne compte que les places marquées, et environ 80 voitures de plus se garent sur la bande non goudronnée. M. Nwosu craint de perdre toutes ces places, soit environ 280. 200 ne compte que les places marquées (article), 80 que les voitures de la bande (lettre).",
+          "ev": [
+            "Several residents spoke at the meeting against removing",
+            "The figure you gave refers only to the marked spaces.",
+            "On most weekdays, another 80 or so cars"
+          ],
           "q_fr": "Combien de places de stationnement, environ, M. Nwosu pense-t-il que le projet supprimerait ?"
         },
         {
@@ -595,6 +682,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "La lettre dit qu’il soulèvera la question à la séance d’information ; d’après l’article, elle a lieu le 17 avril à la bibliothèque. Le 3 avril est la date de l’article, septembre celle du début des travaux.",
+          "ev": [
+            "A public information session on the project will",
+            "I plan to raise this point at the"
+          ],
           "q_fr": "Quand M. Nwosu compte-t-il sans doute exprimer son inquiétude de vive voix ?"
         }
       ]
@@ -662,6 +753,9 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "Page web, paragraphe 1 : chaque formule comprend la livraison, l’installation et la reprise dans un rayon de 25 miles. Rien n’est dit sur les associations, le paiement ou du matériel de traiteur.",
+          "ev": [
+            "Every package includes delivery, setup, and pickup within"
+          ],
           "q_fr": "Qu’apprend-on sur Lindenwood Event Rentals ?"
         },
         {
@@ -675,6 +769,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "M. Park a réservé début avril pour une fête à la mi-mai, donc plus de 30 jours avant (premier avis) ; d’après la page web, ces réservations ont droit à 10 % de réduction. La tente a accueilli ses 90 invités sans difficulté.",
+          "ev": [
+            "Reservations made at least 30 days before the",
+            "Because we booked in early April for an"
+          ],
           "q_fr": "Que laisse entendre le texte sur la réservation de M. Park ?"
         },
         {
@@ -688,6 +786,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "Fin du premier avis : la soirée est devenue fraîche, il conseille d’ajouter les chauffages si l’événement se prolonge. C’est l’équipe, et non les clients, qui est arrivée en avance ; réserver plus grand est le projet de Mme Benedetti (second avis).",
+          "ev": [
+            "My one suggestion: the evening got quite chilly"
+          ],
           "q_fr": "Que recommande M. Park ?"
         },
         {
@@ -701,6 +802,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "La ferme est à 40 miles de l’entrepôt de Fairview (second avis) ; la page web inclut 25 miles et ajoute 2 $ par mile supplémentaire, une fois par événement : 15 × 2 = 30 $. 80 $ correspondrait aux 40 miles entiers.",
+          "ev": [
+            "Beyond that distance, we add a travel fee",
+            "Our family reunion was held at a farm"
+          ],
           "q_fr": "Combien Mme Benedetti a-t-elle sans doute payé pour le déplacement ?"
         },
         {
@@ -714,6 +819,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Mme Benedetti a pris la plus petite formule (second avis) : d’après le tableau, c’est la formule Garden, avec 40 chaises, d’où les invités debout quand près de 50 personnes sont venues. 35 est le nombre d’invités qu’elle attendait.",
+          "ev": [
+            "One 20-by-20-foot tent, 40 chairs, 5 tables",
+            "I chose the smallest package, expecting about 35"
+          ],
           "q_fr": "Combien de chaises comprenait la formule louée par Mme Benedetti ?"
         }
       ]
@@ -774,6 +883,10 @@
           "ans": "B",
           "type": "idee",
           "expl": "La note présente le calendrier des travaux par étage, l’installation provisoire au deuxième étage et les consignes (cartons, réunions l’après-midi). *Move* désigne un déplacement temporaire, pas un déménagement de l’entreprise.",
+          "ev": [
+            "As announced last month, the third and fourth",
+            "While work is under way in a section,"
+          ],
           "q_fr": "Quel est le but de la note de service ?"
         },
         {
@@ -787,6 +900,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Ils seront dans une salle de réunion du bas la semaine du 4 mars (discussion, 10 h 04) ; d’après le tableau de la note, seul le service marketing est installé ailleurs du 24 février au 7 mars.",
+          "ev": [
+            "Third floor, west wing",
+            "I’m worried about the client presentation on the morning of March 4."
+          ],
           "q_fr": "Dans quel service travaillent sans doute les participants à la discussion ?"
         },
         {
@@ -800,6 +917,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Elle répond à la proposition de M. Malhotra de repousser la présentation à l’après-midi : les clients partent à midi, ce n’est donc pas possible. Rien n’indique un retard ni une rencontre à l’aéroport.",
+          "ev": [
+            "I already asked.",
+            "The client’s team flies out at noon."
+          ],
           "q_fr": "À 10 h 06, que laisse entendre Mme Sokolova quand elle écrit « The client’s team flies out at noon » ?"
         },
         {
@@ -813,6 +934,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "La note demande que les cartons soient prêts à 17 h le jour ouvré qui précède le déménagement ; le service marketing quitte son étage le 24 février (tableau), un lundi puisque la note est datée du lundi 3 février : les cartons doivent donc être prêts le vendredi 21 février à 17 h.",
+          "ev": [
+            "Please pack your personal items in the boxes",
+            "Third floor, west wing"
+          ],
           "q_fr": "Avant quelle heure l’équipe de M. Achterberg doit-elle avoir fini ses cartons ?"
         },
         {
@@ -826,6 +951,10 @@
           "ans": "D",
           "type": "inference",
           "expl": "À 10 h 09, M. Malhotra lui demande de vérifier si une salle de l’hôtel Ridgeview est libre, et elle répond *On it* (je m’en occupe). C’est M. Achterberg qui s’occupe des cartons.",
+          "ev": [
+            "Elena, could you check whether one is free?",
+            "On it."
+          ],
           "q_fr": "Que va sans doute faire Mme Sokolova ensuite ?"
         }
       ]
@@ -898,6 +1027,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "L’annonce (paragraphe 1) cite l’analyse d’échantillons, l’entretien des instruments et la formation des jeunes techniciens à la sécurité ; les commandes de fournitures ne sont pas mentionnées.",
+          "ev": [
+            "Responsibilities include analyzing soil and water samples, maintaining"
+          ],
           "q_fr": "Quelle tâche n’est PAS citée parmi les responsabilités du poste ?"
         },
         {
@@ -911,6 +1043,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "Le courriel parle de l’équipement qu’utilise le service actuel de Mme Osei ; d’après son profil, elle travaille dans une unité de spectrométrie de masse, expérience que l’annonce juge *strongly preferred*. Les solvants du labo 3 concernent la certification.",
+          "ev": [
+            "Laboratory technician, mass spectrometry unit",
+            "I’ve gone through her profile, and I agree"
+          ],
           "q_fr": "À quel équipement M. Rourke fait-il sans doute allusion dans son courriel ?"
         },
         {
@@ -924,6 +1060,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "L’annonce exige une certification pour les matières dangereuses ; le profil de Mme Osei ne mentionne qu’un certificat de secourisme, et M. Rourke confirme ce manque (*the one gap*). Elle a un diplôme de chimie et plus de quatre ans d’expérience.",
+          "ev": [
+            "Certification in hazardous-materials handling is required; however, a",
+            "The one gap I see is the certification."
+          ],
           "q_fr": "Quelle exigence Mme Osei ne remplit-elle pas encore ?"
         },
         {
@@ -937,6 +1077,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "M. Rourke renvoie au délai fixé dans l’offre d’emploi (*the period stated in the job posting*) ; l’annonce accorde six mois à partir de la prise de poste.",
+          "ev": [
+            "Certification in hazardous-materials handling is required; however, a",
+            "As you know, no one can handle the"
+          ],
           "q_fr": "Si elle est embauchée, de combien de temps Mme Osei disposera-t-elle pour obtenir la certification qui lui manque ?"
         },
         {
@@ -950,6 +1094,10 @@
           "ans": "A",
           "type": "detail",
           "expl": "Dernier paragraphe du courriel : il veut qu’on la prévienne que le travail du soir a lieu surtout en avril, mai, septembre et octobre. Le prochain cours commence en septembre, et sa candidature est arrivée le 29 mai, avant l’examen des dossiers.",
+          "ev": [
+            "The position involves occasional evening work during the",
+            "Also, please mention that the evening work happens"
+          ],
           "q_fr": "Que demande M. Rourke à Mme Duarte de dire à Mme Osei ?"
         }
       ]
@@ -1020,6 +1168,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "Il organise un séminaire de formation de deux jours et interroge l’hôtel sur les salles, les chambres, les repas et une petite salle privée. Il demande des menus, il ne confirme aucune commande.",
+          "ev": [
+            "I’m organizing a two-day training retreat for our"
+          ],
           "q_fr": "Pourquoi M. Demir a-t-il écrit ce courriel ?"
         },
         {
@@ -1033,6 +1184,9 @@
           "ans": "B",
           "type": "vocab",
           "expl": "*Full-day rentals run from 8:00 A.M. to 6:00 P.M.* : les locations durent de 8 h à 18 h. *Manage* (*run a business*, diriger), *compete* (*run for office*, se présenter) et *hurry* (courir, se dépêcher) correspondent à d’autres sens de *run*.",
+          "ev": [
+            "Full-day rentals run from 8:00 A.M. to 6:00"
+          ],
           "q_fr": "Dans la publicité, le mot « run » au paragraphe 2 a le sens le plus proche de"
         },
         {
@@ -1046,6 +1200,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Les 36 participants doivent être assis à des tables (courriel) ; d’après le tableau, la salle Heron n’offre que 24 places à table (ses 40 places sont en rangées de chaises), la salle Osprey en a 50. Le Pelican Ballroom convient aussi, mais il est bien plus grand.",
+          "ev": [
+            "Osprey Room",
+            "There will be 36 participants, and since the"
+          ],
           "q_fr": "Quelle est la plus petite salle qui puisse accueillir le groupe de M. Demir pour ses séances principales ?"
         },
         {
@@ -1059,6 +1217,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "Il prévoit de réserver dix chambres pour la nuit du 12 mars (courriel) ; la publicité accorde la salle à moitié prix aux groupes qui réservent au moins huit chambres. Seul le café est offert, pas le déjeuner.",
+          "ev": [
+            "Full-day rentals run from 8:00 A.M. to 6:00",
+            "Most participants will be coming from out of"
+          ],
           "q_fr": "Que laisse entendre le texte sur la réservation de M. Demir ?"
         },
         {
@@ -1072,6 +1234,10 @@
           "ans": "D",
           "type": "detail",
           "expl": "Courriel, paragraphe 2 : il demande des exemples de menus parce que plusieurs participants mangent sans gluten. Le projecteur est déjà compris dans chaque salle, d’après la publicité.",
+          "ev": [
+            "Could you also send me sample lunch menus from your restaurant?",
+            "Several team members follow a gluten-free diet."
+          ],
           "q_fr": "Sur quoi M. Demir demande-t-il des renseignements ?"
         }
       ]
@@ -1149,6 +1315,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "L’annonce situe l’immeuble à cinq minutes à pied d’une station de tramway (*light-rail station*). Elle cite un local à vélos, pas un parking ; l’électricité est à la charge des locataires ; l’immeuble a été rénové, pas construit.",
+          "ev": [
+            "The building is a five-minute walk from the"
+          ],
           "q_fr": "Qu’apprend-on sur Harwood Commons ?"
         },
         {
@@ -1162,6 +1331,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "Le local 101 est au rez-de-chaussée, avec vitrines, mais coûte 3 100 $ par mois (annonce), alors que M. Asante ne peut pas dépasser 2 500 $ (premier courriel).",
+          "ev": [
+            "$3,100",
+            "I need a space where passersby can see"
+          ],
           "q_fr": "Pourquoi le local 101 ne convient-il pas à M. Asante ?"
         },
         {
@@ -1175,6 +1348,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Il lui faut un local visible de la rue, donc au rez-de-chaussée, à 2 500 $ au plus (premier courriel) : d’après le tableau, seul le local 102 convient, à 2 300 $, et Mme Vance dit avoir un local adapté en tête. Le 202 est moins cher, mais à l’étage.",
+          "ev": [
+            "$2,300",
+            "I need a space where passersby can see"
+          ],
           "q_fr": "Quel est le loyer mensuel du local que Mme Vance va sans doute faire visiter à M. Asante ?"
         },
         {
@@ -1188,6 +1365,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Second courriel, paragraphe 2 : la propriétaire a déjà accepté des engagements plus courts contre trois mois de loyer d’avance. C’est le responsable de la maintenance, et non elle, qui sera présent à la visite.",
+          "ev": [
+            "However, she has accepted shorter commitments in the"
+          ],
           "q_fr": "Que laisse entendre Mme Vance au sujet de la propriétaire de l’immeuble ?"
         },
         {
@@ -1201,6 +1381,9 @@
           "ans": "C",
           "type": "vocab",
           "expl": "*The minimum term* : la durée minimale du bail, deux ans d’après l’annonce. *Expression* (un terme), *semester* (un semestre, une période de l’année scolaire) et *condition* (*terms and conditions*) correspondent à d’autres sens du mot.",
+          "ev": [
+            "Regarding the lease, the owner does not normally"
+          ],
           "q_fr": "Dans le second courriel, le mot « term » au paragraphe 2 a le sens le plus proche de"
         }
       ]
@@ -1237,6 +1420,10 @@
           "ans": "D",
           "type": "idee",
           "expl": "La critique loue la cuisine (betteraves, agneau) mais regrette le service, tout en jugeant le restaurant prometteur. Il *pourrait* devenir le meilleur de la région (*could become*) : il ne l’est pas encore.",
+          "ev": [
+            "On my first visit, a starter of roasted",
+            "Service, unfortunately, did not match the kitchen."
+          ],
           "q_fr": "Quelle est l’opinion générale de la critique sur The Copper Lantern ?"
         },
         {
@@ -1250,6 +1437,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*Shows enormous promise* : le restaurant est très prometteur, il a un grand potentiel. *Commitment*, *agreement* et *guarantee* correspondent à *promise* au sens d’engagement, de promesse faite à quelqu’un.",
+          "ev": [
+            "Still, The Copper Lantern shows enormous promise."
+          ],
           "q_fr": "Dans la critique, le mot « promise » au paragraphe 4 a le sens le plus proche de"
         },
         {
@@ -1263,6 +1453,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Le courriel situe l’erreur du système de réservation le soir de la longue attente décrite par la critique ; d’après la critique, c’était lors de la seconde visite, un vendredi soir. Samedi est le jour de parution de la critique.",
+          "ev": [
+            "On my second visit, a Friday evening, we",
+            "First, the long wait the reviewer described happened"
+          ],
           "q_fr": "Quel jour de la semaine le système de réservation du restaurant a-t-il fait une erreur ?"
         },
         {
@@ -1276,6 +1470,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Le courriel indique que la recette de pâte a été retravaillée (*the pastry recipe*) ; la critique reprochait à la tarte au citron sa pâte détrempée (*soggy crust*). Les betteraves et l’agneau ont été jugés excellents.",
+          "ev": [
+            "Desserts were less memorable: a lemon tart arrived with a soggy crust.",
+            "Finally, Mateo asked me to let you know"
+          ],
           "q_fr": "Quel plat cité dans la critique le chef a-t-il modifié ?"
         },
         {
@@ -1289,6 +1487,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Courriel, paragraphe 3 : le chef tiendra une réunion de 20 minutes sur les plats du jour et les allergènes. Les hôtes vérifient le plan de salle à 16 h ; ils n’appellent pas les clients.",
+          "ev": [
+            "Starting next week, Mateo will hold a 20-minute"
+          ],
           "q_fr": "D’après Mme Halvorsen, que se passera-t-il avant chaque service du soir ?"
         }
       ]
@@ -1364,6 +1565,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "Itinéraire : taxis et VTC ne sont remboursés que s’il n’existe pas de navette pour l’aéroport. Les repas sont plafonnés à 60 $ par jour, et il faut garder tous les reçus.",
+          "ev": [
+            "Taxis and ride-share services are reimbursed only when"
+          ],
           "q_fr": "Qu’indique l’itinéraire au sujet des frais de déplacement ?"
         },
         {
@@ -1377,6 +1581,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "Le vol 226 arrive à Denver à 14 h 05 (courriel de la compagnie) ; d’après l’itinéraire, la séance d’ouverture du congrès commence à 13 h ce jour-là. Il part lui aussi de Raleigh, sans frais supplémentaires.",
+          "ev": [
+            "Conference opening session, Denver Civic Center, 1:00 P.M.",
+            "We have rebooked you on Flight 226, which"
+          ],
           "q_fr": "Que laisse entendre le texte sur le vol 226 ?"
         },
         {
@@ -1390,6 +1598,10 @@
           "ans": "C",
           "type": "intention",
           "expl": "*Smart* répond à *I’ll take it* : M. Pritchard juge sage la décision de Mme Kazemi de partir mardi soir. Il n’a pas vu sa présentation et ne commente ni la compagnie ni l’hôtel.",
+          "ev": [
+            "I’ll take it.",
+            "Smart."
+          ],
           "q_fr": "À 20 h 12, pourquoi M. Pritchard écrit-il « Smart » ?"
         },
         {
@@ -1403,6 +1615,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Elle prend un vol le mardi soir et doit demander une nuit d’hôtel de plus (textos, 20 h 11 et 20 h 12) ; d’après l’itinéraire, le mercredi est le 13 mai, donc le mardi est le 12.",
+          "ev": [
+            "Northstar Airways Flight 218, Raleigh to Denver, departs 7:40 A.M., arrives 9:55 A.M.",
+            "There’s a 6:45 flight, and the airline says"
+          ],
           "q_fr": "À quelle date Mme Kazemi arrivera-t-elle sans doute à l’hôtel Alpine Crest ?"
         },
         {
@@ -1416,6 +1632,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "Le bon n’est valable que le 13 mai, au terminal de Raleigh (courriel de la compagnie) ; or elle part dès le mardi 12 au soir (textos). Le plafond de 60 $ par jour de l’itinéraire n’a rien à voir avec ce bon.",
+          "ev": [
+            "It can be used at any restaurant in",
+            "There’s a 6:45 flight, and the airline says"
+          ],
           "q_fr": "Pourquoi Mme Kazemi ne pourra-t-elle sans doute pas utiliser le bon repas ?"
         }
       ]
@@ -1486,6 +1706,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "Publicité, paragraphe 1 : tous les membres ont accès au toit-terrasse (*rooftop terrace*). Le reste n’est mentionné nulle part.",
+          "ev": [
+            "All members enjoy high-speed Wi-Fi, unlimited coffee and"
+          ],
           "q_fr": "Qu’apprend-on sur Fernhill Coworking ?"
         },
         {
@@ -1499,6 +1722,11 @@
           "ans": "C",
           "type": "croise",
           "expl": "Elle doit venir tous les jours et laisser ses affaires en sécurité la nuit, mais travaille seule (courriel, paragraphe 1) : d’après le tableau, seule la formule Dedicated offre un accès illimité avec un bureau attitré et une armoire fermant à clé. La formule Studio est un bureau entier pour quatre.",
+          "ev": [
+            "Unlimited, your own desk and a lockable cabinet",
+            "My business has grown, though, and I now",
+            "I also keep reference books and a second"
+          ],
           "q_fr": "Quelle formule Mme Haddad va-t-elle sans doute choisir ?"
         },
         {
@@ -1512,6 +1740,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "Elle passe à une formule supérieure (courriel) ; d’après la publicité, ce changement prend effet immédiatement. Le début du mois suivant ne vaut que pour le passage à une formule inférieure.",
+          "ev": [
+            "Plans can be upgraded at any time, and",
+            "I’d like to switch plans as soon as possible."
+          ],
           "q_fr": "Quand la nouvelle formule de Mme Haddad prendra-t-elle sans doute effet ?"
         },
         {
@@ -1525,6 +1757,9 @@
           "ans": "A",
           "type": "croise",
           "expl": "Elle demande si les heures non utilisées sont reportées (*carry over*, courriel, paragraphe 2) ; la publicité y répond déjà : *Unused meeting-room hours do not roll over*. Toutes les formules comprennent des heures de salle.",
+          "ev": [
+            "Unused meeting-room hours do not roll over to the next month."
+          ],
           "q_fr": "Que va-t-on sans doute répondre à Mme Haddad au sujet de ses heures de salle de réunion ?"
         },
         {
@@ -1538,6 +1773,9 @@
           "ans": "B",
           "type": "vocab",
           "expl": "*My current allowance* : les heures de salle comprises dans sa formule, son quota, son allocation. *Permission* (autorisation), *stipend* (indemnité versée) et *tolerance* (*make allowances*) correspondent à d’autres sens du mot.",
+          "ev": [
+            "I rarely use my current allowance, but I"
+          ],
           "q_fr": "Dans le courriel, le mot « allowance » au paragraphe 2 a le sens le plus proche de"
         }
       ]
@@ -1609,6 +1847,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "La note annonce deux nouveaux avantages décidés d’après l’enquête du mois précédent (*Based on your feedback*). L’enquête est déjà faite ; aucun tarif de stationnement ni retard n’est annoncé.",
+          "ev": [
+            "Based on your feedback in last month’s survey,"
+          ],
           "q_fr": "Quel est le but de la note de service ?"
         },
         {
@@ -1622,6 +1863,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Elle parle de la *third option* (discussion, 11 h 25), que la note dit encore à l’étude ; d’après la page de résultats, la troisième demande est le service de mise en relation pour le covoiturage. M. Feld le confirme : il pourrait faire le trajet avec son voisin.",
+          "ev": [
+            "The most requested were a monthly transit pass",
+            "I live too far out for the bus,"
+          ],
           "q_fr": "Quel avantage Mme Cho espérait-elle ?"
         },
         {
@@ -1635,6 +1880,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "Mme Rao vient de commander son abonnement de transport (discussion, 11 h 20) ; d’après la page de résultats, l’aide à l’abonnement mensuel a été choisie par 58 % des répondants. 31 % est la part de ceux qui viennent déjà en bus ou en tramway.",
+          "ev": [
+            "The most requested were a monthly transit pass",
+            "I finally ordered my transit pass through the"
+          ],
           "q_fr": "Quel pourcentage des répondants a choisi l’avantage que Mme Rao vient de commander ?"
         },
         {
@@ -1648,6 +1897,10 @@
           "ans": "C",
           "type": "intention",
           "expl": "Il répond à l’annonce que la direction étudiera le covoiturage l’an prochain : il doute que cela se fasse. Mme Rao lui rappelle d’ailleurs que l’entreprise a tenu parole pour les deux autres demandes.",
+          "ev": [
+            "Teresa’s memo says they’ll look into it early next year.",
+            "I’ll believe it when I see it."
+          ],
           "q_fr": "À 11 h 29, que veut dire M. Feld quand il écrit « I’ll believe it when I see it » ?"
         },
         {
@@ -1661,6 +1914,10 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "La note situe le local dans le parking, avec 40 places et un poste de réparation ; rien n’est dit sur un accès pour les visiteurs.",
+          "ev": [
+            "Second, a locked bicycle room with space for",
+            "Construction should be complete by mid-November."
+          ],
           "q_fr": "Quelle information n’est PAS donnée sur le local à vélos ?"
         }
       ]
@@ -1717,6 +1974,9 @@
           "ans": "D",
           "type": "idee",
           "expl": "L’avis annonce le remplacement des vieilles canalisations d’eau sous plusieurs rues du centre et les fermetures qui en découlent. Les coupures d’eau sont brèves et ne demandent aucun effort aux habitants.",
+          "ev": [
+            "Beginning Monday, July 7, the Public Works Department"
+          ],
           "q_fr": "Quel est le but de l’avis ?"
         },
         {
@@ -1730,6 +1990,10 @@
           "ans": "D",
           "type": "croise",
           "expl": "Le café est au 412 Main Street, entre la 4e et la 5e Avenue (courriel) ; d’après le tableau de l’avis, ce tronçon (de la 3e à la 5e Avenue) est fermé du 21 juillet au 1er août.",
+          "ev": [
+            "Main Street, from 3rd Avenue to 5th Avenue",
+            "I own the Little Fern Café at 412"
+          ],
           "q_fr": "Quand la rue devant le café de Mme Esposito sera-t-elle fermée aux véhicules ?"
         },
         {
@@ -1743,6 +2007,10 @@
           "ans": "B",
           "type": "croise",
           "expl": "La demande doit être faite au moins cinq jours ouvrés avant le début des travaux de son tronçon, le lundi 21 juillet (avis : les travaux commencent le lundi 7 juillet) : en comptant à rebours du vendredi 18 au lundi 14, cela donne le 14 juillet au plus tard. Le 9 juillet est la date du courriel.",
+          "ev": [
+            "Business owners who need a temporary loading permit",
+            "Main Street, from 3rd Avenue to 5th Avenue"
+          ],
           "q_fr": "Quelle est la dernière date à laquelle Mme Esposito peut demander une autorisation de stationnement pour livraison ?"
         },
         {
@@ -1756,6 +2024,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Courriel, paragraphe 3 : elle demande si les avis peuvent lui être envoyés par courriel au lieu d’être affichés. Elle dit qu’un café ne peut pas fonctionner sans eau, mais ne demande pas s’il devra fermer.",
+          "ev": [
+            "Is there any way to receive these notices"
+          ],
           "q_fr": "Que demande Mme Esposito au sujet des coupures d’eau ?"
         },
         {
@@ -1769,6 +2040,10 @@
           "ans": "A",
           "type": "croise",
           "expl": "Les livraisons ont lieu de 6 h 30 à 8 h (courriel), alors que les équipes commencent à 7 h (avis) : une partie tombe donc pendant les travaux, d’où sa demande d’accès avant le début du chantier.",
+          "ev": [
+            "Crews will work between 7:00 A.M. and 4:00 P.M. on weekdays.",
+            "We receive deliveries of fresh produce and baked"
+          ],
           "q_fr": "Que laisse entendre le texte sur les livraisons du café de Mme Esposito ?"
         }
       ]

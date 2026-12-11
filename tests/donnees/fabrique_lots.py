@@ -139,7 +139,33 @@ P7 = [
           "q_fr": "Dans le courriel, le mot « interested » a le sens le plus proche de"}]},
 ]
 
+# La preuve de chaque question (champ ev, outils/consignes.md) ; 7t-002 n° 4 n’en a pas, pour le test.
+EV = {
+    "3t-001": [["the revised budget for the trade fair"], ["we saved on printing by ordering the brochures online"],
+               ["Then let’s ask the organizers.", "I’ll call them this afternoon."]],
+    "3t-002": [["The slides won’t be ready by then."], ["if Priya sends me the sales figures", "I’ll send them right after this meeting."],
+               ["rehearse on Wednesday afternoon", "Room B is booked all day", "2:00 to 5:00"]],
+    "4t-001": [["welcome to the Harbor Museum", "The tour lasts about an hour"], ["except the map room"], ["If you need a break at any point"]],
+    "7t-001": [["Harbor City will add two ferry routes next spring"], ["Tickets will cost the same as a bus fare."]],
+    "7t-002": [["offers free workshops on Saturdays"], ["register for the workshop on online banking"],
+               ["I am also interested in the photography class", "Smartphone photography"], [], ["I am also interested in the photography class"]],
+}
+
+
+def with_ev(sets):
+    """ev placé juste après expl, comme dans banque/"""
+    for s in sets:
+        for q, ev in zip(s["questions"], EV.get(s["id"], [])):
+            if ev:
+                items = list(q.items())
+                at = [k for k, _ in items].index("expl") + 1
+                q.clear()
+                q.update(items[:at] + [("ev", ev)] + items[at:])
+    return sets
+
+
 if __name__ == "__main__":
+    P3, P4, P7 = with_ev(P3), with_ev(P4), with_ev(P7)
     dump("part3-t.json", P3)
     dump("part4-t.json", P4)
     dump("part6-t.json", P6)

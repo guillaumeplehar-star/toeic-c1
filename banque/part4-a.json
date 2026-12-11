@@ -52,6 +52,9 @@
           "ans": "A",
           "type": "sujet",
           "expl": "Elle appelle parce que le papier choisi *has just been discontinued by our supplier* : il n’est plus disponible. Le salon (*trade fair*) et la commande de brochures sont cités, mais ce n’est pas l’objet de l’appel.",
+          "ev": [
+            "I’m afraid the glossy paper you chose has"
+          ],
           "q_fr": "Pourquoi l’oratrice appelle-t-elle ?"
         },
         {
@@ -65,6 +68,10 @@
           "ans": "D",
           "type": "detail",
           "expl": "*It would actually bring your total down by about $60* : le papier mat ferait baisser la facture. Il est *of the same weight* (même grammage) ; l’autre papeterie (*another mill*) concerne la solution en papier glacé.",
+          "ev": [
+            "What we can offer instead is a matte",
+            "Frankly, most of our clients think it looks"
+          ],
           "q_fr": "Que dit l’oratrice du papier mat ?"
         },
         {
@@ -78,6 +85,9 @@
           "ans": "A",
           "type": "action",
           "expl": "*Either way, I’ll need your decision by Wednesday at noon* : il doit choisir entre les deux solutions avant mercredi midi. Les échantillons arrivent par la poste, et *half of the order* concerne le stock restant.",
+          "ev": [
+            "Either way, I’ll need your decision by Wednesday"
+          ],
           "q_fr": "Que demande l’oratrice à l’auditeur ?"
         }
       ]
@@ -129,6 +139,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*Our engineers found a problem with one of the aircraft’s cargo doors* : un problème technique sur l’avion. *Cargo* revient dans un distracteur, mais il s’agit de la porte de soute, pas du chargement.",
+          "ev": [
+            "During a routine inspection, our engineers found a"
+          ],
           "q_fr": "Pourquoi le vol est-il retardé ?"
         },
         {
@@ -142,6 +155,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*A $15 meal voucher* : un bon de 15 dollars pour se restaurer. La nouvelle porte est à dix minutes à pied (*a ten-minute walk*) : aucun transport n’est proposé.",
+          "ev": [
+            "Passengers may collect a $15 meal voucher from"
+          ],
           "q_fr": "Qu’est-ce que l’orateur offre aux passagers ?"
         },
         {
@@ -155,6 +171,10 @@
           "ans": "C",
           "type": "action",
           "expl": "*There is no need to line up at the desk* … *new itineraries will be sent by text message* : ils n’ont qu’à attendre leur nouvel itinéraire par SMS. Faire la queue au comptoir est justement ce qui est inutile.",
+          "ev": [
+            "If you have a connecting flight in Lisbon",
+            "Our agents are already rebooking those passengers, and"
+          ],
           "q_fr": "Que demande-t-on aux passagers qui ont une correspondance ?"
         }
       ]
@@ -206,6 +226,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "L’entreprise a acheté *the old Harmon textile mill*, vide depuis 2015, pour la transformer en site de production. Elle a acheté un bâtiment, pas une entreprise textile ; *overseas* concerne ses ventes à l’étranger.",
+          "ev": [
+            "Rather than build from scratch, the company has"
+          ],
           "q_fr": "Que prévoit de faire Valmora Foods ?"
         },
         {
@@ -219,6 +242,11 @@
           "ans": "A",
           "type": "intention",
           "expl": "Deux cents emplois pour douze mille habitants, c’est beaucoup : elle souligne l’importance du projet pour la ville. Rien ne laisse penser que l’usine aura du mal à recruter.",
+          "ev": [
+            "The new plant is expected to create around two hundred jobs.",
+            "That’s no small number for a town of twelve thousand.",
+            "Some residents have raised concerns about heavy trucks"
+          ],
           "q_fr": "Pourquoi l’oratrice dit-elle « Ce n’est pas rien pour une ville de douze mille habitants » ?"
         },
         {
@@ -232,6 +260,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*All deliveries will use the industrial park entrance on the north side instead* : les camions passeront par une autre entrée. Les écoles expliquent l’inquiétude ; aucune route nouvelle n’est prévue, et rien n’est dit d’une priorité d’embauche pour les riverains.",
+          "ev": [
+            "In response, Valmora says all deliveries will use"
+          ],
           "q_fr": "Comment l’entreprise compte-t-elle répondre aux inquiétudes des habitants ?"
         }
       ]
@@ -312,6 +343,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*A signal failure* : une panne de signalisation, donc un problème technique sur la ligne. Le nettoyage concerne le café, et Ashby n’est que l’endroit de la panne.",
+          "ev": [
+            "Due to a signal failure just outside Ashby,"
+          ],
           "q_fr": "Pourquoi un train a-t-il été supprimé ?"
         },
         {
@@ -325,6 +359,10 @@
           "ans": "D",
           "type": "graphique",
           "expl": "Ils doivent prendre *the 10:50 service to Marlow Junction* ; d’après le tableau, ce train part de la voie 7. La voie 5 était celle du train supprimé, la voie 2 celle du kiosque.",
+          "ev": [
+            "Passengers holding tickets for that train may instead",
+            "7"
+          ],
           "q_fr": "Regardez le tableau. Sur quelle voie les voyageurs pour Kingsford doivent-ils désormais se rendre ?"
         },
         {
@@ -338,6 +376,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*We ask all passengers to wait near the middle of the platform* : le train, plus court, s’arrêtera au milieu du quai. Le billet d’origine reste valable, et le kiosque est seulement signalé.",
+          "ev": [
+            "Please be aware that this train will have"
+          ],
           "q_fr": "Que demande-t-on aux voyageurs ?"
         }
       ]
@@ -394,6 +435,10 @@
           "ans": "A",
           "type": "detail",
           "expl": "*The private collection of a shipping merchant* … *His family donated the estate to the city* : les jardins appartenaient à un particulier. La ville les a reçus en don en 1952, elle ne les a pas achetés dans les années 1880.",
+          "ev": [
+            "The gardens began in the 1880s as the",
+            "His family donated the estate to the city in 1952."
+          ],
           "q_fr": "Que dit l’oratrice de l’histoire des jardins ?"
         },
         {
@@ -407,6 +452,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Its glass roof is being replaced this month* : on refait le toit, une partie du bâtiment. L’interdiction de toucher vise les plantes des massifs principaux (rares, parfois toxiques), pas la serre, et c’est le jardin des sens qui est en fin de parcours.",
+          "ev": [
+            "Our first stop would normally be the Palm"
+          ],
           "q_fr": "Pourquoi le groupe n’entrera-t-il pas dans la serre aux palmiers ?"
         },
         {
@@ -420,6 +468,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*You’re welcome to touch, smell, and even taste some of the herbs* : on peut goûter certaines plantes (*sample*). Les boutures (*cuttings*) viennent de l’histoire du négociant, pas des règles de la visite, et les plantes des massifs principaux ne doivent même pas être touchées.",
+          "ev": [
+            "There, you’re welcome to touch, smell, and even"
+          ],
           "q_fr": "Qu’ont le droit de faire les visiteurs dans le jardin des sens ?"
         }
       ]
@@ -471,6 +522,10 @@
           "ans": "A",
           "type": "sujet",
           "expl": "*Front desk*, *guests*, *check-ins*, *housekeeping* : on est dans un hôtel. Les entreprises de travaux (*contractors*) sont des intervenants extérieurs, et le *business center* n’est qu’une salle de l’hôtel.",
+          "ev": [
+            "Starting Monday, the front desk will move to",
+            "Guests won’t find it on their own, so"
+          ],
           "q_fr": "Où travaillent sans doute les auditeurs ?"
         },
         {
@@ -484,6 +539,11 @@
           "ans": "B",
           "type": "intention",
           "expl": "Il reconnaît que l’espace est petit, puis justifie ce choix (*But it was the only area close to…*) : il admet un inconvénient de la solution provisoire. Il ne propose aucun autre endroit.",
+          "ev": [
+            "Guests won’t find it on their own, so",
+            "Now, I realize the mezzanine isn’t exactly spacious.",
+            "But it was the only area close to"
+          ],
           "q_fr": "Pourquoi l’orateur dit-il « je sais bien que la mezzanine n’est pas vraiment spacieuse » ?"
         },
         {
@@ -497,6 +557,10 @@
           "ans": "D",
           "type": "action",
           "expl": "*A small card with a map of the temporary layout. Please hand one to every guest* : un plan de l’aménagement provisoire. Les horaires des travaux sont annoncés au personnel, pas distribués.",
+          "ev": [
+            "Finally, Dana in housekeeping has designed a small",
+            "Please hand one to every guest who checks"
+          ],
           "q_fr": "Que demande-t-on aux auditeurs de remettre aux clients ?"
         }
       ]
@@ -553,6 +617,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Elle vise ceux qui travaillent *in a noisy café* ou *at your kitchen table* : des gens qui n’ont pas de vrai lieu de travail. Le café est l’endroit qu’on fuit, pas le public visé.",
+          "ev": [
+            "Tired of taking client calls in a noisy"
+          ],
           "q_fr": "À qui s’adresse sans doute cette publicité ?"
         },
         {
@@ -566,6 +633,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*The first fifty people… will get their second month free* : un mois gratuit. La journée d’essai est offerte à tous, et l’impression est comprise dans toutes les formules.",
+          "ev": [
+            "Our third location opens on Fulton Avenue next"
+          ],
           "q_fr": "Que recevront les cinquante premières personnes qui souscrivent une formule mensuelle ?"
         },
         {
@@ -579,6 +649,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*Unlike many workspaces, we’ll never lock you into a long-term contract* : pas d’engagement de longue durée. *Harbor* n’est que le nom de l’entreprise, et le café est compris dans les formules, pas présenté comme une différence.",
+          "ev": [
+            "And unlike many workspaces, we’ll never lock you into a long-term contract."
+          ],
           "q_fr": "D’après l’oratrice, qu’est-ce qui distingue cette entreprise de beaucoup de ses concurrents ?"
         }
       ]
@@ -635,6 +708,10 @@
           "ans": "C",
           "type": "detail",
           "expl": "Son cabinet *helps small towns reduce the energy used by their water treatment plants* : il aide des communes à consommer moins. Les hôpitaux concernent son ancien métier, et les villes ont économisé *without buying any new equipment*.",
+          "ev": [
+            "Our next speaker, Dr. Amara Nwachukwu, spent twelve",
+            "Her talk this afternoon looks at three towns"
+          ],
           "q_fr": "Que fait l’entreprise de la docteure Nwachukwu ?"
         },
         {
@@ -648,6 +725,11 @@
           "ans": "A",
           "type": "intention",
           "expl": "Il vient de dire que le sujet *may sound technical* : il rassure le public, l’exposé sera compréhensible par tous. L’intervenante a au contraire un solide parcours technique, et le retard n’est évoqué qu’ensuite, sans lien avec cette phrase.",
+          "ev": [
+            "Her talk this afternoon looks at three towns",
+            "The subject may sound technical, but I promise",
+            "Since we’re running about ten minutes behind schedule,"
+          ],
           "q_fr": "Pourquoi l’orateur dit-il « je vous promets qu’il n’est pas nécessaire d’être ingénieur pour suivre » ?"
         },
         {
@@ -661,6 +743,9 @@
           "ans": "A",
           "type": "action",
           "expl": "Elle répondra aux questions *at her stand in the exhibition hall during the afternoon break* : ailleurs que dans la salle. Les dix minutes de retard expliquent ce choix ; son exposé commence tout de suite, la pause ne sert qu’aux questions.",
+          "ev": [
+            "Since we’re running about ten minutes behind schedule,"
+          ],
           "q_fr": "Qu’est-ce que la docteure Nwachukwu a accepté de faire ?"
         }
       ]
@@ -741,6 +826,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Make the most of it today, because it’s the last we’ll see for a while* : aujourd’hui est le dernier jour de soleil avant longtemps. La pluie et les orages arrivent ensuite.",
+          "ev": [
+            "If you’ve enjoyed this week’s sunshine, make the"
+          ],
           "q_fr": "Que dit l’oratrice du temps d’aujourd’hui ?"
         },
         {
@@ -754,6 +842,10 @@
           "ans": "C",
           "type": "graphique",
           "expl": "Les démonstrations iront à l’intérieur *on the day the thunderstorms are expected* ; d’après le tableau, les orages (*Thunderstorms*) sont prévus samedi. Vendredi, il n’y aura qu’une petite pluie.",
+          "ev": [
+            "Because of that forecast, the organizers of the",
+            "Thunderstorms"
+          ],
           "q_fr": "Regardez le tableau. Quel jour les démonstrations culinaires auront-elles lieu à l’intérieur ?"
         },
         {
@@ -767,6 +859,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Traffic and travel are coming up right after the break* : le point sur la circulation. Les organisateurs du festival sont seulement cités.",
+          "ev": [
+            "Stay with us: traffic and travel are coming"
+          ],
           "q_fr": "Qu’entendront les auditeurs après la pause ?"
         }
       ]
@@ -818,6 +913,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Ils font un exercice (*this next exercise*) avec des rôles à jouer : ce sont des stagiaires en formation. Les salles de sport et le fabricant n’existent que dans le jeu de rôle.",
+          "ev": [
+            "OK, everyone, for this next exercise, you’ll be working in pairs."
+          ],
           "q_fr": "Qui sont sans doute les auditeurs ?"
         },
         {
@@ -831,6 +929,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*Please don’t show your card to your partner* : la fiche de rôle contient leurs consignes. Noter le prix et les conditions est au contraire demandé à la fin.",
+          "ev": [
+            "Please don’t show your card to your partner."
+          ],
           "q_fr": "Qu’est-ce qu’on demande aux auditeurs de ne pas faire ?"
         },
         {
@@ -844,6 +945,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*We’ll put everyone’s results up on the board and compare them* : on comparera les résultats de tous les binômes. La cloche marque la fin de l’exercice, pas une pause.",
+          "ev": [
+            "Then we’ll put everyone’s results up on the board and compare them."
+          ],
           "q_fr": "Que se passera-t-il après l’exercice ?"
         }
       ]
@@ -900,6 +1004,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*So that our staff can carry out our annual inventory count* : le personnel fera l’inventaire. Le jour férié explique la fermeture de la boulangerie demain, pas celle du magasin ce soir.",
+          "ev": [
+            "Just a reminder that the store will close"
+          ],
           "q_fr": "Pourquoi le magasin fermera-t-il plus tôt ce soir ?"
         },
         {
@@ -913,6 +1020,11 @@
           "ans": "B",
           "type": "intention",
           "expl": "Les caisses automatiques sont en panne ; ouvrir trois caisses de plus évitera de longues files : elle rassure les clients. Les caisses automatiques sont justement hors service.",
+          "ev": [
+            "Also, our self-checkout machines are temporarily out of",
+            "We’ve opened three extra ones this evening.",
+            "And if you haven’t tried our new ready-made"
+          ],
           "q_fr": "Pourquoi l’oratrice dit-elle « Nous en avons ouvert trois de plus ce soir » ?"
         },
         {
@@ -926,6 +1038,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*They’ll be half price from 7 P.M. until closing* : elles seront moins chères plus tard dans la soirée. Elles se trouvent *near the entrance*, pas près des caisses.",
+          "ev": [
+            "And if you haven’t tried our new ready-made"
+          ],
           "q_fr": "Que dit l’oratrice des salades ?"
         }
       ]
@@ -977,6 +1092,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*A truck lost part of its load* : des marchandises sont tombées d’un camion. Le pont vient au contraire de rouvrir, et la course n’a lieu que samedi.",
+          "ev": [
+            "A truck lost part of its load near"
+          ],
           "q_fr": "Qu’est-ce qui a causé les retards sur la route 9 ?"
         },
         {
@@ -990,6 +1108,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Reopens this morning after four months of repairs, three weeks ahead of schedule* : les travaux ont fini en avance. *Next month* concerne seulement les camions, et le pont est ouvert aux voitures.",
+          "ev": [
+            "There’s better news about the Harlan Bridge, which"
+          ],
           "q_fr": "Que dit l’orateur du pont Harlan ?"
         },
         {
@@ -1003,6 +1124,10 @@
           "ans": "B",
           "type": "inference",
           "expl": "Les rues du front de mer seront fermées de 6 h à midi, et il ajoute *Plan accordingly* : il sous-entend d’éviter ce secteur. Les quarante minutes de retard concernent l’accident de ce matin sur la route 9.",
+          "ev": [
+            "And a reminder for the weekend: because of",
+            "Plan accordingly."
+          ],
           "q_fr": "Que suggère l’orateur aux auditeurs pour samedi matin ?"
         }
       ]
@@ -1088,6 +1213,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*While a new air-conditioning system is installed* : on installe une climatisation. Les collègues de l’étranger participent en vidéo ; personne ne vient les occuper.",
+          "ev": [
+            "As you know, the meeting rooms in the"
+          ],
           "q_fr": "Pourquoi certaines salles de réunion seront-elles indisponibles ?"
         },
         {
@@ -1101,6 +1229,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*All bookings must now be made in the online calendar* : en ligne. Passer par l’accueil n’est justement plus possible, et une réservation dure deux heures au plus.",
+          "ev": [
+            "All bookings must now be made in the"
+          ],
           "q_fr": "Qu’est-ce qui a changé pour la réservation des salles ?"
         },
         {
@@ -1114,6 +1245,10 @@
           "ans": "B",
           "type": "graphique",
           "expl": "Il faut une quinzaine de places et une caméra (*the only room that meets both requirements*) : seule Cedar (16 places, caméra) convient. Maple est assez grande mais sans caméra, Willow a une caméra mais seulement 10 places.",
+          "ev": [
+            "As for our weekly sales meeting, which usually",
+            "Screen, video camera"
+          ],
           "q_fr": "Regardez le tableau. Où se tiendra la réunion commerciale hebdomadaire ?"
         }
       ]
@@ -1165,6 +1300,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Le vol atterrit à 23 h 40 et *our counter closes at eleven* : le comptoir sera déjà fermé. Vendredi après-midi, c’est l’heure de l’envoi du code, et la neige concerne la montagne.",
+          "ev": [
+            "I see that your flight is due to"
+          ],
           "q_fr": "Que dit l’orateur du vol de l’auditrice ?"
         },
         {
@@ -1178,6 +1316,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*We’ll leave the keys in a locked box… and I’ll text you the code* : le code du boîtier qui contient les clés. La réparation concerne la voiture réservée, pas une facture.",
+          "ev": [
+            "We’ll leave the keys in a locked box"
+          ],
           "q_fr": "Qu’est-ce que l’orateur enverra à l’auditrice ?"
         },
         {
@@ -1191,6 +1332,11 @@
           "ans": "B",
           "type": "intention",
           "expl": "Il vient de suggérer le forfait hiver (*You might want to add our winter package*) et souligne son prix modeste pour la convaincre. La berline plus grande est fournie *at the same rate*, sans supplément.",
+          "ev": [
+            "You might want to add our winter package,",
+            "It’s only $12 a day.",
+            "If you have any questions, you can reach"
+          ],
           "q_fr": "Pourquoi l’orateur dit-il « Ce n’est que 12 dollars par jour » ?"
         }
       ]
@@ -1247,6 +1393,10 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Elle présente *the mentoring program* : chaque nouvel employé aura un collègue expérimenté pour l’aider à s’intégrer. L’équipe de design n’a servi qu’à l’essai.",
+          "ev": [
+            "Let’s move on to the last item on",
+            "Starting next month, every new employee will be"
+          ],
           "q_fr": "De quoi l’oratrice parle-t-elle surtout ?"
         },
         {
@@ -1260,6 +1410,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "Les nouveaux venus *felt at home in the company much sooner than they’d expected* : l’essai a donc bien marché, d’où son extension à toute l’entreprise. Il ne concernait que l’équipe de design, et le temps de mentorat compte comme du temps de travail.",
+          "ev": [
+            "We tried this last year with the design"
+          ],
           "q_fr": "Que laisse entendre l’oratrice à propos de l’essai de l’an dernier ?"
         },
         {
@@ -1273,6 +1426,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*Add your name to the sign-up sheet on the shared drive by Friday* : s’inscrire d’ici vendredi. Le dossier partagé sert à l’inscription, pas à un rapport, et les rencontres ont lieu tous les quinze jours.",
+          "ev": [
+            "If you’re interested, just add your name to"
+          ],
           "q_fr": "Que demande-t-on aux auditeurs intéressés ?"
         }
       ]
@@ -1358,6 +1514,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "*Delivers fresh, balanced lunches straight to your office* : un service de repas livrés aux entreprises. Les plats gras à emporter (*greasy takeout*) sont ce qu’on veut remplacer, et les fermes ne sont que les fournisseurs.",
+          "ev": [
+            "Fennel Lane Kitchen delivers fresh, balanced lunches straight"
+          ],
           "q_fr": "Quel est l’objet de cette publicité ?"
         },
         {
@@ -1371,6 +1530,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Every meal is cooked the same morning* : ils sont préparés le jour même. *Nothing ever sits in a freezer* dit le contraire du premier distracteur, les fermiers fournissent seulement les légumes, et *three times a week* parle des plats à emporter, sans comparaison de prix.",
+          "ev": [
+            "Every meal is cooked the same morning with"
+          ],
           "q_fr": "Sur quoi l’orateur insiste-t-il à propos des repas ?"
         },
         {
@@ -1384,6 +1546,10 @@
           "ans": "B",
           "type": "graphique",
           "expl": "L’offre concerne *three deliveries a week* ; d’après le tableau, c’est la formule Team, à 240 dollars par mois avant la réduction de 20 %. Les autres prix correspondent à une ou cinq livraisons par semaine.",
+          "ev": [
+            "And this month only, any company that signs",
+            "3 days a week"
+          ],
           "q_fr": "Regardez le tableau. Quel est le prix mensuel normal de la formule mise en avant ?"
         }
       ]
@@ -1440,6 +1606,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*It was saved only because a group of local residents raised enough money to buy it* : des habitants ont empêché sa démolition (*torn down*). Les promoteurs (*developers*) l’ont vendu dans les années 1970, ils ne l’ont pas acheté en 1912.",
+          "ev": [
+            "It was saved only because a group of"
+          ],
           "q_fr": "Que dit l’oratrice de l’histoire du théâtre ?"
         },
         {
@@ -1453,6 +1622,11 @@
           "ans": "A",
           "type": "intention",
           "expl": "Elle répond à la question des photos : permises dans la salle et le hall, mais *another story* (tout autre chose) dans les coulisses, où l’équipe travaille. Le mot *story* n’annonce ici ni anecdote ni histoire du lieu.",
+          "ev": [
+            "In the auditorium and the lobby, absolutely.",
+            "Backstage is another story.",
+            "The crew will be preparing for tonight’s show"
+          ],
           "q_fr": "Pourquoi l’oratrice dit-elle « Dans les coulisses, c’est une autre histoire » ?"
         },
         {
@@ -1466,6 +1640,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*We’ll finish in the costume workshop, where… outfits… are designed and sewn by hand* : dans l’atelier où l’on fabrique les costumes. La billetterie n’est citée que pour les questions posées avant la visite.",
+          "ev": [
+            "We’ll finish in the costume workshop, where you’ll"
+          ],
           "q_fr": "Où la visite se terminera-t-elle ?"
         }
       ]
@@ -1517,6 +1694,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Will begin operating around the clock* : le port fonctionnera jour et nuit, ses horaires s’allongent. L’université n’accueille que le salon de recrutement.",
+          "ev": [
+            "In business news this morning, the Port of"
+          ],
           "q_fr": "Qu’a annoncé l’autorité portuaire ?"
         },
         {
@@ -1530,6 +1710,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*Guarantees that employees on night shifts will be paid at a higher rate* : un meilleur salaire pour le travail de nuit. Le salon de recrutement est organisé par l’autorité portuaire.",
+          "ev": [
+            "However, the dockworkers’ union says it wants guarantees"
+          ],
           "q_fr": "Que veut le syndicat ?"
         },
         {
@@ -1543,6 +1726,9 @@
           "ans": "C",
           "type": "inference",
           "expl": "Les prix devraient baisser, mais *shoppers shouldn’t expect to notice a difference before the end of the year* : la baisse prendra des mois. Mars est la date du changement d’horaires, pas celle de la baisse.",
+          "ev": [
+            "Analysts expect the longer hours to bring down"
+          ],
           "q_fr": "Que laissent entendre les analystes sur les prix à la consommation ?"
         }
       ]
@@ -1599,6 +1785,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Elle remet *the Community Partner Award* au propriétaire d’une boulangerie : elle rend hommage à un commerçant du comté. Les foyers d’accueil et les bénévoles n’illustrent que ses actions.",
+          "ev": [
+            "It’s my pleasure to present this year’s Community"
+          ],
           "q_fr": "Quel est le but principal de ce discours ?"
         },
         {
@@ -1612,6 +1801,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*He… fed the volunteers at the emergency center free of charge* : il a nourri gratuitement les bénévoles. Le groupe électrogène lui servait à faire tourner ses propres fours, et les trois jours sont la durée de la panne.",
+          "ev": [
+            "And last winter, when an ice storm cut"
+          ],
           "q_fr": "Qu’a fait M. Brandt pendant la tempête de l’hiver dernier ?"
         },
         {
@@ -1625,6 +1817,9 @@
           "ans": "A",
           "type": "intention",
           "expl": "Il ne croyait pas mériter le prix : l’anecdote montre sa modestie. Il n’y a eu aucune erreur de numéro.",
+          "ev": [
+            "When we called to tell him he’d won,"
+          ],
           "q_fr": "Pourquoi l’oratrice dit-elle « il nous a demandé si nous étions sûrs d’avoir composé le bon numéro » ?"
         }
       ]
@@ -1681,6 +1876,9 @@
           "ans": "A",
           "type": "sujet",
           "expl": "*Welcome to the knife skills class here at Bramwell Cooking School* : ce sont les élèves d’un cours de cuisine. Les couteaux et les légumes ne sont que le matériel du cours.",
+          "ev": [
+            "Welcome to the knife skills class here at Bramwell Cooking School."
+          ],
           "q_fr": "Qui sont sans doute les auditeurs ?"
         },
         {
@@ -1694,6 +1892,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*Don’t try to catch it. Just step back and let it fall* : il faut reculer. Rattraper le couteau est précisément ce qu’il interdit.",
+          "ev": [
+            "Just step back and let it fall."
+          ],
           "q_fr": "Que doivent faire les auditeurs si un couteau leur échappe ?"
         },
         {
@@ -1707,6 +1908,11 @@
           "ans": "B",
           "type": "intention",
           "expl": "Il vient de dire *don’t be embarrassed* si les oignons font pleurer : même un cuisinier expérimenté y est sujet, c’est normal. Il ne cherche pas à mettre en avant son expérience.",
+          "ev": [
+            "We’ll start with onions, so if your eyes",
+            "I’ve been doing this for twenty years, and",
+            "At the end of the class, everything you’ve"
+          ],
           "q_fr": "Pourquoi l’orateur dit-il « Je fais ça depuis vingt ans, et ça m’arrive encore » ?"
         }
       ]

@@ -277,6 +277,32 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .sqfb{margin:6px 0 0}
 .setact{margin:8px 0 6px}
 .lines p{margin:6px 0}
+.lines-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lines .line{display:block;width:calc(100% + 12px);text-align:left;background:none;border:0;border-radius:8px;padding:5px 6px;margin:2px -6px;
+  font:inherit;color:inherit;cursor:pointer;min-height:34px}
+.lines .line:hover{background:var(--bg)}
+.lines .line.playing{background:var(--bg);box-shadow:inset 3px 0 var(--accent)}
+.u.ev{background:var(--mark);border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tbl tr.ev td{background:var(--mark)}
+.evn,.pvn{font-size:.7em;font-weight:700;color:var(--accent);margin-left:2px;line-height:0}
+.u.mine{text-decoration:underline 2px var(--accent);text-underline-offset:3px}
+.tbl tr.mine td{box-shadow:inset 0 -2px var(--accent)}
+.finding .u{cursor:pointer}
+.finding .u:hover{background:var(--bg)}
+.u.flash{animation:evflash 1.4s ease-out}
+@keyframes evflash{from{box-shadow:0 0 0 4px var(--accent)}to{box-shadow:0 0 0 4px transparent}}
+.evq{margin:8px 0 0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0}
+.evq .evl{display:block;font-size:calc(12px * var(--tz));color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.evq q{display:block;margin:3px 0}
+.evq q,.pvl q,.pvres q{quotes:"“" "”" "‘" "’"}
+.evq .btn{margin-top:6px}
+.pvl{display:block;width:100%;text-align:left;margin:6px 0 0;padding:6px 10px;min-height:34px;border:1px dashed var(--rule);border-radius:10px;
+  background:none;color:var(--pencil);font:inherit;font-size:calc(14px * var(--tz));cursor:pointer}
+.pvl.on{border-color:var(--accent);color:var(--accent)}
+.pvres{font-weight:700;margin:4px 0}
+.pvres.ok{color:var(--ok)}
+.pvres.ko{color:var(--ko)}
+.pvres q{font-weight:400;color:var(--ink)}
 .lines .who{color:var(--accent);margin-right:4px}
 .lines .trad{display:block;font-size:calc(14px * var(--tz))}
 .trad-doc{font-size:calc(15px * var(--tz));color:var(--pencil)}
@@ -475,7 +501,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "11 décembre 2026 à 12 h 05";
+const BUILD = "11 décembre 2026 à 12 h 32";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -560,7 +586,7 @@ const DEFAULTS = { theme: "auto", textSize: "m", firstSide: "en", autoAudio: tru
   accents: ["us", "gb", "au", "ca"], p5Size: 20, p5Mode: "train", p5Tag: "", p2Size: 15, p2Mode: "train", p2Tag: "",
   p3Size: 5, p3Mode: "train", p3Tag: "", p4Size: 5, p4Mode: "train", p4Tag: "", p6Size: 4, p6Mode: "train", p6Tag: "",
   p7Size: 4, p7Mode: "train", p7Tag: "", dicSize: 10, dicTag: "", fmSize: 10, fmMode: "train", fmTag: "",
-  rfSize: 10, rfMode: "train", rfTag: "", readPart: "p5", listenPart: "p2", adaptive: true, mockFormat: "full", exam: "", view: "mots",
+  rfSize: 10, rfMode: "train", rfTag: "", readPart: "p5", listenPart: "p2", adaptive: true, proofFind: false, mockFormat: "full", exam: "", view: "mots",
   voiceChoice: {} };
 
 /* ---------- utilities ---------- */
@@ -648,6 +674,7 @@ function normalizeState(s) {
   }
   if (!dayOfISO(S.exam)) S.exam = "";
   S.adaptive = S.adaptive !== false;
+  S.proofFind = S.proofFind === true;
   for (const k of ["words", "q", "lists", "log"]) if (isObj(s[k])) st[k] = s[k];
   st.mocks = Array.isArray(s.mocks) ? s.mocks.filter(m => isObj(m) && isObj(m.L) && isObj(m.R)).slice(0, MOCKS_MAX) : [];
   st.mock = isObj(s.mock) && Array.isArray(s.mock.stages) && s.mock.stages.length && Number.isInteger(s.mock.stage)
@@ -776,7 +803,8 @@ function addSet(kind, file, s) {
     const ans = LETTERS.indexOf(String(q && q.ans || "").toUpperCase());
     if (!isObj(q) || ans < 0 || !Array.isArray(q.opts) || q.opts.length !== 4) return;
     const item = { id: s.id + "-" + (i + 1), kind, set: s.id, qi: set.qs.length, text: q.q || "", opts: q.opts.map(String), ans,
-      tag: q.type || "", expl: q.expl || "", tq: q.q_fr || "" };
+      tag: q.type || "", expl: q.expl || "", tq: q.q_fr || "",
+      ev: Array.isArray(q.ev) ? q.ev.filter(f => typeof f === "string" && f) : [] };   // the evidence: fragments of the text
     set.qs.push(item); QS[kind].push(item); QBYID.set(item.id, item);
   });
   if (!set.qs.length) return;
@@ -1409,6 +1437,8 @@ function renderHome(kind) {
     const weak = S.adaptive && !S[kind + "Tag"] ? weakTags(kind).slice(0, 2) : [];
     if (weak.length) h += `<p class="hint">Les nouvelles questions insistent sur tes points faibles${NB}: ` +
       weak.map(([t, p]) => `${esc(K.tags[t] || t)} (${p}${NB}%)`).join(", ") + `.</p>`;
+    if (kind === "p7" && S.p7Mode === "train") h += `<div class="box"><div class="switchrow"><div class="txt">Trouver la preuve<small>Avant de valider, ` +
+      `touche dans le texte la phrase qui donne chaque réponse.</small></div>${switchHTML("data-flag", "proofFind", S.proofFind, "Trouver la preuve")}</div></div>`;
     if (listen) h += voiceLine();
     h += `<button type="button" class="btn primary big" data-act="start"${blocked ? " disabled" : ""}>Commencer</button>`;
     if (blocked) h += `<p class="hint">Le mode examen demande une voix anglaise.</p>`;
@@ -1589,7 +1619,7 @@ function next(kind) {
   const run = state.runs[kind];
   if (!run || !answered(kind)) return;
   run.i++;
-  delete run.sel;
+  delete run.sel; delete run.pv;
   if (run.i >= run.ids.length) { finish(kind, "end"); return; }
   save();
   show(kind);
@@ -1633,6 +1663,8 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
       h += `<p class="small" style="text-align:center">${avg}${NB}s par question en moyenne (objectif${NB}: ${pace}${NB}s)</p>`;
     }
   }
+  const pv = answers.filter(a => a.pv != null);    // « Trouver la preuve »
+  if (pv.length) h += `<p class="small" style="text-align:center">Preuves trouvées${NB}: ${pv.filter(a => a.pv).length} sur ${pv.length}</p>`;
   const by = {};
   for (const a of answers) { const q = QBYID.get(a.id); if (!q) continue; const T = by[q.tag] || (by[q.tag] = { n: 0, ok: 0 }); T.n++; if (a.ok) T.ok++; }
   for (const id of missed) { const q = QBYID.get(id); if (!q) continue; const T = by[q.tag] || (by[q.tag] = { n: 0, ok: 0 }); T.n++; }
@@ -1646,7 +1678,8 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
         (solo || K.sets
           ? `<p>${a && a.c >= 0 ? `Ta réponse${NB}: <span class="fill ko" lang="en">${esc(q.opts[a.c])}</span> · ` : a ? "Pas de réponse · " : "Pas eu le temps · "}bonne réponse${NB}: (${LETTERS[q.ans]}) <b lang="en">${esc(q.opts[q.ans])}</b></p>` +
             `<p class="chips"><span class="chip">${esc(tags[q.tag] || q.tag)}</span>${q.lvl ? `<span class="chip">${esc(q.lvl)}</span>` : ""}</p>` +
-            `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "")
+            `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (K.sets ? evHTML(q) : "") +
+            (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "")
           : transcriptHTML(q, a)) + `</div></details>`).join("") + `</div>`;
   } else h += `<p class="intro" style="text-align:center">Aucune erreur. Bravo${NB}!</p>`;
   return h + (embedded ? "" : doneBtns(run));
@@ -1725,18 +1758,120 @@ function replayItem(id, btn) {
 /* ---------- sets: Parts 3 and 4 (a recording), 6 and 7 (documents), several questions answered together ---------- */
 const SPEAKER_NAMES = { W: "Femme", M: "Homme", W2: "Femme 2", M2: "Homme 2" };
 function curSet(kind) { const run = state.runs[kind]; return run ? SBYID.get(run.ids[run.i]) : null; }
-function tableHTML(t) {
+function tableHTML(t, key) {                      // key: the rows are units (evidence), data-u = key + rank
   const rows = Array.isArray(t && t.rows) ? t.rows : [];
   if (rows.length < 2) return "";
   return `<div class="tblwrap"><table class="tbl" lang="en">${t.title ? `<caption>${esc(t.title)}</caption>` : ""}` +
     `<thead><tr>${rows[0].map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
-    rows.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`;
+    rows.slice(1).map((r, i) => `<tr${key ? ` class="u" data-u="${key}${i}"` : ""}>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("") +
+    `</tbody></table></div>`;
 }
+const CHAT_LINE = /^([^:()]{1,40}) \(([^)]{3,20})\):\s(.*)$/, HEAD_LINE = /^(To|From|Date|Subject|Re|Cc|Sent|Attachment):/;
 function docLine(line) {                           // a text message, an e-mail header, or a plain line
-  const e = esc(line);
-  const chat = /^([^:()]{1,40}) \(([^)]{3,20})\):\s(.*)$/.exec(line);
+  const chat = CHAT_LINE.exec(line);
   if (chat) return `<span class="chat"><b>${esc(chat[1])}</b> <span class="faint">(${esc(chat[2])})</span> ${esc(chat[3])}</span>`;
-  return e.replace(/^(To|From|Date|Subject|Re|Cc|Sent|Attachment):/, "<b>$1:</b>");
+  return esc(line).replace(HEAD_LINE, "<b>$1:</b>");
+}
+
+/* ---------- evidence: the sentences that give each answer ---------- */
+// Documents and transcripts are cut into units (a sentence, a title, a table row, an e-mail header line): spans .u with
+// data-u. A question's ev (outils/consignes.md) holds fragments of the text; the units holding them are its evidence.
+const UNIT_ABBR = /\b(Mr|Ms|Mrs|Dr|St|Ave|Blvd|Rd|Inc|Ltd|Co|Corp|Jr|Sr|No|Nos|vs|etc|approx|ext|Dept|Fig)\./g;
+const UNIT_END = /[.!?]+["”’)]*(?=\s+["“‘(]?[A-Z0-9]|\s*$)/g;
+function unitsOf(text) {                           // the sentences of a line: Mr., A.M., e.g. and 4.50 end none
+  const s = String(text).replace(UNIT_ABBR, "$1\u0001").replace(/\b([AaPp])\.([Mm])\./g, "$1\u0001$2\u0001")
+    .replace(/\b([ei])\.([ge])\./g, "$1\u0001$2\u0001");
+  const out = [];
+  let at = 0;
+  for (const m of s.matchAll(UNIT_END)) { out.push(s.slice(at, m.index + m[0].length)); at = m.index + m[0].length; }
+  out.push(s.slice(at));
+  return out.map(x => x.replace(/\u0001/g, ".").trim()).filter(Boolean);
+}
+function unitsHTML(text, key) {                    // a line, its sentences in units; key() gives the next data-u
+  let at = 0, h = "";
+  for (const u of unitsOf(text)) {
+    const i = text.indexOf(u, at);
+    if (i < 0) continue;
+    h += esc(text.slice(at, i)) + `<span class="u" data-u="${key()}">${esc(u)}</span>`;
+    at = i + u.length;
+  }
+  return h + esc(text.slice(at));
+}
+function docUnitsHTML(text, key) {                 // a Part 7 document, as docTextHTML, in units
+  return String(text).split(/\n{2,}/).map(par => `<p>${par.split("\n").map(line => {
+    const chat = CHAT_LINE.exec(line);
+    if (chat) return `<span class="chat"><b>${esc(chat[1])}</b> <span class="faint">(${esc(chat[2])})</span> ${unitsHTML(chat[3], key)}</span>`;
+    if (HEAD_LINE.test(line)) return `<span class="u" data-u="${key()}">${docLine(line)}</span>`;
+    return line.split(/\s*(\[[1-4]\])\s*/).map((p, i) => i % 2 ? ` <b class="mk">${p}</b> ` : unitsHTML(p, key)).join("");
+  }).join("<br>")}</p>`).join("");
+}
+function evEls(root, q) {                          // the units of root holding q's evidence
+  return root && q.ev && q.ev.length ? $$(".u", root).filter(el => q.ev.some(f => el.textContent.includes(f))) : [];
+}
+function unitText(el) {                            // without the numbers added on screen
+  const c = el.cloneNode(true);
+  c.querySelectorAll("sup").forEach(s => s.remove());
+  return c.tagName === "TR" ? [...c.cells].map(x => x.textContent).join(" · ") : c.textContent;
+}
+function showEv(kind, qi) {                        // a question's evidence on screen: scrolled to, lit up a moment
+  const set = curSet(kind), els = set && set.qs[qi] ? evEls($(`#${kind}-run`), set.qs[qi]) : [];
+  if (!els.length) return;
+  els[0].scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+  els.forEach(el => { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); });
+}
+// « Trouver la preuve » (Part 7 practice): before Valider, a unit touched is the evidence of the active question L.pq
+function finding(kind) {
+  const run = state.runs[kind];
+  return kind === "p7" && !!run && run.mode === "train" && !run.mock && Array.isArray(run.pv) && !answered(kind);
+}
+function pickPv(kind, key) {
+  const run = state.runs[kind], L = live[kind], n = run.pv.length, i = Number.isInteger(L.pq) && L.pq < n ? L.pq : 0;
+  run.pv[i] = run.pv[i] === key ? "" : key;        // the same one again: taken back
+  if (run.pv[i]) for (let k = 1; k < n; k++) { const j = (i + k) % n; if (!run.pv[j]) { L.pq = j; break; } }
+  save();
+  markPv(kind);
+}
+function unitAt(root, key) { return typeof key === "string" && /^[\w.]+$/.test(key) ? $(`.u[data-u="${key}"]`, root) : null; }
+function markPv(kind) {                            // while finding: the units picked, with their question's number, and the line under each question
+  const run = state.runs[kind], L = live[kind], root = $(`#${kind}-run`);
+  if (!root) return;
+  const on = finding(kind);
+  root.classList.toggle("finding", on);
+  $$(".u.mine", root).forEach(el => { el.classList.remove("mine"); el.querySelectorAll(".pvn").forEach(s => s.remove()); });
+  if (!on) return;
+  run.pv.forEach((key, i) => {
+    const el = unitAt(root, key);
+    if (!el) return;
+    el.classList.add("mine");
+    (el.tagName === "TR" ? el.lastElementChild : el).insertAdjacentHTML("beforeend", `<sup class="pvn">${i + 1}</sup>`);
+  });
+  const pq = Number.isInteger(L.pq) ? L.pq : 0;
+  $$(".pvl", root).forEach(b => {
+    const i = +b.dataset.pq, el = unitAt(root, run.pv[i]), t = el ? unitText(el) : "";
+    b.classList.toggle("on", i === pq);
+    b.innerHTML = el ? `Preuve${NB}: <q lang="en">${esc(t.length > 70 ? t.slice(0, 68) + "…" : t)}</q>`
+      : i === pq ? "Touche dans le texte la phrase qui le prouve." : `Preuve${NB}: touche ici, puis la phrase.`;
+  });
+}
+const evRoots = new WeakMap();
+function evRoot(set) {                             // the units of a set away from the screen, for the quotes
+  let root = evRoots.get(set);
+  if (!root) {
+    root = document.createElement("div");
+    root.innerHTML = KINDS[set.kind].listen ? transcriptLinesHTML(set, false, true) + (set.graphic ? tableHTML(set.graphic, "g") : "") : docsHTML(set.kind, set);
+    evRoots.set(set, root);
+  }
+  return root;
+}
+function evQuotes(q) {
+  const set = SBYID.get(q.set);
+  return set && q.ev.length ? evEls(evRoot(set), q).map(unitText) : [];
+}
+function evHTML(q, qi) {                           // the evidence quoted under a correction; qi: a link to it on screen
+  const quotes = evQuotes(q);
+  if (!quotes.length) return "";
+  return `<div class="evq"><span class="evl">Preuve</span>${quotes.map(t => `<q lang="en">${esc(t)}</q>`).join("")}` +
+    (qi != null ? `<button type="button" class="btn small" data-ev="${qi}">Voir ${KINDS[q.kind].listen ? "dans la transcription" : "dans le texte"}</button>` : "") + `</div>`;
 }
 function docTextHTML(text, blank) {
   // paragraphs (\n\n) and lines (\n); [1]…[4]: Part 6 blanks (blank(n) gives their HTML), Part 7 insertion marks
@@ -1755,14 +1890,20 @@ function blankHTML(kind, set, n) {
 function docsHTML(kind, set) {
   if (kind === "p6") return `<article class="doc" lang="en">${set.label ? `<div class="doc-kind">${esc(set.label)}</div>` : ""}` +
     docTextHTML(set.text, n => blankHTML(kind, set, n)) + `</article>`;
-  return set.docs.map((d, i) => `<article class="doc" lang="en"><div class="doc-kind">${set.docs.length > 1 ? `Document ${i + 1} · ` : ""}${esc(d.kind || "")}</div>` +
-    (d.title ? `<h3>${esc(d.title)}</h3>` : "") + docTextHTML(d.text || "") + (d.table ? tableHTML(d.table) : "") + `</article>`).join("");
+  return set.docs.map((d, i) => {
+    let n = 0;
+    const key = () => `${i}.${n++}`;
+    return `<article class="doc" lang="en"><div class="doc-kind">${set.docs.length > 1 ? `Document ${i + 1} · ` : ""}${esc(d.kind || "")}</div>` +
+      (d.title ? `<h3><span class="u" data-u="${i}t">${esc(d.title)}</span></h3>` : "") + docUnitsHTML(d.text || "", key) +
+      (d.table ? tableHTML(d.table, `${i}r`) : "") + `</article>`;
+  }).join("");
 }
 function setQuestionsHTML(kind, set) {
   return `<ol class="sqs">` + set.qs.map((q, i) => `<li class="sq" data-qi="${i}">` +
     `<p class="qt">${q.text ? `<span lang="en">${esc(q.text)}</span>` : `Trou ${i + 1}`}</p>` +
     `<div class="opts">${q.opts.map((o, k) => `<button type="button" class="opt" data-qi="${i}" data-c="${k}"><span class="L">${LETTERS[k]}</span>` +
-      `<span lang="en">${esc(o)}</span></button>`).join("")}</div><div class="sqfb" hidden></div></li>`).join("") + `</ol>`;
+      `<span lang="en">${esc(o)}</span></button>`).join("")}</div>${finding(kind) ? `<button type="button" class="pvl" data-pq="${i}"></button>` : ""}` +
+    `<div class="sqfb" hidden></div></li>`).join("") + `</ol>`;
 }
 function showSet(kind) {
   const run = state.runs[kind], set = curSet(kind), K = KINDS[kind];
@@ -1774,6 +1915,9 @@ function showSet(kind) {
   const now = Date.now(), done = answered(kind);
   const L = live[kind] = { on: true, shownAt: now, resumedAt: now, heardAt: 0, cast: K.listen ? castVoices(set.speakers) : null };
   if (!Array.isArray(run.sel) || run.sel.length !== set.qs.length) run.sel = set.qs.map(() => -1);
+  if (kind === "p7" && run.mode === "train" && !run.mock && state.settings.proofFind && !done &&
+    !(Array.isArray(run.pv) && run.pv.length === set.qs.length && run.pv.every(k => typeof k === "string" && /^[\w.]*$/.test(k))))
+    run.pv = set.qs.map(() => "");                 // « Trouver la preuve »: a unit key per question
   panel(kind, "run");
   const n = run.ids.length;
   let h = `<div class="runbar"><span class="pos">${run.mock ? "Examen blanc" : run.mode === "exam" ? "Examen" : "Entraînement"} · ${K.unit[0]} ${run.i + 1} sur ${n}</span>` +
@@ -1781,7 +1925,7 @@ function showSet(kind) {
     `<div class="track"><i style="width:${pct(run.i, n)}%"></i></div>`;
   if (K.listen) h += `<div class="listen"><div class="wave" id="${kind}-wave" aria-hidden="true"><i></i><i></i><i></i></div><div class="msg" id="${kind}-msg"></div>` +
     `<button type="button" class="btn small" data-act="replay" id="${kind}-replay" hidden>Réécouter</button></div>` +
-    `<div class="window" id="${kind}-window" hidden><i></i></div><div id="${kind}-read" hidden></div>` + (set.graphic ? tableHTML(set.graphic) : "");
+    `<div class="window" id="${kind}-window" hidden><i></i></div><div id="${kind}-read" hidden></div>` + (set.graphic ? tableHTML(set.graphic, "g") : "");
   else h += docsHTML(kind, set);
   h += setQuestionsHTML(kind, set) + `<div id="${kind}-fb"></div>` +
     `<div class="setact" id="${kind}-act"><button type="button" class="btn primary big" data-act="check">Valider</button></div>` +
@@ -1789,6 +1933,7 @@ function showSet(kind) {
   $(`#${kind}-run`).innerHTML = h;
   $("#main").scrollTop = 0;
   markSel(kind);
+  markPv(kind);
   if (done) { showSetFeedback(kind); return; }
   if (K.listen) setPlay(kind);
   else { L.tick = setInterval(() => tick(kind), 250); tick(kind); }
@@ -1805,6 +1950,7 @@ function pickSel(kind, qi, c) {
   run.sel[qi] = c;
   save();
   markSel(kind);
+  if (finding(kind)) { live[kind].pq = qi; markPv(kind); }   // then the evidence of this answer
 }
 function setLines(set, cast) {
   return set.lines.map(([k, t]) => ({ text: t, voice: cast && cast[k] ? cast[k].voice : null, pitch: cast && cast[k] ? cast[k].pitch : 1, after: 380 }));
@@ -1862,11 +2008,14 @@ function checkSet(kind, last) {                    // last: the exam's time is o
   if (K.listen) speech.stop();
   const total = K.listen ? (L.heardAt ? now - L.heardAt : 0) : now - L.shownAt;
   const ms = total / set.qs.length;
+  const fnd = finding(kind) ? set.qs.map(q => evEls($(`#${kind}-run`), q).map(el => el.dataset.u)) : null;
   logAdd(kind + "lots");                           // the sets of the day, for the plan
   run.ans.push(set.qs.map((q, i) => {
     const c = Number.isInteger(run.sel && run.sel[i]) ? run.sel[i] : -1, ok = c === q.ans;
     recordAnswer(q, ok, ms, c);
-    return { id: q.id, c, ok, ms: Math.round(ms) };
+    const r = { id: q.id, c, ok, ms: Math.round(ms) };
+    if (fnd && q.ev.length) r.pv = run.pv[i] && fnd[i].includes(run.pv[i]) ? 1 : 0;   // the evidence found
+    return r;
   }));
   save();
   renderCounts();
@@ -1876,15 +2025,41 @@ function checkSet(kind, last) {                    // last: the exam's time is o
     L.after = setTimeout(() => { if (state.runs[kind] === run && run.i === i) next(kind); }, 250);
   } else showSetFeedback(kind);
 }
-function transcriptLinesHTML(set, fr) {
-  const many = Object.keys(set.speakers).length > 1;
-  return `<div class="lines">` + set.lines.map(([k, t], i) => `<p>${many ? `<b class="who">${SPEAKER_NAMES[k] || esc(k)}</b> ` : ""}` +
-    `<span lang="en">${esc(t)}</span>${fr && set.lines_fr[i] ? `<span class="trad">${frHTML(set.lines_fr[i])}</span>` : ""}</p>`).join("") + `</div>`;
+function transcriptLinesHTML(set, fr, units, play) {
+  // units: the sentences in units (evidence); play: each line a button that says it again
+  const many = Object.keys(set.speakers).length > 1, tag = play ? "button" : "p";
+  return `<div class="lines">` + set.lines.map(([k, t], i) => {
+    let n = 0;
+    return `<${tag}${play ? ` type="button" class="line" data-li="${i}"` : ""}>${many ? `<b class="who">${SPEAKER_NAMES[k] || esc(k)}</b> ` : ""}` +
+      `<span lang="en">${units ? unitsHTML(t, () => `l${i}.${n++}`) : esc(t)}</span>` +
+      `${fr && set.lines_fr[i] ? `<span class="trad">${frHTML(set.lines_fr[i])}</span>` : ""}</${tag}>`;
+  }).join("") + `</div>`;
 }
 function showSetFeedback(kind) {
   const run = state.runs[kind], set = curSet(kind), K = KINDS[kind], L = live[kind];
-  const ans = run.ans[run.i];
+  const ans = run.ans[run.i], root = $(`#${kind}-run`);
   stopTimers(kind);
+  if (kind === "p6") $$(`#${kind}-run .blank`).forEach((el, n) => { el.outerHTML = blankHTML(kind, set, n + 1); });
+  let h = "";
+  if (K.listen) {                                  // the transcript first: the evidence is marked in it
+    setListen(false, "Écouté", "", kind);
+    const r = $(`#${kind}-read`); if (r) r.hidden = true;
+    const w = $(`#${kind}-window`); if (w) w.hidden = true;
+    const say = speech.has();
+    $(`#${kind}-replay`).hidden = !say;
+    h += `<div class="box"><div class="lines-head"><b>Transcription</b>` +
+      (say ? `<button type="button" class="chip" data-act="slowline" aria-pressed="${String(!!(L && L.slowLine))}">Plus lentement</button></div>` +
+        `<p class="hint">Touche une réplique pour la réécouter.</p>` : `</div>`) +
+      `${transcriptLinesHTML(set, false, true, say)}</div>` +
+      `<details class="more"><summary>Traduction</summary>${transcriptLinesHTML(set, true)}</details>`;
+  } else {
+    const fr = kind === "p6" ? [set.text_fr] : set.docs_fr;
+    h += `<details class="more"><summary>Traduction</summary>` + fr.map(t => `<div class="doc trad-doc">${docTextHTML(t || "").replace(/<b class="mk">\[\d\]<\/b>/g, "")}</div>`).join("") + `</details>`;
+  }
+  $(`#${kind}-fb`).innerHTML = h;
+  const mine = set.qs.map((q, i) => { const el = run.pv ? unitAt(root, run.pv[i]) : null; return el ? unitText(el) : ""; });
+  markPv(kind);                                    // the picks leave the text: only the evidence is marked
+  const evs = set.qs.map(q => evEls(root, q));
   set.qs.forEach((q, i) => {
     const a = ans[i], li = $(`#${kind}-run .sq[data-qi="${i}"]`);
     if (!li) return;
@@ -1895,36 +2070,44 @@ function showSetFeedback(kind) {
       b.classList.toggle("ko", k === a.c && !a.ok);
       b.classList.toggle("dim", k !== q.ans && k !== a.c);
     });
+    const pvl = li.querySelector(".pvl");
+    if (pvl) pvl.remove();
     const fb = li.querySelector(".sqfb");
     fb.hidden = false;
     fb.innerHTML = `<div class="fb-head ${a.ok ? "ok" : "ko"}">${a.ok ? "√ Bonne réponse" : `× ${a.c < 0 ? "Pas de réponse" : "Raté"}${NB}: c’était (${LETTERS[q.ans]})`}</div>` +
+      (a.pv == null ? "" : `<p class="pvres ${a.pv ? "ok" : "ko"}">${a.pv ? "√ Preuve trouvée" : mine[i]
+        ? `× Ta preuve n’était pas la bonne${NB}: <q lang="en">${esc(mine[i])}</q>` : "× Pas de preuve choisie"}</p>`) +
       `<p class="chips"><span class="chip">${esc(K.tags[q.tag] || q.tag)}</span></p><p class="expl">${frHTML(q.expl)}</p>` +
-      (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "");
+      (evs[i].length ? evHTML(q, i) : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "");
   });
-  if (kind === "p6") $$(`#${kind}-run .blank`).forEach((el, n) => { el.outerHTML = blankHTML(kind, set, n + 1); });
-  let h = "";
-  if (K.listen) {
-    setListen(false, "Écouté", "", kind);
-    const r = $(`#${kind}-read`); if (r) r.hidden = true;
-    const w = $(`#${kind}-window`); if (w) w.hidden = true;
-    $(`#${kind}-replay`).hidden = !speech.has();
-    h += `<div class="box"><b>Transcription</b>${transcriptLinesHTML(set, false)}</div>` +
-      `<details class="more"><summary>Traduction</summary>${transcriptLinesHTML(set, true)}</details>`;
-  } else {
-    const fr = kind === "p6" ? [set.text_fr] : set.docs_fr;
-    h += `<details class="more"><summary>Traduction</summary>` + fr.map(t => `<div class="doc trad-doc">${docTextHTML(t || "").replace(/<b class="mk">\[\d\]<\/b>/g, "")}</div>`).join("") + `</details>`;
-  }
+  evs.forEach((els, i) => els.forEach(el => {      // each question's number on its evidence
+    el.classList.add("ev");
+    (el.tagName === "TR" ? el.lastElementChild : el).insertAdjacentHTML("beforeend", `<sup class="evn">${i + 1}</sup>`);
+  }));
   const lastSet = run.i + 1 >= run.ids.length;
-  $(`#${kind}-fb`).innerHTML = h;
   $(`#${kind}-act`).innerHTML = `<button type="button" class="btn primary big" data-act="next">${lastSet ? "Voir le résultat" : "Suivant"}</button>`;
   const nb = $(`#${kind}-act [data-act="next"]`);
   if (document.activeElement && (document.activeElement.closest(`#${kind}-run`) || document.activeElement === document.body)) nb.focus({ preventScroll: true });
   if (L) L.on = true;
 }
+function playLine(kind, li, btn) {                 // a line of the transcript said again, by its speaker's voice
+  const set = curSet(kind), L = live[kind];
+  if (!set || !speech.has()) return;
+  const p = setLines(set, L.cast)[li];
+  if (p) speech.seq([{ ...p, after: 0, rate: L.slowLine ? DIC_SLOW : 1 }], null, btn);
+}
 function onSetClick(kind, e) {                     // inside a set on screen; false: not for this handler
   const t = e.target;
   const opt = t.closest(".opt[data-qi]");
   if (opt) { if (!opt.disabled) pickSel(kind, +opt.dataset.qi, +opt.dataset.c); return true; }
+  const pvl = t.closest(".pvl[data-pq]");
+  if (pvl) { live[kind].pq = +pvl.dataset.pq; markPv(kind); return true; }
+  const unit = finding(kind) && t.closest(".u[data-u]");
+  if (unit) { pickPv(kind, unit.dataset.u); return true; }
+  const ev = t.closest("[data-ev]");
+  if (ev) { showEv(kind, +ev.dataset.ev); return true; }
+  const line = t.closest(".line[data-li]");
+  if (line) { if (answered(kind)) playLine(kind, +line.dataset.li, line); return true; }
   const blank = t.closest(".blank[data-b]");       // Part 6: a blank of the text leads to its question
   if (blank) {
     const li = $(`#${kind}-run .sq[data-qi="${blank.dataset.b}"]`);
@@ -1936,6 +2119,12 @@ function onSetClick(kind, e) {                     // inside a set on screen; fa
   const a = act.dataset.act;
   if (a === "check") { checkSet(kind); return true; }
   if (a === "stop") { stopRun(kind); return true; }
+  if (a === "slowline") {                          // the lines said again more slowly, or not
+    const L = live[kind];
+    L.slowLine = !L.slowLine;
+    act.setAttribute("aria-pressed", String(L.slowLine));
+    return true;
+  }
   if (a === "replay") {
     if (!answered(kind)) setPlay(kind);
     else { const set = curSet(kind); if (set) speech.seq(setLines(set, live[kind].cast), null, act); }
@@ -3131,6 +3320,15 @@ function onKindClick(kind, e) {
   if (set) { setSetting(set.dataset.set, set.dataset.v); return; }
   const tag = t.closest("[data-tag]");
   if (tag) { state.settings[kind + "Tag"] = tag.dataset.tag; save(); renderKind(kind); return; }
+  const flag = t.closest(".switch[data-flag]");
+  if (flag) {                                      // a switch of the part's home (Trouver la preuve)
+    const f = flag.dataset.flag;
+    state.settings[f] = flag.getAttribute("aria-checked") !== "true";
+    save(); renderKind(kind);
+    const again = $(`#${kind}-home .switch[data-flag="${f}"]`);
+    if (again) again.focus();
+    return;
+  }
   if (kind === "dic") { onDicClick(e); return; }
   if (KINDS[kind].sets && !$(`#${kind}-run`).hidden && onSetClick(kind, e)) return;
   const opt = t.closest(".opt[data-c]");

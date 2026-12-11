@@ -29,10 +29,10 @@ est laissée de côté.
 | `fonts/` | Andika (police `"AndikaX"`, sous-ensembles latins, licence OFL), reprise de 形音义. |
 | `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots ou de reformulations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7. |
 | `outils/consignes.md` | Format exact des fichiers et règles de rédaction et de relecture (à donner aux agents qui écrivent du contenu). |
-| `outils/banque.py` | `verifier`, `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
+| `outils/banque.py` | `verifier` (dont la preuve `ev` des Parts 3, 4, 7 : chaque extrait une seule fois dans le lot ; une question sans preuve est signalée), `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
 | `outils/version_appli.py` | À lancer après toute modification de l’appli : `const BUILD` et `VERSION`/`EXTRA` de `sw.js`. |
 | `outils/icones.py` | Refait les icônes (Pillow). |
-| `tests/test_appli.py`, `tests/commun.py` | Test Playwright complet ; `tests/donnees/banque` : banque figée des tests (ne pas la synchroniser avec `banque/` ; lots JSON écrits par `tests/donnees/fabrique_lots.py`). Voix simulée : `window.__said` (Samantha et Karen voix de femme, Daniel voix d’homme ; `speech_script` accepte aussi un identifiant `voiceURI` et une voix en ligne, `CHOSEN_VOICES` du test `voice_choice`). L’examen de Part 3 tourne sur une horloge simulée (`page.clock`). |
+| `tests/test_appli.py`, `tests/commun.py` | Test Playwright complet ; `tests/donnees/banque` : banque figée des tests (ne pas la synchroniser avec `banque/` ; lots JSON écrits par `tests/donnees/fabrique_lots.py`, preuves dans son `EV`, 7t-002 question 4 volontairement sans). Voix simulée : `window.__said` (Samantha et Karen voix de femme, Daniel voix d’homme ; `speech_script` accepte aussi un identifiant `voiceURI` et une voix en ligne, `CHOSEN_VOICES` du test `voice_choice`). L’examen de Part 3 tourne sur une horloge simulée (`page.clock`). |
 | `tests/test_sync.py` | Deux appareils (iPhone et ordinateur) et le serveur de synchronisation local ; bouton Installer et critères d’installation de Chrome ; compare `outils/sync` au dépôt xingyinyi s’il est sur l’ordinateur (variable `XINGYINYI`). |
 | `outils/sync/` | Copie du serveur de synchronisation de 形音义 (`worker.mjs`, `serveur_local.mjs`), pour les tests. Le serveur en ligne est celui de 形音义 : toute modification se fait d’abord dans le dépôt `xingyinyi`. |
 | `LISEZMOI.md` | Guide de l’utilisateur, à tenir à jour quand une fonction visible change. |
@@ -63,7 +63,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   pour un exercice hors du test), `TAB_KINDS` (les parties de chaque onglet), `TAB_EXTRAS` (les exercices : Lecture
   `fm`, `rf` ; Écoute `dic`), `FM_TAGS`, `RF_TAGS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
   (voix fantaisie d’Apple écartées), `FEMALE_VOICES`/`MALE_VOICES` (sexe d’une voix d’après son nom), `SIZES`,
-  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `dicSize`, `dicTag`, `readPart`, `listenPart`), `BUILD`.
+  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `dicSize`, `dicTag`, `readPart`, `listenPart`, `proofFind`), `BUILD`.
 - **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks, plan}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
   `{r réponses, ok, l, f 1 si réussie au premier essai, e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
@@ -113,6 +113,22 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   les deux sortes de parties : `show(kind)`, `tick(kind)` (chronomètre), `next`, `finish`, `suspend`, `doneHTML`
   (réponses aplaties, `setErrTitle`). Panneaux `#pN-home/run/done` ; `panel` ne montre que ceux de la partie
   choisie (`partOf(onglet)`, sélecteur `partSelHTML`, `data-part`).
+- **Preuve** (Parts 3, 4, 7) : chaque question de la banque porte `ev`, extraits exacts qui donnent la réponse
+  (`addSet` garde les chaînes non vides). Les textes sont découpés en unités `.u[data-u]` : `unitsOf` (phrases ; Mr.,
+  A.M., 4.50 ne coupent pas), `unitsHTML(text, key)`, `docUnitsHTML` (Part 7 : une ligne d’en-tête de courriel entière,
+  dans un message de discussion seul le message, `CHAT_LINE`, `HEAD_LINE`) ; clés `l{réplique}.{n}` (Parts 3-4), `g{r}`
+  (ligne du graphique, `tableHTML(t, key)` met la clé sur le `tr`), Part 7 `{doc}t` (titre), `{doc}.{n}`, `{doc}r{r}`.
+  `evEls(root, q)` : les unités qui contiennent un extrait ; `evRoot(set)` (copie détachée, `WeakMap` par lot) et
+  `evQuotes(q)` pour citer, `evHTML(q, qi)` (`.evq`, bouton `data-ev` « Voir dans la transcription / le texte » →
+  `showEv`, `.flash`). Correction (`showSetFeedback`) : transcription en boutons `.line[data-li]` (`playLine` : la
+  réplique seule, voix de `setLines`, `L.slowLine` → `DIC_SLOW`, puce `data-act="slowline"`), unités `.ev` numérotées
+  `.evn`, et `evHTML` sous chaque explication ; `doneHTML` cite la preuve des ratés. « Trouver la preuve »
+  (`settings.proofFind`, Part 7 en entraînement hors examen blanc, interrupteur `.switch[data-flag]` de l’accueil) :
+  `run.pv` (une clé d’unité par question, `""` sans choix ; créé par `showSet`, effacé par `next`), `finding(kind)`,
+  boutons `.pvl[data-pq]` (`live.pq` : question active, aussi posée par `pickSel`), `pickPv` (touche une unité :
+  choisie ou retirée, puis question suivante sans preuve), `unitAt`, `markPv` (`.finding`, `.mine`, `.pvn`, textes
+  des `.pvl`) ; `checkSet` met `pv` (1 ou 0) dans la réponse des questions qui ont `ev`, la correction dit
+  « Preuve trouvée » ou cite la preuve choisie (`.pvres`), le bilan « Preuves trouvées : x sur y ».
 - **Dictée** (`dic`, pas dans `KINDS` : `listenPart` peut valoir `"dic"`, `partSelHTML` ajoute le bouton dans Écoute,
   `panel`, `renderKind`, `suspend`, `renderCounts`, `onKindClick`, `onKey` l’aiguillent) : `dicPool()` (paresseux,
   remis à `null` par `buildBank`) tire de chaque réplique des Parts 3 et 4 ses phrases (`sentencesOf` : Mr., A.M. ne

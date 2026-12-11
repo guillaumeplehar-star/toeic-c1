@@ -25,6 +25,10 @@
           "ans": "B",
           "type": "idee",
           "expl": "Tout l’article porte sur les deux trains ajoutés le soir et le dernier départ repoussé. Les tarifs ne changent pas cette année, Marlow Junction existe déjà, et l’enquête a été faite auprès des voyageurs, pas des restaurateurs.",
+          "ev": [
+            "PORT ELLISON (April 3) — Starting June 1,",
+            "The last departure from Port Ellison, currently at"
+          ],
           "q_fr": "Sur quoi porte principalement l’article ?"
         },
         {
@@ -38,6 +42,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*The change follows a survey of more than 4,000 riders* : ce sont les réponses des voyageurs qui ont motivé la décision. Le fonds de l’État ne fait que financer une partie des trains ; rien n’est dit sur les trains de jour ou l’affluence du week-end.",
+          "ev": [
+            "The change follows a survey of more than"
+          ],
           "q_fr": "D’après l’article, qu’est-ce qui a entraîné ce changement ?"
         },
         {
@@ -51,6 +58,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*The new schedule is a trial* : un essai, une période de test, que l’organisme pourra remettre en cause. *Hearing* correspond au procès (*trial* au tribunal), *hardship* à l’épreuve pénible et *contest* à la compétition.",
+          "ev": [
+            "Rail Authority director Celeste Abara cautioned that the"
+          ],
           "q_fr": "Le mot *trial*, au paragraphe 4, a le sens le plus proche de"
         },
         {
@@ -64,6 +74,10 @@
           "ans": "C",
           "type": "insertion",
           "expl": "*The remaining cost* (le reste du coût) suppose qu’une partie du financement vient d’être mentionnée : c’est la subvention, juste avant [3]. La phrase suivante, *Fares will not change*, précise que les billets, eux, n’augmentent pas.",
+          "ev": [
+            "The extra trains will be paid for in",
+            "Fares will not change, although the authority plans"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Le reste du coût sera couvert par une légère hausse des tarifs de stationnement dans les gares. »"
         }
       ]
@@ -93,6 +107,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "*Fair enough* répond à la solution de M. Asante (300 exemplaires d’abord, le reste vendredi) : elle l’accepte, puis lui dit *Go ahead*. Elle ne juge pas le prix raisonnable, puisqu’elle demande une réduction.",
+          "ev": [
+            "The rest could be delivered straight to the convention center on Friday.",
+            "Fair enough."
+          ],
           "q_fr": "À 14 h 21, que veut probablement dire Mme Herrera quand elle écrit « *Fair enough* » ?"
         },
         {
@@ -106,6 +124,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Ask them to take something off the bill* : demander une baisse de la facture, et M. Asante répond *Will do*. La réparation de la presse n’est pas évoquée, et seule une partie des brochures sera livrée vendredi.",
+          "ev": [
+            "Go ahead, and ask them to take something"
+          ],
           "q_fr": "Que va probablement demander M. Asante à l’imprimeur ?"
         }
       ]
@@ -135,6 +156,10 @@
           "ans": "C",
           "type": "idee",
           "expl": "Le courriel annonce que la salle réservée n’est pas disponible et que le groupe a été déplacé : un changement dans l’organisation. Le surcoût de 200 $ n’est justement pas facturé, et c’est la ventilation de la salle Birch qui est réparée, pas le café.",
+          "ev": [
+            "During a routine inspection last week, our engineers",
+            "We have therefore moved your group to the"
+          ],
           "q_fr": "Pourquoi M. Lindqvist a-t-il envoyé ce courriel ?"
         },
         {
@@ -148,6 +173,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*It has a built-in sound system* : la salle a sa propre sonorisation. C’est la salle Birch qui sera de nouveau disponible fin mai, et la salle Cedar coûte normalement plus cher, pas moins.",
+          "ev": [
+            "It seats 60 people rather than 40, and"
+          ],
           "q_fr": "Que dit M. Lindqvist de la salle Cedar ?"
         },
         {
@@ -161,6 +189,9 @@
           "ans": "C",
           "type": "inference",
           "expl": "La salle Cedar compte *60 people rather than 40* : la salle Birch, réservée au départ, en accueille donc 40. Les deux salles sont au même étage, la Birch rouvre fin mai, et Mme Gallagher y avait demandé des enceintes portables, signe qu’elle n’a pas de sonorisation.",
+          "ev": [
+            "It seats 60 people rather than 40, and"
+          ],
           "q_fr": "Que peut-on déduire au sujet de la salle Birch ?"
         }
       ]
@@ -224,6 +255,10 @@
           "ans": "C",
           "type": "detail",
           "expl": "Le 15 septembre tombe dans les 10 jours qui suivent la date de facture (8 septembre) : la remise de 2 % s’applique, soit 2 290 $ − 45,80 $ = 2 244,20 $. Le total sans remise ne vaut qu’après le 18 septembre.",
+          "ev": [
+            "A 2 percent discount applies to invoices paid",
+            "$2,290.00"
+          ],
           "q_fr": "Combien Halverson & Pike paiera-t-il s’il règle la facture le 15 septembre ?"
         },
         {
@@ -237,6 +272,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "Les classeurs *will be billed separately at that time* : ils ne figurent pas sur cette facture. Ce qui est gratuit, c’est leur livraison, pas leur montage ; la remise de 2 % porte sur le paiement rapide de la facture.",
+          "ev": [
+            "The filing cabinets included in your order are"
+          ],
           "q_fr": "Que dit-on des classeurs à tiroirs ?"
         },
         {
@@ -250,6 +288,9 @@
           "ans": "A",
           "type": "inference",
           "expl": "Les classeurs seront facturés à part à leur arrivée : une deuxième facture suivra. Le montage a été fait et facturé par Greenfield, et le 18 septembre n’est que la limite pour la remise ; l’échéance est le 8 octobre.",
+          "ev": [
+            "The filing cabinets included in your order are"
+          ],
           "q_fr": "Que laisse entendre la facture au sujet de Halverson & Pike ?"
         }
       ]
@@ -279,6 +320,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "*I am pleased to offer you the position* : c’est une offre d’embauche, avec le contrat à signer. Le dernier entretien a déjà eu lieu, Rotterdam n’est qu’un déplacement d’une semaine par trimestre, et les justificatifs ne seront à fournir qu’après la prise de poste.",
+          "ev": [
+            "On behalf of Northgate Biologics, I am pleased"
+          ],
           "q_fr": "Quel est l’objet de la lettre ?"
         },
         {
@@ -292,6 +336,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*A performance review after six months rather than the usual twelve* : ses résultats seront évalués au bout de six mois. 112 000 $ est son salaire de départ, et rien n’indique que les avantages commencent plus tard.",
+          "ev": [
+            "Your starting salary will be $112,000 per year,"
+          ],
           "q_fr": "Que se passera-t-il quand le Dr de Vries aura travaillé six mois chez Northgate ?"
         },
         {
@@ -305,6 +352,9 @@
           "ans": "A",
           "type": "vocab",
           "expl": "*Questions about the terms* : les conditions du contrat (salaire, date, remboursement). *Periods* correspond à *term* au sens de durée (*a three-year term*), *expressions* à un terme technique et *relations* à *be on good terms*.",
+          "ev": [
+            "Should you have any questions about the terms,"
+          ],
           "q_fr": "Dans la lettre, le mot *terms*, au paragraphe 4, a le sens le plus proche de"
         },
         {
@@ -318,6 +368,11 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "La lettre parle d’une semaine par trimestre à Rotterdam, de 8 000 $ de frais de déménagement et d’un report possible de quatre semaines. Elle fixe une date limite pour signer (30 janvier), mais ne promet aucune prime.",
+          "ev": [
+            "As discussed during your final interview, the position",
+            "In addition to our standard benefits package, we",
+            "However, we understand that you must give notice"
+          ],
           "q_fr": "Qu’est-ce qui n’est PAS mentionné dans la lettre ?"
         }
       ]
@@ -347,6 +402,9 @@
           "ans": "D",
           "type": "idee",
           "expl": "L’avis annonce le remplacement des ascenseurs et ses conséquences. Les livraisons volumineuses restent possibles : il faut seulement les prévoir à d’autres heures.",
+          "ev": [
+            "Beginning Monday, October 6, the two passenger elevators"
+          ],
           "q_fr": "Quel est l’objet de cet avis ?"
         },
         {
@@ -360,6 +418,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "Les locataires doivent prévoir leurs grosses livraisons hors des créneaux réservés et prévenir le bureau deux jours avant (*notify the building office at least two days in advance*). Le monte-charge leur est réservé aussi en fin de journée, pas seulement le matin.",
+          "ev": [
+            "Tenants expecting large deliveries are therefore asked to"
+          ],
           "q_fr": "Que demande-t-on aux locataires ?"
         }
       ]
@@ -389,6 +450,9 @@
           "ans": "D",
           "type": "idee",
           "expl": "La présentation est avancée de jeudi à demain, et chacun prend une tâche pour être prêt à temps. Singapour est le voyage de la cliente, pas le leur, et le lancement n’est évoqué que pour corriger une date.",
+          "ev": [
+            "Their marketing director has asked to move our"
+          ],
           "q_fr": "De quoi les participants parlent-ils principalement ?"
         },
         {
@@ -402,6 +466,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Il répond à la proposition de chiffres provisoires (*a range*) : mieux vaut une estimation que rien sur la diapositive des coûts. L’équipe de production n’est pas en retard, puisque son échéance est mercredi soir.",
+          "ev": [
+            "They won’t be final, but they’d give us a range.",
+            "A range is better than an empty slide."
+          ],
           "q_fr": "À 8 h 53, que veut probablement dire M. Vogel quand il écrit « *A range is better than an empty slide* » ?"
         },
         {
@@ -415,6 +483,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "Mme Ishii lui demande de reprendre la partie sur le calendrier (*rework the timeline section*). C’est Mme Nwosu qui contactera la production et Mme Ishii qui appellera la cliente ; mars est justement la date à corriger.",
+          "ev": [
+            "Benedikt, can you rework the timeline section?"
+          ],
           "q_fr": "Qu’a-t-on demandé à M. Vogel ?"
         },
         {
@@ -428,6 +499,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "Elle part pour Singapour mercredi et veut décider avant : elle ne sera plus là jeudi, d’où la présentation avancée. C’est M. Vogel qui décide de réserver la grande salle, par précaution.",
+          "ev": [
+            "Apparently she’s flying to Singapore on Wednesday and"
+          ],
           "q_fr": "Que laisse entendre la discussion au sujet de la directrice marketing de Delacroix Foods ?"
         }
       ]
@@ -457,6 +531,9 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "*Quotes remain valid for 14 days* : au bout de deux semaines, le devis n’est plus valable. Il arrive en deux heures ouvrées ; 24 heures, c’est le délai du service express, et 25 $ les frais de certification.",
+          "ev": [
+            "Quotes remain valid for 14 days."
+          ],
           "q_fr": "Qu’apprend-on au sujet des devis ?"
         },
         {
@@ -470,6 +547,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Every project is reviewed from start to finish by a single editor to ensure consistency* : un seul réviseur relit tout. Un long document peut au contraire être partagé entre plusieurs traducteurs, et la limite de 2 000 mots ne concerne que le service express.",
+          "ev": [
+            "Longer documents may be divided among several translators,"
+          ],
           "q_fr": "Comment Brightline s’assure-t-il qu’une traduction est cohérente ?"
         },
         {
@@ -483,6 +563,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "Les 25 $ s’appliquent aux documents certifiés pour un usage officiel : c’est le cas d’une pièce remise à une administration. Le délai de 24 heures donne lieu à un supplément de 40 %, et une révision dans les 30 jours est gratuite.",
+          "ev": [
+            "Documents that must be certified for official use,"
+          ],
           "q_fr": "Qui devrait le plus probablement payer 25 $ de plus ?"
         }
       ]
@@ -512,6 +595,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "La fréquentation du centre-ville a chuté après son ouverture : il a attiré la clientèle ailleurs. Rien n’est dit d’un terrain de la famille ni de gâteaux vendus là-bas, et le site web est venu après 2019, en réponse à la crise.",
+          "ev": [
+            "Foot traffic in the town center had fallen"
+          ],
           "q_fr": "Que laisse entendre l’article au sujet du centre commercial près de l’autoroute ?"
         },
         {
@@ -525,6 +611,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "*They keep for up to three weeks without refrigeration* : ils se conservent plusieurs semaines, sans réfrigérateur. C’est la spécialité de la famille, et la boutique d’Elm Street reste ouverte.",
+          "ev": [
+            "The cakes, which keep for up to three"
+          ],
           "q_fr": "Qu’apprend-on au sujet des gâteaux au miel et aux noix ?"
         },
         {
@@ -538,6 +627,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*Credits much of his success to word of mouth* : il attribue son succès au bouche-à-oreille (*credit something to*). *Lends* renvoie au crédit accordé, *believes* à *credit a story* (croire une histoire) et *deposits* au compte crédité.",
+          "ev": [
+            "Mr. Almeida credits much of his success to word of mouth."
+          ],
           "q_fr": "Le mot *credits*, au paragraphe 3, a le sens le plus proche de"
         },
         {
@@ -551,6 +643,9 @@
           "ans": "D",
           "type": "insertion",
           "expl": "*The move* renvoie au déménagement de la production dans une cuisine plus grande, juste avant [4], qui explique aussi la hausse de la production. Aux autres positions, aucun déménagement n’a été mentionné.",
+          "ev": [
+            "The bakery now employs eleven people, up from"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Ce déménagement a permis à la boulangerie de tripler sa production quotidienne. »"
         }
       ]
@@ -580,6 +675,11 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "L’annonce exige de l’expérience en entrepôt dont un an d’encadrement et la connaissance des logiciels de stocks. Le diplôme n’apparaît que dans les avantages : Kestrel aide les salariés qui en préparent un.",
+          "ev": [
+            "- At least three years of experience in",
+            "- Familiarity with inventory management software",
+            "- Forklift certification, or willingness to obtain it"
+          ],
           "q_fr": "Qu’est-ce qui ne figure PAS parmi les conditions exigées pour le poste ?"
         },
         {
@@ -593,6 +693,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Full health coverage from the first day of employment* : une couverture santé dès l’embauche. La prime de 3 $ concerne le travail de nuit, pas le week-end, et l’aide aux études n’est pas une prise en charge totale.",
+          "ev": [
+            "Kestrel offers a premium of $3 per hour"
+          ],
           "q_fr": "Que propose Kestrel Logistics à la personne recrutée ?"
         },
         {
@@ -606,6 +709,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Le permis peut être obtenu dans les 60 jours après l’embauche (*or willingness to obtain it*) : ne pas l’avoir n’empêche pas d’être retenu. La formation est assurée par l’entreprise, et rien n’indique un autre horaire ou d’autres dates d’entretien.",
+          "ev": [
+            "- Forklift certification, or willingness to obtain it"
+          ],
           "q_fr": "Que laisse entendre l’annonce au sujet des candidats qui n’ont pas de permis de cariste ?"
         }
       ]
@@ -635,6 +741,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "La note impose une nouvelle façon de réserver les déplacements (*must be booked through Wayfare*). Les 12 % d’économies sont un résultat de l’essai, pas une baisse des budgets, et l’essai de la plateforme est déjà terminé.",
+          "ev": [
+            "Effective March 1, all business travel must be"
+          ],
           "q_fr": "Quel est l’objet de la note ?"
         },
         {
@@ -648,6 +757,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*It also spares employees from filling out expense reports for flights and hotels* : moins de notes de frais à remplir. Les repas et taxis passent toujours par le formulaire habituel, et la plateforme signale justement les hôtels trop chers.",
+          "ev": [
+            "It also spares employees from filling out expense"
+          ],
           "q_fr": "D’après la note, quel est l’un des avantages de la plateforme ?"
         },
         {
@@ -661,6 +773,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*Flags hotel rates above our nightly limits* : la plateforme repère et signale ces tarifs. *Weakens* correspond à *flag* au sens de faiblir (*his energy flagged*), *stops* à *flag down a taxi* et *decorates* aux drapeaux d’une fête.",
+          "ev": [
+            "The trial in Marketing showed that the platform"
+          ],
           "q_fr": "Dans la note, le mot *flags*, au paragraphe 2, a le sens le plus proche de"
         }
       ]
@@ -690,6 +805,10 @@
           "ans": "C",
           "type": "intention",
           "expl": "La dernière fois, le fournisseur avait promis le 4 et n’avait pas tenu sa date : elle ne se fie pas à l’annonce du 18, d’où son conseil de ne rien promettre au client.",
+          "ev": [
+            "Only if the frames arrive on time.",
+            "The supplier says the 18th, but they said"
+          ],
           "q_fr": "À 11 h 09, que veut probablement dire Mme Zielinska quand elle écrit « *they said the 4th last time too* » ?"
         },
         {
@@ -703,6 +822,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "M. Rocha attend des nouvelles avant de confirmer les poseurs (*I’ll hold off on confirming the installers*) : leur intervention n’est pas encore fixée. C’est Mme Zielinska qui a fait l’inspection, et le 18 est la date annoncée pour les châssis.",
+          "ev": [
+            "I’ll hold off on confirming the installers until I hear from you."
+          ],
           "q_fr": "Que laisse entendre l’échange au sujet des poseurs ?"
         }
       ]
@@ -732,6 +854,9 @@
           "ans": "D",
           "type": "idee",
           "expl": "Malgré ses réserves, le critique conclut que c’est le guide le plus pratique pour les petits commerçants mal à l’aise avec les chiffres. Les deux catégories de livres ne sont qu’une entrée en matière, et l’édition révisée n’est mentionnée qu’à la fin.",
+          "ev": [
+            "Still, for anyone who runs a small shop,"
+          ],
           "q_fr": "Quel est le but principal de cette critique ?"
         },
         {
@@ -745,6 +870,10 @@
           "ans": "C",
           "type": "inference",
           "expl": "Elle a tenu une quincaillerie avant de devenir comptable, et son livre part des erreurs qu’elle a commises : elle a appris en partie par l’expérience. Elle a quitté la quincaillerie, et rien n’indique d’autres manuels.",
+          "ev": [
+            "Ms. Rahman, who ran a hardware store for",
+            "Each chapter opens with a short, often humorous"
+          ],
           "q_fr": "Que laisse entendre la critique au sujet de Mme Rahman ?"
         },
         {
@@ -758,6 +887,9 @@
           "ans": "A",
           "type": "vocab",
           "expl": "*Makes even cash-flow forecasting surprisingly engaging* : rend le sujet intéressant, captivant. *Hiring* correspond à *engage staff*, *committing* à *engage oneself* et *occupied* à *engaged* (occupé, au téléphone).",
+          "ev": [
+            "The approach makes even cash-flow forecasting surprisingly engaging."
+          ],
           "q_fr": "Le mot *engaging*, au paragraphe 2, a le sens le plus proche de"
         },
         {
@@ -771,6 +903,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "*A revised edition with expanded worksheets is due out next spring* : une nouvelle version paraîtra. Le café n’est cité que parmi les lecteurs visés, l’autrice est elle-même comptable, et la dernière partie est jugée bâclée, pas plus longue.",
+          "ev": [
+            "A revised edition with expanded worksheets is due out next spring."
+          ],
           "q_fr": "Qu’apprend-on au sujet de The Quiet Ledger ?"
         }
       ]
@@ -800,6 +935,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*I have cleaned the filter as described in the user manual* : elle a suivi le mode d’emploi. Elle a nettoyé le filtre, elle ne l’a pas remplacé, et le technicien n’a été désigné que par le service.",
+          "ev": [
+            "I have cleaned the filter as described in"
+          ],
           "q_fr": "Qu’est-ce que Mme Farouk a déjà essayé de faire ?"
         },
         {
@@ -813,6 +951,10 @@
           "ans": "B",
           "type": "inference",
           "expl": "Acheté le 2 novembre, il est garanti jusqu’au 2 novembre de l’année suivante, et la visite est en janvier : il a moins d’un an. Il a été installé par les techniciens du magasin Penrose, où il a été acheté.",
+          "ev": [
+            "Date of purchase: November 2 (receipt attached)",
+            "Warranty status: Valid until November 2 next year"
+          ],
           "q_fr": "Que laisse entendre le formulaire au sujet du lave-vaisselle ?"
         },
         {
@@ -826,6 +968,10 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "La visite est prévue un samedi à 9 h, et Mme Farouk avait proposé le samedi matin. Elle est couverte par la garantie, et le technicien, Darnell Brooks, est désigné par Alder.",
+          "ev": [
+            "Preferred service times: Any weekday after 3:00 P.M., or Saturday morning",
+            "Visit scheduled: Saturday, January 10, 9:00 A.M."
+          ],
           "q_fr": "Qu’apprend-on au sujet de l’intervention ?"
         }
       ]
@@ -855,6 +1001,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*New this season: lunchtime conversation classes held at your workplace* : la nouveauté, ce sont les cours dans l’entreprise. Les groupes de huit, les enregistrements et l’entretien d’évaluation sont présentés comme des offres habituelles.",
+          "ev": [
+            "New this season: lunchtime conversation classes held at"
+          ],
           "q_fr": "Qu’y a-t-il de nouveau au Summit Language Studio cette saison ?"
         },
         {
@@ -868,6 +1017,11 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "La publicité offre le matériel avant le 1er septembre, 10 % de réduction aux entreprises qui inscrivent cinq salariés et un entretien d’évaluation gratuit. Elle ne parle d’aucun remboursement.",
+          "ev": [
+            "Enroll before September 1 and receive your course",
+            "Companies enrolling five or more employees receive an",
+            "Book a free 20-minute placement interview by phone or in person."
+          ],
           "q_fr": "Qu’est-ce que le Summit Language Studio ne propose PAS ?"
         }
       ]
@@ -897,6 +1051,10 @@
           "ans": "B",
           "type": "idee",
           "expl": "Elle répond à la proposition de M. Adeyemi : pas 15 %, mais 9 % avec le stockage gratuit, une contre-proposition. La hausse de la laine n’est que la justification, et la commande n’est pas encore confirmée.",
+          "ev": [
+            "Thank you for your proposal to increase your",
+            "What we can offer is a 9 percent"
+          ],
           "q_fr": "Pourquoi Mme McAllister a-t-elle écrit ce courriel ?"
         },
         {
@@ -910,6 +1068,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Free storage of your fabric at our warehouse for up to six months* : Tillbury garderait le tissu chez lui. Les livraisons se feraient justement par petites quantités, et la visite proposée n’aurait lieu qu’une fois, la semaine suivante.",
+          "ev": [
+            "What we can offer is a 9 percent"
+          ],
           "q_fr": "Que propose Mme McAllister en plus d’une baisse de prix ?"
         },
         {
@@ -923,6 +1084,9 @@
           "ans": "A",
           "type": "vocab",
           "expl": "*Our margins on these products are already narrow* : nos marges sont déjà faibles. *Close* correspond à *a narrow victory* (une victoire serrée), *strict* à *a narrow interpretation* et *intolerant* à *narrow-minded*.",
+          "ev": [
+            "The price of the wool used in our"
+          ],
           "q_fr": "Dans le courriel, le mot *narrow*, au paragraphe 2, a le sens le plus proche de"
         },
         {
@@ -936,6 +1100,9 @@
           "ans": "B",
           "type": "insertion",
           "expl": "*For this reason* renvoie à la hausse du prix de la laine et aux marges déjà faibles, juste avant [2], et *these fabrics* aux tissus épais. La phrase explique aussi pourquoi la baisse demandée est impossible.",
+          "ev": [
+            "The price of the wool used in our"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « C’est pourquoi nous avons dû augmenter nos prix catalogue pour plusieurs de ces tissus à compter du 1er juillet. »"
         }
       ]
@@ -994,6 +1161,10 @@
           "ans": "B",
           "type": "inference",
           "expl": "Plan d’affaires, comptabilité, marketing à petit budget, prêt aux petites entreprises : le cycle s’adresse à des créateurs ou des patrons de petites entreprises. Les intervenants viennent d’une banque ou d’un cabinet, mais le public n’est pas composé de banquiers ou d’étudiants.",
+          "ev": [
+            "Grace Liang, Westvale Chamber of Commerce",
+            "Marta Kowal, Riverbend Credit Union"
+          ],
           "q_fr": "À qui les ateliers s’adressent-ils le plus probablement ?"
         },
         {
@@ -1007,6 +1178,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "Obtenir un financement, c’est l’objet de l’atelier *Applying for a small-business loan*, animé par Marta Kowal. Samuel Ortega parle de comptabilité, pas de prêt.",
+          "ev": [
+            "Marta Kowal, Riverbend Credit Union"
+          ],
           "q_fr": "Qui animera la séance sur l’obtention d’un financement ?"
         },
         {
@@ -1020,6 +1194,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "*Participants who attend all four workshops will receive a certificate of completion* : les quatre ateliers donnent droit à une attestation. Ils sont gratuits, tous dans la même salle, et l’inscription se fait aussi au bureau d’information.",
+          "ev": [
+            "Participants who attend all four workshops will receive a certificate of completion."
+          ],
           "q_fr": "Qu’apprend-on au sujet du cycle d’ateliers ?"
         }
       ]
@@ -1049,6 +1226,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Il répond à la question sur ses hôtes (*can your hosts finish by Friday?*) : il s’engage à ce qu’ils finissent la formation, et explique comment, en les gardant après le service. *See* ne veut pas dire ici regarder.",
+          "ev": [
+            "The old system shuts down Sunday night.",
+            "I’ll see to it."
+          ],
           "q_fr": "À 15 h 11, que veut dire M. Park quand il écrit « *I’ll see to it* » ?"
         },
         {
@@ -1062,6 +1243,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*She’s been on vacation* : elle était absente, en congé. Rien n’est dit de ses jours de travail ni d’un problème de connexion.",
+          "ev": [
+            "She’s been on vacation."
+          ],
           "q_fr": "Pourquoi la responsable du week-end de Garden Square n’a-t-elle pas terminé la formation ?"
         },
         {
@@ -1075,6 +1259,10 @@
           "ans": "C",
           "type": "inference",
           "expl": "Elle suit la formation des équipes des trois restaurants et demande des comptes aux responsables de deux d’entre eux : elle les supervise. Ce sont les hôtes de M. Park qui travaillent au déjeuner.",
+          "ev": [
+            "The new reservation system goes live at all three restaurants on Monday.",
+            "I’ll be at Dock Street on Monday morning"
+          ],
           "q_fr": "Que laisse entendre la discussion au sujet de Mme Novak ?"
         }
       ]
@@ -1104,6 +1292,9 @@
           "ans": "B",
           "type": "idee",
           "expl": "La lettre annonce aux membres la fermeture de l’aile est et ses conséquences (adhésion prolongée, avant-première, bénévoles). Le planétarium existe déjà, et on cherche des bénévoles, pas du personnel pour le café.",
+          "ev": [
+            "As a member of the Ashgrove Museum of"
+          ],
           "q_fr": "Quel est l’objet principal de la lettre ?"
         },
         {
@@ -1117,6 +1308,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "*The rest of the museum, including the planetarium […], will remain open throughout the work* : il reste ouvert. Il n’est donc pas dans l’aile est, et l’avant-première concerne la nouvelle galerie.",
+          "ev": [
+            "The rest of the museum, including the planetarium"
+          ],
           "q_fr": "Qu’apprend-on au sujet du planétarium ?"
         },
         {
@@ -1130,6 +1324,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*We have decided to extend every current membership by three months at no cost to you* : trois mois d’adhésion offerts. L’avis de renouvellement ne fera qu’indiquer la nouvelle date d’expiration, sans réduction.",
+          "ev": [
+            "However, because roughly a third of our exhibition"
+          ],
           "q_fr": "Que recevront les membres en raison des travaux ?"
         },
         {
@@ -1143,6 +1340,10 @@
           "ans": "C",
           "type": "insertion",
           "expl": "*Each invitation* renvoie aux invitations de l’avant-première, annoncées juste avant [3]. Aux autres positions, il n’a encore été question d’aucune invitation, ou il s’agit des bénévoles.",
+          "ev": [
+            "We will also hold a members-only preview of",
+            "Invitations will be sent by mail in early autumn."
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Chaque invitation sera valable pour le membre et un invité. »"
         }
       ]
@@ -1172,6 +1373,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "L’article porte sur la ferme solaire prévue sur l’ancienne décharge. La décharge est déjà fermée, une seule entreprise est en jeu, et l’électricité vendue au comté doit au contraire faire économiser de l’argent.",
+          "ev": [
+            "HARLOW (August 19) — The Harlow County Board"
+          ],
           "q_fr": "Sur quoi porte principalement l’article ?"
         },
         {
@@ -1185,6 +1389,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "*Pending approval from the state environmental agency* : il manque encore l’accord de l’État. Le printemps est la date du début des travaux au plus tôt, le vote était de 4 contre 1, et c’est Sunvale qui paie le comté.",
+          "ev": [
+            "Construction could begin as early as next spring,"
+          ],
           "q_fr": "Que laisse entendre l’article au sujet du projet ?"
         },
         {
@@ -1198,6 +1405,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "*She supported solar energy but objected to the length of the lease* : elle n’est pas contre le solaire, seulement contre la durée du bail. C’est Sunvale qui organise la réunion d’information.",
+          "ev": [
+            "The only supervisor to vote against the plan,"
+          ],
           "q_fr": "Qu’apprend-on au sujet de Mme Fenwick ?"
         },
         {
@@ -1211,6 +1421,9 @@
           "ans": "A",
           "type": "insertion",
           "expl": "La phrase précise l’histoire de la décharge de Pine Ridge, présentée dans la première phrase (*the closed Pine Ridge landfill*) : sa place est en [1]. En [3], le paragraphe parle des décharges en général, et la phrase suivante (*however*) s’opposerait mal à elle.",
+          "ev": [
+            "HARLOW (August 19) — The Harlow County Board"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « La décharge n’accepte plus de déchets depuis 2009 et est inutilisée depuis. »"
         }
       ]

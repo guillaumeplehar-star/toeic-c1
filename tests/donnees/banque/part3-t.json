@@ -53,6 +53,9 @@
           "ans": "B",
           "type": "sujet",
           "expl": "La femme parle du *budget for the trade fair*.",
+          "ev": [
+            "the revised budget for the trade fair"
+          ],
           "q_fr": "À quel événement les interlocuteurs se préparent-ils ?"
         },
         {
@@ -66,6 +69,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*We saved on printing by ordering the brochures online.* L’hôtel bon marché est complet : piège.",
+          "ev": [
+            "we saved on printing by ordering the brochures online"
+          ],
           "q_fr": "Comment les interlocuteurs ont-ils réduit les coûts ?"
         },
         {
@@ -79,6 +85,10 @@
           "ans": "A",
           "type": "action",
           "expl": "*I’ll call them this afternoon* : *them* reprend *the organizers*.",
+          "ev": [
+            "Then let’s ask the organizers.",
+            "I’ll call them this afternoon."
+          ],
           "q_fr": "Que va faire l’homme cet après-midi ?"
         }
       ]
@@ -157,6 +167,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "*The slides won’t be ready by then* : elle craint de ne pas finir à temps.",
+          "ev": [
+            "The slides won’t be ready by then."
+          ],
           "q_fr": "Pourquoi la femme est-elle inquiète ?"
         },
         {
@@ -170,6 +183,10 @@
           "ans": "C",
           "type": "action",
           "expl": "Tom demande les chiffres de ventes ; elle répond *I’ll send them right after this meeting*.",
+          "ev": [
+            "if Priya sends me the sales figures",
+            "I’ll send them right after this meeting."
+          ],
           "q_fr": "Qu’est-ce que la femme accepte de faire ?"
         },
         {
@@ -183,6 +200,11 @@
           "ans": "C",
           "type": "graphique",
           "expl": "Ils répètent mercredi après-midi et la salle B est prise : seule la salle C est libre l’après-midi (2:00 to 5:00).",
+          "ev": [
+            "rehearse on Wednesday afternoon",
+            "Room B is booked all day",
+            "2:00 to 5:00"
+          ],
           "q_fr": "Regardez le graphique. Quelle salle les interlocuteurs vont-ils sans doute utiliser ?"
         }
       ]

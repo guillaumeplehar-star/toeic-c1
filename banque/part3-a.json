@@ -58,6 +58,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "La femme annonce que le vol de Mme Alvarez a été annulé (*Her flight from Denver was canceled*) : elle ne peut pas venir comme prévu. La salle de réunion et l’hôtel sont cités, mais sans problème de réservation.",
+          "ev": [
+            "Her flight from Denver was canceled, so she"
+          ],
           "q_fr": "Quel problème la femme mentionne-t-elle ?"
         },
         {
@@ -71,6 +74,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*The sales figures have to go to the board by Friday, and she has to sign off on them first* : les chiffres doivent être validés (*sign off on*) avant une échéance. Le conseil et la semaine prochaine sont cités, mais dans un autre sens.",
+          "ev": [
+            "I’d love to, but the sales figures have"
+          ],
           "q_fr": "Pourquoi la réunion ne peut-elle pas être reportée ?"
         },
         {
@@ -84,6 +90,10 @@
           "ans": "B",
           "type": "action",
           "expl": "Il propose de faire réserver *a quiet room at our Denver branch*, à vingt minutes de l’aéroport : une salle dans une agence de l’entreprise. L’aéroport, les caméras et le vol sont repris de la conversation, mais il ne propose rien de tel.",
+          "ev": [
+            "Then why don’t I ask her assistant to",
+            "It’s only twenty minutes from the airport."
+          ],
           "q_fr": "Que propose de faire l’homme ?"
         }
       ]
@@ -147,6 +157,10 @@
           "ans": "B",
           "type": "inference",
           "expl": "Grace l’accueille (*welcome*), Luis sera son responsable et il doit remplir les formulaires fiscaux et bancaires : c’est un nouveau salarié, pas un candidat. La sécurité et la réceptionniste sont seulement cités.",
+          "ev": [
+            "Good morning, Arjun, and welcome.",
+            "I’m Grace from human resources, and this is"
+          ],
           "q_fr": "Qui est sans doute Arjun ?"
         },
         {
@@ -160,6 +174,10 @@
           "ans": "D",
           "type": "detail",
           "expl": "Luis dit que le service de sécurité n’a pas encore imprimé le badge : *Security hasn’t printed it yet*. *An identification card* reformule *access badge* ; l’avance d’Arjun ne le gêne pas (*Not at all*).",
+          "ev": [
+            "It actually gives us time to sort out your access badge.",
+            "Security hasn’t printed it yet."
+          ],
           "q_fr": "Quel problème Luis mentionne-t-il ?"
         },
         {
@@ -173,6 +191,9 @@
           "ans": "C",
           "type": "action",
           "expl": "Luis dit *I’ll take you down to the help desk now* : ils y vont tout de suite. Les formulaires attendront que l’ordinateur soit prêt, et la réunion d’équipe n’a lieu qu’après, à dix heures.",
+          "ev": [
+            "Which reminds me, I’ll take you down to"
+          ],
           "q_fr": "Que va sans doute faire Arjun ensuite ?"
         }
       ]
@@ -279,6 +300,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*The battery barely lasts an hour these days* : la batterie se décharge vite. Le poids est un critère pour le nouveau modèle, pas un défaut de l’ancien.",
+          "ev": [
+            "The battery barely lasts an hour these days."
+          ],
           "q_fr": "Quel problème l’homme mentionne-t-il ?"
         },
         {
@@ -292,6 +316,11 @@
           "ans": "C",
           "type": "graphique",
           "expl": "Il faut moins d’un kilo et demi et plus de treize pouces : seul le Studio 14 (14 pouces, 1,3 kg) convient, et son délai de trois semaines explique *it takes a while to arrive*.",
+          "ev": [
+            "Anything over one and a half kilograms is",
+            "I’d like something bigger than the one I have now.",
+            "Studio 14"
+          ],
           "q_fr": "Regardez le graphique. Quel modèle l’homme va-t-il sans doute recevoir ?"
         },
         {
@@ -305,6 +334,10 @@
           "ans": "A",
           "type": "action",
           "expl": "L’homme demande *Could you lend me a spare until then?* et elle accepte : un ordinateur de dépannage en attendant le nouveau. Elle ne promet pas d’accélérer la livraison.",
+          "ev": [
+            "Could you lend me a spare until then?",
+            "I’ll bring one by this afternoon."
+          ],
           "q_fr": "Qu’est-ce que la femme accepte de faire ?"
         }
       ]
@@ -372,6 +405,10 @@
           "ans": "D",
           "type": "sujet",
           "expl": "Il appelle au sujet d’une facture : on lui a compté le plein tarif au lieu de la remise promise. *Billed* reformule *charged*. Il ne commande pas d’autres fauteuils, et aucune livraison n’est en cause.",
+          "ev": [
+            "I’m calling about the invoice we received yesterday for the office chairs.",
+            "We were charged full price, but your sales"
+          ],
           "q_fr": "Pourquoi l’homme appelle-t-il ?"
         },
         {
@@ -385,6 +422,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "La femme ne trouve aucune trace de la remise ; l’homme répond qu’il peut la prouver par écrit, avec le courriel de la commerciale. Il ne propose pas d’écrire, et la lisibilité de la facture n’est pas en cause.",
+          "ev": [
+            "I’m afraid there’s no mention of a discount in our records.",
+            "I have it in writing."
+          ],
           "q_fr": "Pourquoi l’homme dit-il « Je l’ai par écrit » ?"
         },
         {
@@ -398,6 +439,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*Could you forward me that e-mail?* : elle lui demande de lui transférer le message. Elle lui dit au contraire d’attendre pour payer la première facture.",
+          "ev": [
+            "In that case, could you forward me that e-mail?"
+          ],
           "q_fr": "Que demande la femme à l’homme ?"
         }
       ]
@@ -465,6 +509,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "Naomi lui a commandé des boîtes cadeaux (*gift boxes*) : son entreprise fabrique des emballages. Les cosmétiques sont le métier de Naomi, et les machines de découpe servent à la fabrication.",
+          "ev": [
+            "I’m calling about our gift boxes."
+          ],
           "q_fr": "Que fabrique sans doute l’entreprise de l’homme ?"
         },
         {
@@ -478,6 +525,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*One of our cutting machines broke down* : une machine est tombée en panne, ce que *a piece of equipment stopped working* reformule. Les boîtes et la livraison sont citées dans un autre sens.",
+          "ev": [
+            "One of our cutting machines broke down last"
+          ],
           "q_fr": "Quelle est la cause du retard ?"
         },
         {
@@ -491,6 +541,9 @@
           "ans": "A",
           "type": "action",
           "expl": "La femme évoque les frais de livraison ; il répond *We’ll cover them on both deliveries* : il ne les facturera pas. Vendredi, il n’enverra que la moitié de la commande.",
+          "ev": [
+            "We’ll cover them on both deliveries."
+          ],
           "q_fr": "Qu’est-ce que l’homme accepte de faire ?"
         }
       ]
@@ -554,6 +607,9 @@
           "ans": "D",
           "type": "sujet",
           "expl": "Le client veut ajouter la prise de rendez-vous en ligne, ce qui n’était pas prévu : *an extra function*. Le salon n’est que l’occasion du lancement, et le client aime la maquette.",
+          "ev": [
+            "They love the new design, but now they"
+          ],
           "q_fr": "De quoi les interlocuteurs parlent-ils surtout ?"
         },
         {
@@ -567,6 +623,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Oliver la juge faisable, mais *it would add at least two weeks of development and testing*. C’est Mei qui rappelle qu’elle n’était pas dans la proposition.",
+          "ev": [
+            "There are booking tools we could plug in,"
+          ],
           "q_fr": "Que dit l’homme de la fonction de réservation ?"
         },
         {
@@ -580,6 +639,9 @@
           "ans": "B",
           "type": "action",
           "expl": "Mei propose de lancer à temps, puis d’ajouter la réservation *in a second phase* : après le lancement. Repousser la date est exclu, puisque le site est présenté au salon le quinze.",
+          "ev": [
+            "So what if we launch on time with"
+          ],
           "q_fr": "Que propose Mei ?"
         }
       ]
@@ -676,6 +738,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*I’ve been buried in the year-end reports* : il était débordé par d’autres travaux. Il ne sera avec les auditeurs que lundi, et seule la session de mercredi est complète.",
+          "ev": [
+            "I meant to last week, but I’ve been"
+          ],
           "q_fr": "Pourquoi l’homme ne s’est-il pas encore inscrit ?"
         },
         {
@@ -689,6 +754,11 @@
           "ans": "D",
           "type": "graphique",
           "expl": "Il exclut lundi, veut le matin, et la session de mercredi est complète : reste l’autre session du matin, jeudi à 10 h. Mardi, la session a lieu l’après-midi.",
+          "ev": [
+            "Wednesday’s session is already full, though.",
+            "Then I’ll take the other morning one.",
+            "10:00 A.M."
+          ],
           "q_fr": "Regardez le graphique. Quand l’homme va-t-il sans doute suivre la formation ?"
         },
         {
@@ -702,6 +772,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Make sure you install the latest update beforehand* : il doit mettre le logiciel à jour avant la formation. Il apporte son propre ordinateur, pas les rapports.",
+          "ev": [
+            "And make sure you install the latest update"
+          ],
           "q_fr": "Que rappelle la femme à l’homme ?"
         }
       ]
@@ -769,6 +842,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "Depuis le déménagement des bureaux, son trajet dure plus d’une heure (*my commute has gone from twenty minutes to over an hour*). Ce sont les bureaux qui ont déménagé, pas lui.",
+          "ev": [
+            "Well, since we moved offices, my commute has"
+          ],
           "q_fr": "Pourquoi l’homme veut-il travailler de chez lui ?"
         },
         {
@@ -782,6 +858,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*You’ll need to fill out a request form* : il doit faire une demande écrite, que les ressources humaines approuveront. Les réunions ont lieu le lundi et le jeudi.",
+          "ev": [
+            "You’ll need to fill out a request form,"
+          ],
           "q_fr": "Que doit faire l’homme, selon la femme ?"
         },
         {
@@ -795,6 +874,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "L’homme demande combien de temps prend l’approbation ; en disant que Daniela est très rapide, la femme sous-entend que la réponse ne tardera pas.",
+          "ev": [
+            "How long does that usually take?",
+            "Well, Daniela handles those requests, and she’s very quick."
+          ],
           "q_fr": "Que sous-entend la femme quand elle dit « elle est très rapide » ?"
         }
       ]
@@ -862,6 +945,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Elle signale un courriel douteux qui semble venir de la banque. Elle ne veut pas mettre à jour ses informations bancaires : c’est justement ce que demande le faux message.",
+          "ev": [
+            "I got an e-mail this morning that seems"
+          ],
           "q_fr": "Pourquoi la femme appelle-t-elle ?"
         },
         {
@@ -875,6 +961,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*The sender’s address looked strange, and the logo was blurry* : des détails du message clochaient. C’est l’homme qui lui apprend ensuite que d’autres l’ont reçu.",
+          "ev": [
+            "No. The sender’s address looked strange, and the"
+          ],
           "q_fr": "Qu’est-ce qui a éveillé les soupçons de la femme ?"
         },
         {
@@ -888,6 +977,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*Please forward it to the security team first* : elle doit d’abord le transférer à l’équipe de sécurité ; elle ne le supprimera qu’ensuite.",
+          "ev": [
+            "Please forward it to the security team first,"
+          ],
           "q_fr": "Que demande l’homme à la femme de faire d’abord ?"
         }
       ]
@@ -989,6 +1081,9 @@
           "ans": "A",
           "type": "sujet",
           "expl": "*We’ve just hired several people, so we’ll have twelve users* : l’entreprise s’agrandit, et la formule actuelle ne couvre que cinq utilisateurs. L’espace de stockage, lui, suffit.",
+          "ev": [
+            "We’re on the Starter plan, but we’ve just"
+          ],
           "q_fr": "Pourquoi l’homme a-t-il besoin d’une autre formule ?"
         },
         {
@@ -1002,6 +1097,10 @@
           "ans": "B",
           "type": "graphique",
           "expl": "Elle conseille *the plan just above yours* : juste au-dessus de Starter, c’est Team, jusqu’à 15 utilisateurs, à 75 dollars par mois (avant l’éventuelle remise de 10 %).",
+          "ev": [
+            "Then the most affordable option is the plan just above yours.",
+            "Up to 15"
+          ],
           "q_fr": "Regardez le graphique. Combien coûte par mois la formule que la femme recommande ?"
         },
         {
@@ -1015,6 +1114,9 @@
           "ans": "A",
           "type": "action",
           "expl": "*I’ll need to check with our accountant* : il doit consulter le comptable avant de s’engager pour un an. L’après-midi, il rappellera la femme, sans rien signer ; le transfert des fichiers est automatique.",
+          "ev": [
+            "I’ll need to check with our accountant before"
+          ],
           "q_fr": "Qu’est-ce que l’homme dit devoir faire ?"
         }
       ]
@@ -1087,6 +1189,10 @@
           "ans": "B",
           "type": "sujet",
           "expl": "Elle annonce que plus d’invités que prévu ont accepté : de quatre-vingts à cent dix. L’option végétarienne figurait déjà dans la commande, et l’homme n’est invité à aucune cérémonie.",
+          "ev": [
+            "Well, more people have accepted the invitation than we expected.",
+            "We’re now at about a hundred and ten."
+          ],
           "q_fr": "Pourquoi la femme appelle-t-elle ?"
         },
         {
@@ -1100,6 +1206,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "À la question « Est-ce que ça va poser problème ? », il répond que sa cuisine peut fournir les repas en plus ; le vrai problème, selon lui, c’est la salle.",
+          "ev": [
+            "Is it going to be a problem?",
+            "Our kitchen can handle it."
+          ],
           "q_fr": "Que veut dire l’homme quand il dit « Notre cuisine peut s’en charger » ?"
         },
         {
@@ -1113,6 +1223,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*You might want to look into a bigger space* : il conseille de chercher une salle plus grande, car la cafétéria semblait pleine avec quatre-vingts personnes. Le dîner y est déjà prévu : c’est justement le problème.",
+          "ev": [
+            "You might want to look into a bigger space."
+          ],
           "q_fr": "Que suggère l’homme ?"
         }
       ]
@@ -1181,6 +1294,9 @@
           "ans": "A",
           "type": "sujet",
           "expl": "La responsable demande où en est *the move to the new building* : le déménagement des bureaux. L’échéance fiscale n’est qu’une conséquence évoquée par Hiroko.",
+          "ev": [
+            "Where are we with the move to the new building?"
+          ],
           "q_fr": "De quoi les interlocuteurs parlent-ils surtout ?"
         },
         {
@@ -1194,6 +1310,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "Le fournisseur d’accès n’activera la ligne que le vingt-huit, presque une semaine après le déménagement. Les câbles, eux, sont déjà posés (*already in*), et les meubles arrivent comme prévu.",
+          "ev": [
+            "The cables are already in, but the internet"
+          ],
           "q_fr": "Quel problème l’homme mentionne-t-il ?"
         },
         {
@@ -1207,6 +1326,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Kwame, please let the movers know* : il doit prévenir les déménageurs que l’équipe de Hiroko partira en dernier. Les serveurs ne seront pas arrêtés avant la fin du mois.",
+          "ev": [
+            "Kwame, please let the movers know."
+          ],
           "q_fr": "Que demande-t-on à l’homme de faire ?"
         }
       ]
@@ -1269,6 +1391,10 @@
           "ans": "D",
           "type": "sujet",
           "expl": "Ils comparent les candidats au poste de coordinateur logistique : *applicant* reformule *candidate*. Le logiciel et le budget ne sont que des arguments de la discussion, et c’est le poste qui a été élargi (*expanded*).",
+          "ev": [
+            "So, we’ve interviewed all three candidates for the logistics coordinator position.",
+            "Who stood out for you?"
+          ],
           "q_fr": "De quoi les interlocuteurs parlent-ils surtout ?"
         },
         {
@@ -1282,6 +1408,11 @@
           "ans": "C",
           "type": "intention",
           "expl": "La femme trouve que M. Kowalski demande trop ; l’homme rappelle que le budget date d’avant l’élargissement du poste, donc qu’il pourrait être revu, et propose d’en parler aux finances.",
+          "ev": [
+            "Mr. Kowalski has the management experience, but his",
+            "Well, the budget was set before the role was expanded.",
+            "I could ask finance if there’s any flexibility."
+          ],
           "q_fr": "Pourquoi l’homme dit-il « le budget a été fixé avant que le poste ne soit élargi » ?"
         },
         {
@@ -1295,6 +1426,9 @@
           "ans": "A",
           "type": "action",
           "expl": "La femme propose de vérifier d’abord les références de M. Kowalski ; l’homme répond *I’ll call his references tomorrow morning* : il va contacter des personnes qui connaissent son travail. Il n’est question ni d’un second entretien ni d’une offre.",
+          "ev": [
+            "I’ll call his references tomorrow morning."
+          ],
           "q_fr": "Que va sans doute faire l’homme demain matin ?"
         }
       ]
@@ -1362,6 +1496,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "La femme parle d’*another linen supplier* : leur entreprise fournit du linge aux hôtels (*linen* : le linge de maison, draps et serviettes, pas seulement le lin). Ferris Hotels est le client, et le coton est leur matière première, pas des vêtements.",
+          "ev": [
+            "But they did mention that another linen supplier"
+          ],
           "q_fr": "Que fournit sans doute l’entreprise des interlocuteurs ?"
         },
         {
@@ -1375,6 +1512,11 @@
           "ans": "A",
           "type": "intention",
           "expl": "*Not in so many words* : pas explicitement. Le client n’a pas dit qu’il partirait, mais l’a laissé entendre en évoquant un autre fournisseur.",
+          "ev": [
+            "Did they say they’d leave?",
+            "Not in so many words.",
+            "But they did mention that another linen supplier"
+          ],
           "q_fr": "Que veut dire la femme quand elle dit « Pas en ces termes » ?"
         },
         {
@@ -1388,6 +1530,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*Let me run the numbers first* : il veut d’abord chiffrer le contrat de trois ans proposé par la femme. Vendredi est la date limite fixée par le client, pas une visite.",
+          "ev": [
+            "Let me run the numbers first, though, and"
+          ],
           "q_fr": "Qu’est-ce que l’homme dit qu’il va faire d’abord ?"
         }
       ]
@@ -1451,6 +1596,10 @@
           "ans": "C",
           "type": "sujet",
           "expl": "La direction veut réduire de vingt pour cent les frais de déplacement, et la responsable demande des idées : il s’agit de faire des économies. Le salon et les voitures de location ne sont que des exemples.",
+          "ev": [
+            "As you know, management wants every department to",
+            "I’d like to hear your ideas."
+          ],
           "q_fr": "Quel est le but de la réunion ?"
         },
         {
@@ -1464,6 +1613,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "Sofia craint que, sans visites en personne, l’entreprise perde des contrats (*we could lose business*). Le prix des billets est évoqué par Rafael, et il s’agit de billets achetés trop tard.",
+          "ev": [
+            "If we stop seeing clients in person, we could lose business."
+          ],
           "q_fr": "Quelle inquiétude Sofia exprime-t-elle ?"
         },
         {
@@ -1477,6 +1629,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*Rafael, could you draft a short policy covering all three?* : il doit rédiger des règles qui reprennent les trois idées. C’est la responsable qui les présentera lundi.",
+          "ev": [
+            "Rafael, could you draft a short policy covering all three?"
+          ],
           "q_fr": "Que demande-t-on à l’homme de faire ?"
         }
       ]
@@ -1544,6 +1699,9 @@
           "ans": "A",
           "type": "sujet",
           "expl": "La visite est prévue pour *the delegation from our new distributor* : des représentants d’un partenaire commercial. Les techniciens viennent de l’étranger pour la maintenance, pas pour la visite.",
+          "ev": [
+            "Yuki, the delegation from our new distributor in Brazil arrives next Tuesday."
+          ],
           "q_fr": "Qui va visiter l’usine ?"
         },
         {
@@ -1557,6 +1715,11 @@
           "ans": "D",
           "type": "intention",
           "expl": "Il vient d’apprendre que la ligne qui intéresse le plus les visiteurs sera arrêtée : *You’re kidding* exprime ici la surprise et la contrariété, et il demande aussitôt si la maintenance peut être déplacée.",
+          "ev": [
+            "The packaging line is shut down all next week for maintenance.",
+            "You’re kidding.",
+            "Can’t the maintenance be moved?"
+          ],
           "q_fr": "Pourquoi l’homme dit-il « Tu plaisantes » ?"
         },
         {
@@ -1570,6 +1733,9 @@
           "ans": "C",
           "type": "action",
           "expl": "Elle propose mieux que la vidéo de l’homme : demander aux techniciens si le groupe peut assister à une partie de l’inspection. La maintenance ne peut pas être déplacée.",
+          "ev": [
+            "Or even better, I’ll ask the technicians if"
+          ],
           "q_fr": "Qu’est-ce que la femme dit qu’elle va faire ?"
         }
       ]
@@ -1661,6 +1827,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Deux collaborateurs arrivent et le cabinet imprime beaucoup plus (*we’re printing a lot more these days*). La réserve reste minuscule, et le nouvel accueil ne concerne que l’adresse de livraison.",
+          "ev": [
+            "Actually, we’ve got two new associates starting, and"
+          ],
           "q_fr": "Pourquoi la femme augmente-t-elle sa commande ?"
         },
         {
@@ -1674,6 +1843,11 @@
           "ans": "C",
           "type": "graphique",
           "expl": "Elle double les vingt cartons habituels, soit quarante : tranche de 25 à 49, à 35 dollars. Elle refuse d’en ajouter dix pour atteindre 50 cartons à 31 dollars, et la livraison en deux fois se fait *at the same price*.",
+          "ev": [
+            "The usual twenty boxes?",
+            "Let’s double it this time.",
+            "25 to 49"
+          ],
           "q_fr": "Regardez le graphique. Combien la femme va-t-elle sans doute payer par carton ?"
         },
         {
@@ -1687,6 +1861,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Could you send the first delivery to our new reception area?* : elle demande de livrer à un autre endroit. Elle accepte au contraire une livraison en deux fois.",
+          "ev": [
+            "And could you send the first delivery to our new reception area?"
+          ],
           "q_fr": "Que demande la femme à l’homme ?"
         }
       ]
@@ -1750,6 +1927,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "*The payroll system has been down since nine* : le logiciel de paie ne fonctionne plus. La banque n’est que le destinataire des virements, et la surtension a eu lieu la nuit dernière.",
+          "ev": [
+            "The payroll system has been down since nine,"
+          ],
           "q_fr": "De quel problème les interlocuteurs parlent-ils ?"
         },
         {
@@ -1763,6 +1943,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*A power surge damaged one of the hard drives* : du matériel a été endommagé. La sauvegarde d’hier sert justement à restaurer les données.",
+          "ev": [
+            "A power surge damaged one of the hard drives last night."
+          ],
           "q_fr": "Selon Felix, qu’est-ce qui a causé le problème ?"
         },
         {
@@ -1776,6 +1959,9 @@
           "ans": "D",
           "type": "action",
           "expl": "Elle ne veut pas inquiéter les salariés inutilement et propose d’attendre quatorze heures pour décider (*wait until two and decide then*) : la décision est remise à l’après-midi. Prévenir tout le monde tout de suite, c’était l’idée de l’homme.",
+          "ev": [
+            "Why don’t we wait until two and decide then?"
+          ],
           "q_fr": "Que propose la femme ?"
         }
       ]
@@ -1838,6 +2024,10 @@
           "ans": "A",
           "type": "sujet",
           "expl": "Gerald part à la retraite, et ils cherchent comment lui dire au revoir : *mark a coworker’s departure*. Le restaurant n’est qu’une idée vite écartée.",
+          "ev": [
+            "Kofi, have you heard that Gerald from accounting",
+            "We should do something special for him."
+          ],
           "q_fr": "De quoi les interlocuteurs parlent-ils surtout ?"
         },
         {
@@ -1851,6 +2041,9 @@
           "ans": "A",
           "type": "inference",
           "expl": "*He’s told everyone he doesn’t want a fuss* : il ne veut pas qu’on en fasse trop. Le déjeuner était l’idée de l’homme, pas une demande de Gerald.",
+          "ev": [
+            "That’s what I was thinking, but he’s told"
+          ],
           "q_fr": "Que peut-on déduire au sujet de Gerald ?"
         },
         {
@@ -1864,6 +2057,9 @@
           "ans": "B",
           "type": "action",
           "expl": "Les ressources humaines devraient avoir les coordonnées des anciens collègues : *I’ll ask them tomorrow*. Le cadeau acheté en magasin est écarté au profit du livre de messages.",
+          "ev": [
+            "I’ll ask them tomorrow."
+          ],
           "q_fr": "Que va faire la femme demain ?"
         }
       ]
@@ -1931,6 +2127,9 @@
           "ans": "B",
           "type": "sujet",
           "expl": "Ils commentent les résultats d’une enquête auprès des clients sur la nouvelle gourde : des avis sur un produit. Le design dont on parle est celui de la gourde, pas d’un catalogue.",
+          "ev": [
+            "Lucas, the results of the customer survey on"
+          ],
           "q_fr": "De quoi les interlocuteurs parlent-ils surtout ?"
         },
         {
@@ -1944,6 +2143,11 @@
           "ans": "C",
           "type": "intention",
           "expl": "L’euphémisme *That’s not ideal* annonce un vrai problème, qu’il explique aussitôt : les plus âgés, qui ont du mal à ouvrir le bouchon, sont justement la cible du modèle.",
+          "ev": [
+            "But nearly half said the lid was hard",
+            "That’s not ideal.",
+            "Older hikers are exactly who we’re aiming this model at."
+          ],
           "q_fr": "Que sous-entend l’homme quand il dit « Ce n’est pas idéal » ?"
         },
         {
@@ -1957,6 +2161,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*I’ll check with the catalog editor whether that’s allowed* : il va vérifier si la gourde peut figurer au catalogue avec une date de disponibilité plus tardive, mai au lieu de mars.",
+          "ev": [
+            "I’ll check with the catalog editor whether that’s allowed."
+          ],
           "q_fr": "Que va sans doute faire l’homme ensuite ?"
         }
       ]

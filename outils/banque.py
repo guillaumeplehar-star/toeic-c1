@@ -237,6 +237,12 @@ def check_table(t, err, what):
         err("%s : lignes de longueurs différentes" % what)
 
 
+def body_cells(t):
+    """the cells of a table but its header row: the rows are the units of the evidence"""
+    rows = t.get("rows") if isinstance(t, dict) else None
+    return [str(c) for r in rows[1:] if isinstance(r, list) for c in r] if isinstance(rows, list) else []
+
+
 def check_sets(entry, errors, warnings, seen_ids):
     """Parts 3, 4, 6, 7 : un fichier JSON de lots ; voir outils/consignes.md."""
     kind, name = entry["type"], entry["fichier"]
@@ -285,6 +291,7 @@ def check_sets(entry, errors, warnings, seen_ids):
             err("pas de questions")
             continue
         graphic_q = sum(1 for q in qs if isinstance(q, dict) and q.get("type") == "graphique")
+        where_ev = []                                # the texts where a question's evidence (ev) is looked for
         if kind in ("part3", "part4"):
             sp = s.get("speakers")
             if not isinstance(sp, dict) or any(SPEAKERS.get(key) != v for key, v in sp.items()):
@@ -309,6 +316,7 @@ def check_sets(entry, errors, warnings, seen_ids):
             if len(qs) != 3:
                 err("%d questions au lieu de 3" % len(qs))
             check_table(s.get("graphic"), err, "graphic")
+            where_ev = [l[1] for l in lines] + body_cells(s.get("graphic"))
             if bool(s.get("graphic")) != bool(graphic_q):
                 err("un graphic va avec une question de type graphique, et inversement")
         elif kind == "part6":
@@ -331,6 +339,7 @@ def check_sets(entry, errors, warnings, seen_ids):
                 docs = []
             for d in docs:
                 check_table(d.get("table"), err, "table")
+                where_ev += [str(d.get("title") or ""), str(d.get("text", ""))] + body_cells(d.get("table"))
             fr = s.get("docs_fr")
             if not isinstance(fr, list) or len(fr) != len(docs) or not all(isinstance(x, str) and x.strip() for x in fr):
                 err("docs_fr : une traduction par document")
@@ -369,6 +378,19 @@ def check_sets(entry, errors, warnings, seen_ids):
             for f in ("expl", "q_fr"):
                 if str(q.get(f, "")).count("*") % 2:
                     err("question %d : astérisques sans paire dans %s" % (i, f))
+            ev = q.get("ev")
+            if kind == "part6":
+                if ev is not None:
+                    err("question %d : ev seulement en Parts 3, 4 et 7" % i)
+            elif ev is None or ev == []:
+                warn("question %d : pas de preuve (ev)" % i)
+            elif not isinstance(ev, list) or not all(isinstance(f, str) and f.strip() == f and f and "\n" not in f for f in ev):
+                err("question %d : ev, une liste de passages du texte" % i)
+            else:
+                for f in ev:
+                    n = sum(t.count(f) for t in where_ev)
+                    if n != 1:
+                        err("question %d : ev « %s » trouvé %d fois dans le lot (il faut une fois)" % (i, f, n))
             stats["rep"][q.get("ans")] += 1
             stats["tag"][q.get("type")] += 1
             if isinstance(opts, list) and len(opts) == 4 and q.get("ans") in ("A", "B", "C", "D") and q.get("type") != "insertion":

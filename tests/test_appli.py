@@ -299,6 +299,121 @@ def listening_sets(page, errors):
     page.click('#p4-home [data-part="p2"]')
 
 
+UNIT_WITH = """([sel, f]) => { const el = [...document.querySelectorAll(sel + ' .u')].find(e => e.textContent.includes(f)); return el ? el.dataset.u : null; }"""
+
+
+def evidence(page, errors):
+    print("\n— réplique réécoutée et preuve")
+    page.click('.tab[data-view="ecoute"]')
+    page.click('#p2-home [data-part="p3"]')
+    page.click('#p3-home [data-act="start"]')
+    page.wait_for_function("() => !document.querySelector('#p3-replay').hidden", timeout=8000)
+    s = page.evaluate("() => curSet('p3')")
+    for i, q in enumerate(s["qs"]):
+        page.click('#p3-run .opt[data-qi="%d"][data-c="%d"]' % (i, (q["ans"] + 1) % 4 if i == 0 else q["ans"]))
+    page.click('#p3-run [data-act="check"]')
+    check(page.locator("#p3-fb .lines button.line").count() == len(s["lines"]), "Part 3 : chaque réplique de la transcription se touche")
+    check(page.locator("#p3-run .sqfb .evq").count() == sum(1 for q in s["qs"] if q["ev"]), "la preuve est citée sous chaque correction")
+    marked = page.evaluate("""qs => qs.every(q => q.ev.every(f => [...document.querySelectorAll('#p3-run .ev')].some(el => el.textContent.includes(f))))""", s["qs"])
+    check(marked and page.locator("#p3-run .ev .evn").count() >= len(s["qs"]), "la preuve est surlignée dans la transcription, avec le numéro de la question")
+    quote = page.text_content('#p3-run .sq[data-qi="0"] .evq')
+    check(all(f in quote for f in s["qs"][0]["ev"]), "la citation reprend la phrase", quote)
+    page.evaluate("() => { window.__said.length = 0; }")
+    page.click('#p3-fb .line[data-li="1"]')
+    page.wait_for_function("() => window.__said.length >= 1", timeout=4000)
+    page.wait_for_timeout(300)
+    said = page.evaluate("() => window.__said")
+    sex = {"Samantha": "f", "Karen": "f", "Daniel": "m"}
+    check(len(said) == 1 and said[0]["text"] == s["lines"][1][1] and sex.get(said[0]["voice"]) == s["speakers"][s["lines"][1][0]],
+          "une réplique touchée est relue seule, avec la voix de son locuteur", said)
+    page.click('#p3-fb [data-act="slowline"]')
+    check(page.get_attribute('#p3-fb [data-act="slowline"]', "aria-pressed") == "true", "« Plus lentement » s'allume")
+    page.evaluate("() => { window.__said.length = 0; }")
+    page.click('#p3-fb .line[data-li="1"]')
+    page.wait_for_function("() => window.__said.length >= 1", timeout=4000)
+    slow = page.evaluate("() => window.__said[0].rate")
+    check(abs(slow - said[0]["rate"] * page.evaluate("() => DIC_SLOW")) < 1e-6, "plus lentement : la même réplique, plus lente", (slow, said[0]["rate"]))
+    page.click('#p3-run [data-ev="0"]')
+    check(page.locator("#p3-run .ev.flash").count() >= 1, "« Voir dans la transcription » montre la preuve")
+    page.wait_for_timeout(700)
+    shot(page, "p3-preuve", full=True)
+    while page.evaluate("() => !!state.runs.p3"):
+        if page.is_visible('#p3-run [data-act="next"]'):
+            page.click('#p3-run [data-act="next"]')
+            continue
+        page.wait_for_function("() => !document.querySelector('#p3-replay').hidden", timeout=8000)
+        page.click('#p3-run [data-act="check"]')
+    check(all(f in (page.text_content("#p3-done .errlist") or "") for f in s["qs"][0]["ev"]), "bilan : la preuve sous chaque question à revoir")
+    page.click('#p3-done [data-act="home"]')
+    page.click('#p3-home [data-part="p2"]')
+
+    print("\n— Part 7 : trouver la preuve")
+    page.click('.tab[data-view="lecture"]')
+    page.click('#p5-home [data-part="p7"]')
+    page.click('#p7-home [data-tag="multiple"]')
+    sw = '#p7-home .switch[data-flag="proofFind"]'
+    check(page.get_attribute(sw, "aria-checked") == "false", "Part 7 : « Trouver la preuve » proposé, éteint")
+    page.click('[data-set="p7Mode"][data-v="exam"]')
+    check(page.locator(sw).count() == 0, "pas en mode examen")
+    page.click('[data-set="p7Mode"][data-v="train"]')
+    page.click('#p7-home [data-act="start"]')
+    page.click('#p7-run .doc .u')
+    check(page.evaluate("() => state.runs.p7.pv") is None and page.locator("#p7-run .pvl").count() == 0, "éteint : toucher le texte ne fait rien")
+    page.click('#p7-run [data-act="stop"]')
+    page.click('#p7-done [data-act="home"]')
+    page.click(sw)
+    check(page.get_attribute(sw, "aria-checked") == "true" and page.evaluate("() => state.settings.proofFind"), "allumé")
+    page.click('#p7-home [data-act="start"]')
+    s = page.evaluate("() => curSet('p7')")
+    check(s["id"] == "7t-002" and page.locator("#p7-run .pvl").count() == 5 and page.locator("#p7-run.finding").count() == 1, "une ligne « Preuve » sous chaque question")
+    keys = [page.evaluate(UNIT_WITH, ["#p7-run", f]) for f in ("offers free workshops", "online banking.", "Weekend workshops")]
+    page.click('#p7-run .opt[data-qi="0"][data-c="%d"]' % s["qs"][0]["ans"])
+    page.click('#p7-run .u[data-u="%s"]' % keys[0])
+    check(page.evaluate("() => state.runs.p7.pv[0]") == keys[0] and page.locator('#p7-run .pvl.on[data-pq="1"]').count() == 1,
+          "la phrase touchée prouve la question choisie, puis on passe à la suivante")
+    page.click('#p7-run .pvl[data-pq="0"]')
+    page.click('#p7-run .u[data-u="%s"]' % keys[0])
+    check(page.evaluate("() => state.runs.p7.pv[0]") == "", "touchée de nouveau : retirée")
+    page.click('#p7-run .u[data-u="%s"]' % keys[0])
+    page.click('#p7-run .opt[data-qi="1"][data-c="%d"]' % s["qs"][1]["ans"])
+    page.click('#p7-run .u[data-u="%s"]' % keys[1])
+    page.click('#p7-run .opt[data-qi="2"][data-c="%d"]' % ((s["qs"][2]["ans"] + 1) % 4))
+    page.click('#p7-run .u[data-u="%s"]' % keys[2])
+    for i in (3, 4):
+        page.click('#p7-run .opt[data-qi="%d"][data-c="%d"]' % (i, s["qs"][i]["ans"]))
+    check(page.locator("#p7-run .u.mine").count() == 3 and "Weekend workshops" in page.text_content('#p7-run .pvl[data-pq="2"]'),
+          "les phrases choisies sont marquées et citées sous leur question")
+    shot(page, "p7-trouver-preuve", full=True)
+    page.reload()
+    wait_ready(page)
+    page.click('#p7-home [data-act="resume"]')
+    check(page.locator("#p7-run .u.mine").count() == 3 and page.locator("#p7-run .pvn").count() == 3, "les preuves choisies sont gardées après un rechargement")
+    page.click('#p7-run [data-act="check"]')
+    ans = page.evaluate("() => state.runs.p7.ans[0]")
+    check([a.get("pv") for a in ans] == [1, 1, 0, None, 0], "preuve trouvée ou non, pour chaque question qui en a une", ans)
+    fb = [nb(page.text_content('#p7-run .sq[data-qi="%d"] .sqfb' % i)) for i in range(5)]
+    check("Preuve trouvée" in fb[0] and "Ta preuve n’était pas la bonne : Weekend workshops" in fb[2] and "Pas de preuve choisie" in fb[4] and "Preuve" not in fb[3],
+          "la correction le dit", fb)
+    check(page.locator("#p7-run .pvl").count() == 0 and page.locator("#p7-run.finding").count() == 0 and page.locator("#p7-run .evq").count() == 4,
+          "après Valider : la preuve citée sous les quatre questions qui en ont une")
+    check(page.locator("#p7-run tr.ev").count() == 1 and page.locator("#p7-run .ev .evn").count() == 5 and page.locator("#p7-run .pvn, #p7-run .mine").count() == 0,
+          "preuves surlignées, une ligne du tableau comprise ; les choix quittent le texte")
+    two = page.evaluate(UNIT_WITH, ["#p7-run", "photography class"])
+    check([nb(x) for x in page.locator('#p7-run .u[data-u="%s"] .evn' % two).all_text_contents()] == ["3", "5"], "une phrase qui prouve deux réponses porte deux numéros")
+    page.click('#p7-run [data-ev="1"]')
+    check(page.locator("#p7-run .ev.flash").count() >= 1, "« Voir dans le texte » montre la preuve")
+    page.wait_for_timeout(700)
+    shot(page, "p7-preuve", full=True)
+    page.click('#p7-run [data-act="next"]')
+    done = nb(page.inner_text("#p7-done"))
+    check("Preuves trouvées : 2 sur 4" in done, "bilan : preuves trouvées", done)
+    check("photography class" in (page.text_content("#p7-done .errlist") or ""), "bilan : la preuve sous la question ratée")
+    page.click('#p7-done [data-act="home"]')
+    page.click(sw)
+    page.click('#p7-home [data-tag=""]')
+    page.click('#p7-home [data-part="p5"]')
+
+
 def dictation(page, errors):
     print("\n— dictée")
     page.click('.tab[data-view="ecoute"]')
@@ -915,6 +1030,7 @@ def main():
         part2(page, errors)
         reading_sets(page, errors)
         listening_sets(page, errors)
+        evidence(page, errors)
         dictation(page, errors)
         mock_reading(page, errors)
         scores_and_draw(page, errors)
@@ -1007,6 +1123,17 @@ def main():
         page.click('#p5-home [data-act="start"]')
         check(page.is_visible("#p5-text .gap"), "une série de Part 5 démarre sur la vraie banque")
         shot(page, "vraie-banque-p5")
+        bad = page.evaluate("""() => { const out = [];
+          for (const set of SBYID.values()) {
+            if (!["p3", "p4", "p7"].includes(set.kind)) continue;
+            const units = [...evRoot(set).querySelectorAll(".u")].map(el => el.textContent);
+            for (const q of set.qs) {
+              if (!q.ev.length) out.push(q.id + " : pas de preuve");
+              for (const f of q.ev) { const n = units.filter(u => u.includes(f)).length; if (n !== 1) out.push(q.id + " : " + n + " × " + f); }
+            }
+          }
+          return out; }""")
+        check(not bad, "vraie banque : chaque question des Parts 3, 4 et 7 a sa preuve, dans une seule phrase du texte", (len(bad), bad[:8]))
         ctx.close()
         on_new_page(browser, url2, errors, exercises)
         on_new_page(browser, url2, errors, plan_du_jour)

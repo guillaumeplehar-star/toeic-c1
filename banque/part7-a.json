@@ -25,6 +25,9 @@
           "ans": "D",
           "type": "idee",
           "expl": "Dès la première phrase : Delmont va réunir (*merge*) ses trois entrepôts en un seul site. La filature n’est pas vendue à la ville, et (C) reprend *sorting system* alors que l’article ne parle d’aucune embauche.",
+          "ev": [
+            "ASHBY (May 12) — Delmont Freight, a regional"
+          ],
           "q_fr": "De quoi l’article parle-t-il surtout ?"
         },
         {
@@ -38,6 +41,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*When shipping volumes are traditionally at their lowest* : c’est la période où l’on expédie le moins. La rénovation commence en août, pas en hiver, et l’article ne parle ni d’essais du système de tri ni d’une fermeture de la route.",
+          "ev": [
+            "The second phase, the transfer of inventory from"
+          ],
           "q_fr": "Pourquoi les stocks seront-ils transférés pendant l’hiver ?"
         },
         {
@@ -51,6 +57,9 @@
           "ans": "A",
           "type": "inference",
           "expl": "*Several earlier plans to redevelop it fell through for lack of funding* : les projets précédents ont échoué. La route n’est pas encore élargie : Delmont a seulement accepté de le faire (*has agreed to widen*).",
+          "ev": [
+            "The Corliss mill has stood empty for more"
+          ],
           "q_fr": "Que laisse entendre l’article au sujet de la filature Corliss ?"
         },
         {
@@ -64,6 +73,10 @@
           "ans": "C",
           "type": "insertion",
           "expl": "*Those who accept* renvoie à l’offre faite à chaque salarié (*will be offered a role*), juste avant [3] ; la phrase suivante, *Those who choose not to make the move*, présente le cas inverse. En [1], aucune offre n’a encore été faite.",
+          "ev": [
+            "“Every employee at our current sites will be",
+            "Those who choose not to make the move"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Ceux qui accepteront pourront aussi bénéficier d’une navette gratuite depuis le centre-ville. »"
         }
       ]
@@ -93,6 +106,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*The client just moved the presentation up to 3:00* : *move up* signifie avancer. (A) dit l’inverse (*postpone* : repousser) et reprend *tomorrow*, qui concerne seulement le reste des brochures.",
+          "ev": [
+            "The client just moved the presentation up to 3:00."
+          ],
           "q_fr": "Quel changement M. Mensah signale-t-il ?"
         },
         {
@@ -106,6 +122,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Il réagit au délai annoncé (*another hour at least*) : à 14 h 16, avec une présentation à 15 h, attendre toute la commande ferait arriver les brochures trop tard. D’où sa demande d’apporter ce qui est prêt.",
+          "ev": [
+            "They say it’ll be another hour at least.",
+            "That won’t work."
+          ],
           "q_fr": "À 14 h 16, que veut probablement dire M. Mensah quand il écrit « Ça ne va pas » ?"
         }
       ]
@@ -175,6 +195,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*My meeting with the client on March 5 was expected to run past noon* : la réunion devait durer au-delà de midi. Le formulaire ne parle ni de surclassement ni de vol retardé ; les deux personnes concernent le dîner, pas l’hôtel.",
+          "ev": [
+            "My meeting with the client on March 5"
+          ],
           "q_fr": "Pourquoi le formulaire comprend-il des frais de départ tardif ?"
         },
         {
@@ -188,6 +211,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "Le reçu est perdu : l’employé a reporté le montant de son relevé de carte (*the amount shown on my credit card statement*). L’accord par courriel du 4 mars concerne le départ tardif, et le taxi (46 $) est loin d’être la plus grosse dépense.",
+          "ev": [
+            "I was unable to find the taxi receipt"
+          ],
           "q_fr": "Qu’apprend-on sur la dépense de taxi ?"
         },
         {
@@ -201,6 +227,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*Approved a late checkout by e-mail on March 4 (copy attached)* : il joint le courriel de sa responsable. (A) est le piège : le reçu du taxi est justement introuvable (*No* dans le tableau).",
+          "ev": [
+            "My meeting with the client on March 5"
+          ],
           "q_fr": "Qu’a joint M. Wieczorek à sa demande ?"
         }
       ]
@@ -230,6 +259,10 @@
           "ans": "B",
           "type": "idee",
           "expl": "Le courriel annonce le retard des chaises (*will not be back in stock until mid-December*) puis propose un choix (*we would like to offer you a choice*). La table n’est pas encore partie : son envoi immédiat n’est qu’une des options.",
+          "ev": [
+            "Unfortunately, our supplier has just informed us that",
+            "We realize this may affect your plans for"
+          ],
           "q_fr": "Pourquoi Mme Fairweather a-t-elle écrit à Mme Achebe ?"
         },
         {
@@ -243,6 +276,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Although they normally sell for $35 more per chair, we would waive the difference* : elle paierait le même prix que pour les chaises en chêne. (A) reprend le montant de 35 $ avec un autre sens ; la livraison groupée de la mi-décembre est ce qui arrive si elle ne répond pas.",
+          "ev": [
+            "Alternatively, you may switch to our walnut chairs,"
+          ],
           "q_fr": "Que propose-t-on à Mme Achebe si elle choisit les chaises en noyer ?"
         },
         {
@@ -256,6 +292,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*We will hold your entire order and deliver all items together once the chairs are available* : sans réponse, tout part ensemble, plus tard. L’annulation, l’envoi immédiat de la table et les chaises en noyer supposent qu’elle les choisisse.",
+          "ev": [
+            "If we have not heard from you by"
+          ],
           "q_fr": "Que se passera-t-il si Mme Achebe ne répond pas d’ici le 21 octobre ?"
         },
         {
@@ -269,6 +308,9 @@
           "ans": "C",
           "type": "vocab",
           "expl": "*If neither option suits you* : si aucune option ne vous convient, ne vous satisfait. *Match* (être assorti à) se dit de deux choses qui vont ensemble, *flatter* correspond à *that color suits you* (cette couleur vous va) et *adapt* à *suit something to something* (adapter une chose à une autre).",
+          "ev": [
+            "If neither option suits you, you are of"
+          ],
           "q_fr": "Dans le courriel, le mot *suits*, au paragraphe 3, a le sens le plus proche de"
         }
       ]
@@ -298,6 +340,9 @@
           "ans": "C",
           "type": "idee",
           "expl": "La lettre annonce la restauration de la façade (*a full restoration of the building’s brick facade*) et ses effets sur le café. Le loyer baisse au lieu d’augmenter, et rien ne dit que la banderole soit payante.",
+          "ev": [
+            "As you may know, the owners of 18"
+          ],
           "q_fr": "Pourquoi M. Featherstone a-t-il écrit à M. Ishikawa ?"
         },
         {
@@ -311,6 +356,10 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "La banderole (*all shops remain open*), la baisse de loyer de juillet et août et la coordinatrice de chantier sont mentionnées ; rien sur des horaires d’ouverture prolongés.",
+          "ev": [
+            "To help offset this, the contractor will hang",
+            "In addition, the owners have agreed to reduce"
+          ],
           "q_fr": "Qu’est-ce qui n’est PAS cité comme moyen d’aider le café ?"
         },
         {
@@ -324,6 +373,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*To help offset this* : pour aider à compenser, à contrebalancer (*counter*) la baisse du nombre de passants. *Offset* désigne aussi l’impression offset (*print*) et un décalage (*shift* : décaler ; *stagger* : disposer en quinconce), sens qui ne vont pas ici.",
+          "ev": [
+            "To help offset this, the contractor will hang"
+          ],
           "q_fr": "Dans la lettre, le mot *offset*, au paragraphe 2, a le sens le plus proche de"
         },
         {
@@ -337,6 +389,9 @@
           "ans": "B",
           "type": "insertion",
           "expl": "*This offer* et *your logo* renvoient à la proposition de faire figurer le nom et le logo du café sur la banderole, juste avant [2]. En [3], l’offre serait la baisse de loyer, pour laquelle la lettre précise ensuite *no action is required*.",
+          "ev": [
+            "To help offset this, the contractor will hang"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Si vous souhaitez profiter de cette offre, merci de nous envoyer une copie numérique de votre logo d’ici le 20 juin. »"
         }
       ]
@@ -366,6 +421,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Bureaux libres, postes attitrés, bureaux pour équipes, salles de réunion, *everything a growing business needs* : la publicité vise les indépendants et les petites entreprises. (A) reprend *kitchen table*, qui évoque seulement le travail à domicile.",
+          "ev": [
+            "The Foundry Workspace, opening September 1 in the"
+          ],
           "q_fr": "À qui la publicité s’adresse-t-elle probablement ?"
         },
         {
@@ -379,6 +437,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "*Flex members can use any open desk* : ils prennent un bureau libre, sans poste attitré. L’accès jour et nuit (*around the clock*), les dix heures gratuites et les équipes de trois concernent les autres formules.",
+          "ev": [
+            "Flex members can use any open desk in"
+          ],
           "q_fr": "Qu’apprend-on sur les membres Flex ?"
         }
       ]
@@ -408,6 +469,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*The fire marshal required them to widen the aisles in Hall A* : le responsable de la sécurité incendie a exigé des allées plus larges. (A) contredit Dana (*We paid extra for a premium location*) ; (B) détourne la remarque d’Owen, qui porte sur le hall C.",
+          "ev": [
+            "Apparently the fire marshal required them to widen"
+          ],
           "q_fr": "Pourquoi le stand de l’entreprise a-t-il été déplacé ?"
         },
         {
@@ -421,6 +485,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Il réagit au transfert vers le hall C : presque personne n’y passait l’an dernier, il craint donc un stand peu fréquenté. Sa remarque montre au contraire qu’il connaît l’édition précédente (B).",
+          "ev": [
+            "That’s the one behind the food court, isn’t it?",
+            "Hardly anyone walked through there last year."
+          ],
           "q_fr": "À 9 h 04, que sous-entend probablement M. Castellano quand il écrit « Presque personne n’y est passé l’an dernier » ?"
         },
         {
@@ -434,6 +502,10 @@
           "ans": "C",
           "type": "inference",
           "expl": "Elle répond à l’idée de Dana (*a sign near the food court*) : *I’ll raise it when I confirm the corner booth with them this afternoon*. Le plan, c’est Owen qui le met à jour, et l’équipe préfère le stand d’angle au remboursement.",
+          "ev": [
+            "We could also ask whether we can put",
+            "I’ll raise it when I confirm the corner"
+          ],
           "q_fr": "Que va probablement faire Mme Natarajan cet après-midi ?"
         }
       ]
@@ -509,6 +581,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*The delivery charge has been waived because your order exceeded $5,000* : la commande dépasse un seuil. (A) reprend les bureaux en attente, qui expliquent un autre montant à zéro.",
+          "ev": [
+            "As agreed with your purchasing department, the delivery"
+          ],
           "q_fr": "Pourquoi la livraison n’est-elle pas facturée à Mme Lindgren ?"
         },
         {
@@ -522,6 +597,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "*On back order and will be delivered separately* : ils arriveront plus tard. Ils restent commandés mais ne sont pas encore facturés (*$0.00*) : (A) et (B) sont faux.",
+          "ev": [
+            "Please note that the two standing desks listed"
+          ],
           "q_fr": "Qu’apprend-on sur les bureaux debout ?"
         },
         {
@@ -535,6 +613,9 @@
           "ans": "B",
           "type": "inference",
           "expl": "Paiement *within 30 days of the invoice date*, facture émise le 28 avril : au plus tard le 28 mai. Les bureaux debout seront facturés à part, à leur expédition, ce qui écarte (D).",
+          "ev": [
+            "Payment is due within 30 days of the invoice date."
+          ],
           "q_fr": "À quelle date la facture doit-elle probablement être réglée ?"
         }
       ]
@@ -564,6 +645,10 @@
           "ans": "A",
           "type": "idee",
           "expl": "Le quai 3 ferme du 8 au 16 novembre et ses trains partent du quai 5. L’ascenseur est cité comme moyen d’accès, il n’est pas en panne ; les trains vers le nord existent déjà (*normally depart*).",
+          "ev": [
+            "From Saturday, November 8, through Sunday, November 16,",
+            "During this period, all northbound trains that normally"
+          ],
           "q_fr": "Quel est le but de l’avis ?"
         },
         {
@@ -577,6 +662,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Please allow at least ten extra minutes to reach your train* : prévoir plus de temps. La passerelle et l’ascenseur sont tous deux possibles, et le bureau d’information sert à demander de l’aide, pas à acheter des billets.",
+          "ev": [
+            "Please allow at least ten extra minutes to reach your train."
+          ],
           "q_fr": "Que conseille-t-on aux voyageurs ?"
         }
       ]
@@ -606,6 +694,9 @@
           "ans": "B",
           "type": "idee",
           "expl": "L’article raconte comment Lantern Bay Press est devenue un grand producteur de livres audio. Les phares ne sont que le sujet du premier enregistrement, et l’animateur radio n’en est pas l’auteur.",
+          "ev": [
+            "Over the past two years, however, the small"
+          ],
           "q_fr": "De quoi l’article parle-t-il surtout ?"
         },
         {
@@ -619,6 +710,9 @@
           "ans": "C",
           "type": "inference",
           "expl": "En six mois, l’enregistrement s’est plus vendu que l’édition papier en cinq ans : il s’est donc mieux vendu. Il a été lu par un animateur radio, et le studio n’a été aménagé qu’ensuite (*Encouraged by these results*).",
+          "ev": [
+            "Encouraged by these results, managing editor Ruth Abernathy"
+          ],
           "q_fr": "Que laisse entendre l’article au sujet de l’enregistrement du livre sur les phares ?"
         },
         {
@@ -632,6 +726,10 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "*Commuters* (B), *people with visual impairments* (C) et *listeners across the country rather than just along the coast* (D) sont cités ; rien sur des étudiants, même si la maison publie des livres d’histoire régionale.",
+          "ev": [
+            "Abernathy says the format has drawn listeners who",
+            "Abernathy has since signed agreements with three online"
+          ],
           "q_fr": "Quel public n’est PAS cité parmi ceux que les livres audio ont touchés ?"
         },
         {
@@ -645,6 +743,9 @@
           "ans": "D",
           "type": "insertion",
           "expl": "*Them* renvoie à *those costs*, juste avant [4], et la phrase explique pourquoi la maison a ensuite signé avec des plateformes en ligne. En [1], les librairies de la côte sont citées, mais aucun enregistrement ni aucun coût n’a encore été mentionné.",
+          "ev": [
+            "Producing an audiobook can cost several thousand dollars,"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Vendre les enregistrements uniquement dans les librairies de la côte ne suffisait pas à couvrir ces coûts. »"
         }
       ]
@@ -674,6 +775,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Following last month’s safety audit* : un audit de sécurité, c’est-à-dire un examen de la sécurité du site. Les livreurs, les prestataires et le quai de chargement sont cités, mais pas comme causes du changement.",
+          "ev": [
+            "Following last month’s safety audit, we are revising"
+          ],
           "q_fr": "Qu’est-ce qui a entraîné la nouvelle procédure ?"
         },
         {
@@ -687,6 +791,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "*Will be asked to wait in the lobby until their host comes to escort them inside* : ils attendent que leur hôte vienne les chercher. Ils ne sont pas refusés, le jour ouvré d’avance concerne l’inscription faite par l’hôte (B), et le quai de chargement ne vaut que pour les chauffeurs qui n’entrent pas (D).",
+          "ev": [
+            "Visitors who arrive without having been registered will"
+          ],
           "q_fr": "Qu’apprend-on sur les visiteurs qui n’ont pas été inscrits à l’avance ?"
         },
         {
@@ -700,6 +807,9 @@
           "ans": "A",
           "type": "vocab",
           "expl": "*Questions may be directed to Marcus Bellamy* : les questions peuvent être adressées à M. Bellamy. *Direct* veut aussi dire diriger (*manage*), ordonner (*order*) ou guider (*guide*), sens qui ne vont pas avec *questions … to*.",
+          "ev": [
+            "Questions may be directed to Marcus Bellamy in Facilities."
+          ],
           "q_fr": "Dans la note, le mot *directed*, au paragraphe 4, a le sens le plus proche de"
         }
       ]
@@ -729,6 +839,10 @@
           "ans": "B",
           "type": "intention",
           "expl": "Puisque M. Lindqvist adore les lasagnes, la question du plat est réglée : on prend les lasagnes aux légumes plutôt que le poulet. (A) joue sur un autre sens de *settle* (régler une facture).",
+          "ev": [
+            "Didn’t Mr. Lindqvist say at last year’s holiday",
+            "Then I think that settles it."
+          ],
           "q_fr": "À 11 h 25, que veut probablement dire M. Fontaine quand il écrit « je crois que la question est réglée » ?"
         },
         {
@@ -742,6 +856,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Il a dit *at last year’s holiday party* que les lasagnes étaient son plat préféré : il était donc à cette fête. L’option sans gluten est pour Mme Tanaka, et c’est Aiyana qui s’occupe du traiteur.",
+          "ev": [
+            "Didn’t Mr. Lindqvist say at last year’s holiday"
+          ],
           "q_fr": "Que laisse entendre l’échange au sujet de M. Lindqvist ?"
         }
       ]
@@ -771,6 +888,10 @@
           "ans": "B",
           "type": "inference",
           "expl": "*Whose previous restaurant earned a devoted following* et *living up to its chef’s reputation* : son ancien restaurant était très apprécié. Les bateaux de pêche fournissent le poisson ; rien ne dit qu’il y ait travaillé.",
+          "ev": [
+            "Few openings this year have generated as much",
+            "Despite a few early stumbles, Saltmarsh Kitchen shows"
+          ],
           "q_fr": "Que laisse entendre la critique au sujet de Declan Moriarty ?"
         },
         {
@@ -784,6 +905,11 @@
           "ans": "A",
           "type": "vrai-faux",
           "expl": "La tarte cuite des heures plus tôt (B), les quarante minutes d’attente quand la salle est pleine (C) et les réservations par téléphone seulement (D) sont critiquées ; la taille des portions n’est jamais évoquée, et les prix sont jugés raisonnables.",
+          "ev": [
+            "The desserts, sadly, were less memorable: a pear",
+            "Our server was knowledgeable and warm, but the",
+            "Reservations are essential on weekends and can be"
+          ],
           "q_fr": "Qu’est-ce qui n’est PAS cité comme point faible du restaurant ?"
         },
         {
@@ -797,6 +923,9 @@
           "ans": "D",
           "type": "vocab",
           "expl": "*Prices are steep* : les prix sont élevés. *Abrupt* et *sheer* rendent le sens propre (une pente raide, une paroi à pic), *rapid* l’emploi de *a steep rise* (une hausse rapide).",
+          "ev": [
+            "Prices are steep but not unreasonable given the"
+          ],
           "q_fr": "Dans la critique, le mot *steep*, au paragraphe 4, a le sens le plus proche de"
         },
         {
@@ -810,6 +939,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*When I returned on a quieter weeknight … the meal flowed smoothly from start to finish* : pas d’attente cette fois. La carte change chaque semaine, et la salle était plus calme, pas complète.",
+          "ev": [
+            "When I returned on a quieter weeknight, however,"
+          ],
           "q_fr": "Que s’est-il passé lors de la deuxième visite de l’auteure ?"
         }
       ]
@@ -839,6 +971,9 @@
           "ans": "C",
           "type": "inference",
           "expl": "2 $ pour les 30 premières minutes, puis 1 $ par tranche de 15 minutes : la demi-heure suivante compte deux tranches, soit 2 + 1 + 1 = 4 $. (D) compte quatre tranches pour toute l’heure, en oubliant les 30 minutes déjà payées.",
+          "ev": [
+            "Single rides cost $2 for the first 30"
+          ],
           "q_fr": "Combien coûte un trajet d’une heure à un cycliste non abonné ?"
         },
         {
@@ -852,6 +987,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "*Some stations near Riverside Park close from December through February* : elles ferment l’hiver. Les casques se retirent au bureau de Garnet Street, et les bornes acceptent les cartes.",
+          "ev": [
+            "Bikes are available all year, although some stations"
+          ],
           "q_fr": "Qu’apprend-on sur les stations proches de Riverside Park ?"
         },
         {
@@ -865,6 +1003,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*The app will give you an extra 15 minutes at no charge to reach one* : du temps en plus, gratuit, pour rejoindre une station libre. Rien n’autorise à laisser le vélo hors d’un point d’attache, ni ne parle de remboursement.",
+          "ev": [
+            "If every nearby station is full, the app"
+          ],
           "q_fr": "D’après la page, que se passe-t-il si toutes les stations voisines sont pleines ?"
         }
       ]
@@ -946,6 +1087,9 @@
           "ans": "A",
           "type": "inference",
           "expl": "La session de Mme Krause (13 h 30) est annulée ; ses inscrits peuvent suivre une autre session *held at the same time* : d’après le tableau, l’irrigation de M. Mehta, à 13 h 30 en salle A.",
+          "ev": [
+            "Please note that the afternoon session on soil"
+          ],
           "q_fr": "À quelle session les inscrits de la session de Mme Krause peuvent-ils assister à la place ?"
         },
         {
@@ -959,6 +1103,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "*Sessions in Room B have limited seating and are filled on a first-come, first-served basis* : premiers arrivés, premiers servis, il peut manquer des places. La table ronde a lieu dans la grande salle.",
+          "ev": [
+            "Sessions in Room B have limited seating and"
+          ],
           "q_fr": "Qu’apprend-on sur la salle B ?"
         },
         {
@@ -972,6 +1119,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Lunch is included for all registered participants* : le déjeuner est compris. (A) reprend le titre de la session annulée (*A Practical Guide*), qui n’est pas un document distribué.",
+          "ev": [
+            "Lunch is included for all registered participants and"
+          ],
           "q_fr": "Qu’est-ce qui est fourni à tous les participants inscrits ?"
         }
       ]
@@ -1001,6 +1151,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*New designers spend their first three months working alongside a senior architect* : elle travaillera auprès d’un architecte confirmé avant d’avoir ses propres projets. Le logement abordable est un thème de son portfolio, pas une mission à venir.",
+          "ev": [
+            "As mentioned during your interview, new designers spend"
+          ],
           "q_fr": "Que fera Mme Haddad pendant ses trois premiers mois ?"
         },
         {
@@ -1014,6 +1167,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "*If that date is not convenient, please let me know, as we have some flexibility* : la date peut être déplacée. L’offre dépend de la vérification du diplôme, pas d’un examen, et la lettre est à renvoyer le 2 septembre, pas le 15.",
+          "ev": [
+            "If that date is not convenient, please let"
+          ],
           "q_fr": "Qu’apprend-on sur la date de début proposée ?"
         },
         {
@@ -1027,6 +1183,9 @@
           "ans": "C",
           "type": "vocab",
           "expl": "*Contingent upon* : subordonné à, sous réserve de ; l’offre est conditionnelle. *Accidental* (fortuit), *possible* et *unpredictable* (imprévisible) rendent d’autres sens de l’adjectif, qui ne se construisent pas avec *upon*.",
+          "ev": [
+            "This offer is contingent upon verification of your"
+          ],
           "q_fr": "Dans la lettre, le mot *contingent*, au paragraphe 3, a le sens le plus proche de"
         },
         {
@@ -1040,6 +1199,10 @@
           "ans": "A",
           "type": "insertion",
           "expl": "*They* renvoie à *our partners*, à la fin de la phrase qui précède [1], et la phrase suivante prolonge l’éloge (*impressed everyone on the selection committee*). Aux autres positions, *they* désignerait des avantages ou des dates, ce qui n’a pas de sens.",
+          "ev": [
+            "On behalf of Halden & Rowe Architects, I",
+            "Your portfolio, particularly your work on affordable housing,"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Ils ont été unanimes à vous recommander pour ce poste. »"
         }
       ]
@@ -1069,6 +1232,9 @@
           "ans": "B",
           "type": "idee",
           "expl": "412 réponses au lieu des 600 espérées : tout l’échange cherche comment en obtenir plus. Le code de réduction n’existe pas encore, c’est une idée de Mateo, et la présentation au conseil est maintenue.",
+          "ev": [
+            "Quick update on the customer survey: we’ve had"
+          ],
           "q_fr": "De quoi les participants parlent-ils surtout ?"
         },
         {
@@ -1082,6 +1248,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "La décision revient à Mme Brandt, qui attend les résultats : Mme Nwosu ne peut pas trancher, et elle propose d’ailleurs de lui poser la question. (B) prend *out of my hands* au sens propre.",
+          "ev": [
+            "What if we extended the deadline by a",
+            "I like the incentive, but the extension is out of my hands."
+          ],
           "q_fr": "À 15 h 38, que veut dire Mme Nwosu quand elle écrit « la prolongation ne dépend pas de moi » ?"
         },
         {
@@ -1095,6 +1265,9 @@
           "ans": "A",
           "type": "inference",
           "expl": "*Most of the responses came in within an hour of it* : la plupart des réponses sont arrivées juste après, la relance a donc bien fonctionné. Le code de réduction n’est qu’une proposition faite ensuite.",
+          "ev": [
+            "Most of the responses came in within an hour of it."
+          ],
           "q_fr": "Que laisse entendre la discussion au sujet du courriel de relance ?"
         },
         {
@@ -1108,6 +1281,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Could you check with the sales team on how big a discount we could offer?* : se renseigner sur la réduction possible. Les chiffres et la date de clôture, c’est Hiroshi qui les évoque.",
+          "ev": [
+            "Mateo, could you check with the sales team"
+          ],
           "q_fr": "Que demande Mme Nwosu à M. Ruiz ?"
         }
       ]
@@ -1137,6 +1313,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*Resolve problems with documentation before they cause delays* : régler les problèmes de documents avant qu’ils ne retardent les envois. C’est le nouvel employé qui sera formé au logiciel (B), et parler français aux clients ne veut pas dire traduire des documents (C).",
+          "ev": [
+            "The successful candidate will act as the main"
+          ],
           "q_fr": "Quelle est l’une des missions du poste ?"
         },
         {
@@ -1150,6 +1329,9 @@
           "ans": "C",
           "type": "vrai-faux",
           "expl": "*With the option of working from home two days a week after a six-month probationary period* : du télétravail possible plus tard. Le logiciel est un plus, pas une exigence (*not a requirement*), et une période d’essai ne fait pas du poste un emploi temporaire.",
+          "ev": [
+            "The position is based in Port Calder, with"
+          ],
           "q_fr": "Qu’apprend-on sur le poste ?"
         },
         {
@@ -1163,6 +1345,9 @@
           "ans": "B",
           "type": "vocab",
           "expl": "*An asset but not a requirement* : un atout, un avantage, sans être exigé. *Property*, *possession* et *holding* rendent le sens financier de *asset* (un bien, un actif), qui ne convient pas à une expérience.",
+          "ev": [
+            "Experience with our tracking software is an asset"
+          ],
           "q_fr": "Dans l’annonce, le mot *asset*, au paragraphe 3, a le sens le plus proche de"
         }
       ]
@@ -1192,6 +1377,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Elle répond à *Do you think you’ll make the 8:30 inspection?* : son GPS annonce 9 h 05 au plus tôt, elle n’arrivera pas à temps. M. Adeyemi n’a encore rien proposé à 7 h 51, ce qui écarte (D).",
+          "ev": [
+            "Do you think you’ll make the 8:30 inspection?",
+            "Not a chance."
+          ],
           "q_fr": "À 7 h 51, que veut probablement dire Mme Petrova quand elle écrit « Aucune chance » ?"
         },
         {
@@ -1205,6 +1394,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*I’ll start the walk-through with her, and you can join us* : il commence la visite avec l’inspectrice sans attendre sa collègue. C’est elle qui les rejoindra à l’emballage (A), et 9 h 05 est son heure d’arrivée, pas un nouveau rendez-vous.",
+          "ev": [
+            "The inspector is usually early, so I’ll start"
+          ],
           "q_fr": "Que dit M. Adeyemi qu’il va faire ?"
         }
       ]
@@ -1234,6 +1426,9 @@
           "ans": "C",
           "type": "inference",
           "expl": "*Funded through a state grant, supplemented by a smaller contribution from the county’s own budget* : la part du comté est plus petite, l’essentiel vient donc de la subvention de l’État. L’inscription des habitants donne une priorité, pas un paiement.",
+          "ev": [
+            "The project has been funded through a state"
+          ],
           "q_fr": "Comment le projet a-t-il été financé pour l’essentiel ?"
         },
         {
@@ -1247,6 +1442,9 @@
           "ans": "D",
           "type": "vrai-faux",
           "expl": "*Much of it on existing utility poles to avoid the cost of digging new trenches* : on a utilisé les poteaux existants, justement pour ne pas creuser (B). Les zones vallonnées restent à raccorder (*the remaining households*).",
+          "ev": [
+            "Crews have installed over 200 miles of fiber-optic"
+          ],
           "q_fr": "Qu’apprend-on sur la pose des câbles ?"
         },
         {
@@ -1260,6 +1458,9 @@
           "ans": "A",
           "type": "vocab",
           "expl": "*The remaining households are scattered across hilly terrain* : les foyers sont dispersés sur un terrain vallonné. *Occasional* correspond à *scattered showers* (averses éparses), *broken up* et *tossed* à d’autres emplois du verbe *scatter* (disperser une foule, éparpiller).",
+          "ev": [
+            "The remaining households are scattered across hilly terrain,"
+          ],
           "q_fr": "Dans l’article, le mot *scattered*, au paragraphe 4, a le sens le plus proche de"
         },
         {
@@ -1273,6 +1474,9 @@
           "ans": "B",
           "type": "insertion",
           "expl": "La phrase illustre ce qui précède [2] : sans internet à la maison (*no home internet at all*), il faut aller à la bibliothèque. Elle prépare aussi la phrase suivante sur les entreprises. Aux autres positions, il est question d’avancement, de financement ou de terrain.",
+          "ev": [
+            "Until now, many residents of the area have"
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Certaines familles ont dû aller en voiture jusqu’à la bibliothèque municipale de Harlow simplement pour télécharger des documents. »"
         }
       ]

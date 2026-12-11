@@ -252,6 +252,15 @@ Règles communes aux lots :
   `ans` (`A` à `D`), `type` (liste par partie ci-dessous), `expl` (explication en français, une à trois phrases :
   où se trouve la réponse, pourquoi les pièges sont faux ; mots anglais entre astérisques), `q_fr` (traduction de la
   question ; absente en Part 6).
+- `ev` (Parts 3, 4 et 7, juste après `expl`) : la **preuve**, une liste de 1 à 4 extraits (le moins possible) copiés mot pour mot (mêmes
+  apostrophes et guillemets) qui donnent la réponse. Chaque extrait tient dans une seule phrase, un seul titre ou une
+  seule case d'une ligne du tableau (pas l'en-tête), et ne se trouve **qu'une fois** dans le lot (répliques et
+  tableau ; titres, textes et tableaux des documents) : la phrase entière si elle fait au plus douze mots, sinon son
+  début, assez long pour être unique. L'appli surligne la phrase ou la ligne entière. Question `intention` : la
+  phrase citée et celle qui l'éclaire ; `graphique` ou `croise` : un extrait de chaque côté (la phrase et la ligne du
+  tableau, ou les deux documents) ; `vrai-faux` en *NOT* : les phrases des trois propositions mentionnées ;
+  `insertion` : la phrase à laquelle renvoie la phrase à placer. Pas de `ev` en Part 6. `banque.py verifier` signale
+  une question sans preuve et refuse un extrait introuvable ou présent plusieurs fois.
 - Une seule bonne réponse, sans discussion possible pour un lecteur C1 attentif ; des distracteurs plausibles qui
   reprennent des mots du texte ou de l'enregistrement sans en dire le sens (piège classique du TOEIC). Répartition
   équilibrée des lettres sur le fichier.
@@ -358,7 +367,7 @@ Le relecteur reprend chaque ligne et vérifie, en corrigeant directement le fich
 3. l'anglais (naturel, sans faute, registre) et le français (traductions fidèles, explications justes et claires,
    typographie) ;
 4. la répartition des réponses et des compétences ou types (corrige en échangeant l'ordre des propositions si une
-   lettre domine) ;
+   lettre domine) ; en Parts 3, 4 et 7, que la preuve (`ev`) donne bien la réponse, sans phrase en trop ;
 5. pour le vocabulaire : sens exacts et dans le bon ordre, exemple naturel qui contient bien l'expression marquée,
    note utile, nature correcte ; pas de mot trop facile (le remplacer par un meilleur du même thème).
 

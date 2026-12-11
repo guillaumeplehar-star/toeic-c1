@@ -25,6 +25,9 @@
           "ans": "A",
           "type": "idee",
           "expl": "Tout l’article décrit les deux nouvelles lignes de ferry.",
+          "ev": [
+            "Harbor City will add two ferry routes next spring"
+          ],
           "q_fr": "De quoi parle surtout l’article ?"
         },
         {
@@ -38,6 +41,9 @@
           "ans": "C",
           "type": "insertion",
           "expl": "La phrase complète l’information sur le prix : elle vient juste après *Tickets will cost the same as a bus fare*.",
+          "ev": [
+            "Tickets will cost the same as a bus fare."
+          ],
           "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Les abonnements mensuels seront aussi acceptés. »"
         }
       ]
@@ -94,6 +100,9 @@
           "ans": "B",
           "type": "vrai-faux",
           "expl": "*Free workshops on Saturdays. Registration is required.*",
+          "ev": [
+            "offers free workshops on Saturdays"
+          ],
           "q_fr": "Qu’apprend-on sur les ateliers ?"
         },
         {
@@ -107,6 +116,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*I would like to register for the workshop on online banking.*",
+          "ev": [
+            "register for the workshop on online banking"
+          ],
           "q_fr": "À quel atelier Mme Ruiz va-t-elle assister ?"
         },
         {
@@ -120,6 +132,10 @@
           "ans": "C",
           "type": "croise",
           "expl": "Elle voyage le week-end de l’atelier photo, le 21 juin d’après le tableau.",
+          "ev": [
+            "I am also interested in the photography class",
+            "Smartphone photography"
+          ],
           "q_fr": "Quand Mme Ruiz sera-t-elle sans doute en voyage ?"
         },
         {
@@ -146,6 +162,9 @@
           "ans": "A",
           "type": "vocab",
           "expl": "*Interested in* : intéressé par, curieux de. *Invested* garde la forme du mot sans le sens.",
+          "ev": [
+            "I am also interested in the photography class"
+          ],
           "q_fr": "Dans le courriel, le mot « interested » a le sens le plus proche de"
         }
       ]

@@ -58,6 +58,9 @@
           "ans": "A",
           "type": "sujet",
           "expl": "Elle doit imprimer quarante exemplaires du rapport annuel pour le conseil d’administration de demain. Les brochures datent du mois dernier, et le budget n’est évoqué que pour payer l’impression.",
+          "ev": [
+            "Raj, the copier on our floor is jammed"
+          ],
           "q_fr": "Que prépare la femme ?"
         },
         {
@@ -71,6 +74,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*It only prints in black and white* : elle ne fait pas la couleur, or les graphiques du rapport doivent être en couleur. C’est la photocopieuse de l’étage qui est bloquée.",
+          "ev": [
+            "It only prints in black and white, and"
+          ],
           "q_fr": "Pourquoi la femme ne peut-elle pas utiliser la photocopieuse du service courrier ?"
         },
         {
@@ -84,6 +90,9 @@
           "ans": "A",
           "type": "action",
           "expl": "*I’ll approve it* : il accepte que l’impression soit payée sur le budget du service. C’est la femme qui enverra le fichier et appellera le réparateur.",
+          "ev": [
+            "I’ll approve it."
+          ],
           "q_fr": "Que dit l’homme qu’il va faire ?"
         }
       ]
@@ -147,6 +156,10 @@
           "ans": "D",
           "type": "sujet",
           "expl": "Les boîtes du casque arriveront le 20, après le lancement prévu le 15. Rien n’indique un défaut du produit ni une commande annulée.",
+          "ev": [
+            "The boxes for the new headphones won’t arrive until the twentieth.",
+            "But the launch is on the fifteenth."
+          ],
           "q_fr": "De quel problème les interlocuteurs parlent-ils ?"
         },
         {
@@ -160,6 +173,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*On a store shelf, the box does half the selling* : en magasin, l’emballage aide à vendre. Les clients en ligne, eux, ne voient pas la boîte avant la livraison.",
+          "ev": [
+            "On a store shelf, the box does half the selling."
+          ],
           "q_fr": "Pourquoi la femme s’oppose-t-elle aux boîtes neutres ?"
         },
         {
@@ -173,6 +189,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Let me check with the sales director* : elle veut l’avis du directeur commercial. Elle refuse justement d’annoncer quoi que ce soit avant.",
+          "ev": [
+            "Let me check with the sales director before we announce anything."
+          ],
           "q_fr": "Que va faire la femme ensuite ?"
         }
       ]
@@ -264,6 +283,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*A few people said they were a bit small* : les coffrets sandwich manquaient de quantité. Personne ne s’est plaint du retard, du prix ni du choix.",
+          "ev": [
+            "We had the sandwich boxes last time, but"
+          ],
           "q_fr": "Qu’ont dit certaines personnes d’une commande précédente ?"
         },
         {
@@ -277,6 +299,10 @@
           "ans": "C",
           "type": "graphique",
           "expl": "Le plat chaud est exclu faute de cuisine ; la femme conseille la formule juste au-dessus du coffret sandwich (*just above the sandwich box*), le coffret salade, à 13 dollars.",
+          "ev": [
+            "In that case, I’d go for the option",
+            "Salad box"
+          ],
           "q_fr": "Regardez le graphique. Combien l’homme paiera-t-il sans doute par personne ?"
         },
         {
@@ -290,6 +316,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*I’ll just need a phone number for the driver* : il lui faut un numéro pour le livreur. Elle ne demande ni adresse ni acompte.",
+          "ev": [
+            "I’ll just need a phone number for the driver."
+          ],
           "q_fr": "Que demande la femme à l’homme ?"
         }
       ]
@@ -357,6 +386,9 @@
           "ans": "D",
           "type": "sujet",
           "expl": "La femme vient ouvrir un compte professionnel (*open a business account*) et l’homme parle de l’application de l’établissement : ils sont dans une banque. La traduction est seulement le métier de la cliente.",
+          "ev": [
+            "Hello, I’d like to open a business account."
+          ],
           "q_fr": "Où les interlocuteurs se trouvent-ils sans doute ?"
         },
         {
@@ -370,6 +402,10 @@
           "ans": "C",
           "type": "intention",
           "expl": "L’homme demande un bail ou une facture au nom de l’entreprise ; elle signale qu’elle n’a pas de bureau, donc pas de bail professionnel. Il lui répond qu’une facture de son domicile suffit.",
+          "ev": [
+            "We’ll also need proof of your business address,",
+            "Well, I work from home at the moment."
+          ],
           "q_fr": "Pourquoi la femme dit-elle « eh bien, je travaille chez moi pour l’instant » ?"
         },
         {
@@ -383,6 +419,9 @@
           "ans": "A",
           "type": "action",
           "expl": "Il lui conseille de photographier la facture avec l’application mobile de la banque (*If you use our mobile app, you can photograph the bill tonight*). Elle a déjà montré son passeport.",
+          "ev": [
+            "If you use our mobile app, you can"
+          ],
           "q_fr": "Que propose l’homme à la femme ?"
         }
       ]
@@ -450,6 +489,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*There’s no badge with my name on it* : son badge n’a pas été préparé. La conférence d’ouverture n’a pas encore commencé.",
+          "ev": [
+            "Hi, I registered online for the conference, but"
+          ],
           "q_fr": "Quel est le problème de l’homme ?"
         },
         {
@@ -463,6 +505,11 @@
           "ans": "A",
           "type": "intention",
           "expl": "Beaucoup d’inscrits prennent, comme lui, la confirmation du formulaire pour celle du paiement : la remarque le rassure. Rien n’indique une panne du système.",
+          "ev": [
+            "Now that you mention it, no.",
+            "It happens quite a lot.",
+            "You can pay here by card, and I’ll"
+          ],
           "q_fr": "Que laisse entendre la femme quand elle dit « ça arrive souvent » ?"
         },
         {
@@ -476,6 +523,9 @@
           "ans": "C",
           "type": "action",
           "expl": "La femme lui propose de régler par carte sur place avant d’imprimer son badge. La conférence d’ouverture ne commence que dans vingt minutes.",
+          "ev": [
+            "You can pay here by card, and I’ll"
+          ],
           "q_fr": "Que va probablement faire l’homme ensuite ?"
         }
       ]
@@ -534,6 +584,10 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Ils revoient pour un client le projet d’une bibliothèque : agencement, fenêtres, plan. Ce sont des architectes, pas des bibliothécaires.",
+          "ev": [
+            "So, the client sent back comments on our library design.",
+            "And I’ll draw up a revised floor plan"
+          ],
           "q_fr": "Qui sont probablement les interlocuteurs ?"
         },
         {
@@ -547,6 +601,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*Kids would actually be safer upstairs, away from the entrance* : à l’étage, loin de l’entrée, les enfants seraient plus en sécurité. C’est la salle de lecture qui demande de la lumière.",
+          "ev": [
+            "Kids would actually be safer upstairs, away from the entrance."
+          ],
           "q_fr": "Pourquoi l’une des femmes propose-t-elle de monter l’espace enfants à l’étage ?"
         },
         {
@@ -560,6 +617,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*I’ll run a daylight study this afternoon* : il étudiera la lumière naturelle. Le plan révisé sera envoyé vendredi, et par sa collègue.",
+          "ev": [
+            "I’ll run a daylight study this afternoon."
+          ],
           "q_fr": "Que va faire l’homme cet après-midi ?"
         }
       ]
@@ -646,6 +706,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*My train from Ashford was delayed* : le premier train a eu du retard. Il attend sa collègue pour la suite, mais ce n’est pas la raison de la correspondance manquée.",
+          "ev": [
+            "Hi, my train from Ashford was delayed, and"
+          ],
           "q_fr": "Pourquoi l’homme a-t-il raté son train ?"
         },
         {
@@ -659,6 +722,9 @@
           "ans": "B",
           "type": "action",
           "expl": "Une collègue doit lui apporter des documents au café de la gare. Son billet reste valable, et le dîner aura lieu à Brookfield.",
+          "ev": [
+            "A colleague is bringing me some documents, and"
+          ],
           "q_fr": "Que compte faire l’homme avant le départ de son train ?"
         },
         {
@@ -672,6 +738,11 @@
           "ans": "D",
           "type": "graphique",
           "expl": "Le prochain train part dans dix minutes, le 418 ; l’employée conseille le suivant, plus rapide (*the one after that*), le 420, qui arrive à 17 h 10, avant le dîner de 17 h 30.",
+          "ev": [
+            "Then you might as well take the one after that.",
+            "It’s actually faster than the next one.",
+            "3:20 P.M."
+          ],
           "q_fr": "Regardez le graphique. Quel train l’homme prendra-t-il sans doute ?"
         }
       ]
@@ -734,6 +805,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "*Most of that came from the video ads* : la hausse vient surtout des publicités vidéo. Les courriels ont coûté plus cher pour un moindre effet.",
+          "ev": [
+            "Most of that came from the video ads, not the e-mails."
+          ],
           "q_fr": "D’après l’homme, qu’est-ce qui explique l’essentiel de la hausse des ventes ?"
         },
         {
@@ -747,6 +821,11 @@
           "ans": "B",
           "type": "intention",
           "expl": "L’équipe est déjà prise par la série de formation : elle n’a pas de temps pour d’autres vidéos. D’où l’idée de recourir à une indépendante.",
+          "ev": [
+            "So for the fall campaign, I’d move most",
+            "I agree, but the video team is already stretched.",
+            "They’re working on the new training series."
+          ],
           "q_fr": "Que veut dire la femme quand elle dit « l’équipe vidéo est déjà débordée » ?"
         },
         {
@@ -760,6 +839,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Ask her for a quote* : il doit demander un devis à Hana Mori. C’est la femme qui le présentera lundi à la directrice.",
+          "ev": [
+            "Tell you what: ask her for a quote,"
+          ],
           "q_fr": "Que demande la femme à l’homme ?"
         }
       ]
@@ -823,6 +905,9 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Il manque trente chaises pour la commande du Grantham College, et ils cherchent comment la compléter à temps. L’inventaire mensuel n’est cité que pour s’étonner de l’écart.",
+          "ev": [
+            "Akosua, Bilal, the system says we have two"
+          ],
           "q_fr": "De quoi les interlocuteurs parlent-ils surtout ?"
         },
         {
@@ -836,6 +921,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "Les trente chaises abîmées sont revenues sans que personne ne mette le système à jour : elles comptent encore comme disponibles. Le camion de Riverside passe le jeudi, il n’est pas en panne.",
+          "ev": [
+            "They went to the returns area, but nobody updated the system."
+          ],
           "q_fr": "Qu’est-ce qui a causé le problème ?"
         },
         {
@@ -849,6 +937,9 @@
           "ans": "A",
           "type": "action",
           "expl": "Bilal propose d’aller chercher les chaises lui-même à l’entrepôt de Riverside avec la camionnette. C’est Akosua qui corrigera le système.",
+          "ev": [
+            "I could drive over in the van tomorrow"
+          ],
           "q_fr": "Que propose de faire Bilal ?"
         }
       ]
@@ -911,6 +1002,10 @@
           "ans": "C",
           "type": "sujet",
           "expl": "Elle travaille pour le service d’orientation de l’université et rappelle au sujet du stage publié par l’entreprise. Elle ne postule pas elle-même.",
+          "ev": [
+            "Hi, this is Lorna Petrakis from the career center at Westfield University.",
+            "You posted an internship in your finance department?"
+          ],
           "q_fr": "Pourquoi la femme appelle-t-elle ?"
         },
         {
@@ -924,6 +1019,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Les horaires peuvent s’adapter si l’étudiant suit un cours d’été (*if the student is taking a summer course*). Le stage est justement rémunéré.",
+          "ev": [
+            "And we can be flexible about hours if"
+          ],
           "q_fr": "Pourquoi l’homme parle-t-il d’horaires souples ?"
         },
         {
@@ -937,6 +1035,9 @@
           "ans": "A",
           "type": "action",
           "expl": "*I’ll also post the offer on our job board this afternoon* : elle publiera l’offre sur le site d’emploi de l’université. Les CV arriveront d’ici la fin de la semaine.",
+          "ev": [
+            "I’ll also post the offer on our job board this afternoon."
+          ],
           "q_fr": "Que dit la femme qu’elle fera cet après-midi ?"
         }
       ]
@@ -1033,6 +1134,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "*I’m recording a podcast episode on Saturday* : il enregistre un épisode. C’est sa salle habituelle qu’on repeint, et il renonce justement à la vidéo.",
+          "ev": [
+            "Hi, I’m recording a podcast episode on Saturday,"
+          ],
           "q_fr": "Que va faire l’homme samedi ?"
         },
         {
@@ -1046,6 +1150,11 @@
           "ans": "C",
           "type": "graphique",
           "expl": "Il faut quatre micros pour quatre personnes, sans caméra puisqu’ils s’en tiennent au son : le kit Studio, à 90 dollars. Le Studio Plus ajoute une caméra.",
+          "ev": [
+            "Four: me, my cohost, and two guests.",
+            "We thought about it, but we’ll stick to audio for now.",
+            "$90"
+          ],
           "q_fr": "Regardez le graphique. Combien l’homme paiera-t-il sans doute pour le kit ?"
         },
         {
@@ -1059,6 +1168,9 @@
           "ans": "C",
           "type": "action",
           "expl": "Elle propose la cabine insonorisée de l’étage, gratuite pour qui loue un kit à la journée (*It’s free if you rent a kit*).",
+          "ev": [
+            "It’s free if you rent a kit for the day."
+          ],
           "q_fr": "Que propose la femme à l’homme ?"
         }
       ]
@@ -1126,6 +1238,10 @@
           "ans": "A",
           "type": "sujet",
           "expl": "La femme vient chercher une veste retouchée (manches raccourcies, boutons à coudre) et l’homme parle de « notre tailleur ». L’entretien d’embauche n’a lieu que demain.",
+          "ev": [
+            "Hi, I’m here to pick up a suit jacket.",
+            "Our tailor has been out sick since Tuesday."
+          ],
           "q_fr": "Où les interlocuteurs se trouvent-ils sans doute ?"
         },
         {
@@ -1139,6 +1255,11 @@
           "ans": "C",
           "type": "intention",
           "expl": "Elle propose de revenir plus tard pour les boutons ; il répond que c’est vite fait et qu’il s’en charge d’ici ce soir. Le tailleur, lui, est malade.",
+          "ev": [
+            "Could I take it as it is and",
+            "Buttons take ten minutes.",
+            "Give me until this evening."
+          ],
           "q_fr": "Que laisse entendre l’homme quand il dit « des boutons, c’est dix minutes » ?"
         },
         {
@@ -1152,6 +1273,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*There’ll be no charge for the buttons* : la pose des boutons sera gratuite, pour compenser le retard. Elle viendra chercher la veste elle-même à six heures.",
+          "ev": [
+            "And there’ll be no charge for the buttons, given the delay."
+          ],
           "q_fr": "Que propose l’homme à la femme ?"
         }
       ]
@@ -1215,6 +1339,9 @@
           "ans": "C",
           "type": "detail",
           "expl": "L’entreprise passera de soixante à quarante places de stationnement le mois prochain. Le télétravail n’est qu’une piste pour s’adapter.",
+          "ev": [
+            "From next month, our company will have forty spaces instead of sixty."
+          ],
           "q_fr": "Quel changement la femme annonce-t-elle ?"
         },
         {
@@ -1228,6 +1355,10 @@
           "ans": "B",
           "type": "intention",
           "expl": "Quarante places pour cinquante-cinq salariés : il souligne qu’elles ne suffiront pas. *Go far* ne parle pas ici de distance.",
+          "ev": [
+            "Forty?",
+            "With fifty-five people on staff, that won’t go far."
+          ],
           "q_fr": "Que veut dire l’un des hommes quand il dit « ça ne va pas suffire » ?"
         },
         {
@@ -1241,6 +1372,9 @@
           "ans": "C",
           "type": "action",
           "expl": "*I’ll ask everyone to fill out a short survey on how they get to work* : un questionnaire sur leurs trajets. Le roulement n’est encore qu’une idée, à organiser d’après les réponses.",
+          "ev": [
+            "I’ll ask everyone to fill out a short"
+          ],
           "q_fr": "Que va demander la femme aux salariés ?"
         }
       ]
@@ -1298,6 +1432,9 @@
           "ans": "B",
           "type": "sujet",
           "expl": "Il cherche un appartement meublé pour une ingénieure mutée dans sa ville. Le parc d’activités n’est que le lieu où elle travaillera.",
+          "ev": [
+            "An engineer is transferring here from our Lisbon"
+          ],
           "q_fr": "Quel est l’objet de l’appel ?"
         },
         {
@@ -1311,6 +1448,9 @@
           "ans": "D",
           "type": "detail",
           "expl": "Les meublés exigent d’habitude un bail de douze mois, alors que l’ingénieure n’en a besoin que pour six. Elle propose d’en parler aux propriétaires.",
+          "ev": [
+            "Our furnished units usually require a twelve-month lease,"
+          ],
           "q_fr": "Quel problème la femme signale-t-elle ?"
         },
         {
@@ -1324,6 +1464,9 @@
           "ans": "D",
           "type": "action",
           "expl": "*I’ll e-mail you some photos and the floor plans today* : des photos et les plans de l’appartement de Carver Street.",
+          "ev": [
+            "I’ll e-mail you some photos and the floor plans today."
+          ],
           "q_fr": "Qu’est-ce que la femme va envoyer à l’homme ?"
         }
       ]
@@ -1410,6 +1553,10 @@
           "ans": "A",
           "type": "detail",
           "expl": "Ils sont sept à préparer un exposé et veulent répéter avec leurs diapositives. Elle ne travaille pas seule.",
+          "ev": [
+            "There are seven of us preparing a presentation.",
+            "We’d like to rehearse with our slides."
+          ],
           "q_fr": "Pourquoi la femme veut-elle réserver une salle ?"
         },
         {
@@ -1423,6 +1570,11 @@
           "ans": "B",
           "type": "graphique",
           "expl": "Il faut au moins sept places, un après-midi, après onze heures : la salle C n’est libre que de dix heures à midi, la B n’a que six places. Reste la grande salle D, l’après-midi, avec plus de places que nécessaire.",
+          "ev": [
+            "There are seven of us preparing a presentation.",
+            "We’re all in class until eleven, so we can’t meet before then.",
+            "3:00–5:00"
+          ],
           "q_fr": "Regardez le graphique. Quelle salle la femme réservera-t-elle sans doute ?"
         },
         {
@@ -1436,6 +1588,9 @@
           "ans": "A",
           "type": "action",
           "expl": "*You’ll just need to bring your student cards* : il faut leurs cartes d’étudiant. La télécommande leur sera remise sur place.",
+          "ev": [
+            "You’ll just need to bring your student cards to get the remote."
+          ],
           "q_fr": "Que dit l’homme à la femme d’apporter ?"
         }
       ]
@@ -1498,6 +1653,9 @@
           "ans": "D",
           "type": "sujet",
           "expl": "*Our cafés go through about twenty thousand paper cups a month* : il dirige des cafés et achète des gobelets. C’est la femme qui les fournit.",
+          "ev": [
+            "As you know, our cafés go through about"
+          ],
           "q_fr": "Qui est probablement l’homme ?"
         },
         {
@@ -1511,6 +1669,10 @@
           "ans": "C",
           "type": "intention",
           "expl": "Elle sous-entend que ses gobelets, recyclés, valent peut-être mieux que ceux du concurrent moins cher. L’homme reconnaît d’ailleurs que ses clients y tiennent.",
+          "ev": [
+            "I see.",
+            "Are their cups made from recycled material, like ours?"
+          ],
           "q_fr": "Pourquoi la femme demande-t-elle « leurs gobelets sont-ils en matière recyclée, comme les nôtres ? »"
         },
         {
@@ -1524,6 +1686,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*Could you put that offer in writing?* : il veut l’offre par écrit. C’est lui qui signerait le contrat de deux ans.",
+          "ev": [
+            "Could you put that offer in writing?"
+          ],
           "q_fr": "Que demande l’homme à la femme ?"
         }
       ]
@@ -1587,6 +1752,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "Le groupe passe de trente à trente-quatre personnes, avec l’arrivée de la nouvelle équipe commerciale. La destination reste Édimbourg.",
+          "ev": [
+            "Actually, it’s thirty-four now."
+          ],
           "q_fr": "Qu’est-ce qui a changé depuis les premiers projets de voyage ?"
         },
         {
@@ -1600,6 +1768,9 @@
           "ans": "A",
           "type": "detail",
           "expl": "*So we don’t lose a working day there* : partir la veille évite de perdre une journée de travail sur place. Ce sont les vols du jeudi soir qui sont pleins.",
+          "ev": [
+            "And we’d rather fly out on Thursday evening"
+          ],
           "q_fr": "Pourquoi les voyageurs veulent-ils partir jeudi ?"
         },
         {
@@ -1613,6 +1784,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*I’ll call them and ask about a late check-in* : Dana appellera l’hôtel pour une arrivée tardive. Les vols, c’est l’agente de voyages qui les réservera.",
+          "ev": [
+            "I’ll call them and ask about a late check-in."
+          ],
           "q_fr": "Que dit Dana qu’elle va faire ?"
         }
       ]
@@ -1675,6 +1849,10 @@
           "ans": "A",
           "type": "sujet",
           "expl": "Il lui apporte son nouveau téléphone professionnel et propose de le configurer (*set it up*). Ses contacts ne sont pas perdus : ils sont sur le serveur.",
+          "ev": [
+            "Hi, Sun-hee, I’ve got your new work phone here.",
+            "Do you have a few minutes to set it up?"
+          ],
           "q_fr": "Qu’est-ce que l’homme aide la femme à faire ?"
         },
         {
@@ -1688,6 +1866,10 @@
           "ans": "D",
           "type": "intention",
           "expl": "Contrairement aux contacts, les photos ne seront pas transférées toutes seules : il lui conseille ensuite de se les envoyer par courriel.",
+          "ev": [
+            "No, they’re saved on the company server, so they’ll transfer automatically.",
+            "Your photos are another story, though."
+          ],
           "q_fr": "Que laisse entendre l’homme quand il dit « pour tes photos, en revanche, c’est une autre histoire » ?"
         },
         {
@@ -1701,6 +1883,10 @@
           "ans": "D",
           "type": "action",
           "expl": "Elle va tout de suite s’envoyer par courriel les photos importantes. C’est l’homme qui réinitialisera l’ancien téléphone et configurera ceux de l’équipe.",
+          "ev": [
+            "Then you might want to e-mail the important",
+            "I’ll do it right now."
+          ],
           "q_fr": "Que va faire la femme ensuite ?"
         }
       ]
@@ -1763,6 +1949,9 @@
           "ans": "B",
           "type": "detail",
           "expl": "*I have to travel for work that day* : il part en déplacement professionnel. Il écarte justement le créneau du matin.",
+          "ev": [
+            "I have to travel for work that day."
+          ],
           "q_fr": "Pourquoi l’homme veut-il déplacer son rendez-vous ?"
         },
         {
@@ -1776,6 +1965,9 @@
           "ans": "D",
           "type": "inference",
           "expl": "Il dit qu’il arrivera jeudi directement de l’aéroport : il sera encore en voyage. Ses dernières radios datent de plus d’un an, donc il connaît déjà le cabinet.",
+          "ev": [
+            "On Thursday I’ll be coming straight from the"
+          ],
           "q_fr": "Que laisse entendre la conversation au sujet de l’homme ?"
         },
         {
@@ -1789,6 +1981,9 @@
           "ans": "A",
           "type": "action",
           "expl": "*I’ll check with your provider and call you back this afternoon* : elle interrogera l’assureur. Les radios seront faites lundi.",
+          "ev": [
+            "I’ll check with your provider and call you back this afternoon."
+          ],
           "q_fr": "Que va faire la femme cet après-midi ?"
         }
       ]
@@ -1851,6 +2046,10 @@
           "ans": "D",
           "type": "sujet",
           "expl": "Il veut réserver le salon privé pour un dîner avec des clients. Le calme n’est qu’une question qu’il pose sur la terrasse.",
+          "ev": [
+            "Hello, I’d like to reserve your private dining",
+            "It’s a client dinner for twelve people."
+          ],
           "q_fr": "Pourquoi l’homme appelle-t-il ?"
         },
         {
@@ -1864,6 +2063,10 @@
           "ans": "A",
           "type": "intention",
           "expl": "Une terrasse en novembre lui semble trop froide ; la femme le rassure aussitôt : elle est fermée et chauffée pour l’hiver.",
+          "ev": [
+            "The terrace?",
+            "It’s November."
+          ],
           "q_fr": "Pourquoi l’homme dit-il « on est en novembre » ?"
         },
         {
@@ -1877,6 +2080,9 @@
           "ans": "B",
           "type": "action",
           "expl": "*I can stop by tomorrow at lunchtime* : il passera voir la terrasse. Le salon privé est déjà réservé ce soir-là.",
+          "ev": [
+            "I can stop by tomorrow at lunchtime."
+          ],
           "q_fr": "Que va faire l’homme demain ?"
         }
       ]
