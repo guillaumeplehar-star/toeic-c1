@@ -159,6 +159,83 @@ Exigences, niveau C1 :
   correcte pour `oui-non`, `neg-tag`, `demande`, mais pas toujours.
 - Varie les situations (bureau, magasin, voyage, réunion, téléphone, restaurant, entretien…), les mots et les noms.
 
+## Familles de mots : `banque/familles-<série>.tsv`
+
+Exercice de l'onglet Lecture, à côté des Parts 5 à 7 : une phrase à trou, et quatre mots **d'une même famille**.
+Le candidat choisit la forme qui convient à la place du trou, comme dans les questions `forme` de la Part 5, mais en
+série. Après sa réponse, l'appli montre toute la famille avec son sens.
+
+En-tête :
+
+```
+id	phrase	a	b	c	d	reponse	competence	niveau	famille	explication	traduction
+```
+
+- `id` : `fa-001`, `fa-002`… (série a ; `fb-001` pour une série b).
+- `phrase` : une phrase anglaise de 14 à 35 mots, style TOEIC, avec **exactement un** trou `-------`.
+- `a`, `b`, `c`, `d` : quatre formes d'une même famille (*decide / decision / decisive / decisively*), sans
+  ponctuation finale. Un participe ou un mot préfixé compte dans la famille (*qualified*, *inefficient*).
+- `reponse` : `A`, `B`, `C` ou `D`, répartition équilibrée, sans suite prévisible.
+- `competence` : la nature de la forme attendue, une de ces valeurs exactement : `nom` (y compris le nom de
+  personne : *applicant / application*), `adjectif`, `adverbe`, `verbe`, `participe` (participe passé ou présent
+  employé comme adjectif ou dans une forme verbale : *qualified candidates*, *a growing number*, *interested /
+  interesting*). Répartition sur 100 : `nom` 25, `adjectif` 25, `adverbe` 25, `verbe` 10, `participe` 15.
+- `niveau` : `B2` ou `C1` (au moins un tiers de C1). C1 : position inattendue (adverbe entre auxiliaire et participe,
+  nom après un adjectif, adjectif après *find something* ou *remain*), sens qui départage deux formes de même nature
+  (*economic / economical*, *confident / confidential*, *considerable / considerate*), nom de personne ou de chose.
+- `famille` : en français, les formes de la famille, **chacune des quatre propositions comprise**, chacune entre
+  astérisques avec sa nature et son sens, séparées par ` · ` : `*decide* (verbe) décider · *decision* (nom) décision
+  · *decisive* (adjectif) décisif, déterminant · *decisively* (adverbe) de façon décisive`. Une forme de plus est
+  permise si elle éclaire un piège.
+- `explication` : en français, une à trois phrases : ce qui impose la nature du mot (place dans la phrase), puis le
+  piège le plus tentant.
+- `traduction` : la phrase traduite en français, trou rempli.
+
+Chaque famille sert à **deux phrases** dont la réponse est une forme différente ; pas deux fois la même famille
+au-delà. Prends de préférence des familles des listes de vocabulaire (`mots-*.tsv`).
+
+## Reformulations : `banque/reformulations-<série>.tsv`
+
+Exercice de l'onglet Lecture : au TOEIC, la bonne réponse redit rarement les mots du document ou de
+l'enregistrement, elle les **reformule** ; les distracteurs, eux, reprennent les mêmes mots. Une phrase (entendue
+dans une conversation ou un exposé, ou lue dans un document), quatre phrases : une seule a le même sens.
+
+En-tête :
+
+```
+id	contexte	phrase	a	b	c	d	reponse	competence	niveau	explication	traduction
+```
+
+- `id` : `ra-001`, `ra-002`…
+- `contexte` : en français, court, d'où vient la phrase : `Conversation au bureau`, `Annonce dans une gare`,
+  `Courriel d’un fournisseur`, `Note de service`, `Message sur un répondeur`, `Article de presse locale`…
+- `phrase` : la phrase anglaise de départ, de 10 à 30 mots, naturelle, telle qu'on l'entend ou la lit au TOEIC.
+- `a`, `b`, `c`, `d` : quatre phrases anglaises complètes de 5 à 20 mots, comme les réponses des Parts 3, 4 et 7.
+- `reponse` : `A`, `B`, `C` ou `D`, répartition équilibrée, sans suite prévisible.
+- `competence` : le procédé de la bonne réponse, une de ces valeurs exactement :
+  - `synonyme` : mots remplacés par des synonymes ou des équivalents (*postpone* → *delay*, *running late* →
+    *behind schedule*) ;
+  - `general` : généralisation, le détail devient une catégorie (*the printers and scanners* → *some office
+    equipment*, *on Thursday* → *later this week*) ;
+  - `structure` : autre construction, même sens (actif / passif, nom / verbe, négation retournée : *not until
+    Friday* → *on Friday at the earliest*, *the more… the more*) ;
+  - `implicite` : ce que la phrase laisse comprendre sans le dire (*We’re out of the blue ones* → *An item is not
+    available in one color*).
+  Répartition sur 100 : `synonyme` 30, `general` 25, `structure` 20, `implicite` 25.
+- `niveau` : `B2` ou `C1` (au moins un tiers de C1).
+- `explication` : en français, une à trois phrases : ce qui correspond dans la bonne réponse (mot pour mot :
+  « *behind schedule* reprend *running late* »), puis le piège des distracteurs (mots repris, détail changé, sens
+  contraire, généralisation abusive).
+- `traduction` : la phrase de départ traduite en français.
+
+Exigences :
+- La bonne réponse reprend le moins possible les mots pleins de la phrase ; au moins deux distracteurs en reprennent
+  davantage (`py outils\banque.py stats` mesure la part des lignes où la bonne réponse est la plus proche des mots
+  de la phrase : elle doit rester faible). `verifier` signale une bonne réponse qui reprend la moitié des mots.
+- Les distracteurs sont faux sans discussion : détail changé (qui, quand, combien), sens contraire, cause et effet
+  inversés, affirmation trop forte (*always*, *all*) ou sans appui dans la phrase. Ils sont aussi longs et aussi
+  naturels que la bonne réponse.
+
 ## Parts 3, 4, 6 et 7 : fichiers JSON par lots
 
 Une conversation, un exposé ou un texte porte plusieurs questions : ces parties sont dans des fichiers JSON

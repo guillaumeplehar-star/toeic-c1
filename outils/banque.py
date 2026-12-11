@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """Contrôle de la banque de Cap 945 (banque/banque.json et ses fichiers TSV).
 
-    py outils\\banque.py verifier      contrôle tout ; code 1 s'il y a une erreur (TSV : mots, Parts 2 et 5 ; JSON : Parts 3, 4, 6, 7)
+    py outils\\banque.py verifier      contrôle tout ; code 1 s'il y a une erreur (TSV : mots, Parts 2 et 5, familles de mots,
+                                     reformulations ; JSON : Parts 3, 4, 6, 7)
     py outils\\banque.py stats         répartition des réponses, compétences, niveaux et types par fichier
     py outils\\banque.py corriger      remplace les apostrophes droites par ’ et retire les espaces en trop
     py outils\\banque.py doublons      questions trop proches (même bonne réponse et phrase semblable, ou phrase presque identique)
@@ -22,18 +23,26 @@ HEADERS = {
     "mots": ["anglais", "nature", "francais", "exemple", "traduction", "note"],
     "part5": ["id", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "explication", "traduction"],
     "part2": ["id", "question", "a", "b", "c", "reponse", "type", "explication", "tq", "ta", "tb", "tc"],
+    "familles": ["id", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "famille", "explication", "traduction"],
+    "reformulations": ["id", "contexte", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "explication", "traduction"],
 }
 REQUIRED = {
     "mots": ["anglais", "nature", "francais", "exemple", "traduction"],
     "part5": HEADERS["part5"],
     "part2": HEADERS["part2"],
+    "familles": HEADERS["familles"],
+    "reformulations": HEADERS["reformulations"],
 }
+PREFIX = {"part5": "5", "part2": "2", "familles": "f", "reformulations": "r"}   # ids : 5a-001, fa-001, ra-001
+FM_TAGS = {"nom", "adjectif", "adverbe", "verbe", "participe"}
+RF_TAGS = {"synonyme", "general", "structure", "implicite"}
 NATURES = {"nom", "verbe", "adjectif", "adverbe", "verbe à particule", "expression", "préposition", "conjonction"}
 COMPETENCES = {"forme", "verbe", "vocab", "lien", "prep", "pronom", "compar"}
 NIVEAUX = {"B2", "C1"}
 TYPES = {"wh", "oui-non", "choix", "neg-tag", "demande", "affirm"}
 FRENCH = {"mots": ["francais", "traduction", "note"], "part5": ["explication", "traduction"],
-          "part2": ["explication", "tq", "ta", "tb", "tc"]}
+          "part2": ["explication", "tq", "ta", "tb", "tc"], "familles": ["famille", "explication", "traduction"],
+          "reformulations": ["contexte", "explication", "traduction"]}
 
 
 def utf8():
@@ -92,8 +101,8 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
     local_words = {}
     prefix = None
     if kind != "mots":
-        m = re.match(r"part[52]-([a-z]+)\.tsv$", name)
-        prefix = (kind[-1] + m.group(1) + "-") if m else None
+        m = re.match(r"(?:part[52]|familles|reformulations)-([a-z]+)\.tsv$", name)
+        prefix = (PREFIX[kind] + m.group(1) + "-") if m else None
 
     def err(n, msg):
         errors.append("%s:%d : %s" % (name, n, msg))
@@ -145,7 +154,7 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
             seen_ids[qid] = "%s:%d" % (name, n)
             if prefix and not re.fullmatch(re.escape(prefix) + r"\d{3}", qid):
                 err(n, "id %s : attendu %s000" % (qid, prefix))
-            letters = "ABCD" if kind == "part5" else "ABC"
+            letters = "ABC" if kind == "part2" else "ABCD"
             if r["reponse"] not in letters or len(r["reponse"]) != 1:
                 err(n, "réponse %s : attendu %s" % (r["reponse"], "/".join(letters)))
             stats["rep"][r["reponse"]] += 1
@@ -167,6 +176,42 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
                 stats["lvl"][r["niveau"]] += 1
                 if not 10 <= words(r["phrase"]) <= 40:
                     warn(n, "phrase de %d mots" % words(r["phrase"]))
+            elif kind == "familles":
+                if r["phrase"].count("-------") != 1 or "--------" in r["phrase"]:
+                    err(n, "la phrase doit contenir un seul trou -------")
+                if r["competence"] not in FM_TAGS:
+                    err(n, "nature inconnue : %s" % r["competence"])
+                if r["niveau"] not in NIVEAUX:
+                    err(n, "niveau inconnu : %s" % r["niveau"])
+                stats["tag"][r["competence"]] += 1
+                stats["lvl"][r["niveau"]] += 1
+                if not 10 <= words(r["phrase"]) <= 40:
+                    warn(n, "phrase de %d mots" % words(r["phrase"]))
+                fam = {w.lower() for w in re.findall(r"\*([^*]+)\*", r["famille"])}
+                for x, o in zip(letters, opts):
+                    if o.lower() not in fam:
+                        err(n, "proposition %s « %s » absente de la famille (mots entre astérisques)" % (x, o))
+            elif kind == "reformulations":
+                if "-------" in r["phrase"]:
+                    err(n, "pas de trou dans une phrase à reformuler")
+                if r["competence"] not in RF_TAGS:
+                    err(n, "type inconnu : %s" % r["competence"])
+                if r["niveau"] not in NIVEAUX:
+                    err(n, "niveau inconnu : %s" % r["niveau"])
+                stats["tag"][r["competence"]] += 1
+                stats["lvl"][r["niveau"]] += 1
+                if not 6 <= words(r["phrase"]) <= 40:
+                    warn(n, "phrase de %d mots" % words(r["phrase"]))
+                for x, o in zip(letters, opts):
+                    if not 4 <= words(o) <= 24:
+                        warn(n, "proposition %s de %d mots" % (x, words(o)))
+                if r["reponse"] in letters:          # the right answer says it in other words; the traps reuse the sentence's
+                    src = content_words(r["phrase"])
+                    share = [len(content_words(o) & src) / max(1, len(content_words(o))) for o in opts]
+                    right = share[letters.index(r["reponse"])]
+                    if right >= 0.5:
+                        warn(n, "la bonne réponse reprend %d %% des mots de la phrase" % (100 * right))
+                    stats["same"] = stats.get("same", 0) + (right >= max(s for i, s in enumerate(share) if i != letters.index(r["reponse"])))
             else:
                 if r["type"] not in TYPES:
                     err(n, "type inconnu : %s" % r["type"])
@@ -392,9 +437,12 @@ def verify(show_stats=False):
             if st["lvl"]:
                 line += "  | " + ", ".join("%s %d" % kv for kv in sorted(st["lvl"].items()))
             line += long_line(st)
+            if "same" in st:
+                line += "  | bonne réponse la plus proche des mots de la phrase : %d %%" % (100 * st["same"] / max(1, st["n"]))
         print(line)
-    print("Total : %d mots ; questions : Part 2 %d, Part 3 %d, Part 4 %d, Part 5 %d, Part 6 %d, Part 7 %d." % (
-        total["mots"], total["part2"], total["part3"], total["part4"], total["part5"], total["part6"], total["part7"]))
+    print("Total : %d mots ; questions : Part 2 %d, Part 3 %d, Part 4 %d, Part 5 %d, Part 6 %d, Part 7 %d ; familles de mots %d, "
+          "reformulations %d." % (total["mots"], total["part2"], total["part3"], total["part4"], total["part5"], total["part6"],
+                                  total["part7"], total["familles"], total["reformulations"]))
     for w in warnings[:60]:
         print("  attention  " + w)
     if len(warnings) > 60:
@@ -469,7 +517,7 @@ def doubles():
     config = load_config()
     items = []
     for entry in config.get("listes", []):
-        if entry.get("type") not in ("part5", "part2"):
+        if entry.get("type") not in ("part5", "part2", "familles", "reformulations"):
             continue
         path = os.path.join(BANQUE, entry["fichier"])
         if not os.path.exists(path):
@@ -480,9 +528,9 @@ def doubles():
             if len(cells) != len(want):
                 continue
             r = dict(zip(want, cells))
-            letters = "abcd" if entry["type"] == "part5" else "abc"
+            letters = "abc" if entry["type"] == "part2" else "abcd"
             right = r[letters["ABCD".index(r["reponse"])]] if r["reponse"] in "ABCD"[:len(letters)] else ""
-            text = r["phrase"] if entry["type"] == "part5" else r["question"]
+            text = r["question"] if entry["type"] == "part2" else r["phrase"]
             items.append((entry["type"], r["id"], right.lower().strip(), content_words(text), text))
     found = 0
     for i in range(len(items)):

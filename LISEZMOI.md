@@ -7,7 +7,8 @@ question d’ETS ni d’un manuel publié.
 Elle couvre :
 
 - **Mots** : le vocabulaire du TOEIC au niveau B2+ à C1, en cartes à seaux, avec la voix ;
-- **Lecture** : Part 5 (phrases à trous), Part 6 (textes à trous), Part 7 (documents simples, doubles, triples) ;
+- **Lecture** : Part 5 (phrases à trous), Part 6 (textes à trous), Part 7 (documents simples, doubles, triples),
+  et deux exercices : familles de mots et reformulations ;
 - **Écoute** : Part 2 (question-réponse), Part 3 (conversations), Part 4 (exposés), lues par les voix anglaises de
   l’appareil, et une dictée de phrases tirées des Parts 3 et 4.
 
@@ -66,6 +67,22 @@ reste des questions jamais vues.
 
 Une série en cours est gardée : si l’appli se ferme, tu la reprends depuis l’onglet. Le chronomètre s’arrête
 quand l’appli passe en arrière-plan.
+
+## 3 bis. Lecture : familles de mots et reformulations
+
+Sous les Parts 5, 6 et 7, la ligne **Exercices** propose deux entraînements qui ne sont pas des parties du test,
+mais travaillent ce qui fait la différence au niveau C1. Ils se font comme la Part 5 : entraînement ou examen,
+10, 20 ou 30 questions, un filtre, carnet d’erreurs, série gardée si l’appli se ferme.
+
+- **Familles de mots** : une phrase à trou et quatre mots d’une même famille (*decide*, *decision*, *decisive*,
+  *decisively*). Regarde ce qui entoure le trou pour trouver la nature du mot attendu (nom, adjectif, adverbe,
+  verbe, participe en *-ing* ou *-ed*) ; c’est le filtre. Après ta réponse, toute la famille avec le sens de chaque
+  mot. 50 familles, deux phrases chacune ; rythme visé : 15 secondes.
+- **Reformulations** : au TOEIC, la bonne réponse redit rarement les mots du document ; elle les reformule, et les
+  pièges reprennent les mêmes mots. Une phrase (entendue ou lue, avec son contexte : annonce, courriel, conversation)
+  et quatre phrases : une seule a le même sens. **Écouter** la lit à voix haute. Le filtre choisit le procédé :
+  synonymes, généralisation (*printers and copiers* → *office equipment*), autre construction (*not until Friday* →
+  *only after Friday*), sens implicite. Rythme visé : 30 secondes.
 
 ## 4. Écoute : Part 2
 
@@ -171,6 +188,7 @@ côté pour la série.
 - pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
   d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
   repère C1 (90 % de réussite, une estimation : ETS ne publie pas sa table de conversion) ;
+- les familles de mots et les reformulations, comme une partie, par nature du mot ou par procédé ;
 - la dictée : phrases faites, sans faute du premier coup, part des mots entendus, carnet d’erreurs ;
 - l’activité des deux dernières semaines.
 
@@ -228,8 +246,9 @@ puis http://localhost:8000.
 
 ### La banque de contenu
 
-`banque/banque.json` liste les fichiers. Les mots et les Parts 2 et 5 sont dans des fichiers `.tsv` (texte séparé
-par des tabulations, lisible dans un tableur) ; les Parts 3, 4, 6 et 7, faites de lots, dans des fichiers `.json`.
+`banque/banque.json` liste les fichiers. Les mots, les Parts 2 et 5, les familles de mots (`familles-a.tsv`) et les
+reformulations (`reformulations-a.tsv`) sont dans des fichiers `.tsv` (texte séparé par des tabulations, lisible
+dans un tableur) ; les Parts 3, 4, 6 et 7, faites de lots, dans des fichiers `.json`.
 Le format exact et les règles de rédaction sont dans `outils/consignes.md`. Après toute modification :
 
 ```powershell

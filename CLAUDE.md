@@ -15,7 +15,8 @@ Version 1 : vocabulaire, Part 5, Part 2. Version 2 : Parts 3-4 (conversations et
 avant l’audio) et Parts 6-7 (textes à trous ; lecture simple, double, triple). Version 3 : examens blancs (onglet
 Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faibles ; puis séries B des Parts 3, 4 et
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
-(documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée. Idée en attente : relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
+(documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture). Idées en
+attente : plan du jour, relecture séparée du vocabulaire. La Part 1 (photos) est laissée de côté.
 
 ## Fichiers
 
@@ -25,7 +26,7 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 | `sw.js` | Service worker : réseau d’abord (4 s au plus), sinon copie locale (caches `cap945-…`). |
 | `manifest.webmanifest`, `*.png` | Installation sur l’écran d’accueil ; icônes dessinées par `outils/icones.py`. |
 | `fonts/` | Andika (police `"AndikaX"`, sous-ensembles latins, licence OFL), reprise de 形音义. |
-| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots ou de Parts 2 et 5, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7. |
+| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots ou de reformulations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7. |
 | `outils/consignes.md` | Format exact des fichiers et règles de rédaction et de relecture (à donner aux agents qui écrivent du contenu). |
 | `outils/banque.py` | `verifier`, `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
 | `outils/version_appli.py` | À lancer après toute modification de l’appli : `const BUILD` et `VERSION`/`EXTRA` de `sw.js`. |
@@ -55,10 +56,12 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `P5_SECONDS = 20`, `P6_SECONDS = 40`, `P7_SECONDS = 60` (rythme visé par question, et chronomètre de l’examen),
   `P2_WINDOW = 5000`, `P34_WINDOW = 8000` (par question, +4 s avec un graphique), `PREREAD = 3000` (lecture des
   questions avant l’audio, par question), `C1_MARK = 90`, `P5_TAGS`, `P2_TYPES`, `P34_TYPES`, `P6_TYPES`, `P7_TYPES`,
-  **`KINDS`** (les six parties `p2` … `p7` : onglet, nom, types de questions, `sets` pour les parties par lots,
-  `listen`, `unit`, `pace`), `TAB_KINDS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
+  **`KINDS`** (les six parties `p2` … `p7` et les exercices `fm` familles de mots, `rf` reformulations : onglet, nom,
+  types de questions, `filtre` (titre du filtre), `sets` pour les parties par lots, `listen`, `unit`, `pace`, `extra`
+  pour un exercice hors du test), `TAB_KINDS` (les parties de chaque onglet), `TAB_EXTRAS` (les exercices : Lecture
+  `fm`, `rf` ; Écoute `dic`), `FM_TAGS`, `RF_TAGS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
   (voix fantaisie d’Apple écartées), `FEMALE_VOICES`/`MALE_VOICES` (sexe d’une voix d’après son nom), `SIZES`,
-  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, `dicSize`, `dicTag`, `readPart`, `listenPart`), `BUILD`.
+  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `dicSize`, `dicTag`, `readPart`, `listenPart`), `BUILD`.
 - **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
   `{r réponses, ok, l, f 1 si réussie au premier essai, e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
@@ -77,13 +80,18 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `vstudy {cur, turned}`, `vShow`, `vNext`, `renderVocab(fresh)` (lit le mot si `autoAudio`), `vTurn`, `vGrade`,
   `browseSheet`. Exemple : `{mot}` → `<mark>` (`exHTML`) ; texte français : `*anglais*` → `<i lang="en">` (`frHTML`,
   avec `frTypo`).
-- **Séries** (Part 5 `p5`, Part 2 `p2`, même code) : `qStats(pool)`, `pickSeries(kind, size, tag)` (erreurs dues
+- **Séries** (Part 5 `p5`, Part 2 `p2`, familles de mots `fm`, reformulations `rf` : même code ; tout ce qui n’est
+  pas `p2` se lit, quatre propositions) : `qStats(pool)`, `pickSeries(kind, size, tag)` (erreurs dues
   d’abord, la moitié au plus tant qu’il reste du neuf, puis nouvelles, puis les plus anciennes), `startRun`,
   `showQuestion` (une question déjà répondue revient corrigée, jamais posée deux fois), `choose`, `recordAnswer`
   (carnet : × → `e = 1`, `d` = demain ; √ dans le carnet → 7 puis 30 jours, puis sortie), `showFeedback`, `next`,
   `finish(kind, why)` (`end`, `stop`, `time`) → `doneHTML`, `suspend` (onglet quitté ou appli en arrière-plan :
   chronomètre arrêté, voix coupée ; au retour `showQuestion`). `live[kind]` : ce qui est à l’écran (minuteries,
   voix de l’item, `done` = résultats de la dernière série). Panneaux `#p5-home`/`#p5-run`/`#p5-done` (`panel`).
+  `questionHTML(q, done)` : phrase à trou (`sentenceHTML`), ou pour `rf` le contexte `.rf-ctx`, la phrase de départ
+  `.rf-src` avec un bouton `[data-say-text]` (`sayText` : une voix de `voicePair`) et la question `.rf-ask`.
+  `famHTML(q)` : la famille du mot (colonne `famille`) dans la correction et le bilan. Sélecteur : `partSelHTML`
+  (parties en `seg`, exercices en puces `.exsel`).
 - **Lots** (Parts 3, 4, 6, 7) : `addSet` (chaque question prend l’id du lot et son rang, `3a-001-2`, et entre dans
   `QBYID`, `QS[kind]`), `SETS[kind]`, `SBYID`, `pool(kind)` (questions d’une partie). Série : `ids` = ids de lots,
   `ans` = un tableau de réponses par lot, `sel` = choix en cours (enregistrés, repris après un rechargement).

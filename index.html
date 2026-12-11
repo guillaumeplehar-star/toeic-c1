@@ -244,6 +244,12 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* sets: documents, recordings, several questions answered together */
 .partsel{margin:4px 0 8px}
+.exsel{align-items:center;margin:0 0 10px}
+.exsel .exl{color:var(--pencil);font-size:calc(13px * var(--tz));margin-right:2px}
+.rf-ctx{display:block;font-family:var(--ui);font-size:calc(13px * var(--tz));color:var(--pencil);margin-bottom:6px}
+.rf-src{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.rf-ask{display:block;font-size:calc(14px * var(--tz));color:var(--pencil);margin-top:8px}
+.fam{background:var(--bg);border-radius:10px;padding:8px 12px;line-height:1.7}
 .doc{background:var(--page);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;margin:0 0 12px;font-size:calc(16px * var(--tz));line-height:1.55}
 .doc p{margin:8px 0}
 .doc h3{margin:4px 0 6px;font-size:calc(17px * var(--tz))}
@@ -403,6 +409,26 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
       <div id="p5-done" hidden></div>
       <div id="p6-home" hidden></div><div id="p6-run" hidden></div><div id="p6-done" hidden></div>
       <div id="p7-home" hidden></div><div id="p7-run" hidden></div><div id="p7-done" hidden></div>
+      <div id="fm-home" hidden></div>
+      <div id="fm-run" hidden>
+        <div class="runbar"><span class="pos" id="fm-pos"></span><span class="clock num" id="fm-clock"></span><button type="button" class="btn small" id="fm-stop">Arrêter</button></div>
+        <div class="track"><i id="fm-track"></i></div>
+        <p class="sentence" id="fm-text" lang="en"></p>
+        <div class="opts" id="fm-opts"></div>
+        <div class="feedback" id="fm-fb" hidden></div>
+        <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> ou <kbd>A</kbd>–<kbd>D</kbd> répondre · <kbd>Entrée</kbd> suivante</p>
+      </div>
+      <div id="fm-done" hidden></div>
+      <div id="rf-home" hidden></div>
+      <div id="rf-run" hidden>
+        <div class="runbar"><span class="pos" id="rf-pos"></span><span class="clock num" id="rf-clock"></span><button type="button" class="btn small" id="rf-stop">Arrêter</button></div>
+        <div class="track"><i id="rf-track"></i></div>
+        <p class="sentence" id="rf-text" lang="en"></p>
+        <div class="opts" id="rf-opts"></div>
+        <div class="feedback" id="rf-fb" hidden></div>
+        <p class="keys"><kbd>1</kbd>–<kbd>4</kbd> ou <kbd>A</kbd>–<kbd>D</kbd> répondre · <kbd>Entrée</kbd> suivante</p>
+      </div>
+      <div id="rf-done" hidden></div>
     </section>
 
     <section class="view" id="view-ecoute" hidden aria-label="Écoute, Part 2">
@@ -448,7 +474,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "11 décembre 2026 à 0 h 43";
+const BUILD = "11 décembre 2026 à 1 h 08";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -493,19 +519,25 @@ const P6_TYPES = { ...P5_TAGS, phrase: "Phrase à insérer" };
 const P7_TYPES = { idee: "Idée principale", detail: "Détails", inference: "Déductions", vocab: "Vocabulaire", "vrai-faux": "Vrai ou faux",
   insertion: "Phrase à insérer", intention: "Intention", croise: "Documents croisés" };
 // the six parts: p2 and p5 one question at a time, the others by sets (a text or a recording and its questions)
+const FM_TAGS = { nom: "Nom", adjectif: "Adjectif", adverbe: "Adverbe", verbe: "Verbe", participe: "Participe en -ing ou -ed" };
+const RF_TAGS = { synonyme: "Synonymes", general: "Généralisation", structure: "Autre construction", implicite: "Sens implicite" };
+// the parts of the test, then two exercises beside them (extra: not in mock tests); filtre: the name of the skill filter
 const KINDS = {
-  p2: { tab: "ecoute", nom: "Part 2", titre: "question-réponse", tags: P2_TYPES },
+  p2: { tab: "ecoute", nom: "Part 2", titre: "question-réponse", tags: P2_TYPES, filtre: "Type de question" },
   p3: { tab: "ecoute", nom: "Part 3", titre: "conversations", tags: P34_TYPES, sets: true, listen: true, unit: ["conversation", "conversations"] },
   p4: { tab: "ecoute", nom: "Part 4", titre: "exposés", tags: P34_TYPES, sets: true, listen: true, unit: ["exposé", "exposés"] },
-  p5: { tab: "lecture", nom: "Part 5", titre: "phrases à trous", tags: P5_TAGS },
+  p5: { tab: "lecture", nom: "Part 5", titre: "phrases à trous", tags: P5_TAGS, filtre: "Compétence" },
   p6: { tab: "lecture", nom: "Part 6", titre: "textes à trous", tags: P6_TYPES, sets: true, unit: ["texte", "textes"], pace: P6_SECONDS },
   p7: { tab: "lecture", nom: "Part 7", titre: "lecture", tags: P7_TYPES, sets: true, unit: ["lot", "lots"], pace: P7_SECONDS },
+  fm: { tab: "lecture", nom: "Familles de mots", titre: "la bonne forme", tags: FM_TAGS, pace: 15, extra: true, filtre: "Nature du mot" },
+  rf: { tab: "lecture", nom: "Reformulations", titre: "le même sens", tags: RF_TAGS, pace: 30, extra: true, filtre: "Type de reformulation" },
 };
 const TAB_KINDS = { lecture: ["p5", "p6", "p7"], ecoute: ["p2", "p3", "p4"] };
+const TAB_EXTRAS = { lecture: ["fm", "rf"], ecoute: ["dic"] };   // the exercises of each tab, after its parts
 const SET_FILTERS = { p7: [["", "Tous"], ["simple", "Un document"], ["multiple", "Plusieurs"]] };
 const DIC_SIZES = [5, 10, 20];                    // sentences per dictation
 const DIC_SLOW = 0.7;                              // « Plus lentement »: the device's rate times this
-const SIZES = { p5: [10, 20, 30], p2: [10, 15, 25], p3: [3, 5, 10], p4: [3, 5, 10], p6: [2, 4, 6], p7: [2, 4, 8] };
+const SIZES = { fm: [10, 20, 30], rf: [10, 20, 30], p5: [10, 20, 30], p2: [10, 15, 25], p3: [3, 5, 10], p4: [3, 5, 10], p6: [2, 4, 6], p7: [2, 4, 8] };
 // mock tests: questions or sets per part (p7s: questions of single-document sets, p7m: double and triple sets) and
 // minutes for reading; listening goes at the pace of the recordings. The real test: 100 + 100 questions, 75 min of reading.
 const MOCK_FORMATS = {
@@ -525,7 +557,8 @@ const CEFR_R = [["C1", 455], ["B2", 385], ["B1", 275], ["A2", 115], ["A1", 60]];
 const DEFAULTS = { theme: "auto", textSize: "m", firstSide: "en", autoAudio: true, newOrder: "mix", rate: 1,
   accents: ["us", "gb", "au", "ca"], p5Size: 20, p5Mode: "train", p5Tag: "", p2Size: 15, p2Mode: "train", p2Tag: "",
   p3Size: 5, p3Mode: "train", p3Tag: "", p4Size: 5, p4Mode: "train", p4Tag: "", p6Size: 4, p6Mode: "train", p6Tag: "",
-  p7Size: 4, p7Mode: "train", p7Tag: "", dicSize: 10, dicTag: "", readPart: "p5", listenPart: "p2", adaptive: true, mockFormat: "full", exam: "", view: "mots",
+  p7Size: 4, p7Mode: "train", p7Tag: "", dicSize: 10, dicTag: "", fmSize: 10, fmMode: "train", fmTag: "",
+  rfSize: 10, rfMode: "train", rfTag: "", readPart: "p5", listenPart: "p2", adaptive: true, mockFormat: "full", exam: "", view: "mots",
   voiceChoice: {} };
 
 /* ---------- utilities ---------- */
@@ -588,7 +621,8 @@ function normalizeState(s) {
   if (!isObj(s)) return st;
   const S = st.settings = { ...st.settings, ...(isObj(s.settings) ? s.settings : {}) };
   const allowed = [["theme", ["auto", "light", "dark"]], ["textSize", ["m", "l", "xl"]], ["firstSide", ["en", "fr"]],
-    ["newOrder", ["mix", "lists"]], ["rate", [0.8, 0.9, 1, 1.1]], ["readPart", TAB_KINDS.lecture], ["listenPart", [...TAB_KINDS.ecoute, "dic"]],
+    ["newOrder", ["mix", "lists"]], ["rate", [0.8, 0.9, 1, 1.1]], ["readPart", [...TAB_KINDS.lecture, ...TAB_EXTRAS.lecture]],
+    ["listenPart", [...TAB_KINDS.ecoute, ...TAB_EXTRAS.ecoute]],
     ["dicSize", DIC_SIZES], ["dicTag", ["", "p3", "p4"]],
     ["mockFormat", Object.keys(MOCK_FORMATS)], ["view", ["mots", "lecture", "ecoute", "examen", "progres", "reglages"]]];
   for (const k in KINDS) allowed.push([k + "Mode", ["train", "exam"]], [k + "Size", SIZES[k]]);
@@ -658,13 +692,13 @@ async function getText(url) {
 }
 async function loadBank() {
   const cfg = JSON.parse(await getText("banque/banque.json"));
-  const files = (cfg.listes || []).filter(f => f && f.id && f.fichier && /^(mots|part[2-7])$/.test(f.type));
+  const files = (cfg.listes || []).filter(f => f && f.id && f.fichier && /^(mots|part[2-7]|familles|reformulations)$/.test(f.type));
   const texts = await Promise.all(files.map(f => getText("banque/" + f.fichier).catch(() => null)));
   buildBank(files, texts);
 }
 function buildBank(files, texts) {
   BANK = files; VLISTS = []; WORDS = []; WBYID = new Map(); P5 = []; P2 = []; QBYID = new Map(); missingFiles = [];
-  SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [] }; SBYID = new Map();
+  SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [], fm: [], rf: [] }; SBYID = new Map();
   files.forEach((f, fi) => {
     const text = texts[fi];
     if (text == null) { missingFiles.push(f.nom || f.fichier); return; }
@@ -689,15 +723,16 @@ function buildBank(files, texts) {
       });
       VLISTS.push(L);
     } else {
-      const p5 = f.type === "part5";
+      const kind = { part5: "p5", part2: "p2", familles: "fm", reformulations: "rf" }[f.type], four = kind !== "p2";
       for (const r of rows) {
-        const ans = (p5 ? "ABCD" : "ABC").indexOf((r.reponse || "").toUpperCase());
+        const ans = (four ? "ABCD" : "ABC").indexOf((r.reponse || "").toUpperCase());
         if (!r.id || ans < 0 || QBYID.has(r.id)) continue;
-        if (p5 ? !(r.phrase || "").includes("-------") || !r.d : !r.question || !r.c) continue;
-        const q = p5
-          ? { id: r.id, kind: "p5", set: f.id, text: r.phrase, opts: [r.a, r.b, r.c, r.d], ans, tag: r.competence, lvl: r.niveau, expl: r.explication, tr: r.traduction }
+        if (four ? !r.phrase || !r.d || (kind !== "rf" && !r.phrase.includes("-------")) : !r.question || !r.c) continue;
+        const q = four   // fam: the word family (families); ctx: where the sentence comes from (reformulations)
+          ? { id: r.id, kind, set: f.id, text: r.phrase, opts: [r.a, r.b, r.c, r.d], ans, tag: r.competence, lvl: r.niveau, expl: r.explication,
+            tr: r.traduction, fam: r.famille || "", ctx: r.contexte || "" }
           : { id: r.id, kind: "p2", set: f.id, text: r.question, opts: [r.a, r.b, r.c], ans, tag: r.type, expl: r.explication, tq: r.tq, topts: [r.ta, r.tb, r.tc] };
-        (p5 ? P5 : P2).push(q); QBYID.set(q.id, q);
+        (kind === "p5" ? P5 : kind === "p2" ? P2 : QS[kind]).push(q); QBYID.set(q.id, q);
       }
     }
   });
@@ -1196,7 +1231,7 @@ function recordAnswer(q, ok, ms, choice) {
   state.q[q.id] = s;
   logAdd(q.kind);
   if (ok) logAdd(q.kind + "ok");
-  if (q.kind === "p5" || q.kind === "p6" || q.kind === "p7") logAdd(q.kind + "ms", Math.round(ms));
+  if ((KINDS[q.kind] || {}).tab === "lecture") logAdd(q.kind + "ms", Math.round(ms));
 }
 function pickSeries(kind, size, tag) {
   // questions (Parts 2 and 5) or sets (the others, whose questions are all answered together): the mistakes due
@@ -1259,7 +1294,7 @@ function weightedShuffle(items, weight) {          // random order where heavier
 }
 function panel(kind, which) {                      // one panel on the tab: this part's home, series or results
   const tab = kind === "dic" ? "ecoute" : KINDS[kind].tab;
-  for (const k of tab === "ecoute" ? [...TAB_KINDS.ecoute, "dic"] : TAB_KINDS[tab])
+  for (const k of [...TAB_KINDS[tab], ...TAB_EXTRAS[tab]])
     for (const w of ["home", "run", "done"]) $(`#${k}-${w}`).hidden = !(k === kind && w === which);
 }
 function renderKind(kind) {
@@ -1288,6 +1323,8 @@ const INTROS = {
   p5: "Une phrase, quatre propositions : choisis celle qui complète la phrase. Au niveau C1, vise 20 secondes par question.",
   p6: "Un texte à quatre trous : des mots, et une phrase entière à choisir. Le contexte des autres phrases compte. Vise 40 secondes par trou.",
   p7: "Un, deux ou trois documents (courriels, articles, formulaires, textos…) et leurs questions. Vise une minute par question pour finir la Part 7 à temps.",
+  fm: "Une phrase à trou et quatre mots d’une même famille (*decide*, *decision*, *decisive*, *decisively*) : choisis la forme qui convient. Regarde ce qui entoure le trou : article, verbe, nom, adjectif. Après ta réponse, toute la famille et son sens.",
+  rf: "Au TOEIC, la bonne réponse redit rarement les mots du texte : elle les reformule. Une phrase entendue ou lue, quatre phrases : choisis celle qui a le même sens. Méfie-toi de celles qui reprennent les mêmes mots.",
 };
 const MODE_HINTS = {
   exam: { p2: "Une seule écoute, 5 secondes pour répondre, correction à la fin.",
@@ -1295,24 +1332,28 @@ const MODE_HINTS = {
     p4: "Quelques secondes pour lire les questions, une seule écoute, puis 8 secondes par question ; correction à la fin.",
     p5: `${P5_SECONDS} s par question au chronomètre, correction à la fin.`,
     p6: `${P6_SECONDS} s par trou au chronomètre, correction à la fin.`,
-    p7: `${P7_SECONDS} s par question au chronomètre, correction à la fin.` },
+    p7: `${P7_SECONDS} s par question au chronomètre, correction à la fin.`,
+    fm: `${KINDS.fm.pace} s par question au chronomètre, correction à la fin.`,
+    rf: `${KINDS.rf.pace} s par question au chronomètre, correction à la fin.` },
   train: { p2: "Correction, texte et traduction après chaque question ; tu peux réécouter.",
     p3: "Tu peux réécouter ; après ta réponse, la transcription, la traduction et les explications.",
     p4: "Tu peux réécouter ; après ta réponse, la transcription, la traduction et les explications.",
     p5: "Correction et explication après chaque question.",
     p6: "Correction, explications et traduction après chaque texte.",
-    p7: "Correction, explications et traduction après chaque lot." },
+    p7: "Correction, explications et traduction après chaque lot.",
+    fm: "Correction, explication et famille du mot après chaque question.",
+    rf: "Correction et explication après chaque question ; la phrase peut être lue à voix haute." },
 };
-function partSelHTML(kind) {                       // the parts of the tab; Écoute also has the dictation
-  const tab = kind === "dic" ? "ecoute" : KINDS[kind].tab, parts = TAB_KINDS[tab].map(k => [k, KINDS[k].nom]);
-  if (tab === "ecoute") parts.push(["dic", "Dictée"]);
-  return `<div class="seg partsel" role="group" aria-label="Partie">` + parts.map(([k, nom]) =>
-    `<button type="button" data-part="${k}" aria-pressed="${String(k === kind)}">${nom}</button>`).join("") + `</div>`;
+function partSelHTML(kind) {                       // the parts of the test on this tab, then the exercises beside them
+  const tab = kind === "dic" ? "ecoute" : KINDS[kind].tab;
+  const btn = (k, cls) => `<button type="button"${cls} data-part="${k}" aria-pressed="${String(k === kind)}">${k === "dic" ? "Dictée" : KINDS[k].nom}</button>`;
+  return `<div class="seg partsel" role="group" aria-label="Partie du test">` + TAB_KINDS[tab].map(k => btn(k, "")).join("") + `</div>` +
+    `<div class="chips exsel" role="group" aria-label="Exercices"><span class="exl">Exercices</span>` + TAB_EXTRAS[tab].map(k => btn(k, ' class="chip"')).join("") + `</div>`;
 }
 function renderHome(kind) {
   panel(kind, "home");
   const S = state.settings, K = KINDS[kind], qp = pool(kind), st = qStats(qp), run = state.runs[kind];
-  let h = partSelHTML(kind) + `<h2>${K.nom} · ${K.titre}</h2><p class="intro">${frTypo(INTROS[kind])}</p>`;
+  let h = partSelHTML(kind) + `<h2>${K.nom} · ${K.titre}</h2><p class="intro">${frHTML(INTROS[kind])}</p>`;
   if (!qp.length) return void ($(`#${kind}-home`).innerHTML = h + `<div class="empty"><strong>Pas encore de questions</strong>Les fichiers de cette partie n’ont pas pu être lus.</div>`);
   const avg = avgTime(kind);
   h += `<div class="stats"><span><b>${st.seen}</b> sur ${st.total} questions faites</span>` +
@@ -1335,7 +1376,7 @@ function renderHome(kind) {
       `<p class="hint">${frTypo(MODE_HINTS[S[kind + "Mode"]][kind])}</p></div>`;
     h += `<div class="field"><span class="lbl">Nombre de ${K.sets ? K.unit[1] : "questions"}</span>${segHTML(kind + "Size", SIZES[kind].map(n => [n, String(n)]))}</div>`;
     const filters = K.sets ? (SET_FILTERS[kind] || []) : [["", "Toutes"], ...Object.entries(K.tags).filter(([t]) => st.tags[t])];
-    if (filters.length) h += `<div class="field"><span class="lbl">${kind === "p5" ? "Compétence" : kind === "p2" ? "Type de question" : "Documents"}</span><div class="chips">` +
+    if (filters.length) h += `<div class="field"><span class="lbl">${K.filtre || "Documents"}</span><div class="chips">` +
       filters.map(([t, label]) => `<button type="button" class="chip" data-tag="${t}" aria-pressed="${String(S[kind + "Tag"] === t)}">${label}</button>`).join("") + `</div></div>`;
     const weak = S.adaptive && !S[kind + "Tag"] ? weakTags(kind) : [];
     if (weak.length) h += `<p class="hint">Les nouvelles questions insistent sur tes points faibles${NB}: ` +
@@ -1387,10 +1428,10 @@ function showQuestion(kind) {
   $(`#${kind}-pos`).textContent = `${run.mock ? "Examen blanc" : run.mode === "exam" ? "Examen" : "Entraînement"} · question ${run.i + 1} sur ${n}`;
   $(`#${kind}-stop`).textContent = run.mock ? "Pause" : "Arrêter";
   $(`#${kind}-track`).style.width = pct(run.i, n) + "%";
-  if (kind === "p5") {
-    $("#p5-text").innerHTML = sentenceHTML(q, null);
-    $("#p5-opts").innerHTML = q.opts.map((o, k) => `<button type="button" class="opt" data-c="${k}"><span class="L">${LETTERS[k]}</span><span lang="en">${esc(o)}</span></button>`).join("");
-    $("#p5-fb").hidden = true;
+  if (kind !== "p2") {
+    $(`#${kind}-text`).innerHTML = questionHTML(q, false);
+    $(`#${kind}-opts`).innerHTML = q.opts.map((o, k) => `<button type="button" class="opt" data-c="${k}"><span class="L">${LETTERS[k]}</span><span lang="en">${esc(o)}</span></button>`).join("");
+    $(`#${kind}-fb`).hidden = true;
     if (done) showFeedback(kind);
     else { L.tick = setInterval(() => tick(kind), 250); tick(kind); }
   } else {
@@ -1404,6 +1445,19 @@ function showQuestion(kind) {
   }
   if (!done) { const f = $(`#${kind}-opts .opt`); if (document.activeElement && document.activeElement.closest(`#${kind}-run`)) f.focus({ preventScroll: true }); }
 }
+function questionHTML(q, done) {                   // a reading question: a sentence with a gap, or a sentence to rephrase
+  if (q.kind !== "rf") return sentenceHTML(q, done ? q.opts[q.ans] : null, "ok");
+  return (q.ctx ? `<span class="rf-ctx" lang="fr">${frHTML(q.ctx)}</span>` : "") +
+    `<span class="rf-src"><span>${esc(q.text)}</span><button type="button" class="say" data-say-text="${esc(q.id)}" aria-label="Écouter la phrase">${SPEAKER}</button></span>` +
+    `<span class="rf-ask" lang="fr">Quelle phrase dit la même chose${NB}?</span>`;
+}
+function sayText(id, btn) {                        // a reformulation's sentence, read aloud
+  const q = QBYID.get(id);
+  if (!q || !speech.has()) { if (q) toast("Aucune voix anglaise sur cet appareil."); return; }
+  const V = voicePair();
+  speech.seq([{ text: q.text, voice: V.q, pitch: V.pq }], null, btn);
+}
+function famHTML(q) { return q.fam ? `<p class="fam"><b>La famille</b>${NB}: ${frHTML(q.fam)}</p>` : ""; }
 function sentenceHTML(q, fill, cls) {
   const [a, ...b] = q.text.split("-------");
   const gap = fill == null ? `<span class="gap"><span class="sr">trou</span></span>` : `<span class="fill ${cls || "ok"}">${esc(fill)}</span>`;
@@ -1429,7 +1483,7 @@ function tick(kind) {                              // reading parts: the series'
   } else {
     const s = Math.floor((Date.now() - L.shownAt) / 1000);
     const set = KINDS[kind].sets ? SBYID.get(run.ids[run.i]) : null;
-    const target = set ? (KINDS[kind].pace || 0) * set.qs.length : P5_SECONDS;
+    const target = set ? (KINDS[kind].pace || 0) * set.qs.length : KINDS[kind].pace || P5_SECONDS;
     c.textContent = set ? clock(s * 1000) : s + NB + "s";
     c.classList.toggle("late", s >= target);
     c.classList.remove("low");
@@ -1441,9 +1495,9 @@ function choose(kind, c) {
   if (kind === "p2") { speech.stop(); clearTimeout(L.window); }
   clearInterval(L.tick);
   const now = Date.now();
-  const ms = kind === "p5" ? now - L.shownAt : (L.heardAt ? Math.max(0, now - L.heardAt) : 0);
+  const ms = kind !== "p2" ? now - L.shownAt : (L.heardAt ? Math.max(0, now - L.heardAt) : 0);
   const ok = c === q.ans;
-  if (run.mode === "exam" && kind === "p5") { run.left = Math.max(0, remaining("p5")); L.resumedAt = now; }
+  if (run.mode === "exam" && kind !== "p2") { run.left = Math.max(0, remaining(kind)); L.resumedAt = now; }
   recordAnswer(q, ok, ms, c);
   run.ans.push({ id: q.id, c, ok, ms: Math.round(ms) });
   save();
@@ -1468,12 +1522,12 @@ function showFeedback(kind) {
   const last = run.i + 1 >= run.ids.length;
   const head = a.ok ? `<div class="fb-head ok">√ Bonne réponse` : `<div class="fb-head ko">× ${a.c < 0 ? "Pas de réponse" : "Raté"}${NB}: c’était (${LETTERS[q.ans]})`;
   let h;
-  if (kind === "p5") {
-    $("#p5-text").innerHTML = sentenceHTML(q, q.opts[q.ans], "ok");
-    $("#p5-clock").textContent = Math.round(a.ms / 1000) + NB + "s";
+  if (kind !== "p2") {
+    $(`#${kind}-text`).innerHTML = questionHTML(q, true);
+    $(`#${kind}-clock`).textContent = Math.round(a.ms / 1000) + NB + "s";
     h = head + `<span class="t">${Math.round(a.ms / 1000)}${NB}s</span></div>` +
-      `<p class="chips"><span class="chip">${esc(P5_TAGS[q.tag] || q.tag)}</span>${q.lvl ? `<span class="chip">${esc(q.lvl)}</span>` : ""}</p>` +
-      `<p class="expl">${frHTML(q.expl)}</p>` + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "");
+      `<p class="chips"><span class="chip">${esc(KINDS[kind].tags[q.tag] || q.tag)}</span>${q.lvl ? `<span class="chip">${esc(q.lvl)}</span>` : ""}</p>` +
+      `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "");
   } else {
     $("#p2-window").hidden = true;
     $("#p2-read").hidden = true;
@@ -1487,7 +1541,7 @@ function showFeedback(kind) {
   fb.hidden = false;
   const nb = fb.querySelector('[data-act="next"]');
   if (document.activeElement && (document.activeElement.closest(`#${kind}-run`) || document.activeElement === document.body)) nb.focus({ preventScroll: true });
-  if (kind === "p5") fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (kind !== "p2") fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 function transcriptHTML(q, a) {
   return `<p class="tq"><span lang="en">${esc(q.text)}</span><button type="button" class="say" data-say-q="${esc(q.id)}" aria-label="Réécouter">${SPEAKER}</button></p>` +
@@ -1529,7 +1583,7 @@ function suspend(kind) {                           // leaving the tab or the app
   if (kind === "p2" || KINDS[kind].listen) speech.stop();
 }
 function doneHTML(kind, run, why, embedded) {         // embedded: inside the results of a mock test
-  const K = KINDS[kind], p5 = kind === "p5", tags = K.tags;
+  const K = KINDS[kind], p5 = kind === "p5", solo = !K.sets && kind !== "p2", tags = K.tags;
   const answers = K.sets ? run.ans.flat() : run.ans;
   let missed = why === "time" ? run.ids.slice(run.ans.length) : [];   // exam time over: the questions left count as wrong
   if (K.sets) missed = missed.flatMap(id => (SBYID.get(id) || { qs: [] }).qs.map(q => q.id));
@@ -1549,17 +1603,17 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
   const by = {};
   for (const a of answers) { const q = QBYID.get(a.id); if (!q) continue; const T = by[q.tag] || (by[q.tag] = { n: 0, ok: 0 }); T.n++; if (a.ok) T.ok++; }
   for (const id of missed) { const q = QBYID.get(id); if (!q) continue; const T = by[q.tag] || (by[q.tag] = { n: 0, ok: 0 }); T.n++; }
-  h += `<h3>${p5 ? "Par compétence" : "Par type de question"}</h3><div class="bars">` +
+  h += `<h3>Par ${K.filtre ? K.filtre[0].toLowerCase() + K.filtre.slice(1) : "type de question"}</h3><div class="bars">` +
     Object.keys(tags).filter(t => by[t]).map(t => barHTML(tags[t], by[t].ok, by[t].n)).join("") + `</div>`;
   const errs = answers.filter(a => !a.ok).map(a => [QBYID.get(a.id), a]).concat(missed.map(id => [QBYID.get(id), null])).filter(x => x[0]);
   if (errs.length) {
     h += `<h3>À revoir (${errs.length})</h3><p class="small">Ces questions reviennent demain dans tes séries${missed.length ? ", sauf celles laissées sans réponse" : ""}.</p><div class="errlist">` +
-      errs.map(([q, a]) => `<details><summary>${p5 ? `<span lang="en">${sentenceHTML(q, q.opts[q.ans], "ok")}</span>`
+      errs.map(([q, a]) => `<details><summary>${solo && kind !== "rf" ? `<span lang="en">${sentenceHTML(q, q.opts[q.ans], "ok")}</span>`
         : K.sets ? setErrTitle(q) : `<span lang="en">${esc(q.text)}</span>`}</summary><div class="eb">` +
-        (p5 || K.sets
+        (solo || K.sets
           ? `<p>${a && a.c >= 0 ? `Ta réponse${NB}: <span class="fill ko" lang="en">${esc(q.opts[a.c])}</span> · ` : a ? "Pas de réponse · " : "Pas eu le temps · "}bonne réponse${NB}: (${LETTERS[q.ans]}) <b lang="en">${esc(q.opts[q.ans])}</b></p>` +
             `<p class="chips"><span class="chip">${esc(tags[q.tag] || q.tag)}</span>${q.lvl ? `<span class="chip">${esc(q.lvl)}</span>` : ""}</p>` +
-            `<p class="expl">${frHTML(q.expl)}</p>` + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "")
+            `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "")
           : transcriptHTML(q, a)) + `</div></details>`).join("") + `</div>`;
   } else h += `<p class="intro" style="text-align:center">Aucune erreur. Bravo${NB}!</p>`;
   return h + (embedded ? "" : doneBtns());
@@ -2111,7 +2165,7 @@ function renderProgress() {
   } else if (ORDER.length) h += `<p class="small">Tous les mots des thèmes actifs ont été vus au moins une fois.</p>`;
 
   // questions
-  for (const kind of [...TAB_KINDS.ecoute, ...TAB_KINDS.lecture]) {
+  for (const kind of [...TAB_KINDS.ecoute, ...TAB_KINDS.lecture, ...TAB_EXTRAS.lecture]) {
     const K = KINDS[kind], tags = K.tags, st = qStats(pool(kind)), avg = avgTime(kind);
     if (!st.total) continue;
     h += `<h2>${K.tab === "lecture" ? "Lecture" : "Écoute"} · ${K.nom}</h2><div class="stats"><span><b>${st.seen}</b> sur ${st.total} faites</span>` +
@@ -2213,7 +2267,8 @@ function renderSettings() {
     `<div class="row"><button type="button" class="btn" id="backup-save">Exporter</button><button type="button" class="btn" id="backup-load">Importer</button></div>` +
     `<input type="file" id="backup-file" accept="application/json,.json" hidden>`;
 
-  const parts = Object.keys(KINDS).sort().filter(k => pool(k).length).map(k => `${KINDS[k].nom.slice(5)}${NB}: ${pool(k).length}`);
+  const parts = Object.keys(KINDS).sort().filter(k => !KINDS[k].extra && pool(k).length).map(k => `${KINDS[k].nom.slice(5)}${NB}: ${pool(k).length}`)
+    .concat(TAB_EXTRAS.lecture.filter(k => pool(k).length).map(k => `${KINDS[k].nom.toLowerCase()}${NB}: ${pool(k).length}`));
   h += `<h2>Appli</h2><div class="box"><div class="switchrow"><div class="txt">Version du ${esc(BUILD)}<small>${plural(WORDS.length, "mot", "mots")} ; questions par partie, ${parts.join(", ")}` +
     `${missingFiles.length ? `. Fichiers non lus${NB}: ${esc(missingFiles.join(", "))}` : ""}</small></div><button type="button" class="btn small" id="app-update">Vérifier</button></div></div>`;
   if (installEvt) h += `<div class="box"><div class="switchrow"><div class="txt">Installer sur cet appareil<small>Dans sa propre fenêtre, ` +
@@ -2225,7 +2280,7 @@ function renderSettings() {
 }
 function setSetting(key, raw) {
   const S = state.settings;
-  const val = key === "rate" || /^(p\d|dic)Size$/.test(key) ? Number(raw) : raw;
+  const val = key === "rate" || /^(p\d|dic|fm|rf)Size$/.test(key) ? Number(raw) : raw;
   if (S[key] === val) return;
   S[key] = val;
   if (DEVICE_SETTINGS.includes(key)) store(); else save();
@@ -2903,6 +2958,8 @@ function onKindClick(kind, e) {
   if (opt && !opt.disabled) { choose(kind, Number(opt.dataset.c)); return; }
   const sq = t.closest("[data-say-q]");
   if (sq) { replayItem(sq.dataset.sayQ, sq); return; }
+  const stx = t.closest("[data-say-text]");
+  if (stx) { sayText(stx.dataset.sayText, stx); return; }
   const set = t.closest("[data-set]");
   if (set) { setSetting(set.dataset.set, set.dataset.v); return; }
   const tag = t.closest("[data-tag]");
@@ -2931,7 +2988,7 @@ function bind() {
   $("#v-grades").addEventListener("click", e => { const g = e.target.closest(".grade"); if (g) vGrade(g.dataset.g === "1"); });
   $("#v-browse").addEventListener("click", browseSheet);
   for (const tab of ["lecture", "ecoute"]) $(`#view-${tab}`).addEventListener("click", e => onKindClick(partOf(tab), e));
-  for (const kind of ["p5", "p2"]) $(`#${kind}-stop`).addEventListener("click", () => stopRun(kind));
+  for (const kind of ["p5", "p2", "fm", "rf"]) $(`#${kind}-stop`).addEventListener("click", () => stopRun(kind));
   $("#view-examen").addEventListener("click", e => {
     const t = e.target, set = t.closest("[data-set]");
     if (set) { setSetting(set.dataset.set, set.dataset.v); return; }
@@ -3059,7 +3116,7 @@ function onKey(e) {
   if (kind === "dic") { dicKey(e, k, go, btn); return; }
   if (!kind || !state.runs[kind] || $(`#${kind}-run`).hidden) return;
   if (KINDS[kind].sets) { onSetKey(kind, e, k, go); return; }
-  const n = kind === "p5" ? 4 : 3;
+  const n = kind === "p2" ? 3 : 4;
   let c = "1234".indexOf(k);
   if (c < 0 && k.length === 1) c = "abcd".indexOf(k);
   if (c >= 0 && c < n && !answered(kind)) { e.preventDefault(); choose(kind, c); }

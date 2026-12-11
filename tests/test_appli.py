@@ -635,6 +635,61 @@ def backup(page, errors):
     check(len(state(page)["words"]) == words, "sauvegarde réimportée")
 
 
+def exercises(page, errors):
+    print("\n— Lecture : familles de mots et reformulations (vraie banque)")
+    page.click('.tab[data-view="lecture"]')
+    check(page.locator('#p5-home .exsel [data-part]').count() == 2, "deux exercices sous les Parts 5 à 7")
+    page.click('#p5-home [data-part="fm"]')
+    home = page.inner_text("#fm-home")
+    check(page.is_visible("#fm-home") and "Familles de mots" in home and "Nature du mot" in home, "accueil des familles de mots", home[:200])
+    page.click('#fm-home [data-tag="adverbe"]') if page.is_visible('#fm-home [data-tag="adverbe"]') else None
+    page.click('#fm-home [data-act="start"]')
+    ids = page.evaluate("() => state.runs.fm.ids")
+    check(len(ids) == 10, "série de 10 phrases", len(ids))
+    check(page.is_visible("#fm-text .gap") and page.locator("#fm-opts .opt").count() == 4, "phrase à trou, quatre formes")
+    q = page.evaluate("() => curQ('fm')")
+    page.click('#fm-opts .opt[data-c="%d"]' % q["ans"])
+    fb = page.inner_text("#fm-fb")
+    check("Bonne réponse" in fb and page.is_visible("#fm-fb .fam") and "La famille" in fb, "correction avec toute la famille", fb[:200])
+    check(page.locator("#fm-fb .fam i[lang=en]").count() >= 4, "les mots de la famille en italique, en anglais")
+    shot(page, "familles-correction", full=True)
+    page.click('#fm-fb [data-act="next"]')
+    q = page.evaluate("() => curQ('fm')")
+    page.keyboard.press(str((q["ans"] + 1) % 4 + 1))
+    check("Raté" in page.inner_text("#fm-fb"), "mauvaise réponse au clavier")
+    page.click('#fm-stop')
+    done = nb(page.inner_text("#fm-done"))
+    check("1 / 2" in done and "Par nature du mot" in done, "bilan partiel par nature du mot", done[:200])
+    check(page.locator("#fm-done .errlist .fam").count() == 1, "l'erreur à revoir montre la famille")
+    page.click('#fm-done [data-act="home"]')
+
+    page.click('#fm-home [data-part="rf"]')
+    check(page.is_visible("#rf-home") and "Reformulations" in page.inner_text("#rf-home"), "accueil des reformulations")
+    page.click('#rf-home [data-act="start"]')
+    check(page.is_visible("#rf-text .rf-src") and page.is_visible("#rf-text .rf-ctx"), "phrase de départ et son contexte")
+    check(page.locator("#rf-text .gap").count() == 0, "pas de trou")
+    said = page.evaluate("() => window.__said.length")
+    page.click('#rf-text [data-say-text]')
+    page.wait_for_timeout(300)
+    q = page.evaluate("() => curQ('rf')")
+    check(page.evaluate("() => window.__said.length") > said and page.evaluate("() => window.__said.at(-1).text") == q["text"],
+          "« Écouter » lit la phrase de départ")
+    shot(page, "reformulations-question", full=True)
+    page.click('#rf-opts .opt[data-c="%d"]' % ((q["ans"] + 2) % 4))
+    fb = page.inner_text("#rf-fb")
+    check("Raté" in fb and q["tr"][:20] in fb, "correction avec la traduction", fb[:200])
+    check(page.locator("#rf-text .fill").count() == 0, "le texte de départ reste tel quel")
+    shot(page, "reformulations-correction", full=True)
+    page.click('#rf-stop')
+    done = nb(page.inner_text("#rf-done"))
+    check("Par type de reformulation" in done and nb(page.inner_text("#rf-done .errlist summary")) == nb(q["text"]),
+          "bilan : la phrase de départ de l'erreur", done[:200])
+    page.click('#rf-done [data-act="home"]')
+    page.click('.tab[data-view="progres"]')
+    prog = page.inner_text("#view-progres")
+    check("Familles de mots" in prog and "Reformulations" in prog, "Progrès compte les deux exercices")
+
+
 def main():
     errors = []
     site = fresh_copy("site")
@@ -708,7 +763,7 @@ def main():
         print("\n— vraie banque")
         real = fresh_copy("site-reel", real_bank=True)
         httpd2, url2 = serve(real)
-        expected = {"mots": 0, "part2": 0, "part3": 0, "part4": 0, "part5": 0, "part6": 0, "part7": 0}
+        expected = {"mots": 0, "part2": 0, "part3": 0, "part4": 0, "part5": 0, "part6": 0, "part7": 0, "familles": 0, "reformulations": 0}
         config = json.load(open(os.path.join(real, "banque", "banque.json"), encoding="utf-8"))
         for entry in config["listes"]:
             path = os.path.join(real, "banque", entry["fichier"])
@@ -723,7 +778,7 @@ def main():
         page.goto(url2)
         wait_ready(page)
         got = page.evaluate("() => ({mots: WORDS.length, part2: P2.length, part3: QS.p3.length, part4: QS.p4.length, part5: P5.length, "
-                            "part6: QS.p6.length, part7: QS.p7.length, missing: missingFiles})")
+                            "part6: QS.p6.length, part7: QS.p7.length, familles: QS.fm.length, reformulations: QS.rf.length, missing: missingFiles})")
         check(got["missing"] == [], "tous les fichiers de la banque sont lus", got["missing"])
         check({k: got[k] for k in expected} == expected, "chaque ligne de la banque devient une carte ou une question", (got, expected))
         n = page.evaluate("""() => { const q = {}; for (const s of mockStages('full'))
@@ -735,6 +790,11 @@ def main():
         page.click('#p5-home [data-act="start"]')
         check(page.is_visible("#p5-text .gap"), "une série de Part 5 démarre sur la vraie banque")
         shot(page, "vraie-banque-p5")
+        ctx.close()
+        ctx, page = new_page(browser, errors)
+        page.goto(url2)
+        wait_ready(page)
+        exercises(page, errors)
         ctx.close()
         httpd2.shutdown()
         browser.close()
