@@ -70,7 +70,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `lists[id] = {on}` (thème activé ou non par l’utilisateur ; sinon `actif` de banque.json). `log[jour] = {n nouveaux
   mots, r révisions, <partie> questions, <partie>ok, <partie>ms (lecture), <partie>lots (lots corrigés : Parts 3, 4, 6,
   7), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
-  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, why}], done}` (`cleanPlan`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
+  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, why}], done}` (`cleanPlan` : `done[i]` va avec `items[i]`, retirés ensemble). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
   série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms)}`,
   enregistrée à chaque réponse. `normalizeState` nettoie tout (sauvegardes importées comprises).
 - **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; question =
@@ -126,8 +126,8 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `<del>`, texte pour lecteur d’écran en `.sr` ; rend `{html, res}`). `dicPick(n, tag)` : `drawOrder` comme `pickSeries`, les
   phrases nouvelles dans l’ordre de `dicPool` (mêlé une fois par `hash(id)`), sans mélange final. `dicVoice(d)`. `state.runs.dic = {ids, i, ans
   [{id, typed, pct, ok, plays}], start, tag}` (sur l’appareil, `cleanDicRun`), `live.dic = {on, id, shownAt, plays,
-  draft, cast}` ou `{done}`. `renderDic`, `dicStart`, `dicShow`, `dicPlay(slow)` (`DIC_SLOW` : la partie `rate` de
-  `speech.seq`), `dicSubmit` (`recordAnswer` : carnet d’erreurs, `log.dic`/`dicok`), `dicNext`, `dicFinish`,
+  draft, cast, playing}` ou `{done}`. `renderDic`, `dicStart`, `dicShow`, `dicPlay(slow)` (`DIC_SLOW` : la partie `rate` de
+  `speech.seq` ; `dicIdle` à la fin de la lecture, ou par `suspend` qui coupe la voix, `speech.stop` ne rappelant pas la fin), `dicSubmit` (`recordAnswer` : carnet d’erreurs, `log.dic`/`dicok`), `dicNext`, `dicFinish`,
   `dicDoneHTML`, `onDicClick`, `dicKey`. Réglages `dicSize` (`DIC_SIZES`), `dicTag`.
 - **Tirage selon les points faibles** (`settings.adaptive`, vrai par défaut) : dans `pickSeries`, sans filtre de
   compétence, les questions ou lots nouveaux sont mélangés par `weightedShuffle` avec le poids `tagWeights(kind)` de
@@ -177,12 +177,12 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
 - **Plan du jour** (section « the plan of the day », en tête de Progrès) : `makePlan(today)` (mots : `vocabCounts`, nouveaux
   selon la date d’examen, 5 à 30 ; `p5` sur `weakTags("p5")[0]` ; `p7` ;
   `weakKind` parmi p2/p3/p4 puis fm/rf/p6 : une partie sans taux d’abord, à tour de rôle selon le jour, sinon la plus
-  faible ; tailles : la plus petite de `SIZES`), `planToday` (refait quand le jour change), `planState` (fait d’après `log` du jour),
-  `planNext`, `planName`, `planTick` (après `recordAnswer` et `applyGrade` : toast des mots faits dans Mots, plan fini :
-  `log.plan`, toast), `planGo(i)` (`openPart`, puis `startRun(kind, {tag, size, plan: true})` sauf `startBlocked`, ou reprend
+  faible ; tailles : la plus petite de `SIZES`), `planToday` (refait quand le jour change ; `planTick(true)` : plan fini sans réponse ici, par la synchronisation, noté sans message), `planState` (fait d’après `log` du jour),
+  `planNext`, `planName`, `planTick(quiet)` (après `recordAnswer` et `applyGrade` : toast des mots faits dans Mots, plan fini :
+  `log.plan` s’il manque, toast ; aucun pendant un examen blanc ; vrai quand il vient de noter `log.plan`), `planGo(i)` (`openPart`, puis `startRun(kind, {tag, size, plan: true})` sauf `startBlocked`, ou reprend
   la série en cours ; examen blanc en cours : onglet Examen), `planHTML` (`PLAN_SECONDS` pour la durée annoncée), `doneBtns(run)` et `#v-empty` (« Suite du
   plan » : `planBtnHTML`, `data-plan`, un seul écouteur sur `#main`), `dayCount(L)`, `regularityHTML` (`.cal`, quatre semaines
-  du lundi, `.l1`-`.l3`, `.pl`, `.today` ; `.legend`).
+  du lundi, `.l1`-`.l3`, `.pl`, `.today` ; `.legend` ; jours actifs et plans finis comptés sur les jours de la grille).
 - **Vues** : `showView`, `renderView`, `renderCounts`, `renderHome(kind)`, `renderProgress`, `renderSettings`,
   `setSetting` ; sauvegarde `exportBackup` (partage de fichier, sinon téléchargement), `importBackup` (confirmation
   dans une feuille) ; `openSheet`/`closeSheet`, `toast`, `updateApp`. Clavier : `onKey`. Écran d’ordinateur
@@ -226,7 +226,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
 
 - Textes de l’interface en français, tutoiement, majuscule en début de phrase seulement. Typographie : espace fine
   insécable (`NB`) avant `: ; ! ?` (les données gardent une espace ordinaire : `frTypo` à l’affichage), apostrophe
-  `’`, guillemets « », nombre et nom liés (`plural(n, un, plusieurs, html)` : html met le nombre en gras ; jamais de pluriel écrit
+  `’`, guillemets « », nombre et nom liés (`plural(n, un, plusieurs, html)` : html `true` met le nombre en gras, une chaîne le met dans un `<span>` de cette classe ; jamais de pluriel écrit
   à la main).
 - Couleurs uniquement par jetons CSS définis dans chaque bloc de thème (`:root`, `prefers-color-scheme` sur
   `:root:not([data-theme])`, `:root[data-theme="dark"]`) ; texte courant d’au moins 4,5 : 1 sur `--page` et `--bg`.

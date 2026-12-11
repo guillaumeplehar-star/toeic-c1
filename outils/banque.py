@@ -192,7 +192,8 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
                     right = share[ans]
                     if right >= 0.5:
                         warn(n, "la bonne réponse reprend %d %% des mots de la phrase" % (100 * right))
-                    stats["same"] = stats.get("same", 0) + (right >= max(x for i, x in enumerate(share) if i != ans))
+                    # strictly closer than every trap: a tie (none of them taking up a word, say) is no giveaway
+                    stats["same"] = stats.get("same", 0) + (right > max(x for i, x in enumerate(share) if i != ans))
             elif kind == "part2":
                 if r["type"] not in TYPES:
                     err(n, "type inconnu : %s" % r["type"])
@@ -510,7 +511,8 @@ def doubles():
                 continue
             r = dict(zip(want, cells))
             letters = "abc" if entry["type"] == "part2" else "abcd"
-            right = r[letters["ABCD".index(r["reponse"])]] if r["reponse"] in "ABCD"[:len(letters)] else ""
+            ok = len(r["reponse"]) == 1 and r["reponse"] in "ABCD"[:len(letters)]   # not "" nor "AB": "ABCD".index("") is 0
+            right = r[letters["ABCD".index(r["reponse"])]] if ok else ""
             text = r["question"] if entry["type"] == "part2" else r["phrase"]
             items.append((entry["type"], r["id"], right.lower().strip(), content_words(text), text))
     found = 0

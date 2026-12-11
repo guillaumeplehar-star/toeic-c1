@@ -323,6 +323,12 @@ def dictation(page, errors):
     check(d["text"] not in page.inner_text("#dic-run"), "la phrase n'est pas écrite avant la réponse")
     page.click('#dic-run [data-act="slow"]')
     page.wait_for_function("() => window.__said.length >= 2", timeout=5000)
+    # the app sent to the background while the sentence plays: the voice stops, and its end never comes
+    held = page.evaluate("""() => { window.__speechMs = 60000; dicPlay(); const on = $("#dic-wave").classList.contains("on");
+      suspend("dic"); window.__speechMs = null;
+      return [on, $("#dic-wave").classList.contains("on"), $("#dic-msg b").textContent, live.dic.playing]; }""")
+    check(held == [True, False, "À toi", False], "dictée en arrière-plan pendant la lecture : plus de « Écoute… » au retour", held)
+    page.evaluate("() => { live.dic.plays--; }")   # that play not counted in the « 2 écoutes » below
     rate = page.evaluate("() => [window.__said.slice(-1)[0].rate, state.settings.rate]")
     check(abs(rate[0] - rate[1] * 0.7) < 1e-6, "« Plus lentement » : 0,7 fois le débit réglé", rate)
     page.fill("#dic-input", d["text"].upper().replace(",", ""))
@@ -360,6 +366,13 @@ def dictation(page, errors):
     page.click('#dic-run [data-act="stop"]')
     done = nb(page.inner_text("#dic-done"))
     check("Dictée arrêtée" in done and "1 sur 2 phrases sans faute" in done and "À refaire" in done, "Arrêter : le bilan des phrases faites", done)
+    first = words[0].strip(".,!?“”\"")
+    first = first if page.evaluate("w => DIC_CAPS.test(w)", first) else first[0].lower() + first[1:]
+    check("échappé : " + first in done, "mot oublié : écrit comme dans la phrase", (first, done[done.find("échappé"):][:80]))
+    spelled = page.evaluate("""() => { const d = { id: "x-test", text: "Please send the email today." }; DICBYID.set(d.id, d);
+      const run = { ids: [d.id], i: 1, ans: [{ id: d.id, ok: false, pct: 50, typed: "please send the today", plays: 1 }] };
+      const t = dicDoneHTML(run, "stop"); DICBYID.delete(d.id); return t.match(/échappé[^<]*<span[^>]*>([^<]*)/)[1]; }""")
+    check(spelled == "email", "« email » manqué : un seul mot, écrit comme dans la phrase", spelled)
     page.evaluate("() => { window.__said.length = 0; }")
     page.click("#dic-done [data-say-dic]")
     page.wait_for_function("() => window.__said.length >= 1", timeout=5000)
@@ -821,14 +834,28 @@ def plan_du_jour(page, errors):
       for (const it of state.plan.items) if (it.k === "mots") L.n = Math.max(L.n || 0, it.n);
         else L[KINDS[it.k].sets ? it.k + "lots" : it.k] = it.n;
       state.log[t - 1] = { p5: 30 }; state.log[t - 2] = { n: 5 }; delete state.log[t - 3];
+      state.log[t - (dateOfDay(t).getDay() + 6) % 7 - 22] = { n: 9 };   // the day before the first one shown
       planTick(); renderProgress();
     }""")
     text = nb(page.inner_text("#view-progres"))
+    shown = page.evaluate("() => { const t = dayNum(); return (dateOfDay(t).getDay() + 6) % 7 + 22; }")
+    check("3 jours actifs sur les %d derniers" % shown in text, "régularité : seuls les jours de la grille comptent",
+          text[text.find("Régularité"):][:200])
     check(page.evaluate("() => state.log[dayNum()].plan") == 1 and "Plan du jour terminé" in nb(page.inner_text("#toast")), "plan terminé : noté et annoncé")
     check("Plan du jour terminé" in text and page.locator("#view-progres .prow .btn").count() == 0, "Progrès : plan terminé")
     check("Série en cours : 3 jours" in text and "1 plan du jour fini" in text, "régularité : série de jours, plans finis", text[text.find("Régularité"):][:200])
     check(page.locator(".cal i").count() == 28 and page.locator(".cal i.today.pl").count() == 1, "quatre semaines, aujourd'hui en vert")
     shot(page, "plan-du-jour", full=True)
+    # done without an answer here (the other device's work, through the sync): noted when Progrès is shown, quietly
+    quiet = page.evaluate("""() => { delete state.log[dayNum()].plan; state.plan.done = []; $("#toast").hidden = true;
+      renderProgress(); return [state.log[dayNum()].plan, $("#toast").hidden]; }""")
+    check(quiet == [1, True], "plan fini par la synchronisation : noté à l'ouverture de Progrès, sans message", quiet)
+    mock = page.evaluate("""() => { delete state.log[dayNum()].plan; state.plan.done = []; $("#toast").hidden = true;
+      const m = state.mock; state.mock = { stages: [] }; planTick(); state.mock = m;
+      return [state.log[dayNum()].plan, $("#toast").hidden]; }""")
+    check(mock == [1, True], "plan fini pendant un examen blanc : noté, sans message", mock)
+    big = page.evaluate("() => plural(3, 'jour', 'jours', 'big num')")
+    check(big == '<span class="big num">3</span> jours', "plural : le nombre dans une classe donnée", big)
 
 
 def plan_after_words(page, errors):
@@ -855,13 +882,13 @@ def damaged_state(page, errors):
       return [norm({ ids: ["a"], i: 3, ans: [] })[0], norm({ ids: [1, 2], i: 0, ans: [] })[0],
         norm({ ids: ["a", "b"], i: 1, ans: [{ id: "a", typed: "x", pct: 50, ok: false }, "junk"] })[0],
         norm({ ids: ["a", "b"], i: 1, ans: ["junk"] })[0],
-        norm(null, { day: 5, items: [{ k: "p5", n: 10 }, { k: "zz", n: 1 }, { k: "mots", n: -1 }, "x"], done: [1, 0] })[1],
+        norm(null, { day: 5, items: [{ k: "zz", n: 1 }, { k: "p5", n: 10 }, { k: "mots", n: -1 }, "x"], done: [1, 0] })[1],
         norm(null, "plan")[1], norm(null, { day: 5.5, items: [] })[1]];
     }""")
     check(r[0] is None and r[1] is None, "dictée en cours mal formée : oubliée", r[:2])
     check(r[2] is not None and len(r[2]["ans"]) == 1 and "mode" not in r[2], "dictée en cours : les réponses abîmées retirées", r[2])
     check(r[3] is None, "dictée sans la réponse d'une phrase passée : oubliée", r[3])
-    check(r[4] == {"day": 5, "items": [{"k": "p5", "n": 10}], "done": [True, False]}, "plan du jour : les éléments inconnus retirés", r[4])
+    check(r[4] == {"day": 5, "items": [{"k": "p5", "n": 10}], "done": [False]}, "plan du jour : les éléments inconnus retirés, avec leur état", r[4])
     check(r[5] is None and r[6] is None, "plan du jour mal formé : refait", r[5:])
 
 
@@ -920,7 +947,8 @@ def main():
         page.click('[data-set="p2Mode"][data-v="exam"]')
         check(page.is_disabled('#p2-home [data-act="start"]'), "sans voix : pas de mode examen")
         page.click('#p2-home [data-part="dic"]')
-        check("Aucune voix anglaise" in page.inner_text("#dic-home") and page.is_disabled('#dic-home [data-act="start"]'), "sans voix : pas de dictée")
+        check("Aucune voix anglaise sur cet appareil. La dictée en demande une." in page.inner_text("#dic-home")
+              and page.is_disabled('#dic-home [data-act="start"]'), "sans voix : pas de dictée", page.inner_text("#dic-home")[-200:])
         page.click('#dic-home [data-part="p2"]')
         page.click('[data-set="p2Mode"][data-v="train"]')
         page.click('#p2-home [data-act="start"]')
