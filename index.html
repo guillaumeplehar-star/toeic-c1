@@ -456,6 +456,9 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
       <div id="rf-home" hidden></div>
       <div id="rf-run" hidden></div>
       <div id="rf-done" hidden></div>
+      <div id="co-home" hidden></div>
+      <div id="co-run" hidden></div>
+      <div id="co-done" hidden></div>
     </section>
 
     <section class="view" id="view-ecoute" hidden aria-label="Écoute, Part 2">
@@ -501,7 +504,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "11 décembre 2026 à 17 h 31";
+const BUILD = "12 décembre 2026 à 17 h 39";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -549,7 +552,9 @@ const P7_TYPES = { idee: "Idée principale", detail: "Détails", inference: "Dé
 // the six parts: p2 and p5 one question at a time, the others by sets (a text or a recording and its questions)
 const FM_TAGS = { nom: "Nom", adjectif: "Adjectif", adverbe: "Adverbe", verbe: "Verbe", participe: "Participe en -ing ou -ed" };
 const RF_TAGS = { synonyme: "Synonymes", general: "Généralisation", structure: "Autre construction", implicite: "Sens implicite" };
-// the parts of the test, then two exercises beside them (extra: not in mock tests); filtre: the name of the skill filter
+const CO_TAGS = { "verbe-nom": "Verbe + nom", "verbe-prep": "Verbe + préposition", "adj-prep": "Adjectif ou nom + préposition",
+  locution: "Locutions", adverbe: "Adverbe ou adjectif" };
+// the parts of the test, then three exercises beside them (extra: not in mock tests); filtre: the name of the skill filter
 const KINDS = {
   p2: { tab: "ecoute", nom: "Part 2", titre: "question-réponse", tags: P2_TYPES, filtre: "Type de question" },
   p3: { tab: "ecoute", nom: "Part 3", titre: "conversations", tags: P34_TYPES, sets: true, listen: true, unit: ["conversation", "conversations"] },
@@ -559,13 +564,14 @@ const KINDS = {
   p7: { tab: "lecture", nom: "Part 7", titre: "lecture", tags: P7_TYPES, sets: true, unit: ["lot", "lots"], pace: P7_SECONDS },
   fm: { tab: "lecture", nom: "Familles de mots", titre: "la bonne forme", tags: FM_TAGS, pace: 15, extra: true, filtre: "Nature du mot" },
   rf: { tab: "lecture", nom: "Reformulations", titre: "le même sens", tags: RF_TAGS, pace: 30, extra: true, filtre: "Type de reformulation" },
+  co: { tab: "lecture", nom: "Collocations", titre: "les mots qui vont ensemble", tags: CO_TAGS, pace: 15, extra: true, filtre: "Type d’expression" },
 };
 const TAB_KINDS = { lecture: ["p5", "p6", "p7"], ecoute: ["p2", "p3", "p4"] };
-const TAB_EXTRAS = { lecture: ["fm", "rf"], ecoute: ["dic"] };   // the exercises of each tab, after its parts
+const TAB_EXTRAS = { lecture: ["fm", "rf", "co"], ecoute: ["dic"] };   // the exercises of each tab, after its parts
 const SET_FILTERS = { p7: [["", "Tous"], ["simple", "Un document"], ["multiple", "Plusieurs"]] };
 const DIC_SIZES = [5, 10, 20];                    // sentences per dictation
 const DIC_SLOW = 0.7;                              // « Plus lentement »: the device's rate times this
-const SIZES = { fm: [10, 20, 30], rf: [10, 20, 30], p5: [10, 20, 30], p2: [10, 15, 25], p3: [3, 5, 10], p4: [3, 5, 10], p6: [2, 4, 6], p7: [2, 4, 8] };
+const SIZES = { fm: [10, 20, 30], rf: [10, 20, 30], co: [10, 20, 30], p5: [10, 20, 30], p2: [10, 15, 25], p3: [3, 5, 10], p4: [3, 5, 10], p6: [2, 4, 6], p7: [2, 4, 8] };
 // mock tests: questions or sets per part (p7s: questions of single-document sets, p7m: double and triple sets) and
 // minutes for reading; listening goes at the pace of the recordings. The real test: 100 + 100 questions, 75 min of reading.
 const MOCK_FORMATS = {
@@ -586,7 +592,8 @@ const DEFAULTS = { theme: "auto", textSize: "m", firstSide: "en", autoAudio: tru
   accents: ["us", "gb", "au", "ca"], p5Size: 20, p5Mode: "train", p5Tag: "", p2Size: 15, p2Mode: "train", p2Tag: "",
   p3Size: 5, p3Mode: "train", p3Tag: "", p4Size: 5, p4Mode: "train", p4Tag: "", p6Size: 4, p6Mode: "train", p6Tag: "",
   p7Size: 4, p7Mode: "train", p7Tag: "", dicSize: 10, dicTag: "", fmSize: 10, fmMode: "train", fmTag: "",
-  rfSize: 10, rfMode: "train", rfTag: "", readPart: "p5", listenPart: "p2", adaptive: true, proofFind: false, mockFormat: "full", exam: "", view: "mots",
+  rfSize: 10, rfMode: "train", rfTag: "", coSize: 10, coMode: "train", coTag: "",
+  readPart: "p5", listenPart: "p2", adaptive: true, proofFind: false, mockFormat: "full", exam: "", view: "mots",
   voiceChoice: {} };
 
 /* ---------- utilities ---------- */
@@ -732,13 +739,13 @@ async function getText(url) {
 }
 async function loadBank() {
   const cfg = JSON.parse(await getText("banque/banque.json"));
-  const files = (cfg.listes || []).filter(f => f && f.id && f.fichier && /^(mots|part[2-7]|familles|reformulations)$/.test(f.type));
+  const files = (cfg.listes || []).filter(f => f && f.id && f.fichier && /^(mots|part[2-7]|familles|reformulations|collocations)$/.test(f.type));
   const texts = await Promise.all(files.map(f => getText("banque/" + f.fichier).catch(() => null)));
   buildBank(files, texts);
 }
 function buildBank(files, texts) {
   BANK = files; VLISTS = []; WORDS = []; WBYID = new Map(); P5 = []; P2 = []; QBYID = new Map(); missingFiles = [];
-  SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [], fm: [], rf: [] }; SBYID = new Map();
+  SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [], fm: [], rf: [], co: [] }; SBYID = new Map();
   files.forEach((f, fi) => {
     const text = texts[fi];
     if (text == null) { missingFiles.push(f.nom || f.fichier); return; }
@@ -763,14 +770,14 @@ function buildBank(files, texts) {
       });
       VLISTS.push(L);
     } else {
-      const kind = { part5: "p5", part2: "p2", familles: "fm", reformulations: "rf" }[f.type], four = kind !== "p2";
+      const kind = { part5: "p5", part2: "p2", familles: "fm", reformulations: "rf", collocations: "co" }[f.type], four = kind !== "p2";
       for (const r of rows) {
         const ans = (four ? "ABCD" : "ABC").indexOf((r.reponse || "").toUpperCase());
         if (!r.id || ans < 0 || QBYID.has(r.id)) continue;
         if (four ? !r.phrase || !r.d || (kind !== "rf" && !r.phrase.includes("-------")) : !r.question || !r.c) continue;
-        const q = four   // fam: the word family (families); ctx: where the sentence comes from (reformulations)
+        const q = four   // fam: the word family (families) or the expressions to remember (collocations); ctx: where the sentence comes from (reformulations)
           ? { id: r.id, kind, set: f.id, text: r.phrase, opts: [r.a, r.b, r.c, r.d], ans, tag: r.competence, lvl: r.niveau, expl: r.explication,
-            tr: r.traduction, fam: r.famille || "", ctx: r.contexte || "" }
+            tr: r.traduction, fam: r.famille || r.expressions || "", ctx: r.contexte || "" }
           : { id: r.id, kind: "p2", set: f.id, text: r.question, opts: [r.a, r.b, r.c], ans, tag: r.type, expl: r.explication, tq: r.tq, topts: [r.ta, r.tb, r.tc] };
         (kind === "p5" ? P5 : kind === "p2" ? P2 : QS[kind]).push(q); QBYID.set(q.id, q);
       }
@@ -1386,6 +1393,7 @@ const INTROS = {
   p7: "Un, deux ou trois documents (courriels, articles, formulaires, textos…) et leurs questions. Vise une minute par question pour finir la Part 7 à temps.",
   fm: "Une phrase à trou et quatre mots d’une même famille (*decide*, *decision*, *decisive*, *decisively*) : choisis la forme qui convient. Regarde ce qui entoure le trou : article, verbe, nom, adjectif. Après ta réponse, toute la famille et son sens.",
   rf: "Au TOEIC, la bonne réponse redit rarement les mots du texte : elle les reformule. Une phrase entendue ou lue, quatre phrases : choisis celle qui a le même sens. Méfie-toi de celles qui reprennent les mêmes mots.",
+  co: "Une phrase à trou et quatre mots de sens ou de forme proches : un seul va avec le reste de l’expression (*reach an agreement*, *comply with*, *on short notice*). Beaucoup de pièges sont des calques du français. Après ta réponse, l’expression à retenir et ses voisines.",
 };
 const MODE_HINTS = {
   exam: { p2: "Une seule écoute, 5 secondes pour répondre, correction à la fin.",
@@ -1399,7 +1407,8 @@ const MODE_HINTS = {
     p6: "Correction, explications et traduction après chaque texte.",
     p7: "Correction, explications et traduction après chaque lot.",
     fm: "Correction, explication et famille du mot après chaque question.",
-    rf: "Correction et explication après chaque question ; la phrase peut être lue à voix haute." },
+    rf: "Correction et explication après chaque question ; la phrase peut être lue à voix haute.",
+    co: "Correction, explication et expressions à retenir après chaque question." },
 };
 function partSelHTML(kind) {                       // the parts of the test on this tab, then the exercises beside them
   const tab = tabOf(kind);
@@ -1521,7 +1530,7 @@ function sayText(id, btn) {                        // a reformulation's sentence
   const V = voicePair();
   speech.seq([{ text: q.text, voice: V.q, pitch: V.pq }], null, btn);
 }
-function famHTML(q) { return q.fam ? `<p class="fam"><b>La famille</b>${NB}: ${frHTML(q.fam)}</p>` : ""; }
+function famHTML(q) { return q.fam ? `<p class="fam"><b>${q.kind === "co" ? "À retenir" : "La famille"}</b>${NB}: ${frHTML(q.fam)}</p>` : ""; }
 function sentenceHTML(q, fill, cls) {
   const [a, ...b] = q.text.split("-------");
   const gap = fill == null ? `<span class="gap"><span class="sr">trou</span></span>` : `<span class="fill ${cls || "ok"}">${esc(fill)}</span>`;
@@ -2431,7 +2440,7 @@ function renderProgress() {
 // (on the weakest skill when one is below the C1 mark), two Part 7 sets, the weakest part of listening, and the weakest
 // of the other exercises. An item is done by what the day's log counts, wherever the work was done (another series, the
 // other device): cards, questions, or sets for Parts 3, 4, 6 and 7 (log key <kind>lots). The log notes a plan done (plan).
-const PLAN_SECONDS = { mots: 10, p2: 25, p3: 80, p4: 80, p5: 25, p6: 200, p7: 240, fm: 20, rf: 35 };   // per card, question or set
+const PLAN_SECONDS = { mots: 10, p2: 25, p3: 80, p4: 80, p5: 25, p6: 200, p7: 240, fm: 20, rf: 35, co: 20 };   // per card, question or set
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function rateOf(kind) { const st = qStats(pool(kind)); return st.seen >= MIN_N ? pct(st.first, st.seen) : null; }
 function weakKind(kinds, today) {                  // a part not tried enough first (in turn from one day to the next), else the lowest rate
@@ -2453,7 +2462,7 @@ function makePlan(today) {
   add("p5", w5 && w5[0], w5 ? `Sur ta compétence la plus faible${NB}: ${tagName("p5", w5)} (${w5[1]}${NB}% au premier essai)` :
     S.adaptive ? "Série mêlée, plus de questions là où tu rates le plus" : "Série mêlée");
   add("p7", "", "54 questions sur 100 de la lecture à l’examen");
-  for (const [kinds, what] of [[["p2", "p3", "p4"], "Ta partie d’écoute la plus faible"], [["fm", "rf", "p6"], "Ton exercice le plus faible"]]) {
+  for (const [kinds, what] of [[["p2", "p3", "p4"], "Ta partie d’écoute la plus faible"], [["fm", "rf", "co", "p6"], "Ton exercice le plus faible"]]) {
     const k = weakKind(kinds, today);
     if (!k) continue;
     const r = rateOf(k), w = KINDS[k].sets ? null : weakTags(k)[0];
@@ -3361,7 +3370,7 @@ function bind() {
   $("#v-browse").addEventListener("click", browseSheet);
   $("#main").addEventListener("click", e => { const b = e.target.closest("[data-plan]"); if (b) planGo(Number(b.dataset.plan)); });
   for (const tab of ["lecture", "ecoute"]) $(`#view-${tab}`).addEventListener("click", e => onKindClick(partOf(tab), e));
-  for (const kind of Object.keys(KINDS).filter(k => !KINDS[k].sets)) {   // Parts 2 and 5, the two exercises
+  for (const kind of Object.keys(KINDS).filter(k => !KINDS[k].sets)) {   // Parts 2 and 5, the three exercises
     if (KINDS[kind].tab === "lecture") $(`#${kind}-run`).innerHTML = soloRunHTML(kind);
     $(`#${kind}-stop`).addEventListener("click", () => stopRun(kind));
   }

@@ -810,9 +810,9 @@ def backup(page, errors):
 
 
 def exercises(page, errors):
-    print("\n— Lecture : familles de mots et reformulations (vraie banque)")
+    print("\n— Lecture : familles de mots, reformulations et collocations (vraie banque)")
     page.click('.tab[data-view="lecture"]')
-    check(page.locator('#p5-home .exsel [data-part]').count() == 2, "deux exercices sous les Parts 5 à 7")
+    check(page.locator('#p5-home .exsel [data-part]').count() == 3, "trois exercices sous les Parts 5 à 7")
     page.click('#p5-home [data-part="fm"]')
     home = page.inner_text("#fm-home")
     check(page.is_visible("#fm-home") and "Familles de mots" in home and "Nature du mot" in home, "accueil des familles de mots", home[:200])
@@ -874,13 +874,41 @@ def exercises(page, errors):
     check("1 / 1" in done and "objectif : 15 s" in done, "bilan de l'examen, avec l'allure visée", done[:200])
     page.click('#fm-done [data-act="home"]')
     page.click('#fm-home [data-set="fmMode"][data-v="train"]')
+
+    page.click('#fm-home [data-part="co"]')
+    home = page.inner_text("#co-home")
+    check(page.is_visible("#co-home") and "Collocations" in home and "Type d’expression" in home, "accueil des collocations", home[:200])
+    check(page.locator('#co-home [data-tag]').count() == 6, "un filtre par type d'expression (et Tous)")
+    shot(page, "collocations-accueil", full=True)
+    page.click('#co-home [data-tag="locution"]')
+    page.click('#co-home [data-act="start"]')
+    tags = page.evaluate("() => state.runs.co.ids.map(id => QBYID.get(id).tag)")
+    check(len(tags) == 10 and set(tags) == {"locution"}, "série de 10 locutions", tags)
+    page.evaluate("() => { state.settings.coTag = ''; save(); }")
+    q = page.evaluate("() => curQ('co')")
+    check(page.is_visible("#co-text .gap") and page.locator("#co-opts .opt").count() == 4, "phrase à trou, quatre propositions")
+    page.click('#co-opts .opt[data-c="%d"]' % ((q["ans"] + 1) % 4))
+    fb = page.inner_text("#co-fb")
+    check("Raté" in fb and "À retenir" in fb and "La famille" not in fb, "correction avec les expressions à retenir", fb[:200])
+    check(page.locator("#co-fb .fam i[lang=en]").count() >= 2, "les expressions en italique, en anglais")
+    check(nb(page.inner_text("#co-text .fill")) == q["opts"][q["ans"]], "le trou est rempli par la bonne réponse")
+    shot(page, "collocations-correction", full=True)
+    page.click('#co-stop')
+    done = nb(page.inner_text("#co-done"))
+    check("0 / 1" in done and "Par type d’expression" in done and page.locator("#co-done .errlist .fam").count() == 1,
+          "bilan : par type d'expression, l'erreur avec ses expressions", done[:200])
+    page.click('#co-done [data-act="home"]')
+    words = page.evaluate("() => { const bad = []; for (const q of QS.co) { const said = [...(q.fam + ' ' + q.expl).matchAll(/\\*([^*]+)\\*/g)].map(m => m[1].toLowerCase()).join(' | ');"
+                          " if (!said.includes(q.opts[q.ans].toLowerCase())) bad.push(q.id); } return bad; }")
+    check(words == [], "chaque collocation est écrite avec la bonne réponse dans la correction", words)
     page.click('.tab[data-view="progres"]')
     prog = page.inner_text("#view-progres")
-    check("Familles de mots" in prog and "Reformulations" in prog, "Progrès compte les deux exercices")
+    check("Familles de mots" in prog and "Reformulations" in prog and "Collocations" in prog, "Progrès compte les trois exercices")
     page.click('.tab[data-view="reglages"]')
     app = nb(page.inner_text("#view-reglages"))
-    n = page.evaluate("() => [QS.fm.length, QS.rf.length]")
-    check("familles de mots : %d" % n[0] in app and "reformulations : %d" % n[1] in app, "Réglages › Appli compte les deux exercices", n)
+    n = page.evaluate("() => [QS.fm.length, QS.rf.length, QS.co.length]")
+    check("familles de mots : %d" % n[0] in app and "reformulations : %d" % n[1] in app and "collocations : %d" % n[2] in app,
+          "Réglages › Appli compte les trois exercices", n)
 
 
 def plan_du_jour(page, errors):
@@ -1096,7 +1124,7 @@ def main():
         print("\n— vraie banque")
         real = fresh_copy("site-reel", real_bank=True)
         httpd2, url2 = serve(real)
-        expected = {"mots": 0, "part2": 0, "part3": 0, "part4": 0, "part5": 0, "part6": 0, "part7": 0, "familles": 0, "reformulations": 0}
+        expected = {"mots": 0, "part2": 0, "part3": 0, "part4": 0, "part5": 0, "part6": 0, "part7": 0, "familles": 0, "reformulations": 0, "collocations": 0}
         config = json.load(open(os.path.join(real, "banque", "banque.json"), encoding="utf-8"))
         for entry in config["listes"]:
             path = os.path.join(real, "banque", entry["fichier"])
@@ -1111,7 +1139,7 @@ def main():
         page.goto(url2)
         wait_ready(page)
         got = page.evaluate("() => ({mots: WORDS.length, part2: P2.length, part3: QS.p3.length, part4: QS.p4.length, part5: P5.length, "
-                            "part6: QS.p6.length, part7: QS.p7.length, familles: QS.fm.length, reformulations: QS.rf.length, missing: missingFiles})")
+                            "part6: QS.p6.length, part7: QS.p7.length, familles: QS.fm.length, reformulations: QS.rf.length, collocations: QS.co.length, missing: missingFiles})")
         check(got["missing"] == [], "tous les fichiers de la banque sont lus", got["missing"])
         check({k: got[k] for k in expected} == expected, "chaque ligne de la banque devient une carte ou une question", (got, expected))
         n = page.evaluate("""() => { const q = {}; for (const s of mockStages('full'))

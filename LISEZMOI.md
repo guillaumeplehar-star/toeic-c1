@@ -8,7 +8,7 @@ Elle couvre :
 
 - **Mots** : le vocabulaire du TOEIC au niveau B2+ à C1, en cartes à seaux, avec la voix ;
 - **Lecture** : Part 5 (phrases à trous), Part 6 (textes à trous), Part 7 (documents simples, doubles, triples),
-  et deux exercices : familles de mots et reformulations ;
+  et trois exercices : familles de mots, reformulations et collocations ;
 - **Écoute** : Part 2 (question-réponse), Part 3 (conversations), Part 4 (exposés), lues par les voix anglaises de
   l’appareil, et une dictée de phrases tirées des Parts 3 et 4.
 
@@ -69,9 +69,9 @@ reste des questions jamais vues.
 Une série en cours est gardée : si l’appli se ferme, tu la reprends depuis l’onglet. Le chronomètre s’arrête
 quand l’appli passe en arrière-plan.
 
-## 3 bis. Lecture : familles de mots et reformulations
+## 3 bis. Lecture : familles de mots, reformulations et collocations
 
-Sous les Parts 5, 6 et 7, la ligne **Exercices** propose deux entraînements qui ne sont pas des parties du test,
+Sous les Parts 5, 6 et 7, la ligne **Exercices** propose trois entraînements qui ne sont pas des parties du test,
 mais travaillent ce qui fait la différence au niveau C1. Ils se font comme la Part 5 : entraînement ou examen,
 10, 20 ou 30 questions, un filtre, carnet d’erreurs, série gardée si l’appli se ferme.
 
@@ -84,6 +84,11 @@ mais travaillent ce qui fait la différence au niveau C1. Ils se font comme la P
   et quatre phrases : une seule a le même sens. **Écouter** la lit à voix haute. Le filtre choisit le procédé :
   synonymes, généralisation (*printers and copiers* → *office equipment*), autre construction (*not until Friday* →
   *only after Friday*), sens implicite. Rythme visé : 30 secondes.
+- **Collocations** : les mots qui vont ensemble. Une phrase à trou et quatre mots proches ; un seul entre dans
+  l’expression (*reach an agreement*, *comply with*, *on short notice*). Beaucoup de pièges sont des calques du
+  français (*depend of*, *pronounce a speech*). Après ta réponse, **À retenir** donne l’expression et ses voisines avec
+  leur sens. Le filtre choisit le type : verbe + nom, verbe + préposition, adjectif ou nom + préposition, locutions,
+  adverbe ou adjectif. 100 phrases, 20 par type ; rythme visé : 15 secondes.
 
 ## 4. Écoute : Part 2
 
@@ -201,7 +206,8 @@ côté pour la série.
 - **Part 7** : 2 lots ;
 - **Écoute** : la partie la plus faible au premier essai parmi les Parts 2, 3 et 4 (une partie encore peu faite
   passe d’abord) : 10 questions ou 3 conversations ou exposés, sur ton type de question le plus faible en Part 2 ;
-- **un exercice** : le plus faible parmi les familles de mots, les reformulations et la Part 6, de même.
+- **un exercice** : le plus faible parmi les familles de mots, les reformulations, les collocations et la
+  Part 6, de même.
 
 **Commencer** lance la série du plan (ou reprend celle en cours) ; à la fin, **Suite du plan** passe à l’élément
 suivant. Un élément est coché dès que le travail du jour suffit, d’où qu’il vienne : une autre série de la même
@@ -220,7 +226,8 @@ Puis :
 - pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
   d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
   repère C1 (90 % de réussite, une estimation : ETS ne publie pas sa table de conversion) ;
-- les familles de mots et les reformulations, comme une partie, par nature du mot ou par procédé ;
+- les familles de mots, les reformulations et les collocations, comme une partie, par nature du mot, par procédé ou par
+  type d’expression ;
 - la dictée : phrases faites, sans faute du premier coup, part des mots entendus, carnet d’erreurs ;
 - l’activité des deux dernières semaines, jour par jour.
 
@@ -278,8 +285,8 @@ puis http://localhost:8000.
 
 ### La banque de contenu
 
-`banque/banque.json` liste les fichiers. Les mots, les Parts 2 et 5, les familles de mots (`familles-a.tsv`) et les
-reformulations (`reformulations-a.tsv`) sont dans des fichiers `.tsv` (texte séparé par des tabulations, lisible
+`banque/banque.json` liste les fichiers. Les mots, les Parts 2 et 5, les familles de mots (`familles-a.tsv`), les
+reformulations (`reformulations-a.tsv`) et les collocations (`collocations-a.tsv`) sont dans des fichiers `.tsv` (texte séparé par des tabulations, lisible
 dans un tableur) ; les Parts 3, 4, 6 et 7, faites de lots, dans des fichiers `.json`.
 Le format exact et les règles de rédaction sont dans `outils/consignes.md`. Après toute modification :
 

@@ -33,6 +33,7 @@
     { "id": "7d", "type": "part7", "nom": "Part 7, documents multiples, série D", "fichier": "part7-d.json" },
     { "id": "7e", "type": "part7", "nom": "Part 7, documents simples, série E", "fichier": "part7-e.json" },
     { "id": "fa", "type": "familles", "nom": "Familles de mots, série A", "fichier": "familles-a.tsv" },
-    { "id": "ra", "type": "reformulations", "nom": "Reformulations, série A", "fichier": "reformulations-a.tsv" }
+    { "id": "ra", "type": "reformulations", "nom": "Reformulations, série A", "fichier": "reformulations-a.tsv" },
+    { "id": "ca", "type": "collocations", "nom": "Collocations, série A", "fichier": "collocations-a.tsv" }
   ]
 }

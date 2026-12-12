@@ -17,7 +17,8 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
 (documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
 et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
-(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples). La Part 1 (photos)
+(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture).
+La Part 1 (photos)
 est laissée de côté.
 
 ## Fichiers
@@ -28,7 +29,7 @@ est laissée de côté.
 | `sw.js` | Service worker : réseau d’abord (4 s au plus), sinon copie locale (caches `cap945-…`). |
 | `manifest.webmanifest`, `*.png` | Installation sur l’écran d’accueil ; icônes dessinées par `outils/icones.py`. |
 | `fonts/` | Andika (police `"AndikaX"`, sous-ensembles latins, licence OFL), reprise de 形音义. |
-| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots ou de reformulations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7. |
+| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations` / `collocations`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots, de reformulations ou de collocations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7. |
 | `outils/consignes.md` | Format exact des fichiers et règles de rédaction et de relecture (à donner aux agents qui écrivent du contenu). |
 | `outils/banque.py` | `verifier` (dont la preuve `ev` des Parts 3, 4, 7 : chaque extrait une seule fois dans le lot ; une question sans preuve est signalée), `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
 | `outils/version_appli.py` | À lancer après toute modification de l’appli : `const BUILD` et `VERSION`/`EXTRA` de `sw.js`. |
@@ -59,12 +60,12 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `KINDS`),
   `P2_WINDOW = 5000`, `P34_WINDOW = 8000` (par question, +4 s avec un graphique), `PREREAD = 3000` (lecture des
   questions avant l’audio, par question), `MIN_N = 5` (premières réponses pour donner un taux), `C1_MARK = 90`, `P5_TAGS`, `P2_TYPES`, `P34_TYPES`, `P6_TYPES`, `P7_TYPES`,
-  **`KINDS`** (les six parties `p2` … `p7` et les exercices `fm` familles de mots, `rf` reformulations : onglet, nom,
+  **`KINDS`** (les six parties `p2` … `p7` et les exercices `fm` familles de mots, `rf` reformulations, `co` collocations : onglet, nom,
   types de questions, `filtre` (titre du filtre), `sets` pour les parties par lots, `listen`, `unit`, `pace`, `extra`
   pour un exercice hors du test), `TAB_KINDS` (les parties de chaque onglet), `TAB_EXTRAS` (les exercices : Lecture
-  `fm`, `rf` ; Écoute `dic`), `FM_TAGS`, `RF_TAGS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
+  `fm`, `rf`, `co` ; Écoute `dic`), `FM_TAGS`, `RF_TAGS`, `CO_TAGS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
   (voix fantaisie d’Apple écartées), `FEMALE_VOICES`/`MALE_VOICES` (sexe d’une voix d’après son nom), `SIZES`,
-  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `dicSize`, `dicTag`, `readPart`, `listenPart`, `proofFind`), `BUILD`.
+  `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `co…`, `dicSize`, `dicTag`, `readPart`, `listenPart`, `proofFind`), `BUILD`.
 - **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks, plan}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
   `{r réponses, ok, l, f 1 si réussie au premier essai, e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
@@ -85,7 +86,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `vstudy {cur, turned}`, `vShow`, `vNext`, `renderVocab(fresh)` (lit le mot si `autoAudio`), `vTurn`, `vGrade`,
   `browseSheet`. Exemple : `{mot}` → `<mark>` (`exHTML`) ; texte français : `*anglais*` → `<i lang="en">` (`frHTML`,
   avec `frTypo`).
-- **Séries** (Part 5 `p5`, Part 2 `p2`, familles de mots `fm`, reformulations `rf` : même code ; tout ce qui n’est
+- **Séries** (Part 5 `p5`, Part 2 `p2`, familles de mots `fm`, reformulations `rf`, collocations `co` : même code ; tout ce qui n’est
   pas `p2` se lit, quatre propositions) : `qStats(pool)`, `pickSeries(kind, size, tag)` (erreurs dues
   d’abord, la moitié au plus tant qu’il reste du neuf, puis nouvelles, puis les plus anciennes, puis les erreurs pas
   encore dues : `drawOrder`, partagé avec la dictée), `startRun` (`startBlocked` : partie d’écoute en examen sans voix),
@@ -94,13 +95,14 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `finish(kind, why)` (`end`, `stop`, `time`) → `doneHTML`, `suspend` (onglet quitté ou appli en arrière-plan :
   chronomètre arrêté, voix coupée ; au retour `showQuestion`). `live[kind]` : ce qui est à l’écran (minuteries,
   voix de l’item, `done` = résultats de la dernière série). Panneaux `#p5-home`/`#p5-run`/`#p5-done` (`panel`) ; ceux
-  de série de `p5`, `fm` et `rf` sont écrits par `soloRunHTML` au démarrage (`bind`). `tabOf(kind)`, `setPart(kind)`
+  de série de `p5`, `fm`, `rf` et `co` sont écrits par `soloRunHTML` au démarrage (`bind`). `tabOf(kind)`, `setPart(kind)`
   (partie montrée dans son onglet), `openPart(kind, on)`. Accueil : `chipsHTML` (filtres), `segHTML`, `dropAskHTML`
   (confirmation « Abandonner », aussi pour la dictée et l’examen blanc) ; `onKindClick` traite `data-set` et `data-tag`
   pour toutes les parties et la dictée.
   `questionHTML(q, done)` : phrase à trou (`sentenceHTML`), ou pour `rf` le contexte `.rf-ctx`, la phrase de départ
   `.rf-src` avec un bouton `[data-say-text]` (`sayText` : une voix de `voicePair`) et la question `.rf-ask`.
-  `famHTML(q)` : la famille du mot (colonne `famille`) dans la correction et le bilan. Sélecteur : `partSelHTML`
+  `famHTML(q)` : la famille du mot (colonne `famille`) ou « À retenir » pour `co` (colonne `expressions`), les deux
+  dans `q.fam`, dans la correction et le bilan. Sélecteur : `partSelHTML`
   (parties en `seg`, exercices en puces `.exsel`).
 - **Lots** (Parts 3, 4, 6, 7) : `addSet` (chaque question prend l’id du lot et son rang, `3a-001-2`, et entre dans
   `QBYID`, `QS[kind]`), `SETS[kind]`, `SBYID`, `pool(kind)` (questions d’une partie). Série : `ids` = ids de lots,
@@ -193,7 +195,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   texte dans `#p2-read`), `replayItem`.
 - **Plan du jour** (section « the plan of the day », en tête de Progrès) : `makePlan(today)` (mots : `vocabCounts`, nouveaux
   selon la date d’examen, 5 à 30 ; `p5` sur `weakTags("p5")[0]` ; `p7` ;
-  `weakKind` parmi p2/p3/p4 puis fm/rf/p6 : une partie sans taux d’abord, à tour de rôle selon le jour, sinon la plus
+  `weakKind` parmi p2/p3/p4 puis fm/rf/co/p6 : une partie sans taux d’abord, à tour de rôle selon le jour, sinon la plus
   faible ; tailles : la plus petite de `SIZES`), `planToday` (refait quand le jour change ; `planTick(true)` : plan fini sans réponse ici, par la synchronisation, noté sans message), `planState` (fait d’après `log` du jour),
   `planNext`, `planName`, `planTick(quiet)` (après `recordAnswer` et `applyGrade` : toast des mots faits dans Mots, plan fini :
   `log.plan` s’il manque, toast ; aucun pendant un examen blanc ; vrai quand il vient de noter `log.plan`), `planGo(i)` (`openPart`, puis `startRun(kind, {tag, size, plan: true})` sauf `startBlocked`, ou reprend

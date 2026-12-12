@@ -194,6 +194,42 @@ id	phrase	a	b	c	d	reponse	competence	niveau	famille	explication	traduction
 Chaque famille sert à **deux phrases** dont la réponse est une forme différente ; pas deux fois la même famille
 au-delà. Prends de préférence des familles des listes de vocabulaire (`mots-*.tsv`).
 
+## Collocations : `banque/collocations-<série>.tsv`
+
+Exercice de l'onglet Lecture : une phrase à trou et quatre mots de sens ou de forme proches ; un seul va avec le reste
+de l'expression (*reach an agreement*, *comply with*, *on short notice*, *readily available*). Après sa réponse,
+l'appli montre l'expression et ses voisines (« À retenir »).
+
+En-tête :
+
+```
+id	phrase	a	b	c	d	reponse	competence	niveau	expressions	explication	traduction
+```
+
+- `id` : `ca-001`, `ca-002`…
+- `phrase` : une phrase anglaise de 10 à 35 mots, style TOEIC, avec **exactement un** trou `-------`.
+- `reponse` : répartition équilibrée, sans suite prévisible.
+- `competence` : une de ces valeurs exactement, 20 sur 100 chacune :
+  - `verbe-nom` : *place an order*, *draw a conclusion*, *bear the cost* ;
+  - `verbe-prep` : *object to*, *stem from*, *be reimbursed for* (le trou est la préposition ou, devant elle, le verbe) ;
+  - `adj-prep` : adjectif ou nom + préposition, *exempt from*, *a shortage of* ;
+  - `locution` : *at full capacity*, *in the event of*, *until further notice* ;
+  - `adverbe` : adverbe ou adjectif qui va avec le mot, *highly recommended*, *a tight budget*.
+- `niveau` : `B2` ou `C1` (au moins un tiers de C1).
+- `expressions` : en français, l'expression de la phrase puis deux ou trois voisines (même verbe, même nom, contraire),
+  chacune entre astérisques et suivie de son sens, séparées par ` · ` : `*meet a deadline* respecter un délai · *miss a
+  deadline* dépasser un délai`.
+- `explication` : en français, une à trois phrases : l'expression **avec la bonne réponse telle qu'elle est écrite dans
+  les propositions** (`verifier` la cherche entre astérisques, ici ou dans `expressions`), puis ce qui écarte les pièges.
+- `traduction` : la phrase traduite en français, trou rempli.
+
+Exigences :
+- Les pièges : un calque du français (*depend of*, *pronounce a speech*), un synonyme qui n'entre pas dans l'expression
+  (*hit a balance*), un verbe qui demande une autre préposition, un mot qui ressemble (*considerate*).
+- Un piège est faux **dans l'usage courant**, pas seulement moins élégant : écarte les variantes admises (*at short
+  notice*, *congratulate for*, *demand on*, *heavily booked*), y compris entre anglais américain et britannique.
+- Vérifie qu'une autre préposition ne donne pas une phrase possible avec un autre sens.
+
 ## Reformulations : `banque/reformulations-<série>.tsv`
 
 Exercice de l'onglet Lecture : au TOEIC, la bonne réponse redit rarement les mots du document ou de

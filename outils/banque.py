@@ -3,7 +3,7 @@
 """Contrôle de la banque de Cap 945 (banque/banque.json et ses fichiers TSV).
 
     py outils\\banque.py verifier      contrôle tout ; code 1 s'il y a une erreur (TSV : mots, Parts 2 et 5, familles de mots,
-                                     reformulations ; JSON : Parts 3, 4, 6, 7)
+                                     reformulations, collocations ; JSON : Parts 3, 4, 6, 7)
     py outils\\banque.py stats         répartition des réponses, compétences, niveaux et types par fichier
     py outils\\banque.py corriger      remplace les apostrophes droites par ’ et retire les espaces en trop
     py outils\\banque.py doublons      questions trop proches (même bonne réponse et phrase semblable, ou phrase presque identique)
@@ -25,21 +25,23 @@ HEADERS = {
     "part2": ["id", "question", "a", "b", "c", "reponse", "type", "explication", "tq", "ta", "tb", "tc"],
     "familles": ["id", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "famille", "explication", "traduction"],
     "reformulations": ["id", "contexte", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "explication", "traduction"],
+    "collocations": ["id", "phrase", "a", "b", "c", "d", "reponse", "competence", "niveau", "expressions", "explication", "traduction"],
 }
 REQUIRED = {**HEADERS, "mots": ["anglais", "nature", "francais", "exemple", "traduction"]}   # columns never empty
-PREFIX = {"part5": "5", "part2": "2", "familles": "f", "reformulations": "r"}   # ids : 5a-001, fa-001, ra-001
+PREFIX = {"part5": "5", "part2": "2", "familles": "f", "reformulations": "r", "collocations": "c"}   # ids : 5a-001, fa-001, ra-001, ca-001
 FM_TAGS = {"nom", "adjectif", "adverbe", "verbe", "participe"}
 RF_TAGS = {"synonyme", "general", "structure", "implicite"}
+CO_TAGS = {"verbe-nom", "verbe-prep", "adj-prep", "locution", "adverbe"}
 NATURES = {"nom", "verbe", "adjectif", "adverbe", "verbe à particule", "expression", "préposition", "conjonction"}
 COMPETENCES = {"forme", "verbe", "vocab", "lien", "prep", "pronom", "compar"}
 NIVEAUX = {"B2", "C1"}
 TYPES = {"wh", "oui-non", "choix", "neg-tag", "demande", "affirm"}
 # the sentence questions: tags allowed (column competence) and the message for another, fewest words in the sentence, a gap or not
 SENTENCES = {"part5": (COMPETENCES, "compétence inconnue", 10, True), "familles": (FM_TAGS, "nature inconnue", 10, True),
-             "reformulations": (RF_TAGS, "type inconnu", 6, False)}
+             "reformulations": (RF_TAGS, "type inconnu", 6, False), "collocations": (CO_TAGS, "type inconnu", 10, True)}
 FRENCH = {"mots": ["francais", "traduction", "note"], "part5": ["explication", "traduction"],
           "part2": ["explication", "tq", "ta", "tb", "tc"], "familles": ["famille", "explication", "traduction"],
-          "reformulations": ["contexte", "explication", "traduction"]}
+          "reformulations": ["contexte", "explication", "traduction"], "collocations": ["expressions", "explication", "traduction"]}
 
 
 def utf8():
@@ -182,6 +184,12 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
                 for x, o in zip(letters, opts):
                     if o.lower() not in fam:
                         err(n, "proposition %s « %s » absente de la famille (mots entre astérisques)" % (x, o))
+            elif kind == "collocations":             # the expression with the right answer is written out: expressions or explanation
+                said = " ".join(re.findall(r"\*([^*]+)\*", r["expressions"] + " " + r["explication"]))
+                if ans is not None and not re.search(r"(?<![a-z])%s(?![a-z])" % re.escape(opts[ans]), said, re.I):
+                    err(n, "la bonne réponse « %s » n’est dans aucune expression (mots entre astérisques)" % opts[ans])
+                if len(re.findall(r"\*[^*]+\*", r["expressions"])) < 2:
+                    err(n, "moins de deux expressions à retenir (entre astérisques)")
             elif kind == "reformulations":
                 for x, o in zip(letters, opts):
                     if not 4 <= words(o) <= 24:
@@ -445,8 +453,8 @@ def verify(show_stats=False):
                 line += "  | bonne réponse la plus proche des mots de la phrase : %d %%" % (100 * st["same"] / max(1, st["n"]))
         print(line)
     print("Total : %d mots ; questions : Part 2 %d, Part 3 %d, Part 4 %d, Part 5 %d, Part 6 %d, Part 7 %d ; familles de mots %d, "
-          "reformulations %d." % (total["mots"], total["part2"], total["part3"], total["part4"], total["part5"], total["part6"],
-                                  total["part7"], total["familles"], total["reformulations"]))
+          "reformulations %d, collocations %d." % (total["mots"], total["part2"], total["part3"], total["part4"], total["part5"], total["part6"],
+                                  total["part7"], total["familles"], total["reformulations"], total["collocations"]))
     for w in warnings[:60]:
         print("  attention  " + w)
     if len(warnings) > 60:
