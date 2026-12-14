@@ -226,8 +226,8 @@ vert quand le plan du jour a été fini ; la série de jours d’affilée et le 
 
 Puis :
 
-- le compte à rebours jusqu’à l’examen (date à régler dans Réglages) et la courbe des scores estimés de tes examens
-  blancs ;
+- le compte à rebours jusqu’à l’examen (date à régler dans Réglages) ;
+- ton **score estimé aujourd’hui** et sa courbe (voir plus bas), puis la courbe des scores de tes examens blancs ;
 - les mots vus, leur répartition dans les seaux, ton rythme de nouveaux mots et le rythme qu’il faudrait pour avoir
   tout vu un mois avant l’examen ;
 - pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
@@ -238,6 +238,21 @@ Puis :
   type d’expression ;
 - la dictée : phrases faites, sans faute du premier coup, part des mots entendus, carnet d’erreurs ;
 - l’activité des deux dernières semaines, jour par jour.
+
+**Score estimé** : sur 990, refait à chaque réponse, sans attendre un examen blanc. Il part de ta réussite au premier
+essai sur tes 60 dernières questions nouvelles de chaque partie ; les questions déjà vues, les exercices et la dictée ne
+comptent pas. Chaque partie pèse comme dans le test, puis le résultat est converti en points comme un examen blanc.
+
+- Il faut au moins 10 questions nouvelles dans chaque partie ; sinon, des boutons mènent aux parties qui manquent. La
+  lecture ou l’écoute seule donne déjà son score sur 495.
+- « À 40 points près » : l’écart dû au hasard des questions, deux fois sur trois. L’imprécision de la conversion en points
+  s’y ajoute.
+- « Le plus de points à gagner » : la partie qui rapporterait le plus en passant à 95 % de réussite.
+- La courbe montre jusqu’à 90 jours, l’objectif (945) en pointillé. Touche-la, ou utilise les flèches du clavier, pour
+  lire un autre jour. Elle tient compte de tes réponses d’avant cette fonction ; pour une question déjà refaite, le jour
+  de la première réponse est approché.
+- C’est une estimation : l’entraînement sans chronomètre est plus facile que le test, et ETS ne publie pas ses tables.
+  Un examen blanc complet reste le meilleur repère.
 
 ## 6. Sauvegarde et mises à jour
 

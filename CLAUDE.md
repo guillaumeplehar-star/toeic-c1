@@ -17,7 +17,8 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
 (documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
 et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
-(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture), fiches de règles.
+(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture), fiches de règles,
+score estimé au jour le jour (Progrès).
 La Part 1 (photos)
 est laissée de côté.
 
@@ -68,7 +69,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `co…`, `dicSize`, `dicTag`, `readPart`, `listenPart`, `proofFind`), `BUILD`.
 - **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks, plan}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
-  `{r réponses, ok, l, f 1 si réussie au premier essai, e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
+  `{r réponses, ok, l, f 1 si réussie au premier essai, s jour de cette première réponse (`firstDay`), e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
   `lists[id] = {on}` (thème activé ou non par l’utilisateur ; sinon `actif` de banque.json). `log[jour] = {n nouveaux
   mots, r révisions, <partie> questions, <partie>ok, <partie>ms (lecture), <partie>lots (lots corrigés : Parts 3, 4, 6,
   7), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
@@ -202,6 +203,18 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   minuterie de secours car Safari ne signale pas toujours la fin ; `stop`). `wordVoice(id)` (une voix fixe par mot),
   `voicePair()` (deux voix différentes pour la Part 2, sinon hauteur plus basse), `p2Parts`, `p2Play` (sans voix :
   texte dans `#p2-read`), `replayItem`.
+- **Score estimé au jour le jour** (Progrès › Examen, section « the estimated score, day by day ») : rien de plus dans
+  l’état, tout est recalculé depuis `f` et `s` de chaque question (`firstDay(s)` : le jour de la première réponse ; pour une
+  réponse d’une version d’avant, sans `s`, au plus tard possible d’après `t` et `ERR_DELAYS`). `estimator()` →
+  `part(kind, jour)` `{n, need, rate}` : les `EST_LAST` (60) dernières premières réponses de la partie jusqu’à ce jour, prises
+  compétence par compétence dans les proportions de la banque (les séries visent les points faibles : sans cela, la
+  partie serait tirée vers le bas), une compétence peu faite ramenée vers l’ensemble ; `at(jour)` `{L, R, margin,
+  total}` : moyenne des parties selon `EST_PARTS` (questions du vrai test), puis `scaled` comme un examen blanc ; `null`
+  tant qu’une partie a moins de `EST_MIN` (10) premières réponses ; `margin` : hasard des réponses comptées et des 100
+  questions du jour J (deux fois sur trois dedans) ; `gains` : points gagnés si une partie passait à `EST_GOAL` (95 %).
+  `estimateHTML` (boutons `data-est` des parties qui manquent), `curveHTML` (`#est-curve`, `role="slider"`, `EST_DAYS` = 90
+  jours au plus, objectif en pointillé), `estShow(i)`, `estPoint` (doigt, souris), `estKey` (flèches, Début, Fin).
+  `sectionBars` : barres écoute et lecture, communes avec `mockResultsHTML`. Les exercices (`extra`) et la dictée ne comptent pas.
 - **Plan du jour** (section « the plan of the day », en tête de Progrès) : `makePlan(today)` (mots : `vocabCounts`, nouveaux
   selon la date d’examen, 5 à 30 ; `p5` sur `weakTags("p5")[0]` ; `p7` ;
   `weakKind` parmi p2/p3/p4 puis fm/rf/co/p6 : une partie sans taux d’abord, à tour de rôle selon le jour, sinon la plus

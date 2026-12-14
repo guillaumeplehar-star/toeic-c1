@@ -220,6 +220,13 @@ def main():
             check(not sync_now(a) and not sync_now(b), "réseau revenu : échange réussi")
             check(state(b)["q"].get(a.evaluate("() => P5[2].id"), {}).get("r") == 1, "la réponse donnée hors ligne arrive")
 
+            print("\n— même question, pour la première fois sur les deux appareils")
+            b.evaluate("""() => { const q = P5[3]; recordAnswer(q, true, 8000, q.ans); state.q[q.id].s = state.q[q.id].t = dayNum() - 3; state.q[q.id].at -= 3 * 864e5; save(); }""")
+            a.evaluate("() => { const q = P5[3]; recordAnswer(q, false, 8000, (q.ans + 1) % 4); save(); }")
+            check(not sync_now(a) and not sync_now(b) and not sync_now(a), "échanges réussis")
+            q = [page.evaluate("() => { const s = state.q[P5[3].id], t = dayNum(); return [s.r, s.f, s.s - t, s.t - t]; }") for page in (a, b)]
+            check(q[0] == q[1] == [2, 0, -3, 0], "le jour de la première réponse est le plus ancien des deux", q)
+
             print("\n— examens blancs")
             for page, t in ((a, 1000), (b, 2000)):
                 page.evaluate("""t => { state.mocks.unshift({ at: Date.now() - t, format: 'half', parts: {}, L: { score: 400 }, R: { score: 380 },

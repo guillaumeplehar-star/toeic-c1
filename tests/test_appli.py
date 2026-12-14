@@ -1005,6 +1005,93 @@ def fiches(page, errors):
     check(wide == [], "aucune fiche ne déborde en largeur", wide)
 
 
+SEED_ANSWERS = """([kinds, n, from, to, rate]) => {
+      // n first answers in each part, spread evenly from `from` to `to` days ago, right at that rate
+      const today = dayNum();
+      for (const k of kinds) pool(k).slice(0, n).forEach((q, j) => {
+        const ok = Math.floor((j + 1) * rate + 1e-9) > Math.floor(j * rate + 1e-9) ? 1 : 0, d = today - from + Math.floor((from - to + 1) * j / n);
+        state.q[q.id] = { r: 1, ok, l: 1 - ok, f: ok, e: 0, t: d, s: d, at: Date.now(), ms: 9000, a: 0 }; });
+      save(); showView("mots"); showView("progres"); }"""
+
+
+def estimated_score(page, errors):
+    print("\n— score estimé au jour le jour (vraie banque)")
+    parts = ["p2", "p3", "p4", "p5", "p6", "p7"]
+    view = lambda: nb(page.inner_text("#view-progres"))
+    page.click('.tab[data-view="progres"]')
+    check(page.locator("#view-progres [data-est]").count() == 6 and page.locator(".score.est").count() == 0 and "Part 7 : 10 questions" in view(),
+          "aucune réponse : pas de score, les six parties à commencer")
+    page.click('[data-est="p3"]')
+    check(page.evaluate("() => [current, partOf(current)]") == ["ecoute", "p3"], "une partie qui manque s'ouvre d'ici")
+
+    page.evaluate(SEED_ANSWERS, [["p5", "p6"], 100, 30, 0, 0.8])
+    page.evaluate(SEED_ANSWERS, [["p7"], 9, 2, 0, 1])
+    check(page.locator(".score.est").count() == 0 and "Part 7 : 1 question" in view().replace("\n", " "), "une partie à 9 réponses : pas encore de score")
+    page.evaluate(SEED_ANSWERS, [["p7"], 100, 30, 0, 0.8])
+    r = page.evaluate("() => { const x = estimator().at(dayNum()); return { L: x.L, R: x.R.score, total: x.total, want: scaled(SCALE_R, 0.8) }; }")
+    check(r["L"] is None and r["total"] is None and abs(r["R"] - r["want"]) <= 10, "la lecture seule : son score, sans total", r)
+    check("en lecture, sur 495" in view() and page.locator("#view-progres [data-est]").count() == 3 and page.locator("#est-curve").count() == 0,
+          "les trois parties d'écoute manquent, pas de courbe")
+
+    # sixty bad answers, then sixty good ones: only the latest count, and the curve goes up
+    page.evaluate("() => { state.q = {}; }")
+    page.evaluate(SEED_ANSWERS, [parts, 100, 40, 0, 0.5])
+    before = page.evaluate("() => estimator().at(dayNum()).total")
+    page.evaluate("""kinds => { for (const k of kinds) for (const q of pool(k).slice(100)) { const d = dayNum(); state.q[q.id] = { r: 1, ok: 1, l: 0, f: 1, e: 0, t: d, s: d }; }
+      save(); showView("mots"); showView("progres"); }""", parts)
+    r = page.evaluate("""() => { const E = estimator(), t = dayNum(), x = E.at(t); return { total: x.total, margin: x.margin, yesterday: E.at(t - 1).total, n: E.part("p7", t).n,
+      rates: ["p2", "p3", "p4", "p5", "p7"].map(k => E.part(k, t).rate), pts: estPts.length, last: estPts[estPts.length - 1].total, first: estPts[0].day - t }; }""")
+    check(430 <= before <= 500, "la moitié de réponses justes : vers 465 sur 990", before)
+    check(r["total"] >= 900 and min(r["rates"]) > 0.97 and 55 <= r["n"] <= 65, "seules les 60 dernières questions nouvelles de chaque partie comptent", r)
+    check(abs(r["yesterday"] - before) <= 60 and r["last"] == r["total"] and 30 <= r["pts"] <= 41, "la courbe garde l'estimation de chaque jour", r)
+    check(10 <= r["margin"] <= 40, "marge d'erreur", r)
+
+    # the weak skill practised alone does not drag the whole part down
+    w = page.evaluate("""() => { const q = state.q, t = dayNum(); state.q = {};
+      const add = (x, f, d) => { state.q[x.id] = { r: 1, ok: f, l: 1 - f, f, e: 0, t: d, s: d }; };
+      for (const tag of Object.keys(P5_TAGS)) P5.filter(x => x.tag === tag).slice(0, 8).forEach(x => add(x, tag === "prep" ? 0 : 1, t - 5));
+      P5.filter(x => x.tag === "prep").slice(8, 68).forEach(x => add(x, 0, t));
+      const p = estimator().part("p5", t), share = P5.filter(x => x.tag === "prep").length / P5.length; state.q = q;
+      return { rate: p.rate, raw: 48 / 116, want: 1 - share }; }""")
+    check(abs(w["rate"] - w["want"]) < 0.1, "une compétence ratée puis travaillée seule ne compte que pour sa part", w)
+
+    # days of first answers: noted, kept, and worked out for the records of a version before
+    d = page.evaluate("""() => { const keep = state.q, t = dayNum(), q = P5[0]; state.q = {};
+      recordAnswer(q, false, 5000, 0);
+      const one = state.q[q.id].s;
+      state.q[q.id].s = t - 12; recordAnswer(q, true, 5000, 0);
+      const two = { ...state.q[q.id] };
+      state.q[q.id] = { r: 2, ok: 1, l: 1, f: 0, e: 2, t: t - 3, d: t + 4 }; recordAnswer(q, true, 5000, 0);
+      const old = state.q[q.id]; state.q = keep;
+      return [one - t, two.s - t, two.f, two.t - t, old.s - t, firstDay({ r: 1, t: 50 })]; }""")
+    check(d == [0, -12, 0, 0, -4, 50], "jour de la première réponse : noté, gardé, retrouvé pour une réponse d'avant", d)
+
+    # the curve: read with the finger, the mouse or the keys
+    page.evaluate("() => { state.q = {}; }")
+    page.evaluate(SEED_ANSWERS, [parts, 100, 40, 0, 0.8])
+    check("Aujourd’hui : " in nb(page.inner_text("#est-read")), "la courbe donne le score d'aujourd'hui")
+    page.evaluate("() => document.querySelector('#est-read').scrollIntoView()")
+    box = page.locator("#est-curve").bounding_box()
+    page.mouse.move(box["x"] + 1, box["y"] + box["height"] / 2)
+    first = page.evaluate("() => [document.querySelector('#est-curve').getAttribute('aria-valuenow'), document.querySelector('#est-read').textContent.includes(dateText(estPts[0].day))]")
+    check(first == ["0", True], "le début de la courbe : le premier jour", first)
+    page.focus("#est-curve")
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("ArrowLeft")
+    at = page.evaluate("() => { const e = document.querySelector('#est-curve'); return [e.getAttribute('aria-valuenow'), e.getAttribute('aria-valuetext').includes(String(estPts[1].total))]; }")
+    check(at == ["1", True], "au clavier, un jour à la fois", at)
+    page.keyboard.press("End")
+    check(page.evaluate("() => Number(document.querySelector('#est-curve').getAttribute('aria-valuenow')) === estPts.length - 1"), "Fin : retour à aujourd'hui")
+    wide = page.evaluate("() => document.querySelector('#main').scrollWidth <= document.querySelector('#main').clientWidth")
+    check(wide, "rien ne dépasse de l'écran")
+    check("Le plus de points à gagner" in view() and "objectif : 945" in view(), "la partie qui rapporterait le plus, et l'objectif")
+    page.click("#view-progres details.more summary")
+    check(page.locator("#view-progres details[open] .brow").count() == 6, "le détail du calcul, partie par partie")
+    page.evaluate("() => document.querySelector('.score.est').scrollIntoView()")
+    shot(page, "score-estime")
+
+
 def plan_du_jour(page, errors):
     print("\n— Progrès : plan du jour et régularité (vraie banque)")
     page.click('.tab[data-view="progres"]')
@@ -1261,6 +1348,7 @@ def main():
         ctx.close()
         on_new_page(browser, url2, errors, exercises)
         on_new_page(browser, url2, errors, fiches)
+        on_new_page(browser, url2, errors, estimated_score)
         on_new_page(browser, url2, errors, plan_du_jour)
         httpd2.shutdown()
         browser.close()
