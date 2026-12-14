@@ -18,7 +18,7 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 (documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
 et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
 (Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture), fiches de règles,
-score estimé au jour le jour (Progrès).
+score estimé au jour le jour (Progrès), rappel chaque jour (notification).
 La Part 1 (photos)
 est laissée de côté.
 
@@ -27,7 +27,7 @@ est laissée de côté.
 | Chemin | Rôle |
 |---|---|
 | `index.html` | L’appli entière. |
-| `sw.js` | Service worker : réseau d’abord (4 s au plus), sinon copie locale (caches `cap945-…`). |
+| `sw.js` | Service worker : réseau d’abord (4 s au plus), sinon copie locale (caches `cap945-…`). Rappel chaque jour : `push` (`reminder`), `notificationclick` (`openPlan`). |
 | `manifest.webmanifest`, `*.png` | Installation sur l’écran d’accueil ; icônes dessinées par `outils/icones.py`. |
 | `fonts/` | Andika (police `"AndikaX"`, sous-ensembles latins, licence OFL), reprise de 形音义. |
 | `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations` / `collocations` / `fiches`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots, de reformulations ou de collocations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7, et `fiches.json` (`{"fiches": […]}`, fiches de règles). |
@@ -36,8 +36,8 @@ est laissée de côté.
 | `outils/version_appli.py` | À lancer après toute modification de l’appli : `const BUILD` et `VERSION`/`EXTRA` de `sw.js`. |
 | `outils/icones.py` | Refait les icônes (Pillow). |
 | `tests/test_appli.py`, `tests/commun.py` | Test Playwright complet ; `tests/donnees/banque` : banque figée des tests (ne pas la synchroniser avec `banque/` ; lots JSON écrits par `tests/donnees/fabrique_lots.py`, preuves dans son `EV`, 7t-002 question 4 volontairement sans). Voix simulée : `window.__said` (Samantha et Karen voix de femme, Daniel voix d’homme ; `speech_script` accepte aussi un identifiant `voiceURI` et une voix en ligne, `CHOSEN_VOICES` du test `voice_choice`). L’examen de Part 3 tourne sur une horloge simulée (`page.clock`). |
-| `tests/test_sync.py` | Deux appareils (iPhone et ordinateur) et le serveur de synchronisation local ; bouton Installer et critères d’installation de Chrome ; compare `outils/sync` au dépôt xingyinyi s’il est sur l’ordinateur (variable `XINGYINYI`). |
-| `outils/sync/` | Copie du serveur de synchronisation de 形音义 (`worker.mjs`, `serveur_local.mjs`), pour les tests. Le serveur en ligne est celui de 形音义 : toute modification se fait d’abord dans le dépôt `xingyinyi`. |
+| `tests/test_sync.py` | Deux appareils (iPhone et ordinateur) et le serveur de synchronisation local ; bouton Installer et critères d’installation de Chrome ; compare `outils/sync` au dépôt xingyinyi s’il est sur l’ordinateur (variable `XINGYINYI`). `reminder` : le rappel (abonnement fabriqué dans la page, `FAKE_PUSH`, dont l’adresse est le faux service de notifications du serveur local, `/__push`, `/__cron` ; envoi remis à `sw.js` par le protocole DevTools, dans le Chromium complet). |
+| `outils/sync/` | Copie du serveur de synchronisation de 形音义 (`worker.mjs`, `serveur_local.mjs`, `cles_vapid.mjs`), pour les tests. Le serveur en ligne est celui de 形音义 : toute modification se fait d’abord dans le dépôt `xingyinyi`. |
 | `LISEZMOI.md` | Guide de l’utilisateur, à tenir à jour quand une fonction visible change. |
 
 ## Commandes (PowerShell : une commande par ligne)
@@ -262,6 +262,21 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   depuis `syncedChanges`, la dernière fois que l’appareil était à jour). Réglages : `#sync-box` (`syncBoxHTML`,
   `data-sync` = `join`, `create`, `cancel`, `now`, `stop` ; un code inconnu du serveur demande « Créer ce code »,
   `syncAsk`), `keepTyped` garde un code en cours de frappe quand Réglages se redessine.
+- **Rappel chaque jour** (section « the daily reminder », Réglages › `#remind-box`, `data-remind` = `on`, `test`, `#remind-at`) :
+  Web Push envoyé par le serveur de 形音义 tel qu’il est (`GET`/`PUT /p/<clé>/rappel`, `POST /p/<clé>/rappel/essai`, cron tous
+  les quarts d’heure ; voir l’en-tête de `worker.mjs`). Le serveur ne connaît que 形音义 : son texte n’est pas montré.
+  L’appli laisse le sien dans le cache `rappel-cap945` (`note.json`, hors de `cap945-…` que `sw.js` vide) : `remindNote()`
+  = `{day, texts: [{title, body}] (14 jours), log du jour connu ici, url, key}`, récrit par `remindSave` 2 s après tout
+  `store()` (`remindSoon`) et à la mise en arrière-plan. `sw.js` (`reminder`) prend le texte du jour, demande au serveur le
+  document partagé (6 s au plus) et dit si un autre appareil a travaillé (`log` du jour plus grand) ou fini le plan
+  (`log.plan`) ; sans note, un texte général ; il montre toujours une notification (sinon iOS coupe l’abonnement). Touchée :
+  message `{plan: true}` à la fenêtre ouverte (celles de la portée de Cap 945 : 形音义 a la même origine), ou `./#plan` (`init`) → Progrès.
+  État de l’appareil : `remind`, `cap945.rappel` (`{on, at minutes après minuit, ep adresse d’abonnement, key, tz, err}`,
+  jamais dans les sauvegardes ni le document). `remindDo(job)` : un échange à la fois, son échec dans `err` ;
+  `remindAsk` (autorisation, au toucher), `remindSub` (clé du serveur, abonnement, `PUT`), `remindOn`, `remindOff` (aussi par
+  `syncStop`), `remindAt`, `remindTest`, `remindCheck` (démarrage, réseau retrouvé : abonnement perdu, code ou fuseau
+  horaire changé). `renderRemind` ne redessine que si le contenu change (la liste des heures reste ouverte). `planLeft(P, st)` : ce
+  qui reste du plan et sa durée, commun avec `planHTML` ; `streakOf(today)`, commun avec `regularityHTML`.
 
 ## Conventions
 

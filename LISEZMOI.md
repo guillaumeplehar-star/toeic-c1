@@ -282,6 +282,28 @@ retour du réseau.
 La progression passe par le serveur de synchronisation de 形音义 ; le code n’y est jamais envoyé, seulement son
 empreinte. **Arrêter sur cet appareil** oublie le code ici, sans rien effacer.
 
+### Rappel chaque jour
+
+**Réglages › Rappel** : une notification à l’heure de ton choix (18 h au départ, de demi-heure en demi-heure), même
+l’appli fermée. Elle dit ce qu’il te reste à faire : « Il reste environ 15 min : Mots, Part 7. Série en cours : 6 jours. »,
+ou, si tu n’as pas ouvert l’appli de la journée, « 12 mots à revoir, puis lecture et écoute. » ; le titre compte les jours
+jusqu’à l’examen si tu en as donné la date. La toucher ouvre le plan du jour (Progrès).
+
+1. Il faut un code commun (ci-dessus), même avec un seul appareil : c’est le serveur de synchronisation qui envoie le
+   rappel. Sur l’iPhone, il faut aussi l’appli installée sur l’écran d’accueil et iOS 16.4 ou plus.
+2. Allume **Rappel chaque jour** et réponds **Autoriser**. Refusé par erreur : Réglages de l’iPhone › Notifications ›
+   Cap 945, puis rallume-le.
+3. Choisis l’heure, puis touche **Essayer** : la notification arrive en quelques secondes.
+
+Le rappel se règle sur chaque appareil. Il tient compte de ce que tu as fait ailleurs : si le plan du jour est fini sur
+l’ordinateur, la notification de l’iPhone le dit. Un iPhone éteint à cette heure la reçoit en se rallumant, pendant
+12 heures. Il n’y a rien à installer sur le serveur : celui de 形音义 envoie déjà des rappels. Il garde l’adresse de
+notification de l’appareil (donnée par Apple), ses clés de chiffrement, l’heure, le fuseau horaire et le jour du dernier
+envoi, jusqu’à ce que tu coupes le rappel ou la synchronisation.
+
+Si **Essayer** marche mais que rien n’arrive à l’heure dite, c’est le déclencheur du serveur sur Cloudflare qui manque
+(`LISEZMOI.md` de 形音义, section 7.4, étape 11).
+
 **Réglages › Appli › Vérifier** cherche une nouvelle version et relit la banque de questions. Une nouvelle
 version s’annonce aussi d’elle-même par un bandeau « Nouvelle version de l’appli prête ».
 

@@ -1,7 +1,7 @@
 /* Cap 945 : service worker.
    Réseau d’abord (4 s au plus), copie locale sinon : l’appli marche hors ligne et prend d’elle-même
    la banque de questions mise à jour dans banque/ dès qu’il y a du réseau. */
-const VERSION = "372a791c7c";
+const VERSION = "adf672fb22";
 const CACHE = "cap945-" + VERSION;
 const CORE = ["index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const EXTRA = ["fonts/andika-400-ext.woff2", "fonts/andika-400-latin.woff2", "fonts/andika-700-ext.woff2", "fonts/andika-700-latin.woff2", "banque/banque.json", "banque/mots-bureau.tsv", "banque/mots-rh.tsv", "banque/mots-finance.tsv", "banque/mots-commerce.tsv", "banque/mots-production.tsv", "banque/mots-voyages.tsv", "banque/mots-locaux.tsv", "banque/mots-loisirs.tsv", "banque/mots-pieges.tsv", "banque/mots-liens.tsv", "banque/part5-a.tsv", "banque/part5-b.tsv", "banque/part5-c.tsv", "banque/part5-d.tsv", "banque/part5-e.tsv", "banque/part2-a.tsv", "banque/part2-b.tsv", "banque/part2-c.tsv", "banque/part3-a.json", "banque/part3-b.json", "banque/part3-c.json", "banque/part3-d.json", "banque/part4-a.json", "banque/part4-b.json", "banque/part4-c.json", "banque/part6-a.json", "banque/part6-b.json", "banque/part7-a.json", "banque/part7-b.json", "banque/part7-c.json", "banque/part7-d.json", "banque/part7-e.json", "banque/familles-a.tsv", "banque/reformulations-a.tsv", "banque/collocations-a.tsv", "banque/fiches.json"];
@@ -27,6 +27,42 @@ function keyOf(url) {
 }
 function clean(res) {   // a redirected response cannot answer a page navigation
   return res.redirected ? res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })) : res;
+}
+
+/* Le rappel chaque jour (Réglages › Rappel) : le serveur de synchronisation l’envoie à l’heure choisie, sans connaître le
+   plan du jour ; l’appli a laissé les textes d’aujourd’hui et des jours suivants dans un cache à part (remindNote). Le
+   document du serveur dit ce que les autres appareils ont fait aujourd’hui. */
+self.addEventListener("push", event => {
+  event.waitUntil(reminder().then(t => self.registration.showNotification(t.title, {
+    body: t.body, tag: "cap945-rappel", lang: "fr", icon: "icon-192.png" })));
+});
+async function reminder() {
+  let text = { title: "Plan du jour", body: "Mots, lecture et écoute\u202f: le plan du jour t’attend." };
+  try {
+    const note = await (await (await caches.open("rappel-cap945")).match("note.json")).json();
+    const d = new Date(Date.now() - 4 * 3600e3);   // the day starts at 4:00, as in the app (dayNum)
+    const today = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), i = today - note.day;
+    text = note.texts[i] || text;
+    const here = i ? {} : note.log;
+    if (here.plan) return text;
+    const res = await fetch(`${note.url}/p/${note.key}`, { cache: "no-store", signal: AbortSignal.timeout(6000) });
+    const there = (await res.json()).data.log[today] || {};
+    if (there.plan) return { ...text, body: "Plan du jour terminé sur un autre appareil\u202f: bravo\u202f!" };
+    if (Object.keys(there).some(k => there[k] > (here[k] || 0)))
+      return { ...text, body: "Tu as déjà travaillé sur un autre appareil\u202f: la suite du plan t’attend." };
+  } catch (e) {}                                   // no note, offline: what is known here
+  return text;
+}
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil(openPlan());
+});
+async function openPlan() {                        // in the app's window if it is open (形音义 has the same origin), otherwise in a new one
+  const wins = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter(w => w.url.startsWith(self.registration.scope));
+  const w = wins.find(x => x.focused) || wins[0];
+  if (!w) return self.clients.openWindow("./#plan");
+  w.postMessage({ plan: true });
+  return w.focus().catch(() => {});
 }
 
 self.addEventListener("fetch", event => {
