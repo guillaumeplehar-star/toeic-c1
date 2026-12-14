@@ -530,7 +530,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "14 décembre 2026 à 11 h 30";
+const BUILD = "14 décembre 2026 à 11 h 35";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -541,7 +541,7 @@ const ERR_DELAYS = [1, 7, 30];                     // mistakes notebook: a misse
 const P5_SECONDS = 20;                             // C1 pace for a Part 5 question (exam mode: 20 s × questions)
 const P2_WINDOW = 5000;                            // Part 2 exam: time to answer once the three responses are heard
 const MIN_N = 5;                                   // first answers below which a part or a skill has no rate yet
-const C1_MARK = 90;                                // rough share of right answers behind a C1 score (≈ 945/990), shown on the bars
+const C1_MARK = 95;                                // % of right answers that gives a C1 score (945 of 990: the first one that does with SCALE_L and SCALE_R)
 const LETTERS = "ABCD";
 const NB = " ";                               // narrow no-break space, before : ; ! ? in French
 const P5_TAGS = { forme: "Forme du mot", verbe: "Temps et formes verbales", vocab: "Vocabulaire", lien: "Connecteurs",
@@ -612,9 +612,9 @@ const MOCKS_MAX = 50;
 const SCALE_L = [[0, 5], [10, 30], [20, 85], [30, 140], [40, 195], [50, 250], [60, 300], [70, 350], [80, 405], [90, 460], [95, 485], [100, 495]];
 const SCALE_R = [[0, 5], [10, 20], [20, 65], [30, 115], [40, 165], [50, 215], [60, 265], [70, 320], [80, 375], [90, 430], [95, 465], [100, 495]];
 // the estimated score of Progrès: the questions of each part in the test (Part 1 is not in the app), how many of the latest
-// first answers of a part count, how many it needs, the success that leads to a C1 score, and the days on the curve
+// first answers of a part count, how many it needs, and the days on the curve
 const EST_PARTS = { p2: 25, p3: 39, p4: 30, p5: 30, p6: 16, p7: 54 };
-const EST_LAST = 60, EST_MIN = 10, EST_GOAL = 0.95, EST_DAYS = 90;
+const EST_LAST = 60, EST_MIN = 10, EST_DAYS = 90;
 // ETS's minimum scores for each CEFR level
 const CEFR_L = [["C1", 490], ["B2", 400], ["B1", 275], ["A2", 110], ["A1", 60]];
 const CEFR_R = [["C1", 455], ["B2", 385], ["B1", 275], ["A2", 115], ["A1", 60]];
@@ -2495,7 +2495,7 @@ function estimator() {                             // → {parts(kind, day): {n,
   const section = (kinds, table, day) => {         // null while a part has too few answers
     const P = kinds.filter(k => by[k].tags.length).map(k => ({ k, w: EST_PARTS[k], ...part(k, day) })), W = P.reduce((s, p) => s + p.w, 0);
     if (!P.length || P.some(p => p.need)) return null;
-    const mean = up => P.reduce((s, p) => s + p.w * (p.k === up ? Math.max(p.rate, EST_GOAL) : p.rate), 0) / W;
+    const mean = up => P.reduce((s, p) => s + p.w * (p.k === up ? Math.max(p.rate, C1_MARK / 100) : p.rate), 0) / W;
     const rate = mean(), score = scaled(table, rate);
     // the chance of the answers counted, then that of the 100 questions of the day of the test: two times out of three within it
     const v = (r, n) => { const p = (r * n + 1) / (n + 2); return p * (1 - p) / n; };
@@ -2521,7 +2521,7 @@ function estimateHTML(today) {
     h += `<div class="score est"><b class="num">${score}</b><span>${now.total != null ? "sur 990" : (now.L ? "en écoute" : "en lecture") + ", sur 495"}, à ${now.margin} points près</span></div>` +
       sectionBars(now.L, now.R, () => "");
     const best = [...(now.L || { gains: [] }).gains, ...(now.R || { gains: [] }).gains].sort((a, b) => b.pts - a.pts)[0];
-    if (best.pts > 0) h += `<p class="small">Le plus de points à gagner${NB}: <b>${KINDS[best.k].nom}</b>. Passer de ${Math.round(100 * best.rate)} à ${100 * EST_GOAL}${NB}% de réussite vaudrait environ ${plural(best.pts, "point", "points", true)} de plus.</p>`;
+    if (best.pts > 0) h += `<p class="small">Le plus de points à gagner${NB}: <b>${KINDS[best.k].nom}</b>. Passer de ${Math.round(100 * best.rate)} à ${C1_MARK}${NB}% de réussite vaudrait environ ${plural(best.pts, "point", "points", true)} de plus.</p>`;
   }
   if (missing.length) h += `<p class="small">${score == null ? "Pour estimer ton score sans attendre un examen blanc" : "Pour le score sur 990"}, il faut au moins ${EST_MIN} questions nouvelles dans chaque partie. Il manque${NB}:</p>` +
     `<div class="row">` + missing.map(([k, n]) => `<button type="button" class="btn small" data-est="${k}">${KINDS[k].nom}${NB}: ${plural(n, "question", "questions")}</button>`).join("") + `</div>`;
@@ -2530,7 +2530,7 @@ function estimateHTML(today) {
     if (estPts.length > 1) h += curveHTML(estPts);
   }
   if (score != null) h += `<details class="more"><summary>Comment il est calculé</summary>` +
-    `<p class="small">Ta réussite au premier essai sur tes ${EST_LAST} dernières questions nouvelles de chaque partie, comptée selon la place de la partie dans le test (54 questions sur 100 en lecture pour la Part 7), puis convertie en points comme un examen blanc. À ${100 * EST_GOAL}${NB}% partout, elle donnerait ${scaled(SCALE_L, EST_GOAL) + scaled(SCALE_R, EST_GOAL)}.</p>` +
+    `<p class="small">Ta réussite au premier essai sur tes ${EST_LAST} dernières questions nouvelles de chaque partie, comptée selon la place de la partie dans le test (54 questions sur 100 en lecture pour la Part 7), puis convertie en points comme un examen blanc. À ${C1_MARK}${NB}% partout, elle donnerait ${scaled(SCALE_L, C1_MARK / 100) + scaled(SCALE_R, C1_MARK / 100)}.</p>` +
     `<div class="bars">` + kinds.map(k => [k, E.part(k, today)]).filter(x => x[1].n)
       .map(([k, p]) => barHTML(`${KINDS[k].nom} · ${KINDS[k].titre}`, p.rate * p.n, p.n)).join("") + `</div>` +
     `<p class="small">C’est une estimation${NB}: ETS ne publie pas ses tables de conversion, la Part 1 n’est pas dans l’appli, et l’entraînement sans chronomètre est plus facile que le test. Un examen blanc complet reste le meilleur repère.</p></details>`;

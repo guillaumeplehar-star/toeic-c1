@@ -232,7 +232,8 @@ Puis :
   tout vu un mois avant l’examen ;
 - pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
   d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
-  repère C1 (90 % de réussite, une estimation : ETS ne publie pas sa table de conversion) ;
+  repère C1 (95 % de réussite, ce qu’il faut pour 945 points environ : une estimation, ETS ne publie pas sa table de
+  conversion), et la barre devient verte quand il est atteint ;
 - **Les règles à relire**, sous la Part 5 : dans ta compétence la plus faible, les fiches des règles que tu rates le plus ;
 - les familles de mots, les reformulations et les collocations, comme une partie, par nature du mot, par procédé ou par
   type d’expression ;

@@ -663,7 +663,9 @@ def scores_and_draw(page, errors):
       const steps = Array.from({length: 101}, (_, i) => i / 100);
       const mono = t => steps.every((x, i) => !i || scaled(t, x) >= scaled(t, steps[i - 1]));
       return {l0: scaled(SCALE_L, 0), l1: scaled(SCALE_L, 1), r1: scaled(SCALE_R, 1), r9: scaled(SCALE_R, 0.9), l9: scaled(SCALE_L, 0.9),
-        mono: mono(SCALE_L) && mono(SCALE_R), c1: cefr(CEFR_L, 490), b2: cefr(CEFR_L, 489), rc1: cefr(CEFR_R, 455)}; }""")
+        mono: mono(SCALE_L) && mono(SCALE_R), c1: cefr(CEFR_L, 490), b2: cefr(CEFR_L, 489), rc1: cefr(CEFR_R, 455),
+        mark: [C1_MARK - 1, C1_MARK].map(p => scaled(SCALE_L, p / 100) + scaled(SCALE_R, p / 100))}; }""")
+    check(r["mark"][0] < 945 <= r["mark"][1], "repère C1 : le premier taux de réussite qui donne 945", r["mark"])
     check(r["l0"] == 5 and r["l1"] == 495 and r["r1"] == 495 and r["mono"], "échelle de 5 à 495, toujours croissante", r)
     check(r["r9"] < r["l9"], "la lecture est notée plus sévèrement que l'écoute", r)
     check(r["c1"] == "C1" and r["b2"] == "B2" and r["rc1"] == "C1", "niveaux CECRL d'ETS (C1 : 490 en écoute, 455 en lecture)", r)
@@ -990,6 +992,14 @@ def fiches(page, errors):
       save(); }""")
     page.click('.tab[data-view="progres"]')
     weak = page.evaluate("() => weakTags('p5')")
+    edge = page.evaluate("""() => { const was = JSON.stringify(state.q), out = [];
+      for (const bad of [2, 1]) {
+        state.q = {}; P5.filter(q => q.tag === "forme").slice(0, 20).forEach((q, i) => { state.q[q.id] = { r: 1, ok: 1, l: 0, e: 0, t: Date.now(), f: i < bad ? 0 : 1 }; });
+        const div = document.createElement("div"); div.innerHTML = barHTML("x", 20 - bad, 20);
+        out.push([weakTags("p5"), div.querySelector("i").className, div.querySelector("u").style.left]);
+      }
+      state.q = JSON.parse(was); return out; }""")
+    check(edge == [[[["forme", 90]], "", "95%"], [[], "good", "95%"]], "repère C1 : 90 % reste à travailler, 95 % l'atteint (barre verte)", edge)
     box = page.locator("#view-progres .box", has_text="Les règles à relire")
     check(box.count() == 1 and "connecteurs" in box.inner_text() and box.locator("[data-fiche]").first.get_attribute("data-fiche") == "cause",
           "Progrès : la règle la plus ratée de la compétence la plus faible", (weak, box.all_inner_texts()))

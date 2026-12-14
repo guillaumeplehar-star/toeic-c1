@@ -60,7 +60,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `P5_SECONDS = 20`, `P6_SECONDS = 40`, `P7_SECONDS = 60` (rythme visé par question, et chronomètre de l’examen : `pace` de
   `KINDS`),
   `P2_WINDOW = 5000`, `P34_WINDOW = 8000` (par question, +4 s avec un graphique), `PREREAD = 3000` (lecture des
-  questions avant l’audio, par question), `MIN_N = 5` (premières réponses pour donner un taux), `C1_MARK = 90`, `P5_TAGS`, `P2_TYPES`, `P34_TYPES`, `P6_TYPES`, `P7_TYPES`,
+  questions avant l’audio, par question), `MIN_N = 5` (premières réponses pour donner un taux), `C1_MARK = 95` (% de bonnes réponses, le premier qui donne 945 avec `SCALE_L` et `SCALE_R` : un test le vérifie ; trait et vert des barres, `weakTags`, gains du score estimé), `P5_TAGS`, `P2_TYPES`, `P34_TYPES`, `P6_TYPES`, `P7_TYPES`,
   **`KINDS`** (les six parties `p2` … `p7` et les exercices `fm` familles de mots, `rf` reformulations, `co` collocations : onglet, nom,
   types de questions, `filtre` (titre du filtre), `sets` pour les parties par lots, `listen`, `unit`, `pace`, `extra`
   pour un exercice hors du test), `TAB_KINDS` (les parties de chaque onglet), `TAB_EXTRAS` (les exercices : Lecture
@@ -211,7 +211,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   partie serait tirée vers le bas), une compétence peu faite ramenée vers l’ensemble ; `at(jour)` `{L, R, margin,
   total}` : moyenne des parties selon `EST_PARTS` (questions du vrai test), puis `scaled` comme un examen blanc ; `null`
   tant qu’une partie a moins de `EST_MIN` (10) premières réponses ; `margin` : hasard des réponses comptées et des 100
-  questions du jour J (deux fois sur trois dedans) ; `gains` : points gagnés si une partie passait à `EST_GOAL` (95 %).
+  questions du jour J (deux fois sur trois dedans) ; `gains` : points gagnés si une partie passait à `C1_MARK`.
   `estimateHTML` (boutons `data-est` des parties qui manquent), `curveHTML` (`#est-curve`, `role="slider"`, `EST_DAYS` = 90
   jours au plus, objectif en pointillé), `estShow(i)`, `estPoint` (doigt, souris), `estKey` (flèches, Début, Fin).
   `sectionBars` : barres écoute et lecture, communes avec `mockResultsHTML`. Les exercices (`extra`) et la dictée ne comptent pas.
