@@ -323,6 +323,19 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .errlist summary{cursor:pointer;padding:8px 0;list-style-position:outside;margin-left:18px}
 .errlist .eb{padding:0 0 10px 18px;font-size:calc(15px * var(--tz))}
 .confirm{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.fbtn{justify-content:space-between;text-align:left;max-width:100%}
+.fbtn small{flex:none;color:var(--pencil);font-size:calc(13px * var(--tz))}
+.flist{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.frule{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.ftab{margin:10px 0}
+.ftab > div{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:12px;padding:7px 0;border-top:1px solid var(--rule)}
+.ftab dt{font-weight:700}
+.ftab dd{margin:0}
+.fex{list-style:none;margin:0;padding:0}
+.fex li{padding:4px 0}
+.fex .trad{display:block}
+.fnote{background:var(--bg);border-radius:10px;padding:8px 12px}
+.btn.big + .btn.big, #sheet-body .btn.big{margin-top:12px}
 
 /* ---------- progress ---------- */
 .bars{display:grid;gap:9px;margin:10px 0}
@@ -504,7 +517,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "12 décembre 2026 à 17 h 39";
+const BUILD = "14 décembre 2026 à 11 h 06";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -719,6 +732,7 @@ let P5 = [], P2 = [], QBYID = new Map();           // questions
 let SETS = {}, QS = {}, SBYID = new Map();         // Parts 3, 4, 6, 7: sets by part, their questions by part, sets by id
 let ORDER = [];                                    // words of the active lists, in the order of the first pass
 let missingFiles = [];
+let FICHES = [], FICHE = new Map();                // rule sheets; a question's id, or "fm:" and a word's nature, to its sheet
 
 function parseTSV(text) {
   const lines = String(text).replace(/^﻿/, "").split(/\r?\n/);
@@ -739,21 +753,23 @@ async function getText(url) {
 }
 async function loadBank() {
   const cfg = JSON.parse(await getText("banque/banque.json"));
-  const files = (cfg.listes || []).filter(f => f && f.id && f.fichier && /^(mots|part[2-7]|familles|reformulations|collocations)$/.test(f.type));
+  const files = (cfg.listes || []).filter(f => f && f.id && f.fichier && /^(mots|part[2-7]|familles|reformulations|collocations|fiches)$/.test(f.type));
   const texts = await Promise.all(files.map(f => getText("banque/" + f.fichier).catch(() => null)));
   buildBank(files, texts);
 }
 function buildBank(files, texts) {
   BANK = files; VLISTS = []; WORDS = []; WBYID = new Map(); P5 = []; P2 = []; QBYID = new Map(); missingFiles = [];
   SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [], fm: [], rf: [], co: [] }; SBYID = new Map();
+  FICHES = []; FICHE = new Map();
   files.forEach((f, fi) => {
     const text = texts[fi];
     if (text == null) { missingFiles.push(f.nom || f.fichier); return; }
-    if (/^part[3467]$/.test(f.type)) {
+    if (/^(part[3467]|fiches)$/.test(f.type)) {
       let data = null;
       try { data = JSON.parse(text); } catch (e) {}
-      if (!data || !Array.isArray(data.sets)) { missingFiles.push(f.nom || f.fichier); return; }
-      for (const s of data.sets) addSet("p" + f.type.slice(4), f.id, s);
+      const items = data && (f.type === "fiches" ? data.fiches : data.sets);
+      if (!Array.isArray(items)) { missingFiles.push(f.nom || f.fichier); return; }
+      for (const x of items) if (f.type === "fiches") addFiche(x); else addSet("p" + f.type.slice(4), f.id, x);
       return;
     }
     const rows = parseTSV(text);
@@ -816,6 +832,14 @@ function addSet(kind, file, s) {
   });
   if (!set.qs.length) return;
   SETS[kind].push(set); SBYID.set(set.id, set);
+}
+function addFiche(x) {                             // a rule sheet (outils/consignes.md)
+  if (!isObj(x) || !x.id || !x.titre || !P5_TAGS[x.tag] || !Array.isArray(x.questions)) return;
+  const F = { id: x.id, tag: x.tag, titre: x.titre, regle: x.regle || "", tableau: x.tableau || [], exemples: x.exemples || [],
+    piege: x.piege || "", reflexe: x.reflexe || "", qs: x.questions };
+  FICHES.push(F);
+  for (const id of F.qs) FICHE.set(id, F);
+  if (x.familles) FICHE.set("fm:" + x.familles, F);
 }
 function pool(kind) { return kind === "p5" ? P5 : kind === "p2" ? P2 : (QS[kind] || []); }
 function listOn(id) {
@@ -1296,7 +1320,7 @@ function recordAnswer(q, ok, ms, choice) {
   if ((KINDS[q.kind] || {}).tab === "lecture") logAdd(q.kind + "ms", Math.round(ms));
   planTick();
 }
-function pickSeries(kind, size, tag) {
+function pickSeries(kind, size, tag, only) {        // only: the questions of a rule sheet
   // questions (Parts 2 and 5) or sets (the others, whose questions are all answered together): the mistakes due
   // first, then new ones, then the oldest
   const today = dayNum(), errs = [], old = [], later = [];
@@ -1317,14 +1341,14 @@ function pickSeries(kind, size, tag) {
       else old.push([t, 0, set.id]);
     }
   } else {
-    for (const q of pool(kind).filter(q => !tag || q.tag === tag)) {
+    for (const q of only || pool(kind).filter(q => !tag || q.tag === tag)) {
       const s = state.q[q.id];
       if (!s || !s.r) fresh.push(q.id);
       else if (s.e >= 1) (s.d <= today ? errs : later).push([s.d, s.t || 0, q.id]);
       else old.push([s.t || 0, 0, q.id]);
     }
   }
-  if (state.settings.adaptive && !tag) {           // new questions: more of the skills where the first answers fail most
+  if (state.settings.adaptive && !tag && !only) {  // new questions: more of the skills where the first answers fail most
     const w = tagWeights(kind);
     const weight = id => KINDS[kind].sets ? avgOf(SBYID.get(id).qs.map(q => w[q.tag] || 1)) : (w[QBYID.get(id).tag] || 1);
     fresh = weightedShuffle(fresh, weight);
@@ -1452,6 +1476,7 @@ function renderHome(kind) {
     h += `<button type="button" class="btn primary big" data-act="start"${blocked ? " disabled" : ""}>Commencer</button>`;
     if (blocked) h += `<p class="hint">Le mode examen demande une voix anglaise.</p>`;
   }
+  if (kind === "p5" && FICHES.length) h += `<button type="button" class="btn big" data-fiches="">Fiches de règles</button>`;
   $(`#${kind}-home`).innerHTML = h;
 }
 function avgTime(kind) {                           // seconds per question over the last 7 days (reading parts)
@@ -1460,11 +1485,11 @@ function avgTime(kind) {                           // seconds per question over 
   for (let d = today - 6; d <= today; d++) { const L = state.log[d]; if (L && L[kind] && L[kind + "ms"]) { n += L[kind]; ms += L[kind + "ms"]; } }
   return n ? Math.round(ms / n / 1000) : null;
 }
-function startRun(kind, o = {}) {                  // o: {tag, size, plan} of a series started from the plan of the day
+function startRun(kind, o = {}) {                  // o: {tag, size, plan} from the plan of the day, {tag, size, only} from a rule sheet
   const S = state.settings, K = KINDS[kind], tag = o.tag != null ? o.tag : S[kind + "Tag"];
-  const ids = pickSeries(kind, o.size || S[kind + "Size"], tag);
+  const ids = pickSeries(kind, o.size || S[kind + "Size"], tag, o.only);
   if (!ids.length) { toast("Aucune question pour ce choix."); return; }
-  const exam = S[kind + "Mode"] === "exam";
+  const exam = !o.only && S[kind + "Mode"] === "exam";   // on a rule: corrected after each question
   const nq = K.sets ? ids.reduce((n, id) => n + SBYID.get(id).qs.length, 0) : ids.length;
   const pace = K.pace || 0;                       // reading exam: one clock for the whole series
   state.runs[kind] = { mode: exam ? "exam" : "train", tag, ids, i: 0, ans: [], start: Date.now(),
@@ -1529,6 +1554,60 @@ function sayText(id, btn) {                        // a reformulation's sentence
   if (!q || !speech.has()) { if (q) toast("Aucune voix anglaise sur cet appareil."); return; }
   const V = voicePair();
   speech.seq([{ text: q.text, voice: V.q, pitch: V.pq }], null, btn);
+}
+/* ---------- rule sheets (banque/fiches.json) ---------- */
+// Opened from the correction of a missed question, from Progrès (weakest skill of Part 5) and from the home of Part 5.
+function ficheBtnHTML(F, more) { return `<button type="button" class="btn small fbtn" data-fiche="${esc(F.id)}"><span>${frHTML(F.titre)}</span>${more || ""}</button>`; }
+function ruleHTML(q) {                             // under the explanation of a missed question
+  const F = FICHE.get(q.kind === "fm" ? "fm:" + q.tag : q.id);
+  return F ? `<p class="frule"><span class="small">La règle${NB}:</span> ${ficheBtnHTML(F)}</p>` : "";
+}
+function ficheStat(F) {                            // the first answers to its questions: {n, ok}
+  const seen = F.qs.map(id => state.q[id]).filter(s => s && s.r);
+  return { n: seen.length, ok: seen.filter(s => s.f).length };
+}
+function ficheP5(F) { return F.qs.map(id => QBYID.get(id)).filter(q => q && q.kind === "p5"); }
+function ficheSheet(F) {
+  const st = ficheStat(F), n = Math.min(10, ficheP5(F).length);
+  openSheet(frTypo(plain(F.titre)), `<p class="chips"><span class="chip">${esc(P5_TAGS[F.tag])}</span>` +
+    (st.n ? `<span class="chip">${st.ok} sur ${st.n} au premier essai</span>` : "") + `</p><p>${frHTML(F.regle)}</p>` +
+    `<dl class="ftab">` + F.tableau.map(([a, b]) => `<div><dt>${frHTML(a)}</dt><dd>${frHTML(b)}</dd></div>`).join("") + `</dl>` +
+    `<h3>Exemples</h3><ul class="fex">` + F.exemples.map(([en, fr]) => `<li><span lang="en">${exHTML(en)}</span><span class="trad">${frHTML(fr)}</span></li>`).join("") + `</ul>` +
+    `<h3>Le piège</h3><p class="fnote">${frHTML(F.piege)}</p><h3>Le réflexe</h3><p class="fnote">${frHTML(F.reflexe)}</p>` +
+    (n && !state.runs.p5 ? `<button type="button" class="btn primary big" data-fiche-run="${esc(F.id)}">S’entraîner${NB}: ${plural(n, "question", "questions")}</button>` : "") +
+    `<button type="button" class="btn big" data-fiches="${esc(F.id)}">Toutes les fiches</button>`, "#sheet .close");
+}
+function fichesSheet(from) {                       // the list by skill; from: the sheet just read, back on screen
+  openSheet("Fiches de règles", `<p class="small">Une règle par fiche. À droite, tes bonnes réponses au premier essai.</p>` +
+    Object.entries(P5_TAGS).map(([tag, name]) => {
+      const list = FICHES.filter(F => F.tag === tag).map(F => { const st = ficheStat(F); return ficheBtnHTML(F, st.n ? `<small>${st.ok} / ${st.n}</small>` : ""); });
+      return list.length ? `<h3>${esc(name)}</h3><div class="flist">${list.join("")}</div>` : "";
+    }).join(""), from ? `#sheet-body [data-fiche="${from}"]` : "#sheet .close");
+  if (from) document.activeElement.scrollIntoView({ block: "center" });
+}
+function weakRulesHTML() {                         // Progrès: in the weakest skill of Part 5, the rules missed most
+  const weak = weakTags("p5")[0], miss = new Map();
+  if (weak) for (const q of P5) {
+    const s = state.q[q.id], F = FICHE.get(q.id);
+    if (F && q.tag === weak[0] && s && s.r && !s.f) miss.set(F, (miss.get(F) || 0) + 1);
+  }
+  if (!miss.size) return "";
+  return `<div class="box"><b>Les règles à relire</b><p class="small">Ta compétence la plus faible${NB}: ${lcFirst(P5_TAGS[weak[0]])} (${weak[1]}${NB}%).</p>` +
+    `<div class="flist">` + [...miss].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([F, n]) => ficheBtnHTML(F, `<small>${plural(n, "erreur", "erreurs")}</small>`)).join("") + `</div></div>`;
+}
+function onFiche(e) {
+  const b = e.target.closest("[data-fiche], [data-fiches], [data-fiche-run]");
+  if (!b) return;
+  const D = b.dataset, F = FICHES.find(x => x.id === (D.fiche || D.ficheRun));
+  if (D.fiches != null) fichesSheet(D.fiches);
+  else if (D.fiche) ficheSheet(F);
+  else {                                           // a series on its questions
+    const from = partOf(current), only = ficheP5(F);
+    closeSheet();
+    if (from) suspend(from);
+    openPart("p5");
+    startRun("p5", { tag: "", size: Math.min(10, only.length), only });
+  }
 }
 function famHTML(q) { return q.fam ? `<p class="fam"><b>${q.kind === "co" ? "À retenir" : "La famille"}</b>${NB}: ${frHTML(q.fam)}</p>` : ""; }
 function sentenceHTML(q, fill, cls) {
@@ -1600,7 +1679,7 @@ function showFeedback(kind) {
     $(`#${kind}-clock`).textContent = Math.round(a.ms / 1000) + NB + "s";
     h = head + `<span class="t">${Math.round(a.ms / 1000)}${NB}s</span></div>` +
       `<p class="chips"><span class="chip">${esc(KINDS[kind].tags[q.tag] || q.tag)}</span>${q.lvl ? `<span class="chip">${esc(q.lvl)}</span>` : ""}</p>` +
-      `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "");
+      `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (a.ok ? "" : ruleHTML(q)) + (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "");
   } else {
     $("#p2-window").hidden = true;
     $("#p2-read").hidden = true;
@@ -1687,7 +1766,7 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
         (solo || K.sets
           ? `<p>${a && a.c >= 0 ? `Ta réponse${NB}: <span class="fill ko" lang="en">${esc(q.opts[a.c])}</span> · ` : a ? "Pas de réponse · " : "Pas eu le temps · "}bonne réponse${NB}: (${LETTERS[q.ans]}) <b lang="en">${esc(q.opts[q.ans])}</b></p>` +
             `<p class="chips"><span class="chip">${esc(tags[q.tag] || q.tag)}</span>${q.lvl ? `<span class="chip">${esc(q.lvl)}</span>` : ""}</p>` +
-            `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + (K.sets ? evHTML(q) : "") +
+            `<p class="expl">${frHTML(q.expl)}</p>` + famHTML(q) + ruleHTML(q) + (K.sets ? evHTML(q) : "") +
             (q.tr ? `<p class="trad">${frHTML(q.tr)}</p>` : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "")
           : transcriptHTML(q, a)) + `</div></details>`).join("") + `</div>`;
   } else h += `<p class="intro" style="text-align:center">Aucune erreur. Bravo${NB}!</p>`;
@@ -2086,7 +2165,7 @@ function showSetFeedback(kind) {
     fb.innerHTML = `<div class="fb-head ${a.ok ? "ok" : "ko"}">${a.ok ? "√ Bonne réponse" : `× ${a.c < 0 ? "Pas de réponse" : "Raté"}${NB}: c’était (${LETTERS[q.ans]})`}</div>` +
       (a.pv == null ? "" : `<p class="pvres ${a.pv ? "ok" : "ko"}">${a.pv ? "√ Preuve trouvée" : mine[i]
         ? `× Ta preuve n’était pas la bonne${NB}: <q lang="en">${esc(mine[i])}</q>` : "× Pas de preuve choisie"}</p>`) +
-      `<p class="chips"><span class="chip">${esc(K.tags[q.tag] || q.tag)}</span></p><p class="expl">${frHTML(q.expl)}</p>` +
+      `<p class="chips"><span class="chip">${esc(K.tags[q.tag] || q.tag)}</span></p><p class="expl">${frHTML(q.expl)}</p>` + (a.ok ? "" : ruleHTML(q)) +
       (evs[i].length ? evHTML(q, i) : "") + (q.tq ? `<p class="trad">${frHTML(q.tq)}</p>` : "");
   });
   evs.forEach((els, i) => els.forEach(el => {      // each question's number on its evidence
@@ -2411,6 +2490,7 @@ function renderProgress() {
         .sort((a, b) => st.tags[a].ok / st.tags[a].n - st.tags[b].ok / st.tags[b].n)
         .map(t => barHTML(tags[t], st.tags[t].ok, st.tags[t].n)).join("") + `</div>`;
       h += `<p class="hint">Réussite au premier essai, la plus faible en haut. Le trait marque le repère C1 (${C1_MARK}${NB}%).</p>`;
+      if (kind === "p5") h += weakRulesHTML();
     } else h += `<p class="small">Pas encore de série.</p>`;
   }
 
@@ -2956,12 +3036,13 @@ function keepTyped(draw) {                         // a code being typed survive
 
 /* ---------- sheet, toast, update ---------- */
 let sheetFrom = null;
-function openSheet(title, html) {
-  sheetFrom = document.activeElement;
+function openSheet(title, html, focus) {           // focus: selector of what takes it, otherwise the first field or button
+  if ($("#sheet").hidden) sheetFrom = document.activeElement;   // otherwise the sheet replaces another one
   $("#sheet-title").textContent = title;
   $("#sheet-body").innerHTML = html;
   $("#sheet").hidden = false;
-  const f = $("#sheet-body input, #sheet-body button") || $("#sheet .close");
+  $("#sheet-body").scrollTop = 0;
+  const f = $(focus || "#sheet-body input, #sheet-body button") || $("#sheet .close");
   f.focus({ preventScroll: true });
 }
 function closeSheet() {
@@ -3369,6 +3450,7 @@ function bind() {
   $("#v-grades").addEventListener("click", e => { const g = e.target.closest(".grade"); if (g) vGrade(g.dataset.g === "1"); });
   $("#v-browse").addEventListener("click", browseSheet);
   $("#main").addEventListener("click", e => { const b = e.target.closest("[data-plan]"); if (b) planGo(Number(b.dataset.plan)); });
+  for (const id of ["#main", "#sheet"]) $(id).addEventListener("click", onFiche);
   for (const tab of ["lecture", "ecoute"]) $(`#view-${tab}`).addEventListener("click", e => onKindClick(partOf(tab), e));
   for (const kind of Object.keys(KINDS).filter(k => !KINDS[k].sets)) {   // Parts 2 and 5, the three exercises
     if (KINDS[kind].tab === "lecture") $(`#${kind}-run`).innerHTML = soloRunHTML(kind);

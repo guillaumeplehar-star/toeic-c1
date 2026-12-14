@@ -911,6 +911,100 @@ def exercises(page, errors):
           "Réglages › Appli compte les trois exercices", n)
 
 
+def run_with(page, kind, qid):
+    """Une série d'une seule question (ou du lot qui la contient), à l'écran."""
+    page.evaluate("""([kind, id]) => { const q = QBYID.get(id); state.runs = {}; state.settings[kind + "Mode"] = "train";
+      state.runs[kind] = { mode: "train", tag: "", ids: [KINDS[kind].sets ? q.set : id], i: 0, ans: [], start: Date.now(), left: null };
+      save(); showView("mots"); openPart(kind, true); }""", [kind, qid])
+
+
+def fiches(page, errors):
+    print("\n— fiches de règles (vraie banque)")
+    got = page.evaluate("() => ({ n: FICHES.length, left: P5.filter(q => !FICHE.get(q.id)).map(q => q.id), "
+                        "fm: Object.keys(FM_TAGS).filter(t => !FICHE.get('fm:' + t)), lost: FICHES.flatMap(F => F.qs).filter(id => !QBYID.get(id)) })")
+    check(got["n"] >= 40 and got["left"] == [] and got["fm"] == [] and got["lost"] == [],
+          "chaque question de Part 5 et chaque nature de mot a sa fiche", got)
+
+    # from the correction of a missed question
+    run_with(page, "p5", "5a-004")
+    q = page.evaluate("() => curQ('p5')")
+    page.click('#p5-opts .opt[data-c="%d"]' % q["ans"])
+    check(page.locator("#p5-fb [data-fiche]").count() == 0, "bonne réponse : pas de fiche proposée")
+    miss = page.evaluate("() => FICHES.find(F => F.id === 'concession').qs.find(id => QBYID.get(id).tag === 'lien')")
+    run_with(page, "p5", miss)
+    q = page.evaluate("() => curQ('p5')")
+    page.click('#p5-opts .opt[data-c="%d"]' % ((q["ans"] + 1) % 4))
+    b = page.locator("#p5-fb [data-fiche]")
+    check(b.count() == 1 and "Although" in b.inner_text() and "*" not in b.inner_text(), "question ratée : sa fiche sous l'explication", page.inner_text("#p5-fb"))
+    shot(page, "fiche-correction", full=True)
+    b.click()
+    text = nb(page.inner_text("#sheet"))
+    check(page.is_visible("#sheet") and nb(page.inner_text("#sheet-title")) == "Although, despite ou however ?" and "Connecteurs" in text
+          and "Le piège" in text and "Le réflexe" in text, "la fiche s'ouvre : règle, piège, réflexe", text[:300])
+    check(page.locator("#sheet .ftab dt").count() >= 3 and page.locator("#sheet .fex mark").count() >= 2, "tableau et exemples, le mot surligné")
+    check("0 sur 1 au premier essai" in text, "la réussite sur les questions de la règle", text[:120])
+    check(page.locator("#sheet [data-fiche-run]").count() == 0, "pas de nouvelle série pendant une série de Part 5")
+    shot(page, "fiche")
+    page.keyboard.press("Escape")
+    check(page.is_hidden("#sheet") and page.evaluate("() => document.activeElement.dataset.fiche") == "concession", "Échap : retour sur le bouton de la correction")
+    page.click('#p5-fb [data-act="next"]')
+    check(page.is_visible("#p5-done") and page.locator("#p5-done .errlist [data-fiche]").count() == 1, "bilan : la fiche de chaque erreur")
+
+    # Part 6, words families
+    run_with(page, "p6", "6a-001-1")
+    qs = page.evaluate("() => curSet('p6').qs.map(q => [q.ans, !!FICHE.get(q.id)])")
+    for i, (ans, _) in enumerate(qs):
+        page.click('#p6-run .sq[data-qi="%d"] .opt[data-c="%d"]' % (i, (ans + 1) % 4 if i else ans))
+    page.click('#p6-run [data-act="check"]')
+    check(page.locator("#p6-run .sqfb [data-fiche]").count() == sum(1 for _, f in qs[1:] if f), "Part 6 : une fiche sous chaque mot raté", qs)
+    run_with(page, "fm", page.evaluate("() => QS.fm.find(q => q.tag === 'participe').id"))
+    q = page.evaluate("() => curQ('fm')")
+    page.click('#fm-opts .opt[data-c="%d"]' % ((q["ans"] + 1) % 4))
+    check(page.get_attribute("#fm-fb [data-fiche]", "data-fiche") == "ing-ed", "familles de mots : la fiche de la nature ratée")
+
+    # a series on the rule, from the sheet, while another exercise is on screen
+    page.click("#fm-fb [data-fiche]")
+    page.evaluate("() => { state.settings.p5Mode = 'exam'; save(); }")
+    page.click("#sheet [data-fiche-run]")
+    run = state(page)["runs"]["p5"]
+    ok = page.evaluate("() => state.runs.p5.ids.every(id => FICHE.get(id).id === 'ing-ed')")
+    check(page.is_visible("#p5-run") and page.is_hidden("#sheet") and 3 <= len(run["ids"]) <= 10 and ok and run["mode"] == "train",
+          "« S'entraîner » : une série de Part 5 sur cette règle, corrigée au fur et à mesure", run)
+    page.evaluate("() => { state.settings.p5Mode = 'train'; state.runs = {}; save(); showView('mots'); openPart('p5'); }")
+
+    # the list on the home of Part 5
+    page.click("#p5-home [data-fiches]")
+    check(page.locator("#sheet .flist [data-fiche]").count() == got["n"] and page.locator("#sheet-body h3").count() == 7, "toutes les fiches, par compétence")
+    check("0 / 1" in nb(page.inner_text('#sheet [data-fiche="concession"]')), "la réussite à droite de chaque fiche")
+    shot(page, "fiches-liste")
+    page.click('#sheet [data-fiche="comparer"]')
+    page.click("#sheet [data-fiches]")
+    check(page.evaluate("() => document.activeElement.dataset.fiche") == "comparer", "retour à la liste, sur la fiche lue")
+    page.click("#sheet .close")
+    check(page.is_hidden("#sheet") and page.evaluate("() => document.activeElement.matches('#p5-home [data-fiches]')"), "la feuille fermée, retour au bouton")
+
+    # Progrès: the weakest skill of Part 5
+    page.evaluate("""() => { state.q = {}; const d = dayNum();
+      P5.filter(q => q.tag === "lien").slice(0, 60).forEach(q => { state.q[q.id] = { r: 1, ok: 0, l: 1, e: 1, d: d + 1, t: Date.now(), f: FICHE.get(q.id).id === "cause" ? 0 : 1 }; });
+      P5.filter(q => q.tag === "forme").slice(0, 30).forEach(q => { state.q[q.id] = { r: 1, ok: 1, l: 0, e: 0, t: Date.now(), f: 1 }; });
+      save(); }""")
+    page.click('.tab[data-view="progres"]')
+    weak = page.evaluate("() => weakTags('p5')")
+    box = page.locator("#view-progres .box", has_text="Les règles à relire")
+    check(box.count() == 1 and "connecteurs" in box.inner_text() and box.locator("[data-fiche]").first.get_attribute("data-fiche") == "cause",
+          "Progrès : la règle la plus ratée de la compétence la plus faible", (weak, box.all_inner_texts()))
+    box.scroll_into_view_if_needed()
+    shot(page, "fiches-progres")
+    box.locator("[data-fiche]").first.click()
+    check(page.is_visible("#sheet .ftab"), "la fiche s'ouvre depuis Progrès")
+    page.keyboard.press("Escape")
+
+    # no line of a sheet wider than the phone
+    wide = page.evaluate("""() => { const out = []; for (const F of FICHES) { ficheSheet(F); const b = $("#sheet-body");
+      if (b.scrollWidth > b.clientWidth + 1) out.push(F.id); } closeSheet(); return out; }""")
+    check(wide == [], "aucune fiche ne déborde en largeur", wide)
+
+
 def plan_du_jour(page, errors):
     print("\n— Progrès : plan du jour et régularité (vraie banque)")
     page.click('.tab[data-view="progres"]')
@@ -1124,13 +1218,15 @@ def main():
         print("\n— vraie banque")
         real = fresh_copy("site-reel", real_bank=True)
         httpd2, url2 = serve(real)
-        expected = {"mots": 0, "part2": 0, "part3": 0, "part4": 0, "part5": 0, "part6": 0, "part7": 0, "familles": 0, "reformulations": 0, "collocations": 0}
+        expected = {"mots": 0, "part2": 0, "part3": 0, "part4": 0, "part5": 0, "part6": 0, "part7": 0, "familles": 0, "reformulations": 0, "collocations": 0, "fiches": 0}
         config = json.load(open(os.path.join(real, "banque", "banque.json"), encoding="utf-8"))
         for entry in config["listes"]:
             path = os.path.join(real, "banque", entry["fichier"])
             if not os.path.exists(path):
                 continue
-            if entry["fichier"].endswith(".json"):   # sets: their questions
+            if entry["type"] == "fiches":
+                expected["fiches"] += len(json.load(open(path, encoding="utf-8-sig"))["fiches"])
+            elif entry["fichier"].endswith(".json"):   # sets: their questions
                 expected[entry["type"]] += sum(len(s["questions"]) for s in json.load(open(path, encoding="utf-8-sig"))["sets"])
             else:
                 lines = open(path, encoding="utf-8-sig").read().splitlines()[1:]
@@ -1139,7 +1235,7 @@ def main():
         page.goto(url2)
         wait_ready(page)
         got = page.evaluate("() => ({mots: WORDS.length, part2: P2.length, part3: QS.p3.length, part4: QS.p4.length, part5: P5.length, "
-                            "part6: QS.p6.length, part7: QS.p7.length, familles: QS.fm.length, reformulations: QS.rf.length, collocations: QS.co.length, missing: missingFiles})")
+                            "part6: QS.p6.length, part7: QS.p7.length, familles: QS.fm.length, reformulations: QS.rf.length, collocations: QS.co.length, fiches: FICHES.length, missing: missingFiles})")
         check(got["missing"] == [], "tous les fichiers de la banque sont lus", got["missing"])
         check({k: got[k] for k in expected} == expected, "chaque ligne de la banque devient une carte ou une question", (got, expected))
         n = page.evaluate("""() => { const q = {}; for (const s of mockStages('full'))
@@ -1164,6 +1260,7 @@ def main():
         check(not bad, "vraie banque : chaque question des Parts 3, 4 et 7 a sa preuve, dans une seule phrase du texte", (len(bad), bad[:8]))
         ctx.close()
         on_new_page(browser, url2, errors, exercises)
+        on_new_page(browser, url2, errors, fiches)
         on_new_page(browser, url2, errors, plan_du_jour)
         httpd2.shutdown()
         browser.close()

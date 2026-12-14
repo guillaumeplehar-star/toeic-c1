@@ -3,7 +3,7 @@
 """Contrôle de la banque de Cap 945 (banque/banque.json et ses fichiers TSV).
 
     py outils\\banque.py verifier      contrôle tout ; code 1 s'il y a une erreur (TSV : mots, Parts 2 et 5, familles de mots,
-                                     reformulations, collocations ; JSON : Parts 3, 4, 6, 7)
+                                     reformulations, collocations ; JSON : Parts 3, 4, 6, 7, fiches de règles)
     py outils\\banque.py stats         répartition des réponses, compétences, niveaux et types par fichier
     py outils\\banque.py corriger      remplace les apostrophes droites par ’ et retire les espaces en trop
     py outils\\banque.py doublons      questions trop proches (même bonne réponse et phrase semblable, ou phrase presque identique)
@@ -96,7 +96,7 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
     if [h.strip().lower() for h in head] != want:
         errors.append("%s : en-tête %s au lieu de %s" % (name, "\t".join(head), "\t".join(want)))
         return None
-    stats = {"n": 0, "rep": Counter(), "tag": Counter(), "lvl": Counter()}
+    stats = {"n": 0, "rep": Counter(), "tag": Counter(), "lvl": Counter(), "ids": []}
     local_words = {}
     prefix = None
     if kind != "mots":
@@ -151,6 +151,7 @@ def check_file(entry, errors, warnings, seen_ids, seen_words):
             if qid in seen_ids:
                 err(n, "id %s déjà utilisé (%s)" % (qid, seen_ids[qid]))
             seen_ids[qid] = "%s:%d" % (name, n)
+            stats["ids"].append(qid)
             if prefix and not re.fullmatch(re.escape(prefix) + r"\d{3}", qid):
                 err(n, "id %s : attendu %s000" % (qid, prefix))
             letters = "ABC" if kind == "part2" else "ABCD"
@@ -270,7 +271,7 @@ def check_sets(entry, errors, warnings, seen_ids):
         return None
     m = re.match(r"part([3467])-([a-z]+)\.json$", name)
     prefix = (m.group(1) + m.group(2) + "-") if m else None
-    stats = {"n": 0, "q": 0, "rep": Counter(), "tag": Counter(), "lvl": Counter()}
+    stats = {"n": 0, "q": 0, "rep": Counter(), "tag": Counter(), "lvl": Counter(), "ids": []}
     for k, s in enumerate(sets, 1):
         sid = s.get("id", "") if isinstance(s, dict) else ""
         where = "%s %s" % (name, sid or "lot %d" % k)
@@ -401,6 +402,7 @@ def check_sets(entry, errors, warnings, seen_ids):
                         err("question %d : ev « %s » trouvé %d fois dans le lot (il faut une fois)" % (i, f, n))
             stats["rep"][q.get("ans")] += 1
             stats["tag"][q.get("type")] += 1
+            stats["ids"].append("%s-%d" % (sid, i))
             if isinstance(opts, list) and len(opts) == 4 and q.get("ans") in ("A", "B", "C", "D") and q.get("type") != "insertion":
                 stats["nlong"] = stats.get("nlong", 0) + 1
                 stats["long"] = stats.get("long", 0) + longest(opts, "ABCD".index(q["ans"]))
@@ -409,25 +411,90 @@ def check_sets(entry, errors, warnings, seen_ids):
     return stats
 
 
+def check_rules(entry, errors, warnings, gaps):
+    """Fiches de règles ; gaps : ids des questions des Parts 5 et 6 (celles de la Part 5 ont toutes leur fiche)."""
+    name = entry["fichier"]
+    try:
+        with open(os.path.join(BANQUE, name), encoding="utf-8-sig") as fh:
+            data = json.load(fh)
+    except Exception as e:
+        errors.append("%s : fichier absent ou JSON illisible (%s)" % (name, e))
+        return None
+    sheets = data.get("fiches") if isinstance(data, dict) else None
+    if not isinstance(sheets, list) or not all(isinstance(f, dict) for f in sheets):
+        errors.append("%s : il faut un objet {\"fiches\": [ … ]}" % name)
+        return None
+    ids, where, fam = set(), {}, {}
+    for k, f in enumerate(sheets, 1):
+        fid = str(f.get("id") or "")
+
+        def err(msg):
+            errors.append("%s %s : %s" % (name, fid or "fiche %d" % k, msg))
+
+        if not re.fullmatch(r"[a-z]+(-[a-z]+)*", fid) or fid in ids:
+            err("id vide, en double, ou avec autre chose que des minuscules et des tirets")
+        ids.add(fid)
+        if f.get("tag") not in COMPETENCES:
+            err("compétence inconnue : %s" % f.get("tag"))
+        for h in ("titre", "regle", "piege", "reflexe"):
+            if not isinstance(f.get(h), str) or not f[h].strip():
+                err("« %s » vide" % h)
+        for h, n in (("tableau", 3), ("exemples", 2)):
+            rows = f.get(h)
+            if not isinstance(rows, list) or len(rows) < n or \
+                    not all(isinstance(r, list) and len(r) == 2 and all(isinstance(c, str) and c.strip() for c in r) for r in rows):
+                err("%s : au moins %d paires de textes" % (h, n))
+            elif h == "exemples" and not all(len(re.findall(r"\{[^{}]+\}", en)) == 1 and "*" not in en and "{" not in tr for en, tr in rows):
+                err("exemples : [phrase anglaise avec le mot entre accolades, traduction]")
+        for t in strings({h: v for h, v in f.items() if h != "questions"}):
+            if t.count("*") % 2:
+                err("astérisques sans paire : %s" % t)
+            if "'" in t or '"' in t or t != t.strip() or "  " in t:
+                err("apostrophe ou guillemet droit, ou espaces en trop (py outils\\banque.py corriger) : %s" % t)
+        if "familles" in f:
+            if f["familles"] not in FM_TAGS or f["familles"] in fam:
+                err("familles : une nature de l'exercice Familles de mots, dans une seule fiche (%s)" % f["familles"])
+            fam[f["familles"]] = fid
+        if not isinstance(f.get("questions"), list) or not f["questions"]:
+            err("pas de questions")
+            continue
+        for q in f["questions"]:
+            if q not in gaps:
+                err("question inconnue : %s" % q)
+            elif q in where:
+                err("%s est déjà dans la fiche %s" % (q, where[q]))
+            where[q] = fid
+    left = [q for q in gaps if q not in where and q.startswith("5")]
+    if left:
+        warnings.append("%s : %d question(s) de Part 5 sans fiche : %s" % (name, len(left), " ".join(left[:20])))
+    return {"n": len(sheets), "q": len(where)}
+
+
 def verify(show_stats=False):
     config = load_config()
     errors, warnings, seen_ids, seen_words = [], [], {}, {}
     total = Counter()
     ids = set()
+    gaps, rules = [], []                             # questions of Parts 5 and 6; the rule sheets, checked once all are read
     for entry in config.get("listes", []):
         for k in ("id", "type", "nom", "fichier"):
             if not entry.get(k):
                 errors.append("banque.json : entrée sans « %s » : %s" % (k, entry))
-        if entry.get("type") not in HEADERS and entry.get("type") not in SET_TYPES:
+        if entry.get("type") not in HEADERS and entry.get("type") not in SET_TYPES and entry.get("type") != "fiches":
             errors.append("banque.json : type inconnu %s" % entry.get("type"))
             continue
         if entry["id"] in ids:
             errors.append("banque.json : id %s en double" % entry["id"])
         ids.add(entry["id"])
+        if entry["type"] == "fiches":
+            rules.append(entry)
+            continue
         if entry["type"] in SET_TYPES:
             st = check_sets(entry, errors, warnings, seen_ids)
             if st is None:
                 continue
+            if entry["type"] == "part6":
+                gaps += st["ids"]
             total[entry["type"]] += st["q"]
             line = "%-22s %4d lots, %d questions" % (entry["fichier"], st["n"], st["q"])
             if show_stats:
@@ -441,6 +508,8 @@ def verify(show_stats=False):
         st = check_file(entry, errors, warnings, seen_ids, seen_words)
         if st is None:
             continue
+        if entry["type"] == "part5":
+            gaps += st["ids"]
         total[entry["type"]] += st["n"]
         line = "%-22s %4d" % (entry["fichier"], st["n"])
         if show_stats and entry["type"] != "mots":
@@ -452,6 +521,10 @@ def verify(show_stats=False):
             if "same" in st:
                 line += "  | bonne réponse la plus proche des mots de la phrase : %d %%" % (100 * st["same"] / max(1, st["n"]))
         print(line)
+    for entry in rules:
+        st = check_rules(entry, errors, warnings, gaps)
+        if st:
+            print("%-22s %4d fiches de règles, %d questions" % (entry["fichier"], st["n"], st["q"]))
     print("Total : %d mots ; questions : Part 2 %d, Part 3 %d, Part 4 %d, Part 5 %d, Part 6 %d, Part 7 %d ; familles de mots %d, "
           "reformulations %d, collocations %d." % (total["mots"], total["part2"], total["part3"], total["part4"], total["part5"], total["part6"],
                                   total["part7"], total["familles"], total["reformulations"], total["collocations"]))
@@ -474,7 +547,7 @@ def fix():
         path = os.path.join(BANQUE, entry.get("fichier", ""))
         if not os.path.exists(path):
             continue
-        if entry.get("type") in SET_TYPES:            # JSON : the apostrophes inside the texts
+        if entry["fichier"].endswith(".json"):        # JSON : the apostrophes inside the texts
             with open(path, encoding="utf-8-sig") as fh:
                 raw = fh.read()
             data = json.loads(raw)

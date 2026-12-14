@@ -17,7 +17,7 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 6, puis installation sur ordinateur et synchronisation entre appareils (serveur de 形音义), puis séries C
 (documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
 et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
-(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture).
+(Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture), fiches de règles.
 La Part 1 (photos)
 est laissée de côté.
 
@@ -29,9 +29,9 @@ est laissée de côté.
 | `sw.js` | Service worker : réseau d’abord (4 s au plus), sinon copie locale (caches `cap945-…`). |
 | `manifest.webmanifest`, `*.png` | Installation sur l’écran d’accueil ; icônes dessinées par `outils/icones.py`. |
 | `fonts/` | Andika (police `"AndikaX"`, sous-ensembles latins, licence OFL), reprise de 形音义. |
-| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations` / `collocations`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots, de reformulations ou de collocations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7. |
+| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations` / `collocations` / `fiches`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots, de reformulations ou de collocations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7, et `fiches.json` (`{"fiches": […]}`, fiches de règles). |
 | `outils/consignes.md` | Format exact des fichiers et règles de rédaction et de relecture (à donner aux agents qui écrivent du contenu). |
-| `outils/banque.py` | `verifier` (dont la preuve `ev` des Parts 3, 4, 7 : chaque extrait une seule fois dans le lot ; une question sans preuve est signalée), `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
+| `outils/banque.py` | `verifier` (dont la preuve `ev` des Parts 3, 4, 7 : chaque extrait une seule fois dans le lot ; une question sans preuve est signalée ; fiches de règles : chaque question de Part 5 dans une fiche et une seule), `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
 | `outils/version_appli.py` | À lancer après toute modification de l’appli : `const BUILD` et `VERSION`/`EXTRA` de `sw.js`. |
 | `outils/icones.py` | Refait les icônes (Pillow). |
 | `tests/test_appli.py`, `tests/commun.py` | Test Playwright complet ; `tests/donnees/banque` : banque figée des tests (ne pas la synchroniser avec `banque/` ; lots JSON écrits par `tests/donnees/fabrique_lots.py`, preuves dans son `EV`, 7t-002 question 4 volontairement sans). Voix simulée : `window.__said` (Samantha et Karen voix de femme, Daniel voix d’homme ; `speech_script` accepte aussi un identifiant `voiceURI` et une voix en ligne, `CHOSEN_VOICES` du test `voice_choice`). L’examen de Part 3 tourne sur une horloge simulée (`page.clock`). |
@@ -102,8 +102,17 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `questionHTML(q, done)` : phrase à trou (`sentenceHTML`), ou pour `rf` le contexte `.rf-ctx`, la phrase de départ
   `.rf-src` avec un bouton `[data-say-text]` (`sayText` : une voix de `voicePair`) et la question `.rf-ask`.
   `famHTML(q)` : la famille du mot (colonne `famille`) ou « À retenir » pour `co` (colonne `expressions`), les deux
-  dans `q.fam`, dans la correction et le bilan. Sélecteur : `partSelHTML`
+  dans `q.fam`, dans la correction et le bilan ; `ruleHTML(q)` : la fiche de règle d’une question ratée. Sélecteur : `partSelHTML`
   (parties en `seg`, exercices en puces `.exsel`).
+- **Fiches de règles** (`banque/fiches.json`, type `fiches` ; liste des questions dans chaque fiche, les TSV n’en savent rien) :
+  `addFiche` remplit `FICHES` et `FICHE` (id d’une question, ou `fm:` + nature du mot, → sa fiche ; une question de Part 5 ajoutée
+  doit y entrer, sinon `verifier` la signale). `ficheBtnHTML` (`[data-fiche]`), `ruleHTML(q)` (sous l’explication d’une question
+  ratée : Part 5, Part 6, familles de mots ; correction et bilan), `ficheSheet(F)` (règle, tableau, exemples, piège, réflexe,
+  « S’entraîner » `[data-fiche-run]` absent pendant une série de Part 5), `fichesSheet(from)` (liste par compétence, bouton
+  `[data-fiches]` de l’accueil de la Part 5 ; `from` : la fiche d’où l’on vient), `weakRulesHTML` (Progrès : dans la compétence la plus
+  faible de la Part 5, les trois fiches aux premières réponses les plus ratées) ; un seul écouteur, `onFiche`, sur `#main` et
+  `#sheet`. `startRun("p5", {only})` : une série tirée des questions données, toujours en entraînement.
+  `openSheet(titre, html, focus)` : une feuille ouverte depuis une autre la remplace, le focus revient au premier bouton.
 - **Lots** (Parts 3, 4, 6, 7) : `addSet` (chaque question prend l’id du lot et son rang, `3a-001-2`, et entre dans
   `QBYID`, `QS[kind]`), `SETS[kind]`, `SBYID`, `pool(kind)` (questions d’une partie). Série : `ids` = ids de lots,
   `ans` = un tableau de réponses par lot, `sel` = choix en cours (enregistrés, repris après un rechargement).

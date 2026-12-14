@@ -230,6 +230,23 @@ Exigences :
   notice*, *congratulate for*, *demand on*, *heavily booked*), y compris entre anglais américain et britannique.
 - Vérifie qu'une autre préposition ne donne pas une phrase possible avec un autre sens.
 
+## Fiches de règles : `banque/fiches.json`
+
+Une fiche par règle de la Part 5, ouverte depuis la correction d'une question ratée (Part 5, Part 6, familles de mots),
+depuis Progrès et depuis l'accueil de la Part 5. Le fichier est un objet `{"fiches": [ … ]}` ; l'ordre est celui de la liste.
+
+- `id` : minuscules et tirets (`prep-temps`) ; `tag` : la compétence de Part 5 sous laquelle la fiche est rangée.
+- `titre` : court, les mots anglais entre astérisques (`*Although*, *despite* ou *however* ?`).
+- `regle` : la règle en une à trois phrases, en français, sans jargon inutile.
+- `tableau` : trois lignes au moins, chacune `[construction ou mot, effet, sens ou exemple court]`.
+- `exemples` : deux ou trois `[phrase anglaise, traduction]`, le mot de la règle entre accolades (`{Despite} its small size…`),
+  **différentes des questions de la banque** : la fiche ne doit donner aucune réponse.
+- `piege` : l'erreur typique d'un francophone ; `reflexe` : ce qu'il faut regarder en premier, le jour du test.
+- `familles` (facultatif) : la nature de l'exercice Familles de mots que la fiche couvre, dans une seule fiche.
+- `questions` : les ids des questions de Part 5, et de Part 6 (`6a-008-1` : lot et rang du trou), qui appliquent cette règle.
+  **Toute question de Part 5 est dans une fiche et une seule** : après un ajout de questions, `verifier` liste celles qui
+  manquent.
+
 ## Reformulations : `banque/reformulations-<série>.tsv`
 
 Exercice de l'onglet Lecture : au TOEIC, la bonne réponse redit rarement les mots du document ou de

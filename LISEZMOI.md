@@ -62,6 +62,13 @@ formes verbales, vocabulaire, connecteurs, prépositions, pronoms et déterminan
 
 À la fin : le score, le temps moyen, le résultat par compétence et la liste des erreurs, chacune avec sa correction.
 
+**Fiches de règles** : 42 fiches courtes, une par règle de la Part 5 (*although*, *despite* ou *however* ; *Should you
+need…* ; *recommend that he be*…). Chacune donne la règle, un tableau des constructions, deux ou trois exemples
+traduits, le piège et le réflexe à avoir. Sous la correction d’une question ratée, **La règle** ouvre la sienne, et le
+bilan de la série la propose pour chaque erreur ; de même en Part 6 et dans les familles de mots. Sur l’accueil de la
+Part 5, **Fiches de règles** les montre toutes, par compétence, avec tes bonnes réponses au premier essai. Au bas d’une
+fiche, **S’entraîner** lance jusqu’à 10 questions sur cette règle.
+
 **Carnet d’erreurs** : une question ratée revient le lendemain, puis 7 jours et 30 jours plus tard si tu la
 réussis. Les erreurs du jour passent en premier dans les séries, pour la moitié de la série au plus tant qu’il
 reste des questions jamais vues.
@@ -226,6 +233,7 @@ Puis :
 - pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
   d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
   repère C1 (90 % de réussite, une estimation : ETS ne publie pas sa table de conversion) ;
+- **Les règles à relire**, sous la Part 5 : dans ta compétence la plus faible, les fiches des règles que tu rates le plus ;
 - les familles de mots, les reformulations et les collocations, comme une partie, par nature du mot, par procédé ou par
   type d’expression ;
 - la dictée : phrases faites, sans faute du premier coup, part des mots entendus, carnet d’erreurs ;
@@ -287,7 +295,7 @@ puis http://localhost:8000.
 
 `banque/banque.json` liste les fichiers. Les mots, les Parts 2 et 5, les familles de mots (`familles-a.tsv`), les
 reformulations (`reformulations-a.tsv`) et les collocations (`collocations-a.tsv`) sont dans des fichiers `.tsv` (texte séparé par des tabulations, lisible
-dans un tableur) ; les Parts 3, 4, 6 et 7, faites de lots, dans des fichiers `.json`.
+dans un tableur) ; les Parts 3, 4, 6 et 7, faites de lots, et les fiches de règles (`fiches.json`) dans des fichiers `.json`.
 Le format exact et les règles de rédaction sont dans `outils/consignes.md`. Après toute modification :
 
 ```powershell

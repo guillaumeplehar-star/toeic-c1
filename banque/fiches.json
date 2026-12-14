@@ -1,0 +1,2874 @@
+{
+  "fiches": [
+    {
+      "id": "nature",
+      "tag": "forme",
+      "titre": "Nom, verbe, adjectif ou adverbe ?",
+      "regle": "Quand les quatre propositions sont de la même famille, la place du trou suffit, souvent sans comprendre toute la phrase. Regarde le mot juste avant et le mot juste après.",
+      "tableau": [
+        [
+          "*the, its* + ___ + *of*",
+          "un nom : *the completion of the work*"
+        ],
+        [
+          "___ + nom",
+          "un adjectif : *a detailed report*"
+        ],
+        [
+          "*be, seem, become* + ___",
+          "un adjectif : *it seems reliable*"
+        ],
+        [
+          "*to, can, will* + ___",
+          "un verbe à la base verbale : *to simplify the form*"
+        ],
+        [
+          "___ + adjectif ou participe",
+          "un adverbe : *a fully booked hotel*"
+        ],
+        [
+          "*-tion, -ment, -ness, -ity, -ance*",
+          "fins de noms"
+        ],
+        [
+          "*-ive, -ous, -able, -ful, -ic*",
+          "fins d’adjectifs"
+        ],
+        [
+          "*-ify, -ize, -en*",
+          "fins de verbes : *simplify, finalize, strengthen*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The agency wants to {shorten} the approval process.",
+          "L’agence veut raccourcir la procédure d’approbation."
+        ],
+        [
+          "These measures will {strengthen} our position abroad.",
+          "Ces mesures renforceront notre position à l’étranger."
+        ]
+      ],
+      "piege": "Beaucoup de mots sont à la fois nom et verbe : *request, change, increase, update*. Et des noms finissent en *-al* comme des adjectifs : *proposal, approval, renewal, arrival*.",
+      "reflexe": "Avant de lire les sens, dis « il manque un nom », « il manque un verbe », puis barre les autres formes.",
+      "familles": "verbe",
+      "questions": [
+        "5b-089"
+      ]
+    },
+    {
+      "id": "nom",
+      "tag": "forme",
+      "titre": "Le trou demande un nom",
+      "regle": "Après un article, un possessif (*its*, *the firm’s*), un adjectif ou une préposition, et devant *of*, il faut un nom.",
+      "tableau": [
+        [
+          "*the* + ___ + *of*",
+          "*the renewal of the lease*"
+        ],
+        [
+          "adjectif + ___",
+          "*a thorough inspection*"
+        ],
+        [
+          "préposition + ___",
+          "*in response to*, *without permission*"
+        ],
+        [
+          "nom + ___, ___ + nom",
+          "nom composé : *safety inspection*, *delivery fee*"
+        ],
+        [
+          "*all, few, several* + ___",
+          "un pluriel : *all requests*"
+        ],
+        [
+          "fins de noms",
+          "*-tion, -ment, -ance, -ence, -ity, -ness, -ship, -cy, -al* (*approval, referral*), *-sis* (*analysis*)"
+        ]
+      ],
+      "exemples": [
+        [
+          "The {renewal} of the lease depends on the new rent.",
+          "Le renouvellement du bail dépend du nouveau loyer."
+        ],
+        [
+          "Thank you for your {assistance} during the move.",
+          "Merci de votre aide pendant le déménagement."
+        ],
+        [
+          "Visitors pay a small {admission} fee at the gate.",
+          "Les visiteurs paient un petit droit d’entrée au portail."
+        ]
+      ],
+      "piege": "Devant *fee, rate, policy, form*, le trou est souvent un nom et non un adjectif : *a delivery fee*, pas *a delivered fee*. Et un nom dénombrable au singulier ne va jamais sans article : *all request* est impossible. Entre un nom en *-tion* et une forme en *-ing*, prends le nom : *the completion of*, pas *the completing of*.",
+      "reflexe": "Cherche un article, un possessif ou un adjectif juste avant le trou, et *of*, *for* ou *to* juste après.",
+      "familles": "nom",
+      "questions": [
+        "5a-005",
+        "5a-023",
+        "5a-041",
+        "5a-045",
+        "5a-048",
+        "5a-050",
+        "5b-016",
+        "5b-022",
+        "5b-032",
+        "5b-036",
+        "5b-068",
+        "5b-072",
+        "5c-007",
+        "5c-018",
+        "5c-070",
+        "5c-081",
+        "5c-083",
+        "5c-086",
+        "5c-093",
+        "5d-018",
+        "5d-034",
+        "5d-035",
+        "5d-037",
+        "5d-056",
+        "5e-029",
+        "5e-051",
+        "5e-070",
+        "6a-008-1",
+        "6a-012-4",
+        "6a-013-4",
+        "6b-015-4"
+      ]
+    },
+    {
+      "id": "personnes",
+      "tag": "forme",
+      "titre": "La personne ou la chose ?",
+      "regle": "Une même famille donne souvent deux noms : l’un désigne la personne, l’autre l’action, l’objet ou le document. Le verbe et le reste de la phrase disent lequel convient.",
+      "tableau": [
+        [
+          "*applicant*",
+          "le candidat ; *application* : la candidature"
+        ],
+        [
+          "*attendee*",
+          "le participant ; *attendance* : la présence, l’affluence ; *attendant* : l’employé de service"
+        ],
+        [
+          "*inspector*",
+          "l’inspecteur ; *inspection* : l’inspection"
+        ],
+        [
+          "*successor*",
+          "le successeur ; *succession* : la série, la succession"
+        ],
+        [
+          "*signatory*",
+          "le signataire ; *signature* : la signature"
+        ],
+        [
+          "*beneficiary*",
+          "le bénéficiaire ; *benefit* : l’avantage"
+        ],
+        [
+          "*an authority (on)*",
+          "un expert (de) ; *authorization* : l’autorisation"
+        ],
+        [
+          "*consultant*",
+          "le conseiller ; *consultation* : la consultation"
+        ]
+      ],
+      "exemples": [
+        [
+          "All {participants} must sign the form before the visit.",
+          "Tous les participants doivent signer le formulaire avant la visite."
+        ],
+        [
+          "{Participation} in the survey has doubled since May.",
+          "La participation à l’enquête a doublé depuis mai."
+        ]
+      ],
+      "piege": "*Attendance* se dit du nombre de présents (*attendance was high*), *attendees* des gens eux-mêmes (*the attendees were seated*). Un nom de personne au singulier ne va jamais sans article ni possessif.",
+      "reflexe": "Demande-toi qui fait ou subit l’action : seuls des gens peuvent signer, porter un badge ou passer un entretien.",
+      "questions": [
+        "5a-022",
+        "5a-076",
+        "5a-089",
+        "5a-094",
+        "5b-095",
+        "5c-098",
+        "5d-021",
+        "5e-033"
+      ]
+    },
+    {
+      "id": "adjectif",
+      "tag": "forme",
+      "titre": "Le trou demande un adjectif",
+      "regle": "L’adjectif se place devant un nom ou après un verbe d’état (*be, become, remain, seem, prove*). Il ne prend jamais de *-s*.",
+      "tableau": [
+        [
+          "___ + nom",
+          "*a valid passport*"
+        ],
+        [
+          "*be, become, remain, seem, prove* + ___",
+          "*the rumor proved false*"
+        ],
+        [
+          "*make, find, keep, consider* + objet + ___",
+          "*keep the area clean*, *make it easier to pay*, *find it useful to compare*"
+        ],
+        [
+          "adverbe + ___",
+          "*highly profitable*, *entirely optional*"
+        ],
+        [
+          "en *-ly* mais adjectifs",
+          "*timely, costly, likely, friendly, orderly*"
+        ],
+        [
+          "adjectif + préposition",
+          "*similar to, reliant on, inclusive of, instrumental in*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The new layout makes it {easier} to find the exits.",
+          "Le nouvel agencement permet de trouver les sorties plus facilement."
+        ],
+        [
+          "Most clients found the instructions {helpful}.",
+          "La plupart des clients ont trouvé les consignes utiles."
+        ],
+        [
+          "Demand for office space remains {weak}.",
+          "La demande de bureaux reste faible."
+        ]
+      ],
+      "piege": "Après *remain*, *prove* ou *appear*, le réflexe est de choisir l’adverbe, mais ce sont des verbes d’état : *prices remained stable*, pas *stably*.",
+      "reflexe": "Remplace le verbe par *be* : si la phrase tient encore, il faut un adjectif.",
+      "familles": "adjectif",
+      "questions": [
+        "5a-055",
+        "5a-099",
+        "5b-002",
+        "5b-026",
+        "5b-034",
+        "5b-053",
+        "5b-065",
+        "5b-069",
+        "5c-020",
+        "5c-030",
+        "5c-049",
+        "5c-072",
+        "5c-078",
+        "5d-003",
+        "5d-005",
+        "5d-014",
+        "5d-059",
+        "5d-089",
+        "5d-092",
+        "5e-056",
+        "5e-072",
+        "5e-093",
+        "5e-097",
+        "6a-010-3",
+        "6b-009-4",
+        "6b-013-3",
+        "6b-014-1"
+      ]
+    },
+    {
+      "id": "adverbe",
+      "tag": "forme",
+      "titre": "Le trou demande un adverbe",
+      "regle": "L’adverbe modifie un verbe, un adjectif, un participe, un nombre ou toute la phrase, jamais un nom. Si la phrase est complète sans le mot, c’est un adverbe.",
+      "tableau": [
+        [
+          "verbe + objet + ___",
+          "*check the figures carefully*"
+        ],
+        [
+          "auxiliaire + ___ + participe",
+          "*was warmly received*"
+        ],
+        [
+          "sujet + ___ + verbe",
+          "*the committee unanimously approved*"
+        ],
+        [
+          "___ + adjectif",
+          "*largely positive*, *a considerably higher price*"
+        ],
+        [
+          "*a* + ___ + participe + nom",
+          "*a carefully planned event*"
+        ],
+        [
+          "___ + nombre",
+          "*approximately fifty guests*"
+        ],
+        [
+          "en tête, puis une virgule",
+          "*Admittedly, the price is high.*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The two branches operate {independently} of each other.",
+          "Les deux succursales fonctionnent indépendamment l’une de l’autre."
+        ],
+        [
+          "Costs have risen only {slightly} since June.",
+          "Les coûts n’ont que légèrement augmenté depuis juin."
+        ],
+        [
+          "We offer {reasonably} priced meals all day.",
+          "Nous proposons des repas à prix raisonnable toute la journée."
+        ]
+      ],
+      "piege": "Entre un article et un nom, il peut y avoir un adverbe : dans *a ___ detailed plan*, le trou porte sur *detailed*. Et certaines paires changent de sens : *hard* (dur), *hardly* (à peine) ; *late* (tard), *lately* (récemment) ; *short* (court), *shortly* (bientôt) ; *near* (près), *nearly* (presque).",
+      "reflexe": "Cache le trou : si la phrase tient debout sans lui, choisis l’adverbe.",
+      "familles": "adverbe",
+      "questions": [
+        "5a-019",
+        "5a-051",
+        "5a-075",
+        "5a-085",
+        "5a-093",
+        "5b-011",
+        "5b-025",
+        "5b-046",
+        "5b-079",
+        "5b-098",
+        "5c-005",
+        "5c-010",
+        "5c-028",
+        "5c-037",
+        "5c-045",
+        "5c-065",
+        "5d-006",
+        "5d-009",
+        "5d-019",
+        "5d-070",
+        "5d-071",
+        "5d-075",
+        "5d-080",
+        "5d-087",
+        "5e-005",
+        "5e-026",
+        "5e-030",
+        "5e-040",
+        "5e-066",
+        "5e-094",
+        "6a-002-3",
+        "6a-004-2",
+        "6a-005-4",
+        "6a-011-2",
+        "6b-002-2",
+        "6b-008-1",
+        "6b-010-1",
+        "6b-012-1"
+      ]
+    },
+    {
+      "id": "ing-ed",
+      "tag": "forme",
+      "titre": "Participe adjectif : *-ing* ou *-ed* ?",
+      "regle": "En *-ing*, le mot dit l’effet produit ou l’action que fait le nom. En *-ed*, il dit le résultat subi. Une nouvelle est *disappointing*, la personne qui la reçoit est *disappointed*.",
+      "tableau": [
+        [
+          "*surprising, alarming, overwhelming*",
+          "qui surprend, inquiète, submerge : *an alarming rise*"
+        ],
+        [
+          "*surprised, alarmed, overwhelmed*",
+          "qui subit, souvent des gens : *alarmed residents*"
+        ],
+        [
+          "*detailed, proven, estimated, accomplished*",
+          "qui a été fait, reconnu : *a detailed map*, *an estimated 200 guests*"
+        ],
+        [
+          "*rising, remaining, existing, leading*",
+          "le nom fait l’action : *rising costs*, *existing customers*"
+        ],
+        [
+          "à retenir",
+          "*a legally binding contract* (qui engage), *a demanding job* (exigeant), *the attached file* (ci-joint)"
+        ]
+      ],
+      "exemples": [
+        [
+          "The first reviews are {encouraging}.",
+          "Les premières critiques sont encourageantes."
+        ],
+        [
+          "{Interested} candidates should call Ms. Oduya.",
+          "Les candidats intéressés doivent appeler Mme Oduya."
+        ],
+        [
+          "Please return the {completed} form by Friday.",
+          "Merci de renvoyer le formulaire rempli d’ici vendredi."
+        ]
+      ],
+      "piege": "*Interested* se dit de la personne, *interesting* de la chose. *Binding* (qui engage) n’est pas *bound* (lié, tenu de).",
+      "reflexe": "Ajoute « par quelque chose » : si la phrase marche, prends *-ed*. Si le nom fait lui-même l’action, prends *-ing*.",
+      "familles": "participe",
+      "questions": [
+        "5a-017",
+        "5c-025",
+        "5c-043",
+        "5c-068",
+        "5d-065",
+        "5d-067",
+        "5e-010",
+        "5e-100"
+      ]
+    },
+    {
+      "id": "paires",
+      "tag": "forme",
+      "titre": "Adjectifs qui se ressemblent",
+      "regle": "Deux adjectifs de la même famille, deux sens. Rien dans la grammaire ne les départage : il faut connaître la paire.",
+      "tableau": [
+        [
+          "*considerable*",
+          "important, grand ; *considerate* : attentionné"
+        ],
+        [
+          "*economic*",
+          "de l’économie ; *economical* : qui fait économiser"
+        ],
+        [
+          "*sensitive*",
+          "sensible, confidentiel ; *sensible* : raisonnable"
+        ],
+        [
+          "*successful*",
+          "qui réussit ; *successive* : de suite"
+        ],
+        [
+          "*reliable*",
+          "fiable ; *reliant (on)* : dépendant (de)"
+        ],
+        [
+          "*dependable*",
+          "fiable ; *dependent (on)* : qui dépend (de)"
+        ],
+        [
+          "*responsible (for)*",
+          "responsable (de) ; *responsive (to)* : réactif (à)"
+        ],
+        [
+          "*comprehensive*",
+          "complet ; *comprehensible* : compréhensible"
+        ],
+        [
+          "*imaginative*",
+          "plein d’imagination ; *imaginary* : imaginaire"
+        ],
+        [
+          "*industrious*",
+          "travailleur ; *industrial* : industriel"
+        ],
+        [
+          "*fruitful*",
+          "fructueux ; *fruitless* : sans résultat"
+        ],
+        [
+          "*confident*",
+          "sûr de soi ; *confidential* : confidentiel"
+        ]
+      ],
+      "exemples": [
+        [
+          "A heat pump is an {economical} way to warm a building.",
+          "Une pompe à chaleur est un moyen économique de chauffer un bâtiment."
+        ],
+        [
+          "She made the {sensible} decision to wait for a second quote.",
+          "Elle a pris la décision raisonnable d’attendre un deuxième devis."
+        ]
+      ],
+      "piege": "Deux faux amis : « sensible » se dit *sensitive*, et « compréhensif » se dit *understanding*.",
+      "reflexe": "Regarde le nom décrit : une personne est *considerate*, une somme est *considerable* ; une donnée est *sensitive*, un conseil est *sensible*.",
+      "questions": [
+        "5a-006",
+        "5a-025",
+        "5a-062",
+        "5a-063",
+        "5b-041",
+        "5b-077",
+        "5b-099",
+        "5e-013",
+        "5e-025",
+        "5e-036",
+        "5e-045",
+        "5e-075",
+        "5e-078"
+      ]
+    },
+    {
+      "id": "reperes",
+      "tag": "verbe",
+      "titre": "Le repère de temps donne le temps du verbe",
+      "regle": "Presque chaque question de temps contient un repère. Trouve-le avant de lire les propositions : il suffit le plus souvent.",
+      "tableau": [
+        [
+          "*yesterday, last week, in 2019, two days ago*",
+          "prétérit : *she resigned last week*"
+        ],
+        [
+          "*since, for, so far, over the past year*",
+          "present perfect : *prices have risen since May*, *he has been waiting for an hour*"
+        ],
+        [
+          "*now, currently, at the moment*",
+          "présent en *be* + *-ing* : *is currently traveling*"
+        ],
+        [
+          "*every, usually, on Mondays*",
+          "présent simple, aussi pour un horaire : *the train leaves at 6:00 tomorrow*"
+        ],
+        [
+          "*tomorrow, next month, soon*",
+          "futur : *will open*, *will be held*"
+        ],
+        [
+          "*when* + prétérit, action en cours",
+          "*was working* : *I was working when the power failed*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The firm {opened} its second office in 2021.",
+          "L’entreprise a ouvert son deuxième bureau en 2021."
+        ],
+        [
+          "Sales {have fallen} since the price increase.",
+          "Les ventes ont baissé depuis la hausse des prix."
+        ],
+        [
+          "The technicians {were testing} the alarm when the lights went out.",
+          "Les techniciens testaient l’alarme quand la lumière s’est éteinte."
+        ]
+      ],
+      "piege": "« Il l’a envoyé hier » se dit *he sent it yesterday* : jamais de *has sent* avec un moment passé précis. Et après *it has been five years since*, le verbe est au prétérit : *since we last met*.",
+      "reflexe": "Souligne la date, *since*, *for*, *last* ou *next*, décide du temps, puis cherche-le dans les propositions.",
+      "questions": [
+        "5a-020",
+        "5a-042",
+        "5a-087",
+        "5b-083",
+        "5b-091",
+        "5c-029",
+        "5c-069",
+        "5d-093",
+        "5e-077",
+        "6a-002-2",
+        "6a-006-1",
+        "6b-010-3",
+        "6b-011-3"
+      ]
+    },
+    {
+      "id": "parfaits",
+      "tag": "verbe",
+      "titre": "*By the time*, *until* : les temps parfaits",
+      "regle": "*By the time* et *by* + un moment fixent une limite : l’action est déjà finie, ou dure déjà, à ce moment-là. Il faut une forme avec *have*.",
+      "tableau": [
+        [
+          "*by next June*, *by the time* + présent",
+          "*will have finished* : *by next June, we will have finished*"
+        ],
+        [
+          "*by last June*, *by the time* + prétérit",
+          "*had finished* : *by the time he called, we had finished*"
+        ],
+        [
+          "avec une durée (*for two hours*)",
+          "*will have been working*, *had been waiting*"
+        ],
+        [
+          "*when, until, as soon as, once, before*",
+          "présent ou present perfect, jamais *will* : *as soon as it has arrived*"
+        ]
+      ],
+      "exemples": [
+        [
+          "By the time the auditors arrive, we {will have sorted} the files.",
+          "Quand les auditeurs arriveront, nous aurons trié les dossiers."
+        ],
+        [
+          "When the doors finally opened, they {had been queuing} for an hour.",
+          "Quand les portes se sont enfin ouvertes, ils faisaient la queue depuis une heure."
+        ],
+        [
+          "We will ship the order once the payment {clears}.",
+          "Nous expédierons la commande une fois le paiement encaissé."
+        ]
+      ],
+      "piege": "Le français met le futur après « dès que » et « quand » ; l’anglais non : « dès que tu auras fini » se dit *as soon as you have finished*.",
+      "reflexe": "Vois-tu *by* ? Regarde l’autre verbe : au présent, *will have* ; au prétérit, *had*.",
+      "questions": [
+        "5a-098",
+        "5c-033",
+        "5d-029",
+        "5d-038",
+        "5d-045",
+        "5e-039",
+        "5e-080",
+        "6a-007-1",
+        "6a-011-1"
+      ]
+    },
+    {
+      "id": "conditions",
+      "tag": "verbe",
+      "titre": "Les phrases en *if* et *Should you*",
+      "regle": "Les deux moitiés de la phrase vont ensemble : le verbe de l’une donne celui de l’autre. Dans un style soutenu, *if* disparaît et l’auxiliaire passe devant le sujet.",
+      "tableau": [
+        [
+          "possible",
+          "*if it arrives on Monday, we will finish on time*"
+        ],
+        [
+          "imaginaire",
+          "*if the room were larger, we would rent it*"
+        ],
+        [
+          "passé, trop tard",
+          "*if we had known, we would have waited*"
+        ],
+        [
+          "passé, effet présent",
+          "*if we had ordered in May, we would have it now*"
+        ],
+        [
+          "*Should you* + base verbale",
+          "si jamais vous : *Should you need help, call us.*"
+        ],
+        [
+          "*Were* + sujet + *to*",
+          "si on devait : *Were we to move, costs would rise.*"
+        ],
+        [
+          "*Had* + sujet + participe",
+          "si on avait : *Had we known, we would have waited.*"
+        ],
+        [
+          "*But for* + nom",
+          "sans : *But for your help, we would have failed.*"
+        ]
+      ],
+      "exemples": [
+        [
+          "If the printer {jams}, press the red button.",
+          "Si l’imprimante se bloque, appuyez sur le bouton rouge."
+        ],
+        [
+          "{Should} the problem persist, contact the help desk.",
+          "Si le problème persiste, contactez l’assistance."
+        ],
+        [
+          "{Had} the road been open, the truck would have arrived by noon.",
+          "Si la route avait été ouverte, le camion serait arrivé avant midi."
+        ]
+      ],
+      "piege": "Pas de *will* ni de *would* juste après *if*. Après *Should* en tête, le verbe reste à la base verbale : *should the problem persist*, sans *-s*.",
+      "reflexe": "Lis l’autre moitié : *will* appelle le présent, *would* le prétérit, *would have* le *had* + participe. Un trou en tête suivi d’un sujet, sans point d’interrogation : pense à *Should*, *Were* ou *Had*.",
+      "questions": [
+        "5a-047",
+        "5a-091",
+        "5c-048",
+        "5c-056",
+        "5d-002",
+        "5e-007",
+        "5e-019",
+        "5e-049",
+        "5e-061"
+      ]
+    },
+    {
+      "id": "irreel",
+      "tag": "verbe",
+      "titre": "Après *wish*, *it is high time* et *would rather*",
+      "regle": "Ces tournures parlent de ce qui n’est pas vrai. Le verbe recule d’un temps : prétérit pour le présent, *had* + participe pour le passé.",
+      "tableau": [
+        [
+          "*wish*, regret présent",
+          "*I wish we had more space* (nous n’en avons pas)"
+        ],
+        [
+          "*wish*, regret passé",
+          "*she wishes she had accepted* (elle a refusé)"
+        ],
+        [
+          "*it is (high) time* + sujet",
+          "prétérit : *it is high time we left*"
+        ],
+        [
+          "*would rather* + autre sujet",
+          "prétérit : *I would rather you paid online*"
+        ],
+        [
+          "*would rather*, même sujet",
+          "base verbale : *I would rather pay online*"
+        ],
+        [
+          "*as if, as though*",
+          "prétérit : *he talks as if he owned the place*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The team wishes it {had tested} the software earlier.",
+          "L’équipe regrette de ne pas avoir testé le logiciel plus tôt."
+        ],
+        [
+          "It is high time the city {repaired} this bridge.",
+          "Il est grand temps que la ville répare ce pont."
+        ]
+      ],
+      "piege": "Ce prétérit ne parle pas du passé : « il est temps que la direction réagisse » se dit *it is time management reacted*, pas *reacts*. Sans sujet après *time*, c’est *to* : *it is time to leave*.",
+      "reflexe": "Dès que tu vois *wish*, *high time* ou *would rather* + un sujet, barre le présent et le futur.",
+      "questions": [
+        "5a-010",
+        "5b-030",
+        "5b-075",
+        "5c-001",
+        "5c-061"
+      ]
+    },
+    {
+      "id": "subjonctif",
+      "tag": "verbe",
+      "titre": "*Recommend that he be* : le subjonctif",
+      "regle": "Après un verbe de demande ou un adjectif de nécessité suivi de *that*, le verbe reste à la base verbale à toutes les personnes : pas de *-s*, pas de passé, et *be* pour « être ».",
+      "tableau": [
+        [
+          "verbes",
+          "*recommend, suggest, request, ask, require, insist, propose, demand* + *that*"
+        ],
+        [
+          "adjectifs",
+          "*it is essential, important, vital, imperative, advisable that*"
+        ],
+        [
+          "noms",
+          "*a requirement that*, *a recommendation that*"
+        ],
+        [
+          "actif",
+          "*we ask that each driver carry a permit*"
+        ],
+        [
+          "passif",
+          "*they require that the form be signed*"
+        ],
+        [
+          "négatif",
+          "*he insisted that it not be shared*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The auditor suggested that the firm {keep} paper copies.",
+          "L’auditeur a suggéré que l’entreprise garde des copies papier."
+        ],
+        [
+          "It is essential that every visitor {be} registered at the desk.",
+          "Il est essentiel que chaque visiteur soit enregistré à l’accueil."
+        ]
+      ],
+      "piege": "Sans *that*, *recommend* et *suggest* prennent un verbe en *-ing* : *she recommended leaving early*. Et quand *suggest* veut dire « laisser penser », le verbe se conjugue : *the figures suggest that demand is rising*.",
+      "reflexe": "Verbe de demande + *that* + sujet : prends la forme la plus nue des quatre.",
+      "questions": [
+        "5a-013",
+        "5c-022",
+        "5d-013",
+        "5e-069"
+      ]
+    },
+    {
+      "id": "inversion",
+      "tag": "verbe",
+      "titre": "*Not only did* : l’inversion en tête de phrase",
+      "regle": "Un mot négatif ou restrictif en tête de phrase fait passer l’auxiliaire devant le sujet, comme dans une question.",
+      "tableau": [
+        [
+          "*Not only … but also*",
+          "*Not only did they apologize, but they also paid.*"
+        ],
+        [
+          "*Rarely, Seldom, Never*",
+          "*Rarely has a product sold so fast.*"
+        ],
+        [
+          "*Only after, Only when, Only then*",
+          "*Only after lunch did the talks begin.*"
+        ],
+        [
+          "*Not until*",
+          "*Not until May will the road reopen.*"
+        ],
+        [
+          "*Hardly … when*, *No sooner … than*",
+          "à peine … que : *No sooner had we left than it rained.*"
+        ],
+        [
+          "*So* + adjectif, *Such*",
+          "*So strong was demand that…*, *Such was the demand that…*"
+        ],
+        [
+          "*nor*",
+          "*He did not call, nor did he write.*"
+        ]
+      ],
+      "exemples": [
+        [
+          "Seldom {do} our customers ask for a refund.",
+          "Nos clients demandent rarement un remboursement."
+        ],
+        [
+          "Only when the report was published {did} investors react.",
+          "Ce n’est qu’à la publication du rapport que les investisseurs ont réagi."
+        ]
+      ],
+      "piege": "*Hardly* va avec *when*, *no sooner* avec *than*. Avec *only after*, l’inversion est dans la seconde moitié de la phrase, pas juste après *after*.",
+      "reflexe": "Regarde le verbe qui suit le sujet : base verbale, il manque *do, does, did* ou *will* ; participe, il manque *has, had* ou *was*.",
+      "questions": [
+        "5a-084",
+        "5b-009",
+        "5b-056",
+        "5b-059",
+        "5c-089",
+        "5c-096",
+        "5d-091",
+        "5d-095",
+        "5e-042"
+      ]
+    },
+    {
+      "id": "passif",
+      "tag": "verbe",
+      "titre": "La voix passive",
+      "regle": "Si le sujet subit l’action, il faut *be* + participe passé. Un document, une salle ou une commande ne font rien : ils sont lus, nettoyés, livrés.",
+      "tableau": [
+        [
+          "présent",
+          "*orders are packed here*"
+        ],
+        [
+          "en cours",
+          "*the lobby is being painted*"
+        ],
+        [
+          "passé",
+          "*the lobby was painted in May*"
+        ],
+        [
+          "jusqu’à maintenant",
+          "*the lobby has been painted*"
+        ],
+        [
+          "futur, modal",
+          "*will be painted*, *must be painted*"
+        ],
+        [
+          "après *to*",
+          "*it needs to be painted*"
+        ],
+        [
+          "après *mind, insist on, avoid*",
+          "*she dislikes being interrupted*"
+        ],
+        [
+          "*need* + *-ing*",
+          "sens passif : *the walls need painting*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The winners {will be announced} on Friday.",
+          "Les gagnants seront annoncés vendredi."
+        ],
+        [
+          "Your request {is being processed}.",
+          "Votre demande est en cours de traitement."
+        ],
+        [
+          "All samples must {be labeled} before shipping.",
+          "Tous les échantillons doivent être étiquetés avant l’expédition."
+        ]
+      ],
+      "piege": "« On » se rend souvent par un passif : « on a repeint l’entrée » devient *the lobby was repainted*. Et quelques participes ne changent pas : *set, reset, put, cut*.",
+      "reflexe": "Regarde juste après le trou : pas d’objet, ou *by* + celui qui agit, c’est le passif. Choisis ensuite le temps avec le repère.",
+      "questions": [
+        "5a-033",
+        "5a-096",
+        "5b-003",
+        "5b-040",
+        "5c-059",
+        "5c-075",
+        "5c-077",
+        "5d-027",
+        "5d-032",
+        "6a-003-3",
+        "6a-004-1",
+        "6a-010-2",
+        "6a-012-3",
+        "6b-003-1",
+        "6b-006-1",
+        "6b-009-3",
+        "6b-014-2",
+        "6b-015-1"
+      ]
+    },
+    {
+      "id": "ing-to",
+      "tag": "verbe",
+      "titre": "*To* + verbe ou verbe en *-ing* ?",
+      "regle": "Le premier verbe commande la forme du second. Après une préposition, c’est toujours *-ing*.",
+      "tableau": [
+        [
+          "+ *-ing*",
+          "*avoid, consider, suggest, recommend, deny, finish, postpone, mind, risk, be worth*"
+        ],
+        [
+          "+ *to*",
+          "*agree, plan, decide, offer, refuse, expect, fail, afford, hesitate*"
+        ],
+        [
+          "+ quelqu’un + *to*",
+          "*ask, require, allow, advise, encourage, remind* ; au passif : *staff are required to attend*"
+        ],
+        [
+          "préposition + *-ing*",
+          "*after leaving*, *by saving*, *without asking*"
+        ],
+        [
+          "*to* préposition + *-ing*",
+          "*look forward to, be committed to, be used to, object to*"
+        ],
+        [
+          "*remember to do*",
+          "ne pas oublier de faire ; *remember doing* : se souvenir d’avoir fait"
+        ],
+        [
+          "fait antérieur",
+          "*he denied having signed*, *it is said to have cost a lot*"
+        ]
+      ],
+      "exemples": [
+        [
+          "We look forward to {meeting} you in person.",
+          "Nous nous réjouissons de vous rencontrer."
+        ],
+        [
+          "The landlord refused {to lower} the rent.",
+          "Le propriétaire a refusé de baisser le loyer."
+        ],
+        [
+          "Please avoid {parking} in front of the gate.",
+          "Merci d’éviter de vous garer devant le portail."
+        ]
+      ],
+      "piege": "*Used to work* : travaillait autrefois ; *be used to working* : avoir l’habitude de travailler. *Suggest* et *recommend* ne sont jamais suivis directement de *to*.",
+      "reflexe": "Vois-tu *to* avant le trou ? Remplace le verbe par un nom : *committed to quality* marche, donc *to* est une préposition et le verbe prend *-ing*.",
+      "questions": [
+        "5a-002",
+        "5a-034",
+        "5a-052",
+        "5a-067",
+        "5b-015",
+        "5b-047",
+        "5b-084",
+        "5b-093",
+        "5c-013",
+        "5c-064",
+        "5d-008",
+        "5d-072",
+        "5e-002",
+        "5e-071",
+        "5e-091",
+        "6a-009-4",
+        "6b-002-4",
+        "6b-005-3"
+      ]
+    },
+    {
+      "id": "causatif",
+      "tag": "verbe",
+      "titre": "*Have it repaired*, *get*, *let*, *make*",
+      "regle": "Pour « faire faire », regarde ce qui suit *have* ou *get* : une personne qui agit, ou une chose qui subit.",
+      "tableau": [
+        [
+          "*have, get* + chose + participe",
+          "*have the car repaired* : faire réparer"
+        ],
+        [
+          "*have* + personne + base verbale",
+          "*have the plumber check it* : demander à"
+        ],
+        [
+          "*get* + personne + *to*",
+          "*get the supplier to agree* : obtenir que"
+        ],
+        [
+          "*make, let* + personne + base verbale",
+          "*let visitors park here*, *make them wait*"
+        ],
+        [
+          "*be made* + *to*",
+          "au passif, *to* revient : *he was made to pay*"
+        ],
+        [
+          "*see, hear, watch* + base verbale",
+          "*I saw him sign* : j’ai vu toute l’action"
+        ],
+        [
+          "*help* + base verbale ou *to*",
+          "*it helps us save time*"
+        ]
+      ],
+      "exemples": [
+        [
+          "We had the carpets {cleaned} before the opening.",
+          "Nous avons fait nettoyer les moquettes avant l’ouverture."
+        ],
+        [
+          "Ms. Duval got the printer {to deliver} the brochures early.",
+          "Mme Duval a obtenu de l’imprimeur qu’il livre les brochures en avance."
+        ]
+      ],
+      "piege": "« Faire réparer » ne se dit pas *make repair* mais *have it repaired*. Et *let* n’a pas de passif : on dit *be allowed to*.",
+      "reflexe": "Après *have* ou *get* + un nom, demande si ce nom fait l’action (base verbale, ou *to* avec *get*) ou la subit (participe).",
+      "questions": [
+        "5a-046",
+        "5b-017",
+        "5c-084",
+        "5c-088",
+        "5d-026",
+        "5e-021",
+        "5e-022"
+      ]
+    },
+    {
+      "id": "participes",
+      "tag": "verbe",
+      "titre": "Une phrase qui commence par un participe",
+      "regle": "Le participe en tête n’a pas de sujet à lui : son sujet est celui qui vient après la virgule. S’il fait l’action, *-ing* ; s’il la subit, participe passé.",
+      "tableau": [
+        [
+          "*Citing high costs, the firm…*",
+          "actif : l’entreprise cite"
+        ],
+        [
+          "*Having signed the lease, they…*",
+          "actif et antérieur : ils ont d’abord signé"
+        ],
+        [
+          "*Built in 1920, the hotel…*",
+          "passif : l’hôtel a été construit"
+        ],
+        [
+          "*When used properly, the tool…*",
+          "*when, if, once, unless* + participe passé"
+        ],
+        [
+          "*…, making it easier to*",
+          "après une virgule : la conséquence"
+        ],
+        [
+          "*accompanied by, followed by*",
+          "passif : accompagné de, suivi de"
+        ],
+        [
+          "*weather permitting*",
+          "si le temps le permet"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Located} near the port, the warehouse is easy to reach.",
+          "Situé près du port, l’entrepôt est facile d’accès."
+        ],
+        [
+          "{Having completed} the course, she applied for a promotion.",
+          "Une fois la formation terminée, elle a demandé une promotion."
+        ],
+        [
+          "If {stored} in a dry place, the product lasts two years.",
+          "Conservé dans un endroit sec, le produit dure deux ans."
+        ]
+      ],
+      "piege": "*Publishing in 1990, the guide* est faux : le guide n’a rien publié, il a été publié. *Having published* a le même défaut.",
+      "reflexe": "Prends le sujet après la virgule et mets-le devant le verbe du trou : « l’hôtel construit » ou « l’hôtel est construit » ?",
+      "questions": [
+        "5a-058",
+        "5a-072",
+        "5b-057",
+        "5c-026",
+        "5d-012",
+        "5e-037",
+        "5e-062",
+        "5e-083",
+        "6a-011-4",
+        "6b-013-2"
+      ]
+    },
+    {
+      "id": "accord",
+      "tag": "verbe",
+      "titre": "L’accord du verbe avec son sujet",
+      "regle": "Le verbe s’accorde avec le nom principal du sujet, pas avec le dernier nom placé avant lui.",
+      "tableau": [
+        [
+          "nom + *of* + pluriel",
+          "*the list of names is ready*"
+        ],
+        [
+          "*along with, together with, as well as*",
+          "ne comptent pas : *the director, along with her aides, is here*"
+        ],
+        [
+          "*each, every, one of, neither of*",
+          "singulier : *one of the doors is locked*"
+        ],
+        [
+          "*either … or, neither … nor*",
+          "accord avec le plus proche : *neither the guide nor the guests were late*"
+        ],
+        [
+          "*the number of*",
+          "singulier ; *a number of* : pluriel"
+        ],
+        [
+          "durée, somme, distance",
+          "singulier : *ten days is enough*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The cost of the spare parts {has} doubled.",
+          "Le coût des pièces de rechange a doublé."
+        ],
+        [
+          "A number of seats {are} still available.",
+          "Un certain nombre de places sont encore libres."
+        ]
+      ],
+      "piege": "*Information, equipment, news, advice* sont au singulier : *the equipment is new*. *People* et *police* sont au pluriel : *the police are here*.",
+      "reflexe": "Mets entre parenthèses tout ce qui va de la première préposition au verbe, puis accorde avec ce qui reste.",
+      "questions": [
+        "5a-071",
+        "5b-031",
+        "5c-040",
+        "5c-052",
+        "5d-098",
+        "5e-001",
+        "5e-044"
+      ]
+    },
+    {
+      "id": "modaux",
+      "tag": "verbe",
+      "titre": "*Should have*, *must have*, *used to*",
+      "regle": "Un modal + *have* + participe parle du passé : il dit un reproche, une déduction ou une possibilité.",
+      "tableau": [
+        [
+          "*should have done*",
+          "aurait dû : *we should have called* (nous ne l’avons pas fait)"
+        ],
+        [
+          "*must have done*",
+          "a sûrement fait : *he must have forgotten*"
+        ],
+        [
+          "*may, might have done*",
+          "a peut-être fait"
+        ],
+        [
+          "*could have done*",
+          "aurait pu faire"
+        ],
+        [
+          "au passif",
+          "*it should have been checked*"
+        ],
+        [
+          "*was supposed to do*",
+          "devait faire, c’était prévu"
+        ],
+        [
+          "*used to do*",
+          "faisait autrefois : *this used to be a school*"
+        ],
+        [
+          "*be due to do*",
+          "doit faire bientôt : *it is due to open in May*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The invoice {should have been sent} on Monday, but nobody noticed.",
+          "La facture aurait dû être envoyée lundi, mais personne ne l’a vu."
+        ],
+        [
+          "The door is open: someone {must have left} early.",
+          "La porte est ouverte : quelqu’un est sûrement parti plus tôt."
+        ]
+      ],
+      "piege": "« Devait » a deux traductions : *was supposed to leave* (c’était prévu) et *must have left* (c’est une déduction).",
+      "reflexe": "La suite tranche : *but* et un contretemps, *should have* ou *was supposed to* ; un indice ou une preuve, *must have*.",
+      "questions": [
+        "5b-081",
+        "5c-099",
+        "5d-044",
+        "5d-047",
+        "5d-069",
+        "5d-097"
+      ]
+    },
+    {
+      "id": "concession",
+      "tag": "lien",
+      "titre": "*Although*, *despite* ou *however* ?",
+      "regle": "Les trois disent « malgré » ou « pourtant ». C’est la construction qui les départage : une proposition, un nom, ou une phrase séparée.",
+      "tableau": [
+        [
+          "*although, even though, while*",
+          "+ sujet + verbe : *although it was late*"
+        ],
+        [
+          "*despite, in spite of, notwithstanding*",
+          "+ nom ou *-ing* : *despite the delay*, *despite arriving late*"
+        ],
+        [
+          "*in spite of the fact that*",
+          "+ sujet + verbe"
+        ],
+        [
+          "*however, nevertheless, even so*",
+          "après un point ou un point-virgule, puis une virgule"
+        ],
+        [
+          "*but, yet*",
+          "entre deux propositions, après une virgule"
+        ],
+        [
+          "*while, whereas*",
+          "alors que : oppose deux faits"
+        ],
+        [
+          "*albeit*",
+          "bien que, sans verbe : *a useful, albeit slow, tool*"
+        ],
+        [
+          "*much as*",
+          "bien que, avec un verbe de goût ou d’envie : *much as I like it, I cannot buy it*"
+        ],
+        [
+          "*granted (that)*",
+          "certes, il est vrai que"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Although} the hotel was full, they found us a room.",
+          "L’hôtel était complet, mais ils nous ont trouvé une chambre."
+        ],
+        [
+          "{Despite} its small size, the shop stocks everything.",
+          "Malgré sa petite taille, le magasin a de tout."
+        ],
+        [
+          "The shop is small; {however}, it stocks everything.",
+          "Le magasin est petit ; pourtant, il a de tout."
+        ]
+      ],
+      "piege": "*Despite of* n’existe pas. Ne confonds pas *even though* (bien que), *even if* (même si) et *even so* (malgré tout, suivi d’une virgule).",
+      "reflexe": "Regarde ce qui suit le trou : un sujet et un verbe, *although* ; un nom seul ou *-ing*, *despite* ; une virgule, *however*.",
+      "questions": [
+        "5a-037",
+        "5a-038",
+        "5a-073",
+        "5b-001",
+        "5b-029",
+        "5b-062",
+        "5c-066",
+        "5c-080",
+        "5d-020",
+        "5d-024",
+        "5d-030",
+        "5d-033",
+        "5d-049",
+        "5e-008",
+        "5e-038",
+        "5e-043",
+        "6b-003-3",
+        "6b-006-2"
+      ]
+    },
+    {
+      "id": "cause",
+      "tag": "lien",
+      "titre": "*Because*, *because of*, *therefore*",
+      "regle": "Deux questions à te poser : le trou annonce-t-il la cause ou la conséquence ? Est-il suivi d’un verbe conjugué ou d’un nom ?",
+      "tableau": [
+        [
+          "*because, since, as, now that, given that*",
+          "cause + sujet + verbe"
+        ],
+        [
+          "*because of, due to, owing to, in light of*",
+          "cause + nom"
+        ],
+        [
+          "*on the grounds that*",
+          "motif donné, + sujet + verbe ; *on the grounds of* + nom"
+        ],
+        [
+          "*inasmuch as*",
+          "dans la mesure où, puisque (soutenu)"
+        ],
+        [
+          "*so*",
+          "conséquence, après une virgule : *it rained, so we left*"
+        ],
+        [
+          "*therefore, consequently, as a result*",
+          "conséquence, après un point ou un point-virgule"
+        ],
+        [
+          "*thereby* + *-ing*",
+          "et ainsi : *thereby cutting costs*"
+        ],
+        [
+          "*hence* + nom",
+          "d’où : *hence the delay*"
+        ],
+        [
+          "*whereupon*",
+          "sur quoi, après quoi"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Now that} the road is open, deliveries are on time.",
+          "Maintenant que la route est ouverte, les livraisons sont à l’heure."
+        ],
+        [
+          "The flight was canceled {because of} the fog.",
+          "Le vol a été annulé à cause du brouillard."
+        ]
+      ],
+      "piege": "*Because* + nom est faux : il faut *because of the fog*. Et *since* a deux sens : « depuis » et « puisque ».",
+      "reflexe": "Dis la phrase avec « parce que », puis avec « donc » : tu sais si c’est la cause ou la conséquence. Regarde ensuite s’il y a un verbe.",
+      "questions": [
+        "5a-014",
+        "5a-028",
+        "5b-060",
+        "5b-067",
+        "5b-096",
+        "5c-021",
+        "5c-055",
+        "5c-063",
+        "5c-095",
+        "5d-058",
+        "5e-059",
+        "5e-065",
+        "6a-012-1"
+      ]
+    },
+    {
+      "id": "condition-mots",
+      "tag": "lien",
+      "titre": "*Unless*, *provided that*, *in case*",
+      "regle": "Tous posent une condition, mais pas la même. Traduis-les avant de choisir : la construction ne les départage presque jamais.",
+      "tableau": [
+        [
+          "*unless*",
+          "sauf si, à moins que"
+        ],
+        [
+          "*provided (that), as long as*",
+          "à condition que"
+        ],
+        [
+          "*only if*",
+          "seulement si"
+        ],
+        [
+          "*in case*",
+          "au cas où, par précaution"
+        ],
+        [
+          "*in the event that*",
+          "si cela arrive ; *in the event of* + nom"
+        ],
+        [
+          "*assuming (that)*",
+          "en supposant que"
+        ],
+        [
+          "*even if*",
+          "même si"
+        ],
+        [
+          "*insofar as*",
+          "dans la mesure où"
+        ]
+      ],
+      "exemples": [
+        [
+          "The market is held outdoors {unless} it snows.",
+          "Le marché se tient dehors, sauf s’il neige."
+        ],
+        [
+          "You may keep the key {as long as} you return it on Monday.",
+          "Vous pouvez garder la clé à condition de la rendre lundi."
+        ],
+        [
+          "Take an umbrella {in case} it rains.",
+          "Prenez un parapluie au cas où il pleuvrait."
+        ]
+      ],
+      "piege": "*Unless* contient déjà la négation : *unless you pay*, et non *unless you do not pay*. Après tous ces mots, le présent et jamais *will*.",
+      "reflexe": "Essaie « sauf si », puis « à condition que » : l’un donne le bon sens, l’autre dit le contraire.",
+      "questions": [
+        "5a-031",
+        "5a-043",
+        "5c-019",
+        "5c-034",
+        "5c-085",
+        "5d-007",
+        "5d-010",
+        "5d-085",
+        "5e-006",
+        "5e-085",
+        "5e-089"
+      ]
+    },
+    {
+      "id": "but",
+      "tag": "lien",
+      "titre": "*So that*, *in order to*, *so as to*",
+      "regle": "Pour dire le but, regarde ce qui suit : un verbe seul, ou un sujet avec son verbe.",
+      "tableau": [
+        [
+          "*to, in order to, so as to*",
+          "+ base verbale : *in order to save time*"
+        ],
+        [
+          "*so that, in order that*",
+          "+ sujet + *can, could, will* : *so that everyone can hear*"
+        ],
+        [
+          "*in order not to, so as not to*",
+          "pour ne pas"
+        ],
+        [
+          "*with a view to, with the aim of*",
+          "+ *-ing* : *with a view to selling the house*"
+        ],
+        [
+          "*lest*",
+          "de peur que, + sujet + base verbale : *lest anyone forget*"
+        ]
+      ],
+      "exemples": [
+        [
+          "We left early {so as to} avoid the traffic.",
+          "Nous sommes partis tôt pour éviter les embouteillages."
+        ],
+        [
+          "Speak slowly {so that} everyone can take notes.",
+          "Parlez lentement pour que tout le monde puisse prendre des notes."
+        ]
+      ],
+      "piege": "« Pour attirer des clients » : *to attract customers*, jamais *for attracting*. Et *in order* seul ne suffit pas : il lui faut *to* ou *that*.",
+      "reflexe": "Un sujet juste après le trou : *so that*. Un verbe seul : *in order to* ou *so as to*.",
+      "questions": [
+        "5a-088",
+        "5b-020",
+        "5b-052",
+        "5e-011",
+        "5e-057",
+        "5e-087"
+      ]
+    },
+    {
+      "id": "temps-mots",
+      "tag": "lien",
+      "titre": "*Once*, *until*, *as soon as*",
+      "regle": "Ces mots relient deux actions dans le temps. Demande-toi laquelle vient en premier.",
+      "tableau": [
+        [
+          "*once*",
+          "une fois que"
+        ],
+        [
+          "*as soon as, the moment*",
+          "dès que"
+        ],
+        [
+          "*until*",
+          "jusqu’à ce que"
+        ],
+        [
+          "*while*",
+          "pendant que"
+        ],
+        [
+          "*whenever*",
+          "chaque fois que"
+        ],
+        [
+          "*by the time*",
+          "le temps que, avant que"
+        ],
+        [
+          "*upon, on* + nom ou *-ing*",
+          "dès, à : *upon arriving*"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Once} the paint is dry, the furniture can go back.",
+          "Une fois la peinture sèche, on peut remettre les meubles."
+        ],
+        [
+          "Please remain seated {until} the bus stops.",
+          "Restez assis jusqu’à l’arrêt du bus."
+        ]
+      ],
+      "piege": "*As soon* seul n’existe pas : c’est *as soon as*. Et jamais *will* juste après ces mots : *until you return*, pas *until you will return*.",
+      "reflexe": "Une action qui dure puis s’arrête : *until*. Une action finie qui permet la suivante : *once*, *as soon as*.",
+      "questions": [
+        "5a-049",
+        "5c-004",
+        "5d-068",
+        "5e-046"
+      ]
+    },
+    {
+      "id": "correlations",
+      "tag": "lien",
+      "titre": "*Either … or*, *whether … or*",
+      "regle": "Ces mots vont par deux. Trouve la moitié visible, elle donne l’autre.",
+      "tableau": [
+        [
+          "*both … and*",
+          "à la fois… et"
+        ],
+        [
+          "*either … or*",
+          "soit… soit"
+        ],
+        [
+          "*neither … nor*",
+          "ni… ni"
+        ],
+        [
+          "*not only … but (also)*",
+          "non seulement… mais aussi"
+        ],
+        [
+          "*whether … or*",
+          "que… ou : les deux cas donnent le même résultat"
+        ],
+        [
+          "*whether to* + verbe",
+          "s’il faut : *we must decide whether to stay*"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Both} the museum and the gardens are free on Sundays.",
+          "Le musée et les jardins sont tous deux gratuits le dimanche."
+        ],
+        [
+          "The fee is the same {whether} you pay by card or in cash.",
+          "Le tarif est le même, que vous payiez par carte ou en espèces."
+        ]
+      ],
+      "piege": "« Si » se dit *if* ou *whether*, mais devant *to* ou après une préposition, seul *whether* est possible : *we are unsure whether to go*, *it depends on whether they agree*.",
+      "reflexe": "Cherche *or*, *nor*, *and* ou *but also* dans la suite de la phrase avant de lire les propositions.",
+      "questions": [
+        "5a-015",
+        "5b-035",
+        "5d-031",
+        "5d-081"
+      ]
+    },
+    {
+      "id": "liaison",
+      "tag": "lien",
+      "titre": "*However*, *therefore*, *otherwise* : relier deux phrases",
+      "regle": "Ces adverbes se placent après un point ou un point-virgule et sont suivis d’une virgule. La construction est la même pour tous : seul le lien entre les deux phrases compte.",
+      "tableau": [
+        [
+          "on ajoute",
+          "*in addition, furthermore, moreover* ; plus fort : *better still*"
+        ],
+        [
+          "on s’oppose",
+          "*however, nevertheless, even so, that said*"
+        ],
+        [
+          "on compare",
+          "*by contrast, conversely* ; semblable : *likewise, similarly*"
+        ],
+        [
+          "on contredit",
+          "*on the contrary* : « au contraire », après une phrase négative"
+        ],
+        [
+          "on conclut",
+          "*therefore, consequently, as a result, accordingly* ; *that way* : ainsi"
+        ],
+        [
+          "sinon",
+          "*otherwise*"
+        ],
+        [
+          "autre choix",
+          "*alternatively* ; à la place : *instead*"
+        ],
+        [
+          "on illustre",
+          "*for example, for instance*"
+        ],
+        [
+          "dans le temps",
+          "*meanwhile, in the meantime, until then* ; pour finir : *ultimately*"
+        ]
+      ],
+      "exemples": [
+        [
+          "Book before noon; {otherwise}, the discount will not apply.",
+          "Réservez avant midi ; sinon, la remise ne s’appliquera pas."
+        ],
+        [
+          "The café is closed until June. {In the meantime}, drinks are sold in the lobby.",
+          "Le café est fermé jusqu’en juin. En attendant, des boissons sont vendues dans le hall."
+        ]
+      ],
+      "piege": "*On the contrary* nie ce qui précède ; *on the other hand* apporte seulement un autre point de vue. *Accordingly* veut dire « en conséquence », pas « selon ».",
+      "reflexe": "Cache l’adverbe, résume chaque phrase en trois mots et dis le lien en français : « donc », « mais », « sinon »… Cherche-le seulement ensuite dans les propositions.",
+      "questions": [
+        "5a-029",
+        "5b-028",
+        "5b-043",
+        "5c-073",
+        "5d-079",
+        "5e-028",
+        "6a-001-3",
+        "6a-003-2",
+        "6a-004-4",
+        "6a-007-3",
+        "6a-008-3",
+        "6a-010-1",
+        "6a-013-2",
+        "6a-014-4",
+        "6a-015-3",
+        "6b-001-1",
+        "6b-004-4",
+        "6b-005-4",
+        "6b-007-4",
+        "6b-011-2",
+        "6b-012-3",
+        "6b-015-2"
+      ]
+    },
+    {
+      "id": "nuances",
+      "tag": "lien",
+      "titre": "*Rather than*, *in addition to*, *let alone*",
+      "regle": "Des mots courts qui ajoutent, remplacent ou excluent. Beaucoup se jouent sur un petit mot : *than*, *to*, *that* ou *of*.",
+      "tableau": [
+        [
+          "*rather than, instead of*",
+          "au lieu de, + nom ou *-ing*"
+        ],
+        [
+          "*in addition to, besides, as well as*",
+          "en plus de, + nom ou *-ing*"
+        ],
+        [
+          "*except that*",
+          "sauf que, + sujet + verbe ; *except for* + nom"
+        ],
+        [
+          "*in that*",
+          "en ce sens que, par le fait que, + sujet + verbe"
+        ],
+        [
+          "*let alone*",
+          "et encore moins, après une négation"
+        ],
+        [
+          "*if not*",
+          "voire, sinon : *weeks, if not months*"
+        ]
+      ],
+      "exemples": [
+        [
+          "He can hardly type, {let alone} write code.",
+          "Il sait à peine taper au clavier, et encore moins programmer."
+        ],
+        [
+          "{Instead of} calling, please use the online form.",
+          "Au lieu d’appeler, utilisez le formulaire en ligne."
+        ]
+      ],
+      "piege": "*Instead*, *in addition*, *moreover* et *furthermore* sont des adverbes : seuls, ils n’introduisent ni un nom ni un verbe en *-ing*. Il faut *instead of*, *in addition to*.",
+      "reflexe": "Regarde le mot juste après le trou : *-ing* ou nom, il faut une préposition ; sujet et verbe, il faut *that*.",
+      "questions": [
+        "5a-003",
+        "5a-064",
+        "5b-004",
+        "5b-018",
+        "5c-041",
+        "5e-034"
+      ]
+    },
+    {
+      "id": "prep-temps",
+      "tag": "prep",
+      "titre": "*By*, *until*, *within*, *for* : le temps",
+      "regle": "La préposition dépend de ce qui suit (une date, une durée, un événement) et du verbe (une action ponctuelle ou qui dure).",
+      "tableau": [
+        [
+          "*on*",
+          "un jour, une date : *on Monday*, *on May 3*"
+        ],
+        [
+          "*in*",
+          "un mois, une année : *in June* ; dans un délai : *in two weeks*"
+        ],
+        [
+          "*at*",
+          "une heure : *at noon*"
+        ],
+        [
+          "*by*",
+          "au plus tard : *reply by Friday*"
+        ],
+        [
+          "*until*",
+          "jusqu’à : *open until Friday*"
+        ],
+        [
+          "*within*",
+          "en moins de : *within ten days*"
+        ],
+        [
+          "*for* ; *since*",
+          "durée : *for two years* ; point de départ : *since 2020*"
+        ],
+        [
+          "*between … and*",
+          "entre deux dates"
+        ],
+        [
+          "*during* ; *throughout*",
+          "pendant, + nom ; tout au long de"
+        ],
+        [
+          "*upon*",
+          "dès, à : *upon arrival*, *upon leaving*"
+        ],
+        [
+          "*as of* ; *prior to* ; *pending*",
+          "à partir de ; avant ; en attendant"
+        ]
+      ],
+      "exemples": [
+        [
+          "Applications must reach us {by} June 30.",
+          "Les candidatures doivent nous parvenir au plus tard le 30 juin."
+        ],
+        [
+          "The pool stays open {until} 9:00 P.M.",
+          "La piscine reste ouverte jusqu’à 21 h."
+        ],
+        [
+          "Payment is due {within} thirty days.",
+          "Le paiement est dû sous trente jours."
+        ]
+      ],
+      "piege": "« Pendant deux ans » se dit *for two years* : *during* est suivi d’un événement ou d’une période (*during the meeting*), jamais d’une durée chiffrée. « À partir du 1er mai » : *as of May 1*.",
+      "reflexe": "« Jusqu’à » ou « au plus tard le » ? Avec *submit, finish, receive* : *by*. Avec *stay, wait, be open* : *until*.",
+      "questions": [
+        "5a-011",
+        "5a-012",
+        "5a-018",
+        "5a-040",
+        "5a-057",
+        "5b-058",
+        "5b-076",
+        "5c-011",
+        "5d-063",
+        "5d-074",
+        "5e-052",
+        "5e-081",
+        "5e-086",
+        "6b-002-3"
+      ]
+    },
+    {
+      "id": "prep-lieu",
+      "tag": "prep",
+      "titre": "*Between*, *among*, *across*, *within* : le lieu",
+      "regle": "Chaque préposition dessine une position ou un trajet. Fais le dessin dans ta tête avant de choisir.",
+      "tableau": [
+        [
+          "*between*",
+          "entre deux points : *between the bank and the station*"
+        ],
+        [
+          "*among*",
+          "parmi un groupe, + pluriel : *among the guests*"
+        ],
+        [
+          "*across*",
+          "d’un côté à l’autre, partout dans : *across the region*"
+        ],
+        [
+          "*along*",
+          "le long de : *along the river*"
+        ],
+        [
+          "*within*",
+          "à l’intérieur de : *within the building* ; à portée de : *within walking distance*"
+        ],
+        [
+          "*via*",
+          "en passant par"
+        ],
+        [
+          "*into, onto*",
+          "un mouvement vers l’intérieur, vers une surface"
+        ],
+        [
+          "*at* ; *in* ; *on*",
+          "un point ; un espace fermé ; une surface, une rue, un étage"
+        ]
+      ],
+      "exemples": [
+        [
+          "The bakery is {between} the bank and the post office.",
+          "La boulangerie est entre la banque et la poste."
+        ],
+        [
+          "The chain has thirty stores {across} the region.",
+          "La chaîne a trente magasins dans toute la région."
+        ]
+      ],
+      "piege": "*Among* demande un pluriel : *among the country* est impossible, c’est *across the country*.",
+      "reflexe": "Deux repères reliés par *and* : *between*. Un territoire entier : *across* ou *throughout*. Une distance à ne pas dépasser : *within*.",
+      "questions": [
+        "5c-053",
+        "5c-071",
+        "5d-053",
+        "5d-062",
+        "6b-006-4"
+      ]
+    },
+    {
+      "id": "prep-attachees",
+      "tag": "prep",
+      "titre": "Le mot qui commande sa préposition",
+      "regle": "Beaucoup d’adjectifs, de verbes et de noms imposent leur préposition. Le sens n’aide pas : apprends le mot avec elle.",
+      "tableau": [
+        [
+          "+ *for*",
+          "*responsible, eligible, qualified, known, apply, demand*"
+        ],
+        [
+          "+ *with*",
+          "*compatible, familiar, satisfied, comply, deal*"
+        ],
+        [
+          "+ *to*",
+          "*adjacent, similar, subject, entitled, respond, access*"
+        ],
+        [
+          "+ *in*",
+          "*interested, rise, decline, specialize, succeed, invest*"
+        ],
+        [
+          "+ *on*",
+          "*depend, focus, based, discount, impact*"
+        ],
+        [
+          "+ *of*",
+          "*aware, capable, consist, shortage*"
+        ],
+        [
+          "+ *from*",
+          "*benefit, differ, exempt, refrain*"
+        ],
+        [
+          "+ *against*",
+          "*hedge, protection, insure*"
+        ],
+        [
+          "+ *by*",
+          "l’écart : *prices rose by 10 percent*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The warranty does not apply {to} used parts.",
+          "La garantie ne s’applique pas aux pièces d’occasion."
+        ],
+        [
+          "There has been a steady decline {in} print sales.",
+          "Les ventes de livres papier baissent régulièrement."
+        ]
+      ],
+      "piege": "Les calques du français sont faux : *responsible of*, *depend of*, *participate to*, *interested by*. On dit *responsible for*, *depend on*, *participate in*, *interested in*. Un même verbe peut changer de préposition avec le sens : *apply for a job* (postuler), *apply to everyone* (concerner).",
+      "reflexe": "Cherche le mot qui commande, souvent juste avant le trou. S’il ne te dit rien, l’exercice Collocations t’entraîne sur ces paires.",
+      "questions": [
+        "5b-010",
+        "5b-071",
+        "5b-087",
+        "5c-003",
+        "5d-042",
+        "5d-060",
+        "5d-086",
+        "5e-023",
+        "6a-001-4",
+        "6b-008-2"
+      ]
+    },
+    {
+      "id": "prep-figees",
+      "tag": "prep",
+      "titre": "Expressions figées à préposition",
+      "regle": "Dans ces groupes, rien ne se remplace. Reconnais l’expression entière au lieu de traduire la préposition.",
+      "tableau": [
+        [
+          "*at*",
+          "*at all times, at the discretion of, at the expense of, at no extra cost*"
+        ],
+        [
+          "*in*",
+          "*in excess of, in stock, in advance, in person, in writing*"
+        ],
+        [
+          "*on*",
+          "*on request, on the verge of, on schedule, on short notice*"
+        ],
+        [
+          "*by*",
+          "*by means of, by mistake, by hand*"
+        ],
+        [
+          "*under*",
+          "*under the terms of, under construction, under warranty*"
+        ],
+        [
+          "*out of*",
+          "*out of stock, out of order, out of date*"
+        ],
+        [
+          "*beyond*",
+          "*beyond repair, beyond the scope of, beyond our control*"
+        ],
+        [
+          "*ahead of, behind*",
+          "*ahead of schedule, behind schedule*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The elevator is {out of} order again.",
+          "L’ascenseur est de nouveau en panne."
+        ],
+        [
+          "The delay was caused by events {beyond} our control.",
+          "Le retard est dû à des événements indépendants de notre volonté."
+        ]
+      ],
+      "piege": "Ne traduis pas mot à mot : « à l’avance » se dit *in advance*, « sur demande » *on request*, « selon les termes de » *under the terms of*.",
+      "reflexe": "Lis le nom juste après le trou : *schedule, stock, repair, terms, request* appellent chacun leur préposition.",
+      "questions": [
+        "5a-080",
+        "5b-012",
+        "5b-024",
+        "5b-027",
+        "5b-100",
+        "5c-015",
+        "5c-036",
+        "5c-097",
+        "5d-077",
+        "5d-099",
+        "5e-031",
+        "5e-084"
+      ]
+    },
+    {
+      "id": "prep-composees",
+      "tag": "prep",
+      "titre": "*Regardless of*, *in lieu of*, *according to*",
+      "regle": "Ces prépositions en plusieurs mots ont la même construction, toujours devant un nom ou un verbe en *-ing* : seul le sens les départage.",
+      "tableau": [
+        [
+          "*according to*",
+          "d’après ; *in accordance with, in keeping with* : conformément à"
+        ],
+        [
+          "*on behalf of*",
+          "au nom de"
+        ],
+        [
+          "*in lieu of, instead of*",
+          "au lieu de"
+        ],
+        [
+          "*in exchange for, in return for*",
+          "en échange de"
+        ],
+        [
+          "*regardless of*",
+          "quel que soit ; *contrary to* : contrairement à"
+        ],
+        [
+          "*except for, with the exception of*",
+          "sauf ; *apart from* : à part"
+        ],
+        [
+          "*barring*",
+          "sauf (imprévu) ; *short of* : à moins de"
+        ],
+        [
+          "*besides* ; *along with*",
+          "en plus de ; avec, accompagné de"
+        ],
+        [
+          "*owing to* ; *by virtue of*",
+          "en raison de ; du fait de"
+        ],
+        [
+          "*in the wake of* ; *amid*",
+          "à la suite de ; dans un climat de"
+        ],
+        [
+          "*with regard to*",
+          "au sujet de"
+        ],
+        [
+          "*in the interest of*",
+          "par souci de ; *in conjunction with* : en collaboration avec"
+        ],
+        [
+          "*compared with* ; *ahead of*",
+          "par rapport à ; avant"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Regardless of} the weather, the tour starts at ten.",
+          "Quel que soit le temps, la visite commence à dix heures."
+        ],
+        [
+          "Ms. Ito signed the letter {on behalf of} the whole team.",
+          "Mme Ito a signé la lettre au nom de toute l’équipe."
+        ]
+      ],
+      "piege": "*Beside* veut dire « à côté de », *besides* « en plus de ». *According to* cite une source, *in accordance with* suit une règle.",
+      "reflexe": "Traduis les quatre propositions en un mot (sauf, malgré, au nom de, grâce à…) et relis la phrase en français avec chacune.",
+      "questions": [
+        "5a-007",
+        "5a-016",
+        "5a-065",
+        "5a-074",
+        "5a-077",
+        "5a-095",
+        "5b-037",
+        "5b-070",
+        "5b-086",
+        "5c-027",
+        "5c-031",
+        "5c-050",
+        "5c-087",
+        "5c-091",
+        "5d-016",
+        "5d-023",
+        "5d-094",
+        "5e-014",
+        "5e-018",
+        "5e-054",
+        "5e-060",
+        "5e-092",
+        "6a-009-3",
+        "6a-014-1",
+        "6b-004-2"
+      ]
+    },
+    {
+      "id": "relatifs",
+      "tag": "pronom",
+      "titre": "*Who*, *whom*, *whose*, *which*, *what*",
+      "regle": "Deux indices suffisent : le nom placé avant le trou (une personne, une chose ou rien) et ce qui vient après (un verbe, un nom, ou un sujet et son verbe).",
+      "tableau": [
+        [
+          "*who* + verbe",
+          "une personne : *the man who called*"
+        ],
+        [
+          "*whom*",
+          "une personne, après une préposition : *to whom*"
+        ],
+        [
+          "*which*",
+          "une chose, après une virgule ou une préposition"
+        ],
+        [
+          "*that*",
+          "personne ou chose, jamais après une virgule ni une préposition ; *all that* : tout ce qui, tout ce que"
+        ],
+        [
+          "*whose* + nom",
+          "dont, la possession : *a firm whose profits fell*"
+        ],
+        [
+          "*what*",
+          "ce que, ce qui : aucun nom avant"
+        ],
+        [
+          "*most of whom, all of which*",
+          "après une virgule : dont la plupart, qui tous"
+        ],
+        [
+          "*…, which means*",
+          "reprend toute la phrase : ce qui veut dire"
+        ],
+        [
+          "*whereby*",
+          "par lequel : *a system whereby*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The architect {whose} plans we chose will visit on Monday.",
+          "L’architecte dont nous avons choisi les plans viendra lundi."
+        ],
+        [
+          "She hired two assistants, both of {whom} speak Spanish.",
+          "Elle a embauché deux assistants, qui parlent tous deux espagnol."
+        ],
+        [
+          "{What} surprised us was the price.",
+          "Ce qui nous a surpris, c’est le prix."
+        ]
+      ],
+      "piege": "« Tout ce que » se dit *all that*, pas *all what*. Et après une simple virgule, *most of them* ne peut pas relier deux propositions : il faut *most of whom*. Après un point ou *and*, c’est l’inverse : *them*.",
+      "reflexe": "Après le trou, un nom sans article : *whose*. Pas de nom avant le trou : *what*. Une virgule avant, et une chose : *which*.",
+      "questions": [
+        "5a-009",
+        "5a-039",
+        "5a-078",
+        "5a-079",
+        "5b-013",
+        "5b-082",
+        "5c-002",
+        "5d-011",
+        "5d-082",
+        "5e-017",
+        "5e-032",
+        "5e-041",
+        "5e-063",
+        "6a-015-2",
+        "6b-001-4",
+        "6b-007-2",
+        "6b-013-1"
+      ]
+    },
+    {
+      "id": "ever",
+      "tag": "pronom",
+      "titre": "*Whoever*, *whichever*, *whatever*",
+      "regle": "*-ever* ajoute l’idée de « n’importe lequel ». Le mot joue deux rôles : il relie les propositions, et il est sujet ou complément du verbe qui suit.",
+      "tableau": [
+        [
+          "*whoever* + verbe",
+          "celui qui, quiconque : *whoever arrives first*"
+        ],
+        [
+          "*whichever*",
+          "celui qui, parmi un choix limité : *whichever is cheaper*"
+        ],
+        [
+          "*whatever*",
+          "tout ce que, quel que soit : *whatever you need*, *whatever tools you have*"
+        ],
+        [
+          "*whenever* ; *wherever*",
+          "chaque fois que ; partout où"
+        ],
+        [
+          "*however, no matter how*",
+          "+ adjectif ou adverbe : *no matter how small it is*"
+        ],
+        [
+          "*no matter what* ; *no matter who*",
+          "quoi que ; qui que"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Whoever} finds the badge should bring it to reception.",
+          "La personne qui trouvera le badge doit l’apporter à l’accueil."
+        ],
+        [
+          "Take the train or the bus, {whichever} is faster.",
+          "Prenez le train ou le bus, selon le plus rapide."
+        ]
+      ],
+      "piege": "*Anyone* ne relie pas deux propositions : il faut *anyone who* ou *whoever*. Et *whoever* reste sujet même après une préposition : *give it to whoever asks*.",
+      "reflexe": "Deux ou trois options citées dans la phrase : *whichever*. Aucune limite : *whatever*. Un adjectif ou un adverbe juste après : *no matter how*.",
+      "questions": [
+        "5a-070",
+        "5b-049",
+        "5b-085",
+        "5b-092",
+        "5c-057"
+      ]
+    },
+    {
+      "id": "possessifs",
+      "tag": "pronom",
+      "titre": "*Its*, *theirs*, *themselves*, *each other*",
+      "regle": "La place dans la phrase décide : devant un nom, seul, complément d’un verbe, ou pour insister.",
+      "tableau": [
+        [
+          "*my, its, their* + nom",
+          "*the firm and its staff*"
+        ],
+        [
+          "*mine, yours, hers, theirs*",
+          "seul, sans nom : *this seat is yours*"
+        ],
+        [
+          "*me, him, her, them*",
+          "après un verbe ou une préposition : *call them*"
+        ],
+        [
+          "*myself, itself, themselves*",
+          "le sujet agit sur lui-même : *they blamed themselves* ; ou on insiste : *she did it herself*"
+        ],
+        [
+          "*each other, one another*",
+          "l’un l’autre : *they help each other*"
+        ],
+        [
+          "*on their own, by themselves*",
+          "tout seuls"
+        ]
+      ],
+      "exemples": [
+        [
+          "The company will pay for {its} employees’ lunch.",
+          "L’entreprise paiera le déjeuner de ses employés."
+        ],
+        [
+          "The two brothers rarely speak to {each other}.",
+          "Les deux frères se parlent rarement."
+        ]
+      ],
+      "piege": "*Its* est un possessif, *it’s* veut dire *it is*. Et notre « se » a deux traductions : *they introduced themselves* (chacun se présente), *they greeted each other* (l’un salue l’autre).",
+      "reflexe": "Un nom juste après le trou : *its*, *their*. Rien après : *theirs*, *them* ou *themselves*. Cherche alors si le sujet et l’objet sont les mêmes.",
+      "questions": [
+        "5a-081",
+        "5b-008",
+        "5c-042",
+        "5c-044",
+        "5c-094",
+        "5d-052",
+        "5d-066",
+        "5e-048",
+        "6a-005-2"
+      ]
+    },
+    {
+      "id": "quantite",
+      "tag": "pronom",
+      "titre": "*Few*, *little*, *much*, *most*",
+      "regle": "Regarde d’abord le nom : se compte-t-il ? Regarde ensuite s’il y a *of*.",
+      "tableau": [
+        [
+          "*many, few, a few* + pluriel",
+          "*few seats*, *so many questions*"
+        ],
+        [
+          "*much, little, a little* + indénombrable",
+          "*little time*, *much traffic*"
+        ],
+        [
+          "*few* ; *little*",
+          "presque pas ; avec *a* : quelques, un peu"
+        ],
+        [
+          "*most* + nom",
+          "la plupart : *most visitors*, *most of the visitors*"
+        ],
+        [
+          "*much of the* ; *many of the*",
+          "+ singulier ; + pluriel"
+        ],
+        [
+          "*a great deal of*",
+          "+ indénombrable ; *a number of* : + pluriel"
+        ],
+        [
+          "*almost all, almost every*",
+          "presque tous : *almost all visitors*"
+        ]
+      ],
+      "exemples": [
+        [
+          "There is {little} hope of finding a seat.",
+          "Il y a peu d’espoir de trouver une place."
+        ],
+        [
+          "{Most} of the equipment was rented.",
+          "La plus grande partie du matériel était louée."
+        ]
+      ],
+      "piege": "*Information, equipment, machinery, advice* ne se comptent pas en anglais : *much*, *little*, jamais *many* ni *few*. *Almost* et *mostly* sont des adverbes : *almost customers* est faux.",
+      "reflexe": "Nom en *-s* : *many* ou *few*. Nom sans pluriel : *much* ou *little*. Le sens (beaucoup ou presque pas) décide ensuite.",
+      "questions": [
+        "5a-092",
+        "5b-042",
+        "5c-008",
+        "5d-039",
+        "5d-088",
+        "5d-096",
+        "5e-067"
+      ]
+    },
+    {
+      "id": "each-every",
+      "tag": "pronom",
+      "titre": "*Each*, *every*, *both*, *either*, *neither*",
+      "regle": "Compte d’abord : deux éléments, ou trois et plus ? Regarde ensuite si le nom qui suit est au singulier, au pluriel, ou précédé de *of*.",
+      "tableau": [
+        [
+          "*each, every* + singulier",
+          "*every room has a safe*"
+        ],
+        [
+          "*each of the* + pluriel",
+          "chacun des ; jamais *every of*"
+        ],
+        [
+          "*every* + durée",
+          "*every six months*, *every other week* (une semaine sur deux)"
+        ],
+        [
+          "*both* + pluriel",
+          "les deux : *both doors are locked*"
+        ],
+        [
+          "*either* + singulier",
+          "l’un ou l’autre : *either day suits me*"
+        ],
+        [
+          "*neither (of the)*",
+          "aucun des deux"
+        ],
+        [
+          "*none (of the)*",
+          "aucun, à partir de trois"
+        ],
+        [
+          "sujet + *will each* + verbe",
+          "chacun : *they will each get a key*"
+        ]
+      ],
+      "exemples": [
+        [
+          "{Both} entrances are closed for repairs.",
+          "Les deux entrées sont fermées pour travaux."
+        ],
+        [
+          "{Each} of the rooms has a balcony.",
+          "Chacune des chambres a un balcon."
+        ],
+        [
+          "We tried two routes, but {neither} was faster.",
+          "Nous avons essayé deux itinéraires, mais aucun n’était plus rapide."
+        ]
+      ],
+      "piege": "*No* est toujours suivi d’un nom : *no seat*. Seul ou devant *of*, c’est *none*. Et « presque chaque » se dit *almost every*, pas *almost each*.",
+      "reflexe": "Cherche *two*, *of the* ou un *-s* au nom. Deux éléments : *both*, *either*, *neither*. *Of the* : *every* est exclu. Un pluriel : *both* ou *all*.",
+      "questions": [
+        "5a-030",
+        "5a-036",
+        "5b-005",
+        "5b-014",
+        "5c-014",
+        "5c-047",
+        "5d-046",
+        "5d-100",
+        "5e-058",
+        "5e-068"
+      ]
+    },
+    {
+      "id": "autres",
+      "tag": "pronom",
+      "titre": "*Another*, *the other*, *those*, *the latter*",
+      "regle": "« Autre » et « celui » ont plusieurs traductions. Regarde si le nombre est connu, et si un nom suit le trou.",
+      "tableau": [
+        [
+          "*another* + singulier",
+          "un autre, un de plus"
+        ],
+        [
+          "*another* + nombre + pluriel",
+          "encore : *another ten days*"
+        ],
+        [
+          "*other* + pluriel",
+          "d’autres : *other cities*"
+        ],
+        [
+          "*the other*",
+          "l’autre, quand le total est connu ; *the other two* : les deux autres"
+        ],
+        [
+          "*others, the others*",
+          "sans nom après : *some agreed, others did not*"
+        ],
+        [
+          "*one, ones*",
+          "remplace un nom : *a new phone and an old one*"
+        ],
+        [
+          "*that of, those of*",
+          "celui de, ceux de"
+        ],
+        [
+          "*those* + *who* ou *-ing*",
+          "ceux qui : *those waiting outside*"
+        ],
+        [
+          "*the former* ; *the latter*",
+          "le premier ; le second de deux"
+        ]
+      ],
+      "exemples": [
+        [
+          "One key is on the desk; {the other} one is in the safe.",
+          "Une clé est sur le bureau ; l’autre est dans le coffre."
+        ],
+        [
+          "Our prices are lower than {those} of our rivals.",
+          "Nos prix sont plus bas que ceux de nos concurrents."
+        ]
+      ],
+      "piege": "« Ceux de » se dit *those of*, pas *these of*. Et *others* ne va jamais devant un nom : *other cities*, pas *others cities*.",
+      "reflexe": "Un nom suit : *another*, *other* ou *the other*. Rien ne suit : *others*, *one*. *Of*, *who* ou *-ing* suit : *those*.",
+      "questions": [
+        "5a-024",
+        "5b-021",
+        "5b-039",
+        "5b-073",
+        "5c-016",
+        "5d-043",
+        "5e-027",
+        "5e-098"
+      ]
+    },
+    {
+      "id": "comparer",
+      "tag": "compar",
+      "titre": "Comparatifs et superlatifs",
+      "regle": "Cherche l’indice : *than* appelle un comparatif, *as* répond à *as*, et *by far the* annonce un superlatif.",
+      "tableau": [
+        [
+          "*than*",
+          "*cheaper than*, *more reliable than*"
+        ],
+        [
+          "*as … as*",
+          "aussi… que ; *twice as fast as* : deux fois plus rapide que"
+        ],
+        [
+          "*twice as many … as*",
+          "deux fois plus de"
+        ],
+        [
+          "*less* ; *fewer*",
+          "moins de : *less time*, *fewer errors* ; moins : *less expensive*"
+        ],
+        [
+          "*far, much, slightly* + comparatif",
+          "*far cheaper*, jamais *very cheaper*"
+        ],
+        [
+          "*by far the* + superlatif",
+          "de loin : *by far the best*"
+        ],
+        [
+          "*the more …, the more …*",
+          "plus…, plus… : *the sooner, the better*"
+        ],
+        [
+          "*superior to, inferior to*",
+          "jamais *than* ; *the same … as*"
+        ],
+        [
+          "adverbe",
+          "*more quickly* ; *better* et *harder* servent aussi d’adverbes"
+        ],
+        [
+          "*further*",
+          "supplémentaire : *further details*"
+        ]
+      ],
+      "exemples": [
+        [
+          "This route is {shorter} than the old one.",
+          "Cet itinéraire est plus court que l’ancien."
+        ],
+        [
+          "The {sooner} you book, the less you pay.",
+          "Plus vous réservez tôt, moins vous payez."
+        ],
+        [
+          "It was by far the {busiest} day of the year.",
+          "C’était de loin la journée la plus chargée de l’année."
+        ]
+      ],
+      "piege": "Jamais deux marques à la fois : *more cheaper* et *most cheapest* sont faux. Adjectif ou adverbe ? Le verbe décide : *it works more smoothly*, mais *it is smoother*.",
+      "reflexe": "Souligne *than*, *as*, *far* ou *the* avant de lire les propositions : il n’en reste souvent qu’une.",
+      "questions": [
+        "5a-008",
+        "5a-026",
+        "5a-027",
+        "5a-061",
+        "5b-006",
+        "5b-045",
+        "5b-051",
+        "5b-066",
+        "5c-006",
+        "5c-023",
+        "5c-039",
+        "5c-054",
+        "5d-015",
+        "5d-022",
+        "5d-054",
+        "5d-057",
+        "5e-003",
+        "5e-004",
+        "5e-064",
+        "5e-079",
+        "6a-002-4",
+        "6b-004-1",
+        "6b-010-4"
+      ]
+    },
+    {
+      "id": "vocab",
+      "tag": "vocab",
+      "titre": "Quatre mots de même nature : la méthode",
+      "regle": "Quand les quatre propositions ont la même nature et un sens proche, la grammaire n’aide plus : ce sont les voisins du trou qui décident.",
+      "tableau": [
+        [
+          "le complément",
+          "*file a complaint*, *meet a deadline*, *waive a fee*"
+        ],
+        [
+          "la préposition",
+          "*comply with, entitled to, refrain from, abide by, consist of* ; mais *obey* sans rien"
+        ],
+        [
+          "avec ou sans objet",
+          "*raise prices*, mais *prices rise*"
+        ],
+        [
+          "le sujet",
+          "un contrat *expires*, une personne *retires*"
+        ],
+        [
+          "les mots qui se ressemblent",
+          "*affect* (toucher), *effect* (un effet) ; *waive* (renoncer à), *wave* (agiter)"
+        ],
+        [
+          "les mots de lien",
+          "*although, but, despite* : le contraire ; *so, because* : la même idée"
+        ],
+        [
+          "le ton",
+          "*purchase, obtain, notify* dans une lettre, plutôt que *buy, get, tell*"
+        ]
+      ],
+      "exemples": [
+        [
+          "The store {honored} the old price despite the mistake.",
+          "Le magasin a respecté l’ancien prix malgré l’erreur."
+        ],
+        [
+          "My subscription {expires} at the end of the month.",
+          "Mon abonnement expire à la fin du mois."
+        ]
+      ],
+      "piege": "Le mot qui ressemble au français est souvent un piège, et celui que tu ne connais pas est parfois la bonne réponse : ne l’écarte pas pour cette seule raison.",
+      "reflexe": "Essaie chaque mot avec son voisin immédiat, pas avec toute la phrase. Au bout de 25 secondes, choisis et avance. Les Mots et l’exercice Collocations préparent à ces questions.",
+      "questions": [
+        "5a-001",
+        "5a-004",
+        "5a-021",
+        "5a-032",
+        "5a-035",
+        "5a-044",
+        "5a-053",
+        "5a-054",
+        "5a-056",
+        "5a-059",
+        "5a-060",
+        "5a-068",
+        "5a-069",
+        "5a-082",
+        "5a-083",
+        "5a-086",
+        "5a-090",
+        "5a-097",
+        "5a-100",
+        "5b-007",
+        "5b-019",
+        "5b-023",
+        "5b-033",
+        "5b-038",
+        "5b-044",
+        "5b-048",
+        "5b-054",
+        "5b-055",
+        "5b-061",
+        "5b-063",
+        "5b-064",
+        "5b-074",
+        "5b-078",
+        "5b-080",
+        "5b-090",
+        "5b-094",
+        "5b-097",
+        "5c-009",
+        "5c-017",
+        "5c-024",
+        "5c-032",
+        "5c-035",
+        "5c-038",
+        "5c-046",
+        "5c-051",
+        "5c-058",
+        "5c-060",
+        "5c-062",
+        "5c-067",
+        "5c-074",
+        "5c-076",
+        "5c-079",
+        "5c-082",
+        "5c-090",
+        "5c-092",
+        "5c-100",
+        "5d-001",
+        "5d-004",
+        "5d-025",
+        "5d-028",
+        "5d-036",
+        "5d-040",
+        "5d-048",
+        "5d-050",
+        "5d-051",
+        "5d-055",
+        "5d-061",
+        "5d-073",
+        "5d-076",
+        "5d-078",
+        "5d-090",
+        "5e-015",
+        "5e-016",
+        "5e-020",
+        "5e-024",
+        "5e-035",
+        "5e-047",
+        "5e-050",
+        "5e-053",
+        "5e-055",
+        "5e-073",
+        "5e-074",
+        "5e-076",
+        "5e-082",
+        "5e-088",
+        "5e-090",
+        "5e-095",
+        "5e-096",
+        "5e-099",
+        "6a-001-1",
+        "6a-003-1",
+        "6a-005-1",
+        "6a-006-3",
+        "6a-006-4",
+        "6a-007-2",
+        "6a-008-2",
+        "6a-009-1",
+        "6a-014-2",
+        "6a-015-4",
+        "6b-001-3",
+        "6b-003-4",
+        "6b-005-1",
+        "6b-007-1",
+        "6b-008-3",
+        "6b-009-1",
+        "6b-011-1",
+        "6b-012-4",
+        "6b-014-4"
+      ]
+    },
+    {
+      "id": "particules",
+      "tag": "vocab",
+      "titre": "Les verbes à particule",
+      "regle": "Le même verbe change de sens avec chaque particule. Apprends le bloc entier, jamais le verbe seul.",
+      "tableau": [
+        [
+          "*turn down*",
+          "refuser"
+        ],
+        [
+          "*put off* ; *call off*",
+          "repousser ; annuler"
+        ],
+        [
+          "*cut back on*",
+          "réduire"
+        ],
+        [
+          "*phase out* ; *roll out*",
+          "retirer peu à peu ; lancer, déployer"
+        ],
+        [
+          "*draw up*",
+          "rédiger (un contrat, un plan)"
+        ],
+        [
+          "*fill in for* ; *fill out*",
+          "remplacer quelqu’un ; remplir un formulaire"
+        ],
+        [
+          "*take over* ; *carry out*",
+          "reprendre, prendre la relève ; réaliser"
+        ],
+        [
+          "*run out of*",
+          "ne plus avoir de"
+        ],
+        [
+          "*put up with* ; *come up with*",
+          "supporter ; trouver (une idée)"
+        ],
+        [
+          "*rule out*",
+          "exclure"
+        ]
+      ],
+      "exemples": [
+        [
+          "The bank {turned down} his loan application.",
+          "La banque a refusé sa demande de prêt."
+        ],
+        [
+          "We have {run out of} printer paper.",
+          "Nous n’avons plus de papier pour l’imprimante."
+        ]
+      ],
+      "piege": "*Put off* (repousser) n’est pas *call off* (annuler). Et *fill in for someone* (remplacer) n’est pas *fill in a form* (remplir).",
+      "reflexe": "Regarde le complément : on *turn down* une demande, on *put off* une réunion, on *phase out* un vieux modèle.",
+      "questions": [
+        "5a-066",
+        "5b-050",
+        "5b-088",
+        "5d-083",
+        "5d-084",
+        "5e-009",
+        "5e-012"
+      ]
+    },
+    {
+      "id": "faux-amis",
+      "tag": "vocab",
+      "titre": "Les faux amis du TOEIC",
+      "regle": "Un mot anglais qui ressemble à un mot français n’a pas toujours son sens, et le bon mot est souvent juste à côté dans les propositions.",
+      "tableau": [
+        [
+          "*actually*",
+          "en fait ; « actuellement » : *currently*"
+        ],
+        [
+          "*eventually*",
+          "finalement ; « éventuellement » : *possibly*"
+        ],
+        [
+          "*attend*",
+          "assister à ; « attendre » : *wait for*"
+        ],
+        [
+          "*assist*",
+          "aider ; « assister à » : *attend*"
+        ],
+        [
+          "*incidental*",
+          "accessoire ; *incidental expenses* : frais annexes"
+        ],
+        [
+          "*resume*",
+          "reprendre ; « résumer » : *summarize*"
+        ],
+        [
+          "*assume*",
+          "supposer ; « assumer » : *take on*"
+        ],
+        [
+          "*achieve*",
+          "atteindre ; « achever » : *complete*"
+        ],
+        [
+          "*delay*",
+          "retard ; « délai » : *time frame*, *deadline*"
+        ],
+        [
+          "*demand*",
+          "exiger ; « demander » : *ask*, *request*"
+        ]
+      ],
+      "exemples": [
+        [
+          "Talks will {resume} after the holidays.",
+          "Les discussions reprendront après les fêtes."
+        ],
+        [
+          "She {eventually} accepted the offer.",
+          "Elle a fini par accepter l’offre."
+        ]
+      ],
+      "piege": "*Eventually* ne veut jamais dire « peut-être » : la chose a bien lieu, après du temps.",
+      "reflexe": "Quand une proposition ressemble trait pour trait au mot français que tu attends, vérifie deux fois son sens.",
+      "questions": [
+        "5c-012",
+        "5d-017",
+        "5d-041",
+        "5d-064"
+      ]
+    }
+  ]
+}
