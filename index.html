@@ -181,6 +181,20 @@ input[type="search"],input[type="date"],input[type="text"],textarea{width:100%;f
 .wrow .st{grid-column:2;grid-row:1 / span 2;font-size:calc(12px * var(--tz));color:var(--faint);white-space:nowrap;align-self:center}
 .wmore{padding:0 2px 12px;font-size:calc(15px * var(--tz))}
 .wmore .v-ex{margin-top:4px}
+.box > .wmore{padding:0}
+.feedback > .hint{margin-top:10px}
+.wbtns{margin:10px 0}
+.w-top{margin-top:8px}
+.fld{display:block;margin:12px 0 0;font-size:calc(14px * var(--tz));color:var(--pencil)}
+.fld input,.fld textarea{margin-top:4px}
+.fld textarea{min-height:4.4em;resize:vertical;line-height:1.4}
+#mf-base,#mf-known{margin:6px 0 0}
+#mf-base{align-items:center}
+.w-err{color:var(--ko);font-weight:700;margin:12px 0 0}
+.w-head{display:flex;align-items:center;gap:10px;margin:0}
+.w-head b{font-size:calc(19px * var(--tz));overflow-wrap:anywhere}
+.w-head .small{margin-left:auto;white-space:nowrap}
+.w-fr{font-size:calc(17px * var(--tz));margin:4px 0}
 
 /* ---------- question series (Part 5, Part 2) ---------- */
 .intro{color:var(--pencil);margin:4px 0 2px}
@@ -202,7 +216,7 @@ input[type="search"],input[type="date"],input[type="text"],textarea{width:100%;f
   padding:9px 14px;min-height:50px;font-size:calc(17px * var(--tz))}
 .opt .L{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule);font-weight:700;
   font-size:calc(14px * var(--tz));color:var(--pencil)}
-.opt:disabled{cursor:default;color:var(--ink)}
+.opt:disabled,.opt[aria-disabled="true"]{cursor:default;color:var(--ink)}
 .opt.sel{border-color:var(--accent)}
 .opt.sel .L{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .opt.ok{border-color:var(--ok);background:var(--ok-soft)}
@@ -278,7 +292,7 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .sqfb{margin:6px 0 0}
 .setact{margin:8px 0 6px}
 .lines p{margin:6px 0}
-.lines-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lines-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px}
 .lines .line{display:block;width:calc(100% + 12px);text-align:left;background:none;border:0;border-radius:8px;padding:5px 6px;margin:2px -6px;
   font:inherit;color:inherit;cursor:pointer;min-height:34px}
 .lines .line:hover{background:var(--bg)}
@@ -530,7 +544,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "14 décembre 2026 à 11 h 35";
+const BUILD = "14 décembre 2026 à 12 h 01";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -667,7 +681,7 @@ function blank() {
   for (const k in KINDS) runs[k] = null;
   runs.dic = null;
   return { v: 1, settings: { ...DEFAULTS, accents: DEFAULTS.accents.slice(), voiceChoice: {} }, words: {}, q: {}, lists: {}, log: {}, seq: 0, runs,
-    mock: null, mocks: [], plan: null };
+    mock: null, mocks: [], plan: null, mine: {} };
 }
 function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
 function runShape(r) {                            // a series under way: ids, the one on screen i, at most one answer for it
@@ -690,6 +704,18 @@ function cleanPlan(P) {                           // the plan of the day: {day, 
   const keep = P.items.map(it => isObj(it) && (it.k === "mots" || !!KINDS[it.k]) && Number.isInteger(it.n) && it.n >= 0);
   const done = Array.isArray(P.done) ? P.done : [];   // done[i] goes with items[i]: the same ones kept
   return { day: P.day, items: P.items.filter((_, i) => keep[i]), done: done.filter((_, i) => keep[i]).map(Boolean) };
+}
+const MINE_MAX = { en: 80, fr: 200, ex: 500, exfr: 600, note: 300 };   // the fields of an own word, and their lengths
+function cleanMine(M) {                           // own words: {en, fr, ex, exfr, note, at}; a deleted one leaves {at, del: 1} for a year
+  const out = {};
+  if (isObj(M)) for (const [id, w] of Object.entries(M)) {
+    if (!/^m-[0-9a-z]{8,24}$/.test(id) || !isObj(w)) continue;
+    const c = { at: Number.isFinite(w.at) ? w.at : 0 };
+    if (w.del) { if (Date.now() - c.at < 365 * 864e5) out[id] = { ...c, del: 1 }; continue; }
+    for (const k in MINE_MAX) c[k] = typeof w[k] === "string" ? w[k].slice(0, MINE_MAX[k]) : "";
+    if (c.en && c.fr) out[id] = c;
+  }
+  return out;
 }
 function normalizeState(s) {
   const st = blank();
@@ -716,8 +742,9 @@ function normalizeState(s) {
   st.mocks = Array.isArray(s.mocks) ? s.mocks.filter(m => isObj(m) && isObj(m.L) && isObj(m.R)).slice(0, MOCKS_MAX) : [];
   st.mock = isObj(s.mock) && Array.isArray(s.mock.stages) && s.mock.stages.length && Number.isInteger(s.mock.stage)
     && Array.isArray(s.mock.res) && MOCK_FORMATS[s.mock.format] ? s.mock : null;
+  st.mine = cleanMine(s.mine);
   for (const [id, c] of Object.entries(st.words)) {
-    if (!isObj(c) || !Number.isInteger(c.b)) { delete st.words[id]; continue; }
+    if (!isObj(c) || !Number.isInteger(c.b) || (st.mine[id] && st.mine[id].del)) { delete st.words[id]; continue; }
     c.b = Math.max(0, Math.min(TOP, c.b));
     if (c.b > 0 && !Number.isFinite(c.d)) c.d = dayNum();
   }
@@ -776,7 +803,7 @@ async function loadBank() {
   buildBank(files, texts);
 }
 function buildBank(files, texts) {
-  BANK = files; VLISTS = []; WORDS = []; WBYID = new Map(); P5 = []; P2 = []; QBYID = new Map(); missingFiles = [];
+  BANK = files; LEX = null; VLISTS = []; WORDS = []; WBYID = new Map(); P5 = []; P2 = []; QBYID = new Map(); missingFiles = [];
   SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [], fm: [], rf: [], co: [] }; SBYID = new Map();
   FICHES = []; FICHE = new Map();
   files.forEach((f, fi) => {
@@ -867,9 +894,20 @@ function listOn(id) {
 }
 function listName(id) { const L = VLISTS.find(x => x.id === id); return L ? L.nom : id; }
 function buildOrder() {
+  // the user's own words (state.mine): a first list, « Mes mots », made again here after any change of the state
+  for (const w of WORDS) if (w.mine) WBYID.delete(w.id);
+  const own = Object.keys(state.mine).filter(id => !state.mine[id].del).sort()   // an id starts with its time: the oldest first
+    .map(id => ({ ...state.mine[id], id, list: "mine", cat: "", mine: true }));
+  for (const w of own) WBYID.set(w.id, w);
+  WORDS = own.concat(WORDS.filter(w => !w.mine));
+  VLISTS = VLISTS.filter(L => L.id !== "mine");
+  if (own.length) VLISTS.unshift({ id: "mine", nom: "Mes mots", ids: own.map(w => w.id), actif: true });
   const ids = [], met = new Set();
   for (const L of VLISTS) if (listOn(L.id)) for (const id of L.ids) if (!met.has(id)) { met.add(id); ids.push(id); }
-  if (state.settings.newOrder === "mix") ids.sort((a, b) => hash(a) - hash(b));   // mixed, but always the same order
+  if (state.settings.newOrder === "mix") {         // mixed, but always the same order, and the own words first
+    const rank = id => state.mine[id] ? -1 : hash(id);
+    ids.sort((a, b) => rank(a) - rank(b));
+  }
   ORDER = ids;
 }
 
@@ -1175,7 +1213,7 @@ function renderView() {
 // series under way and the results of the last one stay as they are
 function refreshView() {
   const k = partOf(current);
-  if ((k && (live[k].done || (state.runs[k] && live[k].on))) || (current === "mots" && vstudy.turned)) renderCounts();
+  if ((k && (live[k].done || (state.runs[k] && live[k].on))) || (current === "mots" && vstudy.turned && WBYID.has(vstudy.cur))) renderCounts();
   else renderView();
 }
 function countHTML(n, label) { return `<span class="count"><b>${n}</b>${label}</span>`; }
@@ -1241,7 +1279,7 @@ function renderVocab(fresh) {
   const note = w.note ? `<p class="v-note">${frHTML(w.note)}</p>` : "";
   $("#vcard").innerHTML = `<div class="v-meta">${statusChip(w.id)}<span>${esc(w.cat)}</span><span class="v-list">${esc(listName(w.list))}</span></div>` +
     `<div class="v-front">${en ? enHTML(w) : fr}</div>` +
-    (vstudy.turned ? `<div class="v-back">${en ? fr : enHTML(w)}${exampleHTML(w)}${note}</div>` : "");
+    (vstudy.turned ? `<div class="v-back">${en ? fr : enHTML(w)}${exampleHTML(w)}${note}${w.mine ? `<p class="wbtns">${editBtnHTML(w.id)}</p>` : ""}</div>` : "");
   $("#v-turn").hidden = vstudy.turned;
   $("#v-grades").hidden = !vstudy.turned;
   if (fresh && state.settings.autoAudio && current === "mots" && (en ? !vstudy.turned : vstudy.turned)) sayWord();
@@ -1270,32 +1308,332 @@ function wordStatus(id) {
   if (c.b === 0) return "à reprendre";
   return "seau " + c.b;
 }
-function browseSheet() {
+function wordStateHTML(w) { return esc(wordStatus(w.id)) + (listOn(w.list) ? "" : " · thème inactif"); }
+function wordMoreHTML(w) {                         // a word of the lists, opened: its theme, its example, its note
+  return `<p class="small">${esc([w.cat, listName(w.list)].filter(Boolean).join(" · "))}</p>` +
+    exampleHTML(w).replace(/data-say="(\w+)"/g, `data-say="$1" data-id="${esc(w.id)}"`) +
+    `<p class="row wbtns"><button type="button" class="btn small" data-say="word" data-id="${esc(w.id)}">${SPEAKER} Écouter le mot</button>${w.mine ? editBtnHTML(w.id) : ""}</p>` +
+    (w.note ? `<p class="v-note">${frHTML(w.note)}</p>` : "");
+}
+function browseSheet(query) {
   openSheet("Tous les mots", `<input type="search" id="w-q" placeholder="Chercher en anglais ou en français" autocomplete="off" spellcheck="false">` +
-    `<p class="small" id="w-n"></p><ul class="wlist" id="w-list"></ul>`);
+    `<div class="lines-head w-top"><span class="small" id="w-n"></span><button type="button" class="btn small" data-mine="add">Ajouter un mot</button></div><ul class="wlist" id="w-list"></ul>`);
   const run = () => {
     const f = fold($("#w-q").value.trim());
     const hits = f ? WORDS.filter(w => fold(w.en).includes(f) || fold(w.fr).includes(f)) : WORDS;
     $("#w-n").textContent = plural(hits.length, "mot", "mots") + (hits.length > 200 ? " : les 200 premiers" : "");
     $("#w-list").innerHTML = hits.slice(0, 200).map(w => `<li><button type="button" class="wrow" data-w="${esc(w.id)}" aria-expanded="false">` +
-      `<span class="en" lang="en">${esc(w.en)}</span><span class="fr">${frHTML(w.fr)}</span><span class="st">${esc(wordStatus(w.id))}${listOn(w.list) ? "" : " · thème inactif"}</span>` +
+      `<span class="en" lang="en">${esc(w.en)}</span><span class="fr">${frHTML(w.fr)}</span><span class="st">${wordStateHTML(w)}</span>` +
       `</button><div class="wmore" hidden></div></li>`).join("");
   };
+  $("#w-q").value = query || "";
   $("#w-q").addEventListener("input", run);
   $("#w-list").addEventListener("click", e => {
-    const say = e.target.closest("[data-say]");
-    if (say) { const w = WBYID.get(say.dataset.id); if (w) speech.say(say.dataset.say === "ex" ? w.ex : w.en, wordVoice(w.id), say); return; }
-    const b = e.target.closest(".wrow");
-    if (!b) return;
-    const w = WBYID.get(b.dataset.w), more = b.nextElementSibling, open = more.hidden;
+    const b = e.target.closest(".wrow"), w = b && WBYID.get(b.dataset.w);
+    if (!w) return;                                // (or deleted meanwhile on another device)
+    const more = b.nextElementSibling, open = more.hidden;
     more.hidden = !open;
     b.setAttribute("aria-expanded", String(open));
-    if (open) more.innerHTML = `<p class="small">${esc(w.cat)} · ${esc(listName(w.list))}</p>` +
-      exampleHTML(w).replace(/data-say="(\w+)"/g, `data-say="$1" data-id="${esc(w.id)}"`) +
-      `<p><button type="button" class="btn small" data-say="word" data-id="${esc(w.id)}">${SPEAKER} Écouter le mot</button></p>` +
-      (w.note ? `<p class="v-note">${frHTML(w.note)}</p>` : "");
+    if (open) more.innerHTML = wordMoreHTML(w);
   });
   run();
+}
+
+/* ---------- own words: a word touched in a correction, and the cards the user makes ---------- */
+// state.mine[id] = {en, fr, ex ({word} marked), exfr, note, at (last change, ms)}, or {at, del: 1} once deleted; id: "m-", its
+// time and a random end, never changed. buildOrder makes a list of them, beside those of the bank; their progress is in state.words.
+const WORD_RE = /[\p{L}]+(?:['’-][\p{L}]+)*/gu;
+const IRREGULAR = new Map(("arise arose arisen,be am is are was were been being,bear bore borne,become became,begin began begun,bend bent,bind bound," +
+  "break broke broken,bring brought,build built,buy bought,catch caught,choose chose chosen,come came,deal dealt,do does did done,draw drew drawn," +
+  "drive drove driven,eat ate eaten,fall fell fallen,feel felt,fight fought,find found,fly flew flown,foresee foresaw foreseen,forget forgot forgotten," +
+  "freeze froze frozen,get got gotten,give gave given,go goes went gone,grow grew grown,hang hung,have has had,hear heard,hide hid hidden,hold held," +
+  "keep kept,know knew known,lay laid,lead led,leave left,lend lent,lose lost,make made,mean meant,meet met,overcome overcame,oversee oversaw overseen," +
+  "pay paid,ride rode ridden,ring rang rung,rise rose risen,run ran,say said,see saw seen,seek sought,sell sold,send sent,shake shook shaken,show shown," +
+  "shrink shrank shrunk,sit sat,sleep slept,speak spoke spoken,spend spent,stand stood,steal stole stolen,stick stuck,strike struck,take took taken," +
+  "teach taught,tear tore torn,tell told,think thought,throw threw thrown,undergo underwent undergone,understand understood,undertake undertook undertaken," +
+  "uphold upheld,wear wore worn,win won,withdraw withdrew withdrawn,withhold withheld,write wrote written,child children,person people,man men," +
+  "woman women,foot feet,criterion criteria").split(",").flatMap(l => { const [base, ...forms] = l.split(" "); return forms.map(f => [f, base]); }));
+const DETS = /^(a|an|the|this|that|these|those|my|your|his|her|its|our|their|each|every|any|no|[a-z]+'s)$/, OWNER = /^(my|your|his|her|its|our|their|[a-z]+'s)$/;
+const WHOLE = /^(its|news|goods|means|customs|evening|(it|that|there|here|what|who|he|she|let)'s)$/;   // nothing to take off
+function formsOf(t) {                              // a word of a text and the base forms it may come from, the likeliest first (renovated: renovate, renovat)
+  const out = new Set([t]), s = t.replace(/'s$/, ""), add = x => { if (x.length > 1) out.add(x); };
+  if (WHOLE.test(t)) return out;
+  add(s);
+  if (IRREGULAR.has(s)) add(IRREGULAR.get(s));
+  if (/ies$/.test(s)) add(s.slice(0, -3) + "y");
+  if (/([^aeiou]|ea)ves$/.test(s)) add(s.slice(0, -3) + "f");
+  if (/(s|x|z|ch|sh|o)es$/.test(s)) add(s.slice(0, -2));
+  if (/[^s]s$/.test(s)) add(s.slice(0, -1));
+  const m = /^(.{2,})(ed|ing)$/.exec(s);
+  if (m) {
+    const r = m[1];
+    if (r.endsWith("i")) add(r.slice(0, -1) + "y");
+    add(r + "e");
+    if (!/^[aeiou].$|[^e]e$/.test(r)) add(r);      // not using: us, nor weed: we
+    if (/([b-df-hj-np-tv-z])\1$/.test(r)) add(r.slice(0, -1));   // planned: plan
+  }
+  return out;
+}
+function tokensOf(text) {                          // the words of a text: {t in lower case without accents, at its place, n its length}
+  return [...String(text).matchAll(WORD_RE)].map(m => ({ t: fold(m[0]), at: m.index, n: m[0].length }));
+}
+// where an expression (en: its words) stands in the words T of a text, over the word i: [first, last], or null. Inflected
+// forms count; « a » stands for any determiner, « one’s » for any possessive, « someone » for one to three words.
+function spanIn(en, T, i) {
+  const fit = (k, s) => {                          // en from its rank k on T from s: where it ends, or -1
+    if (k === en.length) return s;
+    if (en[k] === "someone") {
+      for (let n = 1; n <= 3 && s + n <= T.length; n++) { const e = fit(k + 1, s + n); if (e > 0) return e; }
+      return -1;
+    }
+    const x = T[s];
+    if (!x) return -1;
+    const ok = en[k] === "one's" ? OWNER.test(x.t) : /^(a|an|the)$/.test(en[k]) ? DETS.test(x.t) : (x.forms || (x.forms = formsOf(x.t))).has(en[k]);
+    return ok ? fit(k + 1, s + 1) : -1;
+  };
+  for (let s = Math.max(0, i - en.length - 2); s <= i; s++) { const e = fit(0, s); if (e > i) return [s, e - 1]; }
+  return null;
+}
+function spanFrom(text, en) {                      // the first place of an expression in a text: [from, to] in characters, or null
+  const T = tokensOf(text), E = tokensOf(en).map(x => x.t);
+  for (let i = 0; E.length && i < T.length; i++) { const s = spanIn(E, T, i); if (s) return [T[s[0]].at, T[s[1]].at + T[s[1]].n]; }
+  return null;
+}
+function markWord(ex, ...words) {                  // an example with its word between braces: the first of words that is there
+  for (const en of words) {
+    const s = en && spanFrom(ex, en);
+    if (s) return ex.slice(0, s[0]) + "{" + ex.slice(s[0], s[1]) + "}" + ex.slice(s[1]);
+  }
+  return ex;
+}
+function wordHits(text, at) {                      // the words of the lists at a place of a text, the longest expressions first
+  const T = tokensOf(text), i = T.findIndex(x => at >= x.at && at < x.at + x.n);
+  if (i < 0) return [];
+  const forms = formsOf(T[i].t);
+  let hits = WORDS.filter(w => {
+    if (!w.tok) w.tok = tokensOf(w.en).map(x => x.t);
+    return w.tok.some(t => forms.has(t)) && spanIn(w.tok, T, i);
+  });
+  const exact = w => w.tok.length === 1 && w.tok[0] === T[i].t;
+  if (hits.some(exact)) hits = hits.filter(w => w.tok.length > 1 || exact(w));   // the word itself rather than what it may come from
+  return hits.sort((a, b) => b.tok.length - a.tok.length).slice(0, 4);
+}
+
+// What the bank says about its own texts, read when a word is first touched. fr: an English sentence, its translation;
+// gloss: an expression explained in a note, a word family or a collocation, {en, fr}; seen: the words met in lower case.
+let LEX = null;
+const sentenceKey = t => plain(t).replace(/\s+/g, " ").trim();
+function frUnits(text) {                           // the sentences of a French translation
+  const t = String(text).replace(/\b(MM?)\. /g, "$1\u0001 ");
+  return (t.match(/.+?[.!?…]+(?:\s?[»”)])*(?=\s+(?:[«“(]\s?)?[A-ZÀ-Ý0-9]|\s*$)|.+$/g) || []).map(x => x.replace(/\u0001/g, ".").trim());
+}
+function lex() {
+  if (LEX) return LEX;
+  const fr = new Map(), gloss = new Map(), seen = new Set();
+  const add = (en, tr) => {
+    const k = sentenceKey(en);
+    for (const x of k.split(/[^A-Za-z’'-]+/)) if (/^[a-z]/.test(x)) seen.add(fold(x));
+    if (!k || !tr) return;
+    if (!fr.has(k)) fr.set(k, sentenceKey(tr));
+    const U = unitsOf(k), V = frUnits(sentenceKey(tr));   // and sentence by sentence, when there are as many on both sides
+    if (U.length > 1 && U.length === V.length) U.forEach((u, i) => { if (!fr.has(u)) fr.set(u, V[i]); });
+  };
+  const told = (en, tr) => {
+    const word = en.replace(/^(an?|the|to) /i, "").replace(/^[A-Z](?=[a-z])/, x => x.toLowerCase()), k = fold(word);
+    if (!/[,!]/.test(word) && !/^\(|\*/.test(tr) && word.length <= 60 && tr.length <= 80 && !gloss.has(k)) gloss.set(k, { en: word, fr: tr.trim() });
+  };
+  for (const q of QBYID.values()) {
+    if (q.kind === "p2") { add(q.text, q.tq); q.opts.forEach((o, k) => add(o, q.topts[k])); }
+    else if (q.tr) add(q.text.split("-------").join(q.opts[q.ans]), q.tr);
+    else add(q.text, q.tq);
+    for (const part of (q.fam || "").split(" · ")) {
+      const m = /^\*([^*]+)\*\s*(?:\((?:nom|verbe|adj|adv|part)[^)]*\)\s*)?(.+)$/.exec(part.trim());
+      if (m) told(m[1], m[2]);
+    }
+  }
+  for (const w of WORDS) {                         // the notes last: « *wholesaler* : grossiste ; … », a meaning sometimes proper to the word explained
+    add(w.ex, w.exfr);
+    if (!w.mine) for (const m of w.note.matchAll(/\*([^*]+)\*\s*:\s*(?!aussi|ici|forme|sens|abr|toujours|suivi|même)([^;:*.()]+(?:\([^)*]*\))?)(?=\s*(?:[;.]|$))/gi)) told(m[1], m[2]);
+  }
+  const lines = t => String(t || "").replace(/\s*\[[1-4]\]/g, "").split("\n").map(x => x.trim()).filter(Boolean);
+  for (const set of SBYID.values()) {
+    set.lines.forEach((l, i) => add(l[1], set.lines_fr[i]));
+    const text = set.text.replace(/\[([1-4])\]/g, (m, n) => set.qs[n - 1] ? set.qs[n - 1].opts[set.qs[n - 1].ans] : "");
+    const docs = text ? [[lines(text), lines(set.text_fr), {}]] : set.docs.map((d, i) => [lines(d.text), lines(set.docs_fr[i]), d]);
+    for (const [A, B, d] of docs) {                // a translation may start with the title, and end with the table
+      const k = d.title && B.length > A.length ? 1 : 0, ok = B.length - k === A.length || (!!d.table && B.length - k > A.length);
+      A.forEach((line, i) => add(line, ok ? B[i + k] : ""));
+    }
+  }
+  return (LEX = { fr, gloss, seen });
+}
+function wordDraft(word, first) {                  // a new card for a word touched: {en, fr}; first: it starts its sentence, or is in a title (a capital that is not its own)
+  const X = lex();
+  for (const f of formsOf(fold(word))) if (X.gloss.has(f)) return { ...X.gloss.get(f) };
+  const en = word.replace(/['’]s$/, "");
+  return { en: first && X.seen.has(fold(en)) ? lcFirst(en) : en, fr: "" };
+}
+function baseForm(en) {                            // the base form of a word, met elsewhere in the bank (renovated: renovate), or ""
+  const t = fold(en);
+  return IRREGULAR.get(t) || (/^[a-z-]+$/.test(t) && [...formsOf(t)].find(f => f !== t && lex().seen.has(f))) || "";
+}
+
+/* the word under the finger */
+function wordAt(target, x, y) {                    // {word, text (its sentence), at (its place there), first, ex, fr (the example of its card)}, or null
+  const lang = target.closest("[lang]");
+  if (!lang || lang.lang !== "en") return null;    // an explanation or a translation, in French
+  const walk = document.createTreeWalker(target.closest(".u, td, th, .doc p, .rf-src > span, [lang]"), NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+    n => n.nodeType === 1 && n.matches(NOT_TEXT) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+  let text = "", hit = null, near = 12 * 12;       // the nearest word, at 12 px at most
+  for (let n; (n = walk.nextNode());) {
+    if (n.nodeType === 1) { if (/^(BR|P|H3|TR|TD)$/.test(n.tagName)) text += "\n"; continue; }
+    for (const m of n.data.matchAll(WORD_RE)) {
+      const r = document.createRange();
+      r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+      for (const c of r.getClientRects()) {
+        const dx = Math.max(c.left - x, 0, x - c.right), dy = Math.max(c.top - y, 0, y - c.bottom), d = dx * dx + dy * dy;
+        if (d < near) { near = d; hit = { word: m[0], at: text.length + m.index }; }
+      }
+    }
+    text += n.data;
+  }
+  if (!hit) return null;
+  const from = text.lastIndexOf("\n", hit.at) + 1, to = text.indexOf("\n", hit.at), line = text.slice(from, to < 0 ? text.length : to);
+  let start = from;
+  hit.text = line;
+  for (const u of unitsOf(line)) { const i = text.indexOf(u, start); if (i < 0 || i > hit.at) break; hit.text = u; start = i; }
+  hit.at -= start;
+  hit.first = !/\p{L}/u.test(hit.text.slice(0, hit.at)) || !/(^|\s)[a-z]{4}/.test(hit.text);
+  // the example of its card: the sentence, or the whole line (a short sentence, a translation of the line only); for a choice
+  // or a word of an explanation, the sentence of the question if the word is there
+  const X = lex(), long = t => t.split(" ").length > 3, all = sentenceKey(lang.closest(".lines") ? unitText(lang) : line);
+  hit.ex = sentenceKey(hit.text);
+  hit.ex = [hit.ex, all].find(t => long(t) && X.fr.has(t)) || (long(hit.ex) ? hit.ex : "");
+  if (!hit.ex) {
+    const root = target.closest(".errlist details, .view");
+    hit.ex = $$("summary [lang='en'], .sentence, .rf-src > span, .tq [lang='en']", root).map(el => sentenceKey(unitText(el))).find(q => spanFrom(q, hit.word)) || "";
+  }
+  hit.fr = X.fr.get(hit.ex) || "";
+  return hit;
+}
+function inCorrection(t) {                         // an English text to read word by word: a correction, the example of a card
+  const b = t.closest("button, a, summary, label, input, textarea");
+  if (b && !b.matches(".opt, .line")) return false;
+  if (t.closest(".v-ex, .eb, .feedback, .dic-diff")) return true;
+  const kind = partOf(current), run = kind && kind !== "dic" ? state.runs[kind] : null;
+  return !!run && run.mode === "train" && answered(kind) && !!t.closest(`#${kind}-run`) && (!b || !b.matches(".line") || !!live[kind].wordLine);
+}
+function onWordTap(e) {
+  if (!inCorrection(e.target) || String(getSelection())) return;   // a text being selected is not a word touched
+  const p = wordAt(e.target, e.clientX, e.clientY);
+  if (p) wordSheet(p);
+}
+function lockOpt(b) { b.setAttribute("aria-disabled", "true"); b.tabIndex = -1; }   // a choice, corrected: its words can still be touched, unlike those of a disabled button
+function wordHintHTML() {                          // until the first own word
+  return Object.keys(state.mine).length ? "" : `<p class="hint">Touche un mot anglais pour voir son sens ou en faire une carte.</p>`;
+}
+
+/* its sheet, and the form of a card */
+let mineForm = null;                               // the card being written: {id (null: a new one), touched, back (what to show after it), draft}
+const mineDelHTML = `<button type="button" class="btn danger" data-mine="del">Supprimer cette carte</button>`;
+function editBtnHTML(id) { return `<button type="button" class="btn small" data-mine="edit" data-id="${esc(id)}">Modifier</button>`; }
+function contextHTML(ex, fr, label) {
+  return ex ? `<div class="evq"><span class="evl">${label}</span><q lang="en">${exHTML(ex)}</q>${fr ? `<p class="trad">${frHTML(fr)}</p>` : ""}</div>` : "";
+}
+function wordSheet(p) {                            // a word touched: its meaning if it is in the lists, and a card to make of it
+  const hits = wordHits(p.text, p.at), draft = { ...wordDraft(p.word, p.first), ex: p.ex, exfr: p.fr };
+  mineForm = { id: null, touched: p.word, back: closeSheet, draft };
+  openSheet("Sens d’un mot", hits.map(w => `<div class="box"><p class="w-head"><b lang="en">${esc(w.en)}</b><span class="small">${wordStateHTML(w)}</span></p>` +
+      `<p class="w-fr">${frHTML(w.fr)}</p><div class="wmore">${wordMoreHTML(w)}</div></div>`).join("") +
+    (hits.length ? "" : `<p class="w-head"><button type="button" class="say" data-mine="say" aria-label="Écouter le mot">${SPEAKER}</button><b lang="en">${esc(draft.en)}</b></p>` +
+      (draft.fr ? `<p class="w-fr">${frHTML(draft.fr)}</p><p class="small">Sens donné ailleurs dans l’appli : vérifie qu’il va avec la phrase. Ce mot n’est pas encore dans tes listes.</p>`
+        : `<p class="small">Ce mot n’est pas encore dans tes listes.</p>`)) +
+    contextHTML(markWord(p.ex, p.word), p.fr, "Dans ce texte") +
+    `<p><button type="button" class="btn ${hits.length ? "small" : "primary big"}" data-mine="new">${hits.length ? "Faire une autre carte" : "En faire une carte"}</button></p>`);
+}
+function mineSheet() {                             // the form: the word and its translation first, the example below
+  const { id, draft } = mineForm;
+  const field = (k, label, area) => {
+    const at = `id="mf-${k}" maxlength="${MINE_MAX[k]}" autocomplete="off" autocapitalize="off"` + (/^e[nx]$/.test(k) ? ' lang="en" autocorrect="off" spellcheck="false"' : "");
+    return `<label class="fld">${label}` + (area ? `<textarea ${at} rows="2">${esc(draft[k])}</textarea>` : `<input type="text" ${at} value="${esc(draft[k])}">`) + `</label>`;
+  };
+  openSheet(id ? "Modifier la carte" : "Nouvelle carte", `<form id="mf" novalidate><div id="mf-ctx"></div>` +
+    field("en", "Mot ou expression en anglais") + `<p class="chips" id="mf-base"></p><p class="small" id="mf-known"></p>` + field("fr", "Traduction") +
+    `<details class="more"${draft.ex ? "" : " open"}><summary>Exemple et note</summary>` + field("ex", "Phrase d’exemple", true) +
+    field("exfr", "Sa traduction", true) + field("note", "À retenir") + `</details><p class="w-err" id="mf-err" role="alert" hidden></p>` +
+    `<div class="row wbtns"><button type="submit" class="btn primary">${id ? "Enregistrer" : "Créer la carte"}</button><button type="button" class="btn" data-mine="back">Annuler</button></div>` +
+    (id ? `<div class="row wbtns" id="mf-del">${mineDelHTML}</div>` : "") + `</form>`, draft.en ? "#mf-fr" : "#mf-en");
+  $("#mf").addEventListener("submit", e => { e.preventDefault(); mineSave(); });
+  $("#mf").addEventListener("input", mineLive);
+  mineLive();
+}
+function mineFields() {                            // as typed, tidied: one line each, curly apostrophes
+  return Object.fromEntries(Object.keys(MINE_MAX).map(k => [k, $("#mf-" + k).value.replace(/[{}]/g, "").replace(/'/g, "’").replace(/\s+/g, " ").trim()]));
+}
+function mineTwin(en) { const k = fold(en); return k ? WORDS.find(w => w.id !== mineForm.id && fold(w.en) === k) : null; }
+function mineLive() {                              // what the form says while typing: the example, a base form, a word already there
+  const f = mineFields(), twin = mineTwin(f.en), base = baseForm(f.en);
+  $("#mf-ctx").innerHTML = contextHTML(markWord(f.ex, f.en, mineForm.touched), f.exfr, "Exemple");
+  $("#mf-base").innerHTML = base ? `<span class="small">Forme de base${NB}?</span><button type="button" class="chip" data-mine="base" lang="en">${esc(base)}</button>` : "";
+  $("#mf-known").innerHTML = twin ? `Déjà dans ${twin.mine ? "Mes mots" : `le thème ${esc(listName(twin.list))}`}${NB}: ${frHTML(twin.fr)}` : "";
+}
+function mineSave() {
+  const F = mineForm, f = mineFields(), twin = mineTwin(f.en);
+  const err = !f.en ? "Écris le mot en anglais." : !f.fr ? "Écris sa traduction." : twin && twin.mine ? "Tu as déjà une carte pour ce mot."
+    : twin && fold(twin.fr) === fold(f.fr) ? "Ce mot est déjà dans les thèmes, avec ce sens." : "";
+  if (err) {
+    $("#mf-err").textContent = err;
+    $("#mf-err").hidden = false;
+    $(f.en && !f.fr ? "#mf-fr" : "#mf-en").focus();
+    return;
+  }
+  const id = F.id || "m-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7).padEnd(5, "0");
+  state.mine[id] = { ...f, ex: markWord(f.ex, f.en, F.touched), at: Date.now() };
+  mineDone(F.id ? "Carte enregistrée." : `Carte créée : ${f.en}. Elle passe avant les autres nouveaux mots.`);
+}
+function mineDone(msg) {
+  save();
+  buildOrder();
+  mineForm.back();
+  if (current === "mots") vShow();
+  renderCounts();
+  toast(msg, 3500);
+}
+function onMine(e) {
+  const b = e.target.closest("[data-mine]");
+  if (!b) {                                        // in a sheet, a word of the lists said aloud
+    const say = e.target.closest("#sheet [data-say][data-id]"), w = say && WBYID.get(say.dataset.id);
+    if (w) speech.say(say.dataset.say === "ex" ? w.ex : w.en, wordVoice(w.id), say);
+    return;
+  }
+  const a = b.dataset.mine, F = mineForm, search = $("#w-q"), q = search ? search.value.trim() : "", back = search ? () => browseSheet(q) : closeSheet;
+  if (a === "say") speech.say(F.draft.en, wordVoice(F.draft.en), b);
+  else if (a === "new") mineSheet();
+  else if (a === "add") {                          // from the list of words: what was typed there, if nothing in the list has it
+    mineForm = { id: null, touched: "", back, draft: { en: $("#w-list .wrow") ? "" : q } };
+    mineSheet();
+  } else if (a === "edit") {
+    const w = WBYID.get(b.dataset.id);
+    if (!w) return back();                         // deleted meanwhile on another device
+    const m = /\{([^{}]+)\}/.exec(w.ex);
+    mineForm = { id: w.id, touched: m ? m[1] : "", back, draft: { ...w, ex: plain(w.ex) } };
+    mineSheet();
+  } else if (a === "base") {
+    const en = b.textContent, g = lex().gloss.get(en), fr = $("#mf-fr");
+    $("#mf-en").value = en;
+    if (g && !fr.value) fr.value = g.fr;
+    mineLive();
+    fr.focus();
+  } else if (a === "back") F.back();
+  else if (a === "del") $("#mf-del").innerHTML = `<p class="small" style="flex-basis:100%">Supprimer cette carte et sa progression${NB}?</p>` +
+    `<button type="button" class="btn danger" data-mine="del-yes">Supprimer</button><button type="button" class="btn" data-mine="keep">Garder</button>`;
+  else if (a === "keep") $("#mf-del").innerHTML = mineDelHTML;
+  else if (a === "del-yes") {
+    state.mine[F.id] = { at: Date.now(), del: 1 };
+    delete state.words[F.id];
+    if (vstudy.cur === F.id) vstudy.cur = null;
+    mineDone("Carte supprimée.");
+  }
 }
 
 /* ---------- question series: Part 5 and Part 2 ---------- */
@@ -1689,7 +2027,7 @@ function showFeedback(kind) {
   const L = live[kind];
   clearInterval(L.tick); clearTimeout(L.window);
   $$(`#${kind}-opts .opt`).forEach((b, k) => {
-    b.disabled = true;
+    lockOpt(b);
     b.classList.toggle("ok", k === q.ans);
     b.classList.toggle("ko", k === a.c && !a.ok);
     b.classList.toggle("dim", k !== q.ans && k !== a.c);
@@ -1710,7 +2048,7 @@ function showFeedback(kind) {
     $("#p2-replay").hidden = !speech.has();
     h = head + `</div>` + transcriptHTML(q, a);
   }
-  h += `<button type="button" class="btn primary big" data-act="next">${last ? "Voir le résultat" : "Suivante"}</button>`;
+  h += wordHintHTML() + `<button type="button" class="btn primary big" data-act="next">${last ? "Voir le résultat" : "Suivante"}</button>`;
   const fb = $(`#${kind}-fb`);
   fb.innerHTML = h;
   fb.hidden = false;
@@ -1919,9 +2257,10 @@ function docUnitsHTML(text, key) {                 // a Part 7 document, as docT
 function evEls(root, q) {                          // the units of root holding q's evidence
   return root && q.ev && q.ev.length ? $$(".u", root).filter(el => q.ev.some(f => el.textContent.includes(f))) : [];
 }
-function unitText(el) {                            // without the numbers added on screen
+const NOT_TEXT = "sup, s, del, .sr, .n, .who, .doc-kind, button";   // what the screen adds to a text: numbers, names, wrong answers
+function unitText(el) {                            // the text alone
   const c = el.cloneNode(true);
-  c.querySelectorAll("sup").forEach(s => s.remove());
+  c.querySelectorAll(NOT_TEXT).forEach(s => s.remove());
   return c.tagName === "TR" ? [...c.cells].map(x => x.textContent).join(" · ") : c.textContent;
 }
 function showEv(kind, qi) {                        // a question's evidence on screen: scrolled to, lit up a moment
@@ -2159,13 +2498,14 @@ function showSetFeedback(kind) {
     const say = speech.has();
     $(`#${kind}-replay`).hidden = !say;
     h += `<div class="box"><div class="lines-head"><b>Transcription</b>` +
-      (say ? `<button type="button" class="chip" data-act="slowline" aria-pressed="${String(!!(L && L.slowLine))}">Plus lentement</button></div>` +
-        `<p class="hint">Touche une réplique pour la réécouter.</p>` : `</div>`) +
+      (say ? `<span class="chips"><button type="button" class="chip" data-act="slowline" aria-pressed="${String(!!(L && L.slowLine))}">Plus lentement</button>` +
+        `<button type="button" class="chip" data-act="wordline" aria-pressed="${String(!!(L && L.wordLine))}">Sens d’un mot</button></span></div>` +
+        `<p class="hint" id="${kind}-linehint">${lineHint(L)}</p>` : `</div>` + wordHintHTML()) +
       `${transcriptLinesHTML(set, false, true, say)}</div>` +
       `<details class="more"><summary>Traduction</summary>${transcriptLinesHTML(set, true)}</details>`;
   } else {
     const fr = kind === "p6" ? [set.text_fr] : set.docs_fr;
-    h += `<details class="more"><summary>Traduction</summary>` + fr.map(t => `<div class="doc trad-doc">${docTextHTML(t || "").replace(/<b class="mk">\[\d\]<\/b>/g, "")}</div>`).join("") + `</details>`;
+    h += `<details class="more"><summary>Traduction</summary>` + fr.map(t => `<div class="doc trad-doc">${docTextHTML(t || "").replace(/<b class="mk">\[\d\]<\/b>/g, "")}</div>`).join("") + `</details>` + wordHintHTML();
   }
   $(`#${kind}-fb`).innerHTML = h;
   const mine = set.qs.map((q, i) => { const el = run.pv ? unitAt(root, run.pv[i]) : null; return el ? unitText(el) : ""; });
@@ -2175,7 +2515,7 @@ function showSetFeedback(kind) {
     const a = ans[i], li = $(`#${kind}-run .sq[data-qi="${i}"]`);
     if (!li) return;
     li.querySelectorAll(".opt").forEach((b, k) => {
-      b.disabled = true;
+      lockOpt(b);
       b.classList.remove("sel");
       b.classList.toggle("ok", k === q.ans);
       b.classList.toggle("ko", k === a.c && !a.ok);
@@ -2201,6 +2541,7 @@ function showSetFeedback(kind) {
   if (document.activeElement && (document.activeElement.closest(`#${kind}-run`) || document.activeElement === document.body)) nb.focus({ preventScroll: true });
   if (L) L.on = true;
 }
+function lineHint(L) { return L && L.wordLine ? "Touche un mot pour voir son sens ou en faire une carte." : "Touche une réplique pour la réécouter."; }
 function playLine(kind, li, btn) {                 // a line of the transcript said again, by its speaker's voice
   const set = curSet(kind), L = live[kind];
   if (!set || !speech.has()) return;
@@ -2218,7 +2559,7 @@ function onSetClick(kind, e) {                     // inside a set on screen; fa
   const ev = t.closest("[data-ev]");
   if (ev) { showEv(kind, +ev.dataset.ev); return true; }
   const line = t.closest(".line[data-li]");
-  if (line) { if (answered(kind)) playLine(kind, +line.dataset.li, line); return true; }
+  if (line) { if (answered(kind) && !live[kind].wordLine) playLine(kind, +line.dataset.li, line); return true; }   // otherwise: onWordTap
   const blank = t.closest(".blank[data-b]");       // Part 6: a blank of the text leads to its question
   if (blank) {
     const li = $(`#${kind}-run .sq[data-qi="${blank.dataset.b}"]`);
@@ -2234,6 +2575,13 @@ function onSetClick(kind, e) {                     // inside a set on screen; fa
     const L = live[kind];
     L.slowLine = !L.slowLine;
     act.setAttribute("aria-pressed", String(L.slowLine));
+    return true;
+  }
+  if (a === "wordline") {                          // a line touched gives the meaning of the word, or says the line again
+    const L = live[kind];
+    L.wordLine = !L.wordLine;
+    act.setAttribute("aria-pressed", String(L.wordLine));
+    $(`#${kind}-linehint`).textContent = lineHint(L);
     return true;
   }
   if (a === "replay") {
@@ -2835,6 +3183,7 @@ function renderSettings() {
     h += `<div class="switchrow"><div class="txt">${esc(L.nom)}<small>${plural(L.ids.length, "mot", "mots")}${seen ? `, ${seen} vus` : ""}</small></div>${switchHTML("data-list", L.id, listOn(L.id), L.nom)}</div>`;
   }
   if (!VLISTS.length) h += `<p class="small">Aucun thème dans la banque.</p>`;
+  else if (VLISTS[0].id !== "mine") h += `<p class="hint">Tes propres mots auront ici leur liste${NB}: touche un mot anglais dans une correction, ou ajoute-le dans Mots › Tous les mots.</p>`;
   h += `</div>`;
   h += `<div class="field"><span class="lbl">Nouveaux mots</span>${segHTML("newOrder", [["mix", "Thèmes mélangés"], ["lists", "Thème par thème"]])}</div>`;
   h += `<div class="field"><span class="lbl">Face montrée d’abord</span>${segHTML("firstSide", [["en", "Anglais"], ["fr", "Français"]])}</div>`;
@@ -2857,7 +3206,7 @@ function renderSettings() {
 
   const parts = Object.keys(KINDS).sort().filter(k => !KINDS[k].extra && pool(k).length).map(k => `${KINDS[k].nom.slice(5)}${NB}: ${pool(k).length}`)
     .concat(TAB_EXTRAS.lecture.filter(k => pool(k).length).map(k => `${KINDS[k].nom.toLowerCase()}${NB}: ${pool(k).length}`));
-  h += `<h2>Appli</h2><div class="box"><div class="switchrow"><div class="txt">Version du ${esc(BUILD)}<small>${plural(WORDS.length, "mot", "mots")} ; questions par partie, ${parts.join(", ")}` +
+  h += `<h2>Appli</h2><div class="box"><div class="switchrow"><div class="txt">Version du ${esc(BUILD)}<small>${plural(WORDS.filter(w => !w.mine).length, "mot", "mots")} ; questions par partie, ${parts.join(", ")}` +
     `${missingFiles.length ? `. Fichiers non lus${NB}: ${esc(missingFiles.join(", "))}` : ""}</small></div><button type="button" class="btn small" id="app-update">Vérifier</button></div></div>`;
   if (installEvt) h += `<div class="box"><div class="switchrow"><div class="txt">Installer sur cet appareil<small>Dans sa propre fenêtre, ` +
     `avec son icône, et hors ligne.</small></div><button type="button" class="btn small primary" id="app-install">Installer</button></div></div>`;
@@ -2961,7 +3310,7 @@ function eq(a, b) {
   const ka = Object.keys(a);
   return ka.length === Object.keys(b).length && ka.every(k => a[k] === b[k]);
 }
-const SHARED = ["words", "q", "lists", "log", "seq", "mocks"];   // the progress in the shared document
+const SHARED = ["words", "q", "lists", "log", "seq", "mocks", "mine"];   // the progress in the shared document
 const sharedSetting = k => k in DEFAULTS && !DEVICE_SETTINGS.includes(k);
 function docOf(s) {
   const d = { app: "cap945", fmt: SYNC_FMT, settings: {} };
@@ -3007,6 +3356,10 @@ function mergeDocs(b, l, r) {
     return d;
   });
   const lists = mergeMap(has && b.lists, l.lists, r.lists, (B, L, R) => has ? L : R);
+  // own words: all those of both sides, each at its last change; a deletion is written down ({at, del: 1}), so that a
+  // document made by a version of the app without them deletes nothing
+  const mine = { ...r.mine };
+  for (const [id, w] of Object.entries(l.mine || {})) if (!mine[id] || w.at >= mine[id].at) mine[id] = w;
   const mocks = new Map();
   for (const m of [...(l.mocks || []), ...(r.mocks || [])]) if (isObj(m) && !mocks.has(m.at)) mocks.set(m.at, m);
   const settings = {}, BS = has ? b.settings || {} : {};
@@ -3018,7 +3371,7 @@ function mergeDocs(b, l, r) {
   const seq = Math.max(l.seq || 0, r.seq || 0, has ? (l.seq || 0) + (r.seq || 0) - (b.seq || 0) : 0);
   const marks = {};                                // the last send of each device that this document contains
   for (const m of [l.marks, r.marks]) for (const [k, n] of Object.entries(isObj(m) ? m : {})) marks[k] = Math.max(marks[k] || 0, n);
-  return { app: "cap945", fmt: SYNC_FMT, words, q, lists, log, seq,
+  return { app: "cap945", fmt: SYNC_FMT, words, q, lists, log, seq, mine,
     mocks: [...mocks.values()].sort((x, y) => y.at - x.at).slice(0, MOCKS_MAX), settings, marks };
 }
 function applyDoc(d) {
@@ -3169,7 +3522,7 @@ function syncBoxHTML() {
     : sync.at ? `Synchronisé ${whenText(sync.at)}.` : "Pas encore synchronisé.";
   return `<div class="box"><div class="switchrow"><div class="txt">Code «${NB}${esc(sync.code)}${NB}»<small id="sync-status" role="status">${st}</small></div>` +
     `<button type="button" class="btn small" data-sync="now"${syncing ? " disabled" : ""}>Synchroniser</button></div></div>` +
-    `<p class="small">Partagés${NB}: mots, questions, examens blancs, historique et la plupart des réglages. Propres à chaque appareil${NB}: ` +
+    `<p class="small">Partagés${NB}: mots (les tiens aussi), questions, examens blancs, historique et la plupart des réglages. Propres à chaque appareil${NB}: ` +
     `thème, taille du texte, voix, vitesse, et une série ou un examen blanc en cours.</p>` +
     `<div class="row"><button type="button" class="btn danger" data-sync="stop">Arrêter sur cet appareil</button></div>`;
 }
@@ -3550,7 +3903,7 @@ function dicShow(play) {                           // the sentence on screen: to
       `${a.ok ? (res.n.near ? "Tout entendu, orthographe à revoir" : "Sans faute") : `${a.pct}${NB}% des mots`}<span class="t">${plural(a.plays, "écoute", "écoutes")}</span></div>` +
       `<p class="dic-diff" lang="en">${html}</p>` + (a.ok && !res.n.near ? "" : DIC_LEGEND) +
       (d.set.lines_fr[d.li] ? `<p class="trad">${frHTML(d.set.lines_fr[d.li])}</p>` : "") +
-      `<p class="small">${K.nom}, ${K.unit[0]} ${esc(d.set.id)}${Object.keys(d.set.speakers).length > 1 ? " · " + (SPEAKER_NAMES[d.who] || esc(d.who)) : ""}</p></div>` +
+      `<p class="small">${K.nom}, ${K.unit[0]} ${esc(d.set.id)}${Object.keys(d.set.speakers).length > 1 ? " · " + (SPEAKER_NAMES[d.who] || esc(d.who)) : ""}</p>${wordHintHTML()}</div>` +
       `<button type="button" class="btn primary big" data-act="next">${last ? "Voir le bilan" : "Phrase suivante"}</button>` +
       `<p class="keys"><kbd>Entrée</kbd> suivante · <kbd>R</kbd> réécouter · <kbd>L</kbd> plus lentement</p>`;
   }
@@ -3737,9 +4090,10 @@ function bind() {
     if (!vstudy.turned) vTurn();
   });
   $("#v-grades").addEventListener("click", e => { const g = e.target.closest(".grade"); if (g) vGrade(g.dataset.g === "1"); });
-  $("#v-browse").addEventListener("click", browseSheet);
+  $("#v-browse").addEventListener("click", () => browseSheet());
   $("#main").addEventListener("click", e => { const b = e.target.closest("[data-plan]"); if (b) planGo(Number(b.dataset.plan)); });
-  for (const id of ["#main", "#sheet"]) $(id).addEventListener("click", onFiche);
+  for (const id of ["#main", "#sheet"]) for (const f of [onFiche, onMine]) $(id).addEventListener("click", f);
+  $("#main").addEventListener("click", onWordTap, true);   // first: the click that answers a question is not a word touched
   const prog = $("#view-progres");                 // the curve of the estimated score, and the parts it still needs
   for (const type of ["pointerdown", "pointermove"]) prog.addEventListener(type, estPoint);
   prog.addEventListener("keydown", estKey);
@@ -3844,7 +4198,8 @@ function bind() {
     if (e.target.id === "remind-at") remindAt(+e.target.value);
     if (e.target.id === "backup-file" && e.target.files[0]) { importBackup(e.target.files[0]); e.target.value = ""; }
   });
-  $("#sheet").addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+  // detail 2: the second click of a double click on a word, whose first click opened the sheet
+  $("#sheet").addEventListener("click", e => { if (e.target.closest("[data-close]") && e.detail < 2) closeSheet(); });
   $("#update-reload").addEventListener("click", () => location.reload());
   const unlock = () => {                           // Safari speaks only once a first utterance came from a touch or a key
     if (!speech.ok || speech.unlocked) return;

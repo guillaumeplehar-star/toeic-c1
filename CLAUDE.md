@@ -18,7 +18,8 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 (documents simples) et D (doubles et triples) de la Part 7, séries C des Parts 3 et 4, dictée, familles de mots et reformulations (exercices de l’onglet Lecture), plan du jour
 et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
 (Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture), fiches de règles,
-score estimé au jour le jour (Progrès), rappel chaque jour (notification).
+score estimé au jour le jour (Progrès), rappel chaque jour (notification), mes mots (un mot touché dans une correction
+devient une carte).
 La Part 1 (photos)
 est laissée de côté.
 
@@ -67,17 +68,19 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `fm`, `rf`, `co` ; Écoute `dic`), `FM_TAGS`, `RF_TAGS`, `CO_TAGS`, `SET_FILTERS` (Part 7 : un document ou plusieurs), `ACCENTS`, `ODD_VOICES`
   (voix fantaisie d’Apple écartées), `FEMALE_VOICES`/`MALE_VOICES` (sexe d’une voix d’après son nom), `SIZES`,
   `DEFAULTS` (`pNMode`, `pNSize`, `pNTag` par partie, de même `fm…`, `rf…`, `co…`, `dicSize`, `dicTag`, `readPart`, `listenPart`, `proofFind`), `BUILD`.
-- **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks, plan}`. `words[id]` = carte de vocabulaire (absente = jamais
+- **État** : `{v:1, settings, words, q, lists, log, seq, runs, mock, mocks, plan, mine}`. `words[id]` = carte de vocabulaire (absente = jamais
   vue) `{b seau, d jour dû (b ≥ 1), k valeur de seq au ×, r, l oublis, t, s}`. `q[id]` = question
   `{r réponses, ok, l, f 1 si réussie au premier essai, s jour de cette première réponse (`firstDay`), e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
   `lists[id] = {on}` (thème activé ou non par l’utilisateur ; sinon `actif` de banque.json). `log[jour] = {n nouveaux
   mots, r révisions, <partie> questions, <partie>ok, <partie>ms (lecture), <partie>lots (lots corrigés : Parts 3, 4, 6,
   7), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
-  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, why}], done}` (`cleanPlan` : `done[i]` va avec `items[i]`, retirés ensemble). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
+  `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, why}], done}` (`cleanPlan` : `done[i]` va avec `items[i]`, retirés ensemble). `mine[id]` : un mot de l’utilisateur `{en, fr, ex ({mot} marqué), exfr, note, at (dernier changement, ms)}`, ou `{at, del: 1}` une fois supprimé
+  (gardé un an, pour que la fusion ne le fasse pas revenir) ; nettoyé par `cleanMine` (longueurs `MINE_MAX`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
   série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms)}`,
   enregistrée à chaque réponse. `normalizeState` nettoie tout (sauvegardes importées comprises).
-- **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; question =
-  colonne `id` (`5a-001`, `2c-042`). **Ne jamais les changer** : la progression y est attachée. Pour un format qui
+- **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; mot de l’utilisateur =
+  `m-…` (l’heure et cinq caractères au hasard) ; question = colonne `id` (`5a-001`, `2c-042`). `mine` est l’id réservé de la
+  liste « Mes mots » : aucun fichier de la banque ne peut le prendre. **Ne jamais les changer** : la progression y est attachée. Pour un format qui
   doit évoluer, ajoute une migration dans `normalizeState`.
 - **Banque** : `loadBank` → `buildBank` (`parseTSV` par noms de colonnes) → `VLISTS`, `WORDS`, `WBYID`, `P5`, `P2`,
   `QBYID`, `missingFiles` ; une série enregistrée perd les questions disparues. `listOn`, `buildOrder` → `ORDER`
@@ -87,6 +90,20 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `vstudy {cur, turned}`, `vShow`, `vNext`, `renderVocab(fresh)` (lit le mot si `autoAudio`), `vTurn`, `vGrade`,
   `browseSheet`. Exemple : `{mot}` → `<mark>` (`exHTML`) ; texte français : `*anglais*` → `<i lang="en">` (`frHTML`,
   avec `frTypo`).
+- **Mes mots** (section « own words ») : `buildOrder` refait la liste `mine` en tête de `VLISTS` et ses mots (`mine: true`) en tête de
+  `WORDS` et du premier passage ; le reste (planning, « Tous les mots », interrupteur de Réglages) les traite comme les autres.
+  *Mot touché* : `onWordTap` sur `#main`, à la **capture** (sinon le toucher qui répond à une question ouvrirait la fiche), si
+  `inCorrection(el)` : `.feedback`, `.v-ex`, `.eb` (bilans), `.dic-diff`, et le texte d’une série corrigée en entraînement ; les
+  propositions corrigées sont `aria-disabled` (`lockOpt`), pas `disabled` (un bouton désactivé n’émet pas de clic) ; une réplique de
+  transcription se relit, sauf avec la puce « Sens d’un mot » (`data-act="wordline"`, `live[kind].wordLine`, `lineHint`). `wordAt(el, x, y)`
+  (le mot le plus proche, à 12 px au plus, par `Range.getClientRects`) rend sa phrase, sa place et l’exemple de la carte (la phrase, sinon la
+  ligne entière, sinon celle de la question) avec sa traduction. `lex()` (paresseux, remis à `null` par `loadBank`, 100 ms) : `fr` phrase
+  anglaise → traduction pour toute la banque (`sentenceKey`, phrase par phrase quand il y en a autant des deux côtés, `frUnits`), `gloss` sens donnés
+  par les familles, les collocations et les notes, `seen` mots vus en minuscules. `wordHits(texte, place)` : les mots des listes à cet
+  endroit, à toutes leurs formes (`formsOf`, `IRREGULAR` ; `spanIn` : expressions, *a* = *the* = *their*, *someone*, *one’s*), les plus longs d’abord ;
+  `wordDraft`, `baseForm`, `markWord` (met les accolades). *Feuilles* : `wordSheet` (sens, exemple, « En faire une carte »), `mineSheet`
+  (formulaire `#mf` ; `mineForm` : la carte en cours et ce qu’on montre après, `back`), `mineLive` (pendant la saisie), `mineSave` (mot ou traduction
+  manquant, carte en double, même sens qu’un thème : refusés), suppression confirmée dans la feuille ; un seul écouteur, `onMine` (`data-mine`).
 - **Séries** (Part 5 `p5`, Part 2 `p2`, familles de mots `fm`, reformulations `rf`, collocations `co` : même code ; tout ce qui n’est
   pas `p2` se lit, quatre propositions) : `qStats(pool)`, `pickSeries(kind, size, tag)` (erreurs dues
   d’abord, la moitié au plus tant qu’il reste du neuf, puis nouvelles, puis les plus anciennes, puis les erreurs pas
@@ -240,7 +257,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   (maximum par appareil) ; au prochain échange, un envoi en attente est d’abord demandé au serveur (`GET`) : si le
   document du serveur porte sa marque, l’envoi y est (tel quel ou fusionné ailleurs) et sert de base à la fusion,
   rien n’est compté deux fois. `h` et la comparaison avec l’état ignorent `marks` (`contentText`). `docOf(state)` : `SHARED` (`words`, `q`, `lists`, `log`, `seq`,
-  `mocks`), réglages `sharedSetting` (tous sauf `DEVICE_SETTINGS` (thème, taille, vitesse, `voiceChoice`, onglets) ; un changement qui reste sur
+  `mocks`, `mine`), réglages `sharedSetting` (tous sauf `DEVICE_SETTINGS` (thème, taille, vitesse, `voiceChoice`, onglets) ; un changement qui reste sur
   l’appareil passe par `store()`, les autres par `save()`) ; `runs` et `mock` restent
   sur l’appareil ; `SYNC_FMT` (un document plus récent est refusé, `checkDoc`). `canon` : JSON aux clés triées (sinon
   deux appareils se renverraient le même contenu sans fin) ; `eq` : égalité des entrées plates d’une table (carte,
@@ -248,7 +265,8 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   ce côté ; des deux → la carte ou la question à la révision la plus récente (`at`, heure en ms écrite par `applyGrade` et `recordAnswer` ;
   pour une entrée d’avant, `t` puis `r`), `r`, `l`, `ok`
   additionnés depuis la base, `f` de la base, historique additionné par jour, `seq` additionné, examens blancs réunis
-  (par `at`), réglages d’ici ; sans base (premier code sur un appareil, ou code rejoint de nouveau) : maximum, union, réglages du serveur ; la somme
+  (par `at`), mots de l’utilisateur réunis, chacun à son dernier `at` (suppression comprise ; un document d’une version d’avant, sans
+  `mine`, n’en retire aucun), réglages d’ici ; sans base (premier code sur un appareil, ou code rejoint de nouveau) : maximum, union, réglages du serveur ; la somme
   compterait deux fois l’historique déjà sur le serveur.
   `syncNow` (`GET ?have=v` sans changement ici, sinon `PUT {v}` ; un 409 apporte le document du serveur : fusion,
   `applyDoc`, nouvel envoi ; les changements faits pendant l’échange restent ; six tours sans accord, ou une base qui ne s’écrit pas, `FULL`,

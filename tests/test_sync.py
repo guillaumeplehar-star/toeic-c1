@@ -5,8 +5,8 @@
 Code trop court, code inconnu (Créer ou Annuler), créer un code, le rejoindre autrement écrit (seuls ses lettres et
 chiffres comptent), mots et questions transmis, réglages partagés ou propres à l'appareil, changements des deux côtés
 (dernière réponse gardée, compteurs et historique additionnés), pas d'aller-retour sans fin, réponse du serveur perdue
-(rien compté deux fois), hors ligne puis de retour, examens blancs des deux appareils gardés, version plus récente
-refusée, arrêt, bouton Installer et critères d'installation de Chrome. Rappel chaque jour : abonnement (faux service de
+(rien compté deux fois), hors ligne puis de retour, examens blancs des deux appareils gardés, mots ajoutés par
+l'utilisateur (créés, corrigés, supprimés des deux côtés, document d'une version d'avant), version plus récente refusée, arrêt, bouton Installer et critères d'installation de Chrome. Rappel chaque jour : abonnement (faux service de
 notifications du serveur local), heure, texte laissé à sw.js, travail fait sur un autre appareil, notification touchée.
 Lancer depuis la racine du dépôt :  py tests\\test_sync.py      (demande Node 22.13 ou plus)
 """
@@ -433,6 +433,46 @@ def main():
                   total: 780, readMs: 0 }); save(); }""", t)
             check(not sync_now(a) and not sync_now(b) and not sync_now(a), "échanges réussis")
             check(len(state(a)["mocks"]) == 2 and len(state(b)["mocks"]) == 2, "les examens blancs des deux appareils sont gardés")
+
+            print("\n— mes mots")
+            card = """([id, en, fr, at]) => { state.mine[id] = { en, fr, ex: "", exfr: "", note: "", at: Date.now() + at }; save(); buildOrder(); }"""
+            drop = """([id, at]) => { state.mine[id] = { at: Date.now() + at, del: 1 }; delete state.words[id]; save(); buildOrder(); }"""
+            mine = lambda page: {k: (w.get("en"), w.get("fr")) for k, w in state(page)["mine"].items()}
+            lone, both, gone = "m-aaaaaaaa1", "m-bbbbbbbb2", "m-cccccccc3"
+            a.evaluate(card, [lone, "laptop", "ordinateur portable", 0])
+            b.evaluate(card, [both, "booth", "stand", 0])
+            b.evaluate("id => { applyGrade(id, true); save(); }", both)
+            b.evaluate(card, [gone, "venue", "lieu", 0])
+            check(not sync_now(a) and not sync_now(b) and not sync_now(a), "échanges réussis")
+            check(mine(a) == mine(b) and set(mine(a)) == {lone, both, gone} and state(a)["words"][both]["b"] == 1, "les cartes créées de chaque côté sont sur les deux, avec leur progression", mine(a))
+            check(a.evaluate("() => [VLISTS[0].id, VLISTS[0].ids.length, ORDER.filter(isMine).length]".replace("isMine", "id => id.startsWith('m-')")) == ["mine", 3, 3],
+                  "elles se révisent sans rouvrir l'appli")
+            b.evaluate(card, [both, "booth", "stand, cabine", 2000])
+            a.evaluate(card, [both, "booth", "isoloir", 1000])
+            a.evaluate(drop, [gone, 1000])
+            b.evaluate("id => { applyGrade(id, true); save(); }", gone)
+            check(not sync_now(a) and not sync_now(b) and not sync_now(a), "échanges réussis")
+            check(mine(a)[both] == mine(b)[both] == ("booth", "stand, cabine"), "corrigée des deux côtés : la dernière correction", (mine(a), mine(b)))
+            check(all(state(page)["mine"][gone].get("del") == 1 and gone not in state(page)["words"] and page.evaluate("id => !WBYID.has(id)", gone) for page in (a, b)),
+                  "supprimée d'un côté : elle ne revient pas, même révisée de l'autre", (state(a)["mine"][gone], state(b)["mine"][gone]))
+            a.click('.tab[data-view="mots"]')
+            a.evaluate("id => { vstudy.cur = id; vstudy.turned = true; renderVocab(); }", lone)
+            b.evaluate(drop, [lone, 3000])
+            b.click('.tab[data-view="reglages"]')
+            check(not sync_now(b), "supprimée sur l'ordinateur…")
+            a.evaluate("() => syncNow()")
+            a.wait_for_function("() => !syncing", timeout=10000)
+            check(a.evaluate("id => !WBYID.has(id) && vstudy.cur !== id && !vstudy.turned", lone) and "laptop" not in a.inner_text("#vcard"),
+                  "… pendant qu'elle est retournée sur l'iPhone : la carte suivante prend sa place")
+            b.evaluate(card, [lone, "laptop", "ordinateur portable", 4000])
+            check(not sync_now(b) and not sync_now(a), "échanges réussis")
+            s = server_doc(sync_url)
+            older = {k: v for k, v in s["data"].items() if k != "mine"}
+            check(server_put(sync_url, s["v"], older).get("v"), "document d'une version d'avant, sans « mine »")
+            check(not sync_now(a) and not sync_now(b) and set(mine(a)) == set(mine(b)) == {lone, both, gone} and "mine" in server_doc(sync_url)["data"] and doc(a) == doc(b),
+                  "les cartes restent, et reviennent sur le serveur", (mine(a), mine(b)))
+            v2 = server_doc(sync_url)["v"]
+            check(not sync_now(a) and not sync_now(b) and server_doc(sync_url)["v"] == v2, "plus rien à échanger")
 
             print("\n— double appui sur « Synchroniser »")
             a.click('[data-sync="stop"]')

@@ -112,7 +112,7 @@ def part5(page, errors):
     check(page.evaluate("() => current") == "lecture", "rechargée sur Lecture")
     check("Série en cours" in page.inner_text("#p5-home"), "la série en cours est proposée")
     page.click('#p5-home [data-act="resume"]')
-    check(page.is_visible("#p5-fb") and page.locator("#p5-opts .opt:disabled").count() == 4, "la question déjà répondue reste corrigée")
+    check(page.is_visible("#p5-fb") and page.locator("#p5-opts .opt[aria-disabled=\"true\"]").count() == 4, "la question déjà répondue reste corrigée")
     check(len(state(page)["runs"]["p5"]["ans"]) == 3, "trois réponses gardées")
     page.click('#p5-fb [data-act="next"]')
     while page.evaluate("() => !!state.runs.p5"):
@@ -1209,6 +1209,241 @@ def plan_after_words(page, errors):
     check(page.evaluate("() => current") == "lecture" and run and run.get("plan") is True and len(run["ids"]) == 10, "elle lance la Part 5 du plan")
 
 
+WORD_POS = """([sel, word]) => {
+  for (const el of document.querySelectorAll(sel)) {
+    if (!el.getClientRects().length) continue;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) {
+      const i = n.data.indexOf(word);
+      if (i < 0 || n.parentElement.closest("s, del, sup, .sr")) continue;
+      n.parentElement.scrollIntoView({ block: "center" });
+      const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + word.length);
+      const c = r.getClientRects()[0];
+      return [c.left + c.width / 2, c.top + c.height / 2];
+    }
+  }
+  return null;
+}"""
+
+
+def tap_word(page, sel, word):
+    """Touche un mot, là où il est à l'écran ; rend le texte de la feuille ouverte (« » sans feuille)."""
+    if page.is_visible("#sheet"):
+        page.keyboard.press("Escape")
+    pos = page.evaluate(WORD_POS, [sel, word])
+    if pos is None:
+        raise AssertionError("mot introuvable : %s dans %s" % (word, sel))
+    page.mouse.click(*pos)
+    return nb(page.inner_text("#sheet-body")) if page.is_visible("#sheet") else ""
+
+
+def own_words(page, errors):
+    print("\n— mes mots : un mot touché dans une correction")
+    mine = lambda: [w for w in state(page)["mine"].values() if not w.get("del")]
+    sheet = lambda: nb(page.inner_text("#sheet-body"))
+    run_with(page, "p5", "5t-001")
+    check(tap_word(page, "#p5-text", "software") == "", "avant la réponse : un mot touché ne dit rien")
+    page.click('#p5-opts .opt[data-c="1"]')
+    check(page.is_visible("#p5-fb") and page.is_hidden("#sheet"), "répondre n'ouvre pas la fiche d'un mot")
+    check("Touche un mot anglais" in page.inner_text("#p5-fb"), "correction : on dit que les mots se touchent")
+    t = tap_word(page, "#p5-text", "software")
+    check("software" in t and "pas encore dans tes listes" in t and "more efficiently than before" in t and "plus efficacement qu’avant" in t
+          and page.inner_text("#sheet mark") == "software", "mot inconnu : la phrase complétée, le mot marqué, la traduction", t)
+    said = page.evaluate("() => window.__said.length")
+    page.click('#sheet [data-mine="say"]')
+    page.wait_for_function("n => window.__said.slice(n).some(s => s.text === 'software')", arg=said, timeout=3000)
+    check(True, "le mot se lit à voix haute")
+    t = tap_word(page, "#p5-opts .opt", "efficiency")
+    check("efficiency" in t and "Dans ce texte".upper() not in t.upper() and len(state(page)["runs"]["p5"]["ans"]) == 1, "un autre choix : le mot seul, la réponse ne change pas", t)
+    t = tap_word(page, "#p5-fb .expl", "submit")
+    check("submit" in t and "submit their expense reports" in t, "un mot anglais de l'explication : la phrase de la question pour exemple", t)
+    check(tap_word(page, "#p5-fb .expl", "adverbe") == "", "un mot français ne s'ouvre pas")
+    check(page.evaluate("""() => { const el = $("#p5-text"), r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r);
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: el.getBoundingClientRect().left + 60, clientY: el.getBoundingClientRect().top + 30 }));
+      const out = $("#sheet").hidden; getSelection().removeAllRanges(); return out; }"""), "un texte sélectionné n'est pas un mot touché")
+
+    print("\n— mes mots : une carte")
+    tap_word(page, "#p5-text", "reports")
+    page.click('#sheet [data-mine="new"]')
+    check(page.evaluate("() => [document.activeElement.id, $('#mf-en').value, $('#mf-fr').value]") == ["mf-fr", "reports", ""], "le mot est écrit, reste la traduction")
+    page.keyboard.press("Enter")
+    check("Écris sa traduction" in sheet() and not mine(), "sans traduction : rien n'est créé, et pourquoi")
+    page.fill("#mf-en", "expense report")
+    check(page.inner_text("#mf-ctx mark") == "expense reports", "l'expression entière : marquée dans l'exemple", page.inner_html("#mf-ctx"))
+    page.fill("#mf-fr", "note de frais")
+    shot(page, "mes-mots-carte")
+    page.keyboard.press("Enter")
+    w = mine()
+    wid = next(iter(state(page)["mine"]))
+    check(len(w) == 1 and w[0]["en"] == "expense report" and w[0]["fr"] == "note de frais" and "{expense reports}" in w[0]["ex"] and w[0]["exfr"].startswith("Le nouveau logiciel"),
+          "carte créée avec la phrase, le mot marqué et la traduction", w)
+    check(page.is_hidden("#sheet") and "Carte créée" in page.inner_text("#toast") and page.evaluate("() => ORDER[0]") == wid, "la fiche se ferme, la carte passe en premier", page.evaluate("() => ORDER"))
+    t = tap_word(page, "#p5-text", "expense")
+    check("note de frais" in t and "nouveau" in t and "Mes mots" in t and "Faire une autre carte" in t, "touché de nouveau : la carte, son sens, son état", t)
+    page.click("#sheet .close")
+    page.click('#p5-fb [data-act="next"]')
+
+    print("\n— mes mots : dans chaque partie")
+    run_with(page, "p2", "2t-004")
+    page.wait_for_function("() => !document.querySelector('#p2-replay').hidden", timeout=8000)
+    page.click('#p2-opts .opt[data-c="1"]')
+    t = tap_word(page, "#p2-fb .tq", "invoice")
+    check("facture" in t and "Thème un" in t and "Please send the invoice" in t and "Tu n’as pas envoyé la facture hier" in t, "Part 2 : un mot des thèmes, son sens et la phrase traduite", t)
+    check("Touche un mot" not in page.inner_text("#p2-fb"), "le conseil s'efface après la première carte")
+    page.click("#sheet .close")
+    page.click('#p2-fb [data-act="next"]')
+    page.click("#p2-done .errlist summary")
+    t = tap_word(page, "#p2-done .tr-opts", "morning")
+    check("I sent it this morning" in t and "Je l’ai envoyée ce matin" in t, "bilan : les mots d'une erreur se touchent aussi", t)
+    page.click("#sheet .close")
+
+    run_with(page, "p3", page.evaluate("() => [...SBYID.values()].find(s => s.kind === 'p3').qs[0].id"))
+    page.click('#p3-run [data-act="check"]')
+    page.wait_for_timeout(400)
+    n = page.evaluate("() => window.__said.length")
+    check(tap_word(page, "#p3-fb .line", "booth") == "", "Part 3 : une réplique touchée…")
+    page.wait_for_function("n => window.__said.length > n", arg=n, timeout=3000)
+    check("réécouter" in page.inner_text("#p3-linehint"), "… est relue")
+    page.click('#p3-fb [data-act="wordline"]')
+    page.wait_for_timeout(200)
+    n = page.evaluate("() => window.__said.length")
+    t = tap_word(page, "#p3-fb .line", "booth")
+    check("The booth rental went up" in t and "La location du stand a augmenté" in t and page.evaluate("() => window.__said.length") == n
+          and "Touche un mot" in page.inner_text("#p3-linehint"), "« Sens d'un mot » : le mot, sa phrase et sa traduction, sans relire", t)
+    t = tap_word(page, "#p3-fb .line", "Daniel")
+    check("Did you get a chance" in t, "phrase trop courte : la réplique entière pour exemple", t)
+    page.click("#sheet .close")
+
+    run_with(page, "p6", page.evaluate("() => QS.p6[0].id"))
+    page.click('#p6-run [data-act="check"]')
+    t = tap_word(page, "#p6-run .doc", "entrance")
+    check("will be closed for repairs" in t and "sera fermée pour travaux" in t, "Part 6 : la phrase avec la bonne réponse, sa traduction", t)
+    page.click("#sheet .close")
+    run_with(page, "p7", page.evaluate("() => QS.p7[0].id"))
+    page.click('#p7-run [data-act="check"]')
+    t = tap_word(page, "#p7-run .doc", "dock")
+    check("Construction of a second dock at the airport begins in March." in t and "La construction d’un second quai" in t, "Part 7 : la phrase sans les repères [1] à [4]", t)
+    t = tap_word(page, "#p7-run .doc", "Ferry")
+    check("Harbor City Expands Ferry Service" in t and t.startswith("ferry"), "un mot d'un titre : sans la majuscule du titre", t)
+    page.click("#sheet .close")
+
+    page.evaluate("() => { state.runs = {}; live.dic = {}; openPart('dic'); }")
+    page.click('#dic-home [data-act="start"]')
+    word = page.evaluate("() => { const t = DICBYID.get(state.runs.dic.ids[0]).text; return t.match(/[A-Za-z]{5,}/)[0]; }")
+    page.fill("#dic-input", "nothing")
+    page.click('#dic-run [data-act="check"]')
+    t = tap_word(page, "#dic-fb .dic-diff", word)
+    check(word.lower() in t.lower() and page.locator("#sheet .trad, #sheet .w-fr").count() > 0, "dictée : un mot de la correction", t)
+    page.click("#sheet .close")
+    page.evaluate("() => { state.runs = {}; live.dic = {}; save(); }")
+
+    print("\n— mes mots : réviser, modifier, supprimer")
+    page.click('.tab[data-view="mots"]')
+    check("expense report" in page.inner_text("#vcard") and "Mes mots" in page.inner_text("#vcard"), "la carte vient avant les nouveaux mots des thèmes", page.inner_text("#vcard"))
+    page.click("#v-turn")
+    check("note de frais" in page.inner_text("#vcard") and page.inner_text("#vcard mark") == "expense reports", "au dos : le sens et la phrase")
+    t = tap_word(page, "#vcard .v-ex", "software")
+    check("pas encore dans tes listes" in t, "un mot de l'exemple se touche aussi", t)
+    page.click("#sheet .close")
+    page.click('#vcard [data-mine="edit"]')
+    check(page.input_value("#mf-en") == "expense report" and "{" not in page.input_value("#mf-ex"), "Modifier : la carte dans le formulaire")
+    page.evaluate("() => { $('#mf details').open = true; }")
+    page.fill("#mf-note", "Aussi *expense claim*, l'anglais {britannique}")
+    page.click('#mf [type="submit"]')
+    w = mine()[0]
+    check(w["note"] == "Aussi *expense claim*, l’anglais britannique" and "{expense reports}" in w["ex"] and page.is_visible("#v-grades")
+          and "expense claim" in page.inner_text("#vcard .v-note"), "enregistrée : la carte à l'écran change, toujours retournée", w)
+    page.click('.grade[data-g="1"]')
+    check(state(page)["words"][wid]["b"] == 1 and page.evaluate("() => vstudy.cur") != wid, "elle suit les seaux comme les autres")
+    page.click("#v-browse")
+    page.fill("#w-q", "note de")
+    page.click("#w-list .wrow")
+    check("seau 1" in page.inner_text("#w-list") and page.locator('#w-list [data-mine="edit"]').count() == 1, "Tous les mots : la carte, son état, Modifier", page.inner_text("#w-list"))
+    shot(page, "mes-mots-liste")
+    page.fill("#w-q", "shareholding")
+    page.click('#sheet [data-mine="add"]')
+    check(page.evaluate("() => [$('#mf-en').value, $('#mf details').open, document.activeElement.id]") == ["shareholding", True, "mf-fr"], "Ajouter un mot : ce qu'on cherchait est déjà écrit")
+    page.fill("#mf-en", "invoice")
+    check("Déjà dans le thème Thème un : facture" in nb(page.inner_text("#mf-known")), "un mot des thèmes : son sens est rappelé", page.inner_text("#mf-known"))
+    page.fill("#mf-fr", "Facture")
+    page.click('#mf [type="submit"]')
+    check("avec ce sens" in sheet() and len(mine()) == 1, "même mot, même sens : refusé")
+    page.fill("#mf-en", "Expense report")
+    page.click('#mf [type="submit"]')
+    check("déjà une carte" in sheet() and len(mine()) == 1, "deux cartes pour le même mot : refusé")
+    page.fill("#mf-en", "reports")
+    page.click('#mf-base [data-mine="base"]')
+    check(page.input_value("#mf-en") == "report", "la forme de base se prend d'un toucher")
+    page.fill("#mf-en", "renovated")
+    page.fill("#mf-ex", "The old lobby was renovated last spring.")
+    page.fill("#mf-fr", "rénové")
+    page.click('#mf [type="submit"]')
+    check(len(mine()) == 2 and page.input_value("#w-q") == "shareholding" and "{renovated}" in mine()[1]["ex"], "carte ajoutée depuis la liste : retour à la liste", mine())
+    page.keyboard.press("Escape")
+    page.click('.tab[data-view="reglages"]')
+    check("Mes mots" in page.inner_text("#view-reglages") and "2 mots, 1 vus" in nb(page.inner_text("#view-reglages")) and "10 mots ;" in nb(page.inner_text("#view-reglages")),
+          "Réglages : la liste Mes mots, à part des mots de l'appli", nb(page.inner_text("#view-reglages"))[:200])
+    page.click('.switch[data-list="mine"]')
+    check(page.evaluate("() => ORDER.length") == 10, "la liste se désactive comme un thème")
+    page.click('.switch[data-list="mine"]')
+    page.reload()
+    wait_ready(page)
+    check(page.evaluate("() => [ORDER.length, WORDS.length, VLISTS[0].nom]") == [12, 12, "Mes mots"], "les cartes reviennent à l'ouverture")
+    page.click('.tab[data-view="mots"]')
+    page.click("#v-browse")
+    page.fill("#w-q", "expense")
+    page.click("#w-list .wrow")
+    page.click('#w-list [data-mine="edit"]')
+    page.click('#sheet [data-mine="del"]')
+    page.click('#sheet [data-mine="keep"]')
+    page.click('#sheet [data-mine="del"]')
+    check("et sa progression" in sheet() and len(mine()) == 2, "Supprimer demande confirmation")
+    page.click('#sheet [data-mine="del-yes"]')
+    s = state(page)
+    check(len(mine()) == 1 and s["mine"][wid]["del"] == 1 and wid not in s["words"] and page.evaluate("id => !WBYID.has(id) && !ORDER.includes(id)", wid)
+          and page.input_value("#w-q") == "expense" and page.locator("#w-list .wrow").count() == 0, "carte et progression supprimées", s["mine"])
+    page.keyboard.press("Escape")
+
+    print("\n— mes mots : recherche des formes")
+    r = page.evaluate("""() => {
+      const hit = (t, w) => wordHits(t, t.indexOf(w)).map(x => x.en);
+      return [hit("They met the revised deadline.", "met"), hit("They met their deadline.", "met"), hit("We are meeting a deadline today.", "deadline"),
+        hit("The survey was carried out online.", "out"), hit("I called on behalf of my manager.", "on"), hit("Invoices are due.", "Invoices"),
+        hit("It was reimbursed promptly.", "reimbursed"), hit("Please carry the box.", "carry"),
+        [...formsOf("planned")].includes("plan"), [...formsOf("studies")].includes("study"), [...formsOf("shelves")].includes("shelf"), [...formsOf("its")].length,
+        baseForm("wrote"), baseForm("invoices"), baseForm("table"),
+        spanFrom("Please keep all of us posted.", "keep someone posted"), markWord("She sent her regrets.", "send one’s regrets"),
+        frUnits("M. Diallo est là. Il dit : « Non. » Mme Roy part."), norm("  x ")];
+      function norm(en) { const s = normalizeState({ mine: { "m-abcdefgh": { en: "a", fr: "b", ex: 3, at: "x" }, "m-abcdefgi": { en: "", fr: "b" }, zz: { en: "a", fr: "b" },
+        "m-abcdefgj": { at: Date.now(), del: 1 }, "m-abcdefgk": { at: 5, del: 1 }, "m-abcdefgl": "x" }, words: { "m-abcdefgj": { b: 1, d: 3, r: 1, l: 0, t: 1 }, "m-abcdefgh": { b: 1, d: 3, r: 1, l: 0, t: 1 } } });
+        return [s.mine, Object.keys(s.words)]; }
+    }""")
+    check(r[0] == [] and r[1] == r[2] == ["meet a deadline"], "une expression se trouve à toutes ses formes, a = the = their", r[:3])
+    check(r[3] == ["carry out"] and r[4] == ["on behalf of"] and r[5] == ["invoice"] and r[6] == ["reimburse"] and r[7] == [], "expressions et formes, sans deviner", r[3:8])
+    check(r[8] and r[9] and r[10] and r[11] == 1 and r[12:15] == ["write", "invoice", ""], "formes de base", r[8:15])
+    check(r[15] == [7, 28] and r[16] == "She {sent her regrets}.", "someone, one's", r[15:17])
+    check(r[17] == ["M. Diallo est là.", "Il dit : « Non. »", "Mme Roy part."], "phrases françaises", r[17])
+    m, w = r[18]
+    check(sorted(m) == ["m-abcdefgh", "m-abcdefgj"] and m["m-abcdefgh"]["ex"] == "" and m["m-abcdefgh"]["at"] == 0 and w == ["m-abcdefgh"], "cartes abîmées retirées, suppression gardée un an", r[18])
+
+
+def own_words_real(page, errors):
+    r = page.evaluate("""() => {
+      const X = lex(), bad = [];
+      for (const set of SBYID.values()) {
+        const texts = set.lines.map(l => l[1]).concat(set.docs.map(d => d.text), set.text.replace(/\\[([1-4])\\]/g, (m, n) => set.qs[n - 1] ? set.qs[n - 1].opts[set.qs[n - 1].ans] : ""));
+        for (const t of texts) for (const line of t.replace(/\\s*\\[[1-4]\\]/g, "").split("\\n")) {
+          const all = sentenceKey(line);
+          if (all && !X.fr.has(all) && unitsOf(all).some(u => !X.fr.has(u))) bad.push(set.id + " : " + all.slice(0, 60));
+        }
+      }
+      return [bad, X.gloss.size, VLISTS.some(L => L.id === "mine"), [...X.gloss.values()].filter(g => !g.fr || /[*{}]/.test(g.en + g.fr)).map(g => g.en)];
+    }""")
+    check(not r[0], "vraie banque : chaque phrase d'un texte a sa traduction", (len(r[0]), r[0][:5]))
+    check(r[1] > 700 and not r[3], "vraie banque : sens donnés dans les notes et les familles", (r[1], r[3][:8]))
+    check(not r[2], "aucune liste de la banque ne s'appelle « mine »")
+
+
 def damaged_state(page, errors):
     print("\n— état enregistré abîmé")
     r = page.evaluate("""() => {
@@ -1271,6 +1506,7 @@ def main():
         mock_listening(browser, url, errors)
         voice_choice(browser, url, errors)
         on_new_page(browser, url, errors, plan_after_words)
+        on_new_page(browser, url, errors, own_words)
 
         print("\n— sans voix")
         ctx, page = new_page(browser, errors, voices=[])
@@ -1356,6 +1592,7 @@ def main():
           return out; }""")
         check(not bad, "vraie banque : chaque question des Parts 3, 4 et 7 a sa preuve, dans une seule phrase du texte", (len(bad), bad[:8]))
         ctx.close()
+        on_new_page(browser, url2, errors, own_words_real)
         on_new_page(browser, url2, errors, exercises)
         on_new_page(browser, url2, errors, fiches)
         on_new_page(browser, url2, errors, estimated_score)

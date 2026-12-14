@@ -39,6 +39,20 @@ Le planning fonctionne en **seaux**, comme dans 形音义 :
 - un mot raté retourne au seau 0 et revient dans la même séance, après quatre autres cartes ;
 - les révisions du jour passent avant les nouveaux mots ; il n’y a pas de quota, tu t’arrêtes quand tu veux.
 
+**Tes propres mots** : dans la correction d’un texte ou d’un audio, touche un mot anglais. S’il est dans tes listes, l’appli
+montre son sens, même à une autre forme (*carried out*, *invoices*) ou dans une expression. Sinon, **En faire une carte** : écris
+la traduction, la phrase du texte devient l’exemple, avec sa traduction.
+
+- Le champ du mot se corrige : remplace *reports* par *expense report* pour garder l’expression entière, ou touche la
+  « Forme de base » proposée.
+- Parfois l’appli connaît déjà un sens, donné dans une explication : il est écrit d’avance, vérifie qu’il va avec la phrase.
+- La carte passe avant les autres nouveaux mots, puis suit les seaux et la synchronisation comme les autres.
+- Elle est dans la liste **Mes mots** (Réglages). **Modifier**, au dos de la carte ou dans **Tous les mots**, la corrige ou la
+  supprime ; **Ajouter un mot**, dans **Tous les mots**, en crée une à partir de rien.
+
+Cela marche dans les corrections des Parts 2 à 7, des exercices et de la dictée, dans les bilans et sur l’exemple d’une
+carte. Avant la réponse, un mot touché ne dit rien.
+
 En haut, **à revoir** compte les révisions du jour et **nouveaux** les mots jamais vus. **Tous les mots** ouvre la
 liste complète, avec une recherche en anglais ou en français.
 
@@ -128,7 +142,8 @@ toutes leurs questions. Tu réponds aux questions dans l’ordre que tu veux, pu
   graphique (programme, liste de prix…) affiché avec elles.
   - Entraînement : tu peux réécouter ; après Valider, la transcription (qui dit quoi), la traduction et
     l’explication de chaque question. Touche une réplique de la transcription pour la réentendre seule, avec la
-    voix de la personne ; « Plus lentement » la fait lire plus lentement.
+    voix de la personne ; « Plus lentement » la fait lire plus lentement ; avec **Sens d’un mot**, la toucher donne le
+    sens du mot au lieu de la relire.
   - La **preuve** : la phrase qui donne chaque réponse est surlignée dans la transcription (ou la ligne du
     graphique), avec le numéro de la question ; elle est aussi citée sous l’explication, et « Voir dans la
     transcription » y conduit. Les questions ratées du bilan la citent aussi.
@@ -274,7 +289,7 @@ Ensuite, tout se fait seul : à l’ouverture, au retour sur l’appli, 2 minute
 arrière-plan et toutes les 5 minutes. Le bouton **Synchroniser** le fait tout de suite. Hors ligne, l’appli attend le
 retour du réseau.
 
-- Partagés : mots, questions (erreurs à revoir comprises), examens blancs, historique, la plupart des réglages.
+- Partagés : mots (ceux que tu as ajoutés aussi), questions (erreurs à revoir comprises), examens blancs, historique, la plupart des réglages.
 - Propres à chaque appareil : thème, taille du texte, voix et vitesse, et une série ou un examen blanc en cours (son
   résultat, lui, est partagé une fois l’examen fini).
 - Un même mot ou une même question travaillés sur deux appareils avant qu’ils ne se parlent : la dernière réponse
