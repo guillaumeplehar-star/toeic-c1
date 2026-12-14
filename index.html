@@ -113,8 +113,8 @@ p{margin:6px 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row > .btn{flex:1 1 0}
 .box{background:var(--page);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 2px var(--shadow)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--rule);border-radius:12px;background:var(--bg);padding:3px;gap:3px}
-.seg button{appearance:none;border:0;background:none;border-radius:9px;padding:6px 4px;min-height:38px;font-size:calc(14px * var(--tz));color:var(--pencil)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:12px;background:var(--bg);padding:3px;gap:3px}
+.seg button{flex:1 1 0;min-width:min-content;appearance:none;border:0;background:none;border-radius:9px;padding:6px 4px;min-height:38px;font-size:calc(14px * var(--tz));color:var(--pencil)}
 .seg button[aria-pressed="true"]{background:var(--page);color:var(--ink);font-weight:700;box-shadow:0 1px 3px var(--shadow)}
 .field{margin:12px 0}
 .field > .lbl{display:block;font-size:calc(14px * var(--tz));color:var(--pencil);margin-bottom:5px}
@@ -544,7 +544,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "14 décembre 2026 à 12 h 01";
+const BUILD = "14 décembre 2026 à 13 h 59";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -637,7 +637,7 @@ const DEFAULTS = { theme: "auto", textSize: "m", firstSide: "en", autoAudio: tru
   p3Size: 5, p3Mode: "train", p3Tag: "", p4Size: 5, p4Mode: "train", p4Tag: "", p6Size: 4, p6Mode: "train", p6Tag: "",
   p7Size: 4, p7Mode: "train", p7Tag: "", dicSize: 10, dicTag: "", fmSize: 10, fmMode: "train", fmTag: "",
   rfSize: 10, rfMode: "train", rfTag: "", coSize: 10, coMode: "train", coTag: "",
-  readPart: "p5", listenPart: "p2", adaptive: true, proofFind: false, mockFormat: "full", exam: "", view: "mots",
+  readPart: "p5", listenPart: "p2", adaptive: true, proofFind: false, mockFormat: "full", mockFrom: "", exam: "", view: "mots",
   voiceChoice: {} };
 
 /* ---------- utilities ---------- */
@@ -736,12 +736,14 @@ function normalizeState(s) {
     if (typeof t !== "string" || !ok.includes(t)) S[k + "Tag"] = "";
   }
   if (!dayOfISO(S.exam)) S.exam = "";
+  if (!/^(bank|[1-9])?$/.test(S.mockFrom)) S.mockFrom = "";
   S.adaptive = S.adaptive !== false;
   S.proofFind = S.proofFind === true;
   for (const k of ["words", "q", "lists", "log"]) if (isObj(s[k])) st[k] = s[k];
   st.mocks = Array.isArray(s.mocks) ? s.mocks.filter(m => isObj(m) && isObj(m.L) && isObj(m.R)).slice(0, MOCKS_MAX) : [];
   st.mock = isObj(s.mock) && Array.isArray(s.mock.stages) && s.mock.stages.length && Number.isInteger(s.mock.stage)
     && Array.isArray(s.mock.res) && MOCK_FORMATS[s.mock.format] ? s.mock : null;
+  for (const m of [...st.mocks, st.mock]) if (m && m.exam != null && !Number.isInteger(m.exam)) delete m.exam;
   st.mine = cleanMine(s.mine);
   for (const [id, c] of Object.entries(st.words)) {
     if (!isObj(c) || !Number.isInteger(c.b) || (st.mine[id] && st.mine[id].del)) { delete st.words[id]; continue; }
@@ -774,6 +776,7 @@ let state = loadState();
 let BANK = null;                                   // banque.json
 let VLISTS = [], WORDS = [], WBYID = new Map();    // vocabulary lists and words
 let P5 = [], P2 = [], QBYID = new Map();           // questions
+let EXAMS = new Map();                             // the reserved mock tests: n → {p2: [question ids], p3: [set ids] …}, see buildBank
 let SETS = {}, QS = {}, SBYID = new Map();         // Parts 3, 4, 6, 7: sets by part, their questions by part, sets by id
 let ORDER = [];                                    // words of the active lists, in the order of the first pass
 let missingFiles = [];
@@ -805,16 +808,16 @@ async function loadBank() {
 function buildBank(files, texts) {
   BANK = files; LEX = null; VLISTS = []; WORDS = []; WBYID = new Map(); P5 = []; P2 = []; QBYID = new Map(); missingFiles = [];
   SETS = { p3: [], p4: [], p6: [], p7: [] }; QS = { p3: [], p4: [], p6: [], p7: [], fm: [], rf: [], co: [] }; SBYID = new Map();
-  FICHES = []; FICHE = new Map();
+  FICHES = []; FICHE = new Map(); EXAMS = new Map();
   files.forEach((f, fi) => {
-    const text = texts[fi];
+    const text = texts[fi], exam = Number.isInteger(f.examen) ? f.examen : 0;   // a file of a reserved mock test: in none of the pools
     if (text == null) { missingFiles.push(f.nom || f.fichier); return; }
     if (/^(part[3467]|fiches)$/.test(f.type)) {
       let data = null;
       try { data = JSON.parse(text); } catch (e) {}
       const items = data && (f.type === "fiches" ? data.fiches : data.sets);
       if (!Array.isArray(items)) { missingFiles.push(f.nom || f.fichier); return; }
-      for (const x of items) if (f.type === "fiches") addFiche(x); else addSet("p" + f.type.slice(4), f.id, x);
+      for (const x of items) if (f.type === "fiches") addFiche(x); else addSet("p" + f.type.slice(4), f.id, x, exam);
       return;
     }
     const rows = parseTSV(text);
@@ -840,7 +843,8 @@ function buildBank(files, texts) {
           ? { id: r.id, kind, set: f.id, text: r.phrase, opts: [r.a, r.b, r.c, r.d], ans, tag: r.competence, lvl: r.niveau, expl: r.explication,
             tr: r.traduction, fam: r.famille || r.expressions || "", ctx: r.contexte || "" }
           : { id: r.id, kind: "p2", set: f.id, text: r.question, opts: [r.a, r.b, r.c], ans, tag: r.type, expl: r.explication, tq: r.tq, topts: [r.ta, r.tb, r.tc] };
-        (kind === "p5" ? P5 : kind === "p2" ? P2 : QS[kind]).push(q); QBYID.set(q.id, q);
+        if (exam) { q.exam = exam; examIds(exam, kind).push(q.id); } else (kind === "p5" ? P5 : kind === "p2" ? P2 : QS[kind]).push(q);
+        QBYID.set(q.id, q);
       }
     }
   });
@@ -859,7 +863,12 @@ function buildBank(files, texts) {
   }
   buildOrder();
 }
-function addSet(kind, file, s) {
+function examIds(n, kind) {                        // the questions or sets of one part of a reserved mock test, in the order of the files
+  if (!EXAMS.has(n)) EXAMS.set(n, {});
+  const E = EXAMS.get(n);
+  return E[kind] || (E[kind] = []);
+}
+function addSet(kind, file, s, exam) {
   // a set (outils/consignes.md): its questions take the set's id and their rank, 3a-001-2
   if (!isObj(s) || !s.id || SBYID.has(s.id) || !Array.isArray(s.questions) || !s.questions.length) return;
   const set = { id: s.id, kind, file, speakers: isObj(s.speakers) ? s.speakers : {}, lines: Array.isArray(s.lines) ? s.lines : [],
@@ -873,10 +882,12 @@ function addSet(kind, file, s) {
     const item = { id: s.id + "-" + (i + 1), kind, set: s.id, qi: set.qs.length, text: q.q || "", opts: q.opts.map(String), ans,
       tag: q.type || "", expl: q.expl || "", tq: q.q_fr || "",
       ev: Array.isArray(q.ev) ? q.ev.filter(f => typeof f === "string" && f) : [] };   // the evidence: fragments of the text
-    set.qs.push(item); QS[kind].push(item); QBYID.set(item.id, item);
+    if (exam) item.exam = exam; else QS[kind].push(item);
+    set.qs.push(item); QBYID.set(item.id, item);
   });
   if (!set.qs.length) return;
-  SETS[kind].push(set); SBYID.set(set.id, set);
+  if (exam) examIds(exam, kind).push(set.id); else SETS[kind].push(set);
+  SBYID.set(set.id, set);
 }
 function addFiche(x) {                             // a rule sheet (outils/consignes.md)
   if (!isObj(x) || !x.id || !x.titre || !P5_TAGS[x.tag] || !Array.isArray(x.questions)) return;
@@ -1670,7 +1681,8 @@ function recordAnswer(q, ok, ms, choice) {
   s.r++;
   if (ok) s.ok++; else s.l++;
   s.t = today; s.at = Date.now(); s.ms = Math.round(ms); s.a = choice;
-  if (!ok) { s.e = 1; s.d = today + ERR_DELAYS[0]; }
+  if (q.exam) { s.e = 0; delete s.d; }             // a reserved question never comes back in a series
+  else if (!ok) { s.e = 1; s.d = today + ERR_DELAYS[0]; }
   else if (s.e >= 1) {
     if (s.e < ERR_DELAYS.length) { s.d = today + ERR_DELAYS[s.e]; s.e++; }
     else { s.e = 0; delete s.d; }
@@ -1758,8 +1770,7 @@ function chipsHTML(label, key, filters) {          // a home's filter: one chip 
   return `<div class="field"><span class="lbl">${label}</span><div class="chips">` + filters.map(([t, l]) =>
     `<button type="button" class="chip" data-tag="${t}" aria-pressed="${String(state.settings[key] === t)}">${l}</button>`).join("") + `</div></div>`;
 }
-function segHTML(key, items) {
-  const v = state.settings[key];
+function segHTML(key, items, v = state.settings[key]) {
   return `<div class="seg" role="group">` + items.map(([val, label]) =>
     `<button type="button" data-set="${key}" data-v="${val}" aria-pressed="${String(v === val)}">${label}</button>`).join("") + `</div>`;
 }
@@ -1767,7 +1778,7 @@ function voiceLine() {
   if (!speech.ok) return `<p class="hint">Cet appareil ne lit pas le texte à voix haute : la question et les réponses s’afficheront à l’écran.</p>`;
   if (!speech.has()) return `<p class="hint">${speech.loaded ? "Aucune voix anglaise trouvée sur cet appareil." : "Recherche des voix anglaises…"} Sans voix, la question et les réponses s’affichent à l’écran.</p>`;
   const acc = ACCENTS.filter(A => speech.count(A.id) && state.settings.accents.includes(A.id)).map(A => A.nom.toLowerCase());
-  return `<p class="hint">Voix ${acc.length ? acc.join(", ") : "anglaises"} (${plural(speech.pool().length, "voix", "voix")}) : réglables dans Réglages.</p>`;
+  return `<p class="hint">${acc.length ? (acc.length > 1 ? "Accents " : "Accent ") + acc.join(", ") : "Voix anglaises"} (${plural(speech.pool().length, "voix", "voix")}) : réglables dans Réglages.</p>`;
 }
 const INTROS = {
   p2: "Une question ou une remarque, puis trois réponses, entendues une seule fois. Choisis la réponse logique : rien n’est écrit avant ta réponse.",
@@ -1927,7 +1938,7 @@ function ficheStat(F) {                            // the first answers to its q
   const seen = F.qs.map(id => state.q[id]).filter(s => s && s.r);
   return { n: seen.length, ok: seen.filter(s => s.f).length };
 }
-function ficheP5(F) { return F.qs.map(id => QBYID.get(id)).filter(q => q && q.kind === "p5"); }
+function ficheP5(F) { return F.qs.map(id => QBYID.get(id)).filter(q => q && q.kind === "p5" && !q.exam); }
 function ficheSheet(F) {
   const st = ficheStat(F), n = Math.min(10, ficheP5(F).length);
   openSheet(frTypo(plain(F.titre)), `<p class="chips"><span class="chip">${esc(P5_TAGS[F.tag])}</span>` +
@@ -2121,7 +2132,7 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
     Object.keys(tags).filter(t => by[t]).map(t => barHTML(tags[t], by[t].ok, by[t].n)).join("") + `</div>`;
   const errs = answers.filter(a => !a.ok).map(a => [QBYID.get(a.id), a]).concat(missed.map(id => [QBYID.get(id), null])).filter(x => x[0]);
   if (errs.length) {
-    h += `<h3>À revoir (${errs.length})</h3><p class="small">Ces questions reviennent demain dans tes séries${missed.length ? ", sauf celles laissées sans réponse" : ""}.</p><div class="errlist">` +
+    h += `<h3>À revoir (${errs.length})</h3><p class="small">${errs[0][0].exam ? "Ces questions ne reviennent pas dans tes séries" + NB + ": lis bien les explications." : `Ces questions reviennent demain dans tes séries${missed.length ? ", sauf celles laissées sans réponse" : ""}.`}</p><div class="errlist">` +
       errs.map(([q, a]) => `<details><summary>${solo && kind !== "rf" ? `<span lang="en">${sentenceHTML(q, q.opts[q.ans], "ok")}</span>`
         : K.sets ? setErrTitle(q) : `<span lang="en">${esc(q.text)}</span>`}</summary><div class="eb">` +
         (solo || K.sets
@@ -2612,7 +2623,9 @@ function onSetKey(kind, e, k, go) {
 }
 
 /* ---------- mock tests: the parts in a row, in exam conditions, and an estimated score ---------- */
-// state.mock: {format, stages [{kind, ids}], stage, res [{kind, ids, ans, why}], start, leftR (ms of reading time left),
+// Its questions come from the bank, or from a reserved test (EXAMS): files of their own (examen: n in banque.json), whose
+// questions appear nowhere else. An entry of state.mocks then has exam: n, and again: 1 when it was not the first time.
+// state.mock: {format, exam, stages [{kind, ids}], stage, res [{kind, ids, ans, why}], start, leftR (ms of reading time left),
 // saved {kind: a series set aside until the end}}. Each stage is an exam series of its part, marked mock: finish()
 // hands it to mockNext instead of showing its results. state.mocks: the finished ones, the latest first.
 let mockDone = null;                               // the mock test just finished, for its results screen
@@ -2637,9 +2650,31 @@ function mockPick(kind, n, filter) {
   seen.sort((a, b) => a[0] - b[0]);
   return fresh.concat(seen).slice(0, n).map(x => x[1]);
 }
-function mockStages(format) {
+const examReady = n => EXAMS.has(n) && Object.keys(EST_PARTS).every(k => (EXAMS.get(n)[k] || []).length);   // all its files are here
+const examList = () => [...EXAMS.keys()].filter(examReady).sort((a, b) => a - b);
+const examEntry = n => state.mocks.find(m => m.exam === n);   // its latest results
+const unitQs = (kind, id) => KINDS[kind].sets ? (SBYID.get(id) || { qs: [] }).qs : [QBYID.get(id)].filter(Boolean);
+function examQs(kind) { return [...EXAMS.values()].flatMap(E => (E[kind] || []).flatMap(id => unitQs(kind, id))); }
+function mockFrom() {                              // the choice on screen: the one made, else the first reserved test not done yet, else the bank
+  const v = state.settings.mockFrom, list = examList();
+  if (v === "bank" || list.includes(Number(v))) return v;
+  const next = list.find(n => !examEntry(n));
+  return next ? String(next) : "bank";
+}
+function mockName(m) { return m.exam ? `Examen ${m.exam}${m.again ? ", refait" : ""}` : (MOCK_FORMATS[m.format] || { nom: m.format }).nom; }
+function examReview(n) {                           // the corrections of a reserved test, from the latest answers (state.q): on any device
+  const res = Object.keys(EST_PARTS).map(kind => {
+    const K = KINDS[kind], ids = EXAMS.get(n)[kind], rec = q => state.q[q.id] || {};
+    const done = ids.filter(id => unitQs(kind, id).every(q => rec(q).r)), rest = ids.filter(id => !done.includes(id));
+    const ans = done.map(id => unitQs(kind, id).map(q => ({ id: q.id, c: rec(q).a, ok: rec(q).a === q.ans, ms: rec(q).ms || 0 })));
+    return { kind, ids: [...done, ...rest], ans: K.sets ? ans : ans.flat(), why: rest.length ? "time" : "" };
+  });
+  return { entry: examEntry(n), M: { res } };
+}
+function mockStages(format, exam) {
   const P = MOCK_FORMATS[format].parts, stages = [];
   const add = (kind, ids) => { if (ids.length) stages.push({ kind, ids }); };
+  if (exam) { for (const k in EST_PARTS) add(k, EXAMS.get(exam)[k].slice()); return stages; }
   for (const k of ["p2", "p3", "p4", "p5", "p6"]) if (P[k]) add(k, mockPick(k, P[k]));
   if (P.p7s != null) {                             // single documents up to p7s questions, then double, then triple sets
     const p7 = [];
@@ -2650,10 +2685,11 @@ function mockStages(format) {
   }
   return stages;
 }
-function startMock(format) {
-  const stages = mockStages(format);
+function startMock(from) {                         // from: the number of a reserved test (always in full), or "bank"
+  const exam = Number(from) || 0, format = exam ? "full" : state.settings.mockFormat;
+  const stages = mockStages(format, exam);
   if (!stages.length) { toast("Pas assez de questions dans la banque."); return; }
-  state.mock = { format, stages, stage: 0, res: [], start: Date.now(), leftR: MOCK_FORMATS[format].reading * 60000, saved: {} };
+  state.mock = { format, ...(exam ? { exam } : {}), stages, stage: 0, res: [], start: Date.now(), leftR: MOCK_FORMATS[format].reading * 60000, saved: {} };
   mockDone = null;
   startStage();
 }
@@ -2704,7 +2740,7 @@ function mockScore(parts) {
 }
 function mockFinish() {
   const M = state.mock, F = MOCK_FORMATS[M.format], parts = mockCounts(M.res);
-  const entry = { at: Date.now(), format: M.format, parts, ...mockScore(parts), readMs: F.reading ? F.reading * 60000 - M.leftR : 0 };
+  const entry = { at: Date.now(), format: M.format, ...(M.exam ? { exam: M.exam } : {}), ...(M.exam && examEntry(M.exam) ? { again: 1 } : {}), parts, ...mockScore(parts), readMs: F.reading ? F.reading * 60000 - M.leftR : 0 };
   state.mocks.unshift(entry);
   if (state.mocks.length > MOCKS_MAX) state.mocks.length = MOCKS_MAX;
   for (const [k, r] of Object.entries(M.saved || {})) if (!state.runs[k]) state.runs[k] = r;
@@ -2756,7 +2792,7 @@ function sectionBars(L, R, note) {                 // listening and reading out 
 function mockResultsHTML(entry, M) {
   const main = entry.total != null ? entry.total : entry.L.score != null ? entry.L.score : entry.R.score;
   const of = entry.total != null ? 990 : 495;
-  let h = `<div class="score"><b class="num">${main}</b><span>score estimé sur ${of} · ${esc(MOCK_FORMATS[entry.format].nom)}</span></div>`;
+  let h = `<div class="score"><b class="num">${main}</b><span>score estimé sur ${of} · ${esc(mockName(entry))}</span></div>`;
   h += sectionBars(entry.L, entry.R, x => ` · ${x.ok} sur ${x.n}`);
   h += `<p class="hint">Objectif C1${NB}: écoute 490, lecture 455 (945 en tout). Estimation indicative${NB}: ETS ne publie pas ses tables de conversion, ` +
     `et la Part 1 (photos), absente de l’appli, est comptée comme le reste de ton écoute.</p>`;
@@ -2779,10 +2815,20 @@ function mockHistoryHTML() {
   if (!state.mocks.length) return "";
   const rows = state.mocks.slice(0, 10).map(m => {
     const main = m.total != null ? `<b>${m.total}</b>` : `<b>${m.L.score != null ? m.L.score : m.R.score}</b> / 495`;
-    return `<li><span>${dateText(dayNum(m.at))} · ${esc(MOCK_FORMATS[m.format] ? MOCK_FORMATS[m.format].nom : m.format)}</span>` +
+    return `<li><span>${dateText(dayNum(m.at))} · ${esc(mockName(m))}</span>` +
       `<span class="num">${main}${m.L.score != null && m.R.score != null ? ` <span class="faint">(${m.L.score} + ${m.R.score})</span>` : ""}</span></li>`;
   }).join("");
   return `<h3>Tes examens blancs</h3><ul class="mocklist">${rows}</ul>`;
+}
+function examHTML(n) {                             // a reserved test: what it holds, and where it stands
+  const E = EXAMS.get(n), last = examEntry(n), qs = Object.keys(EST_PARTS).flatMap(k => E[k].flatMap(id => unitQs(k, id)));
+  const seen = qs.filter(q => (state.q[q.id] || {}).r).length, F = MOCK_FORMATS.full;
+  let h = `<p class="hint">${plural(qs.length, "question", "questions")} écrites pour cet examen${NB}: elles n’apparaissent jamais dans tes séries. Durée${NB}: ${F.duree}, dont ${F.reading} minutes de lecture.</p>`;
+  if (last) h += `<div class="box" id="exam-state"><b>Fait le ${dateText(dayNum(last.at))}${NB}: ${last.total} sur 990</b>` +
+    `<p class="small">Tu connais maintenant ses questions${NB}: si tu le refais, le score sera trop flatteur.</p>` +
+    `<div class="row"><button type="button" class="btn" data-act="mock-review">Revoir les corrections</button></div></div>`;
+  else if (seen) h += `<p class="small" id="exam-state">Déjà commencé${NB}: tu as vu ${seen} de ses questions. Le score sera un peu flatteur.</p>`;
+  return h;
 }
 function renderExam() {
   const S = state.settings;
@@ -2791,21 +2837,26 @@ function renderExam() {
   else if (state.mock) {
     const M = state.mock, kind = mockStageKind(), K = KINDS[kind], run = state.runs[kind];
     const left = K.tab === "lecture" ? (run && run.left != null ? run.left : M.leftR) : null;
-    h += `<div class="box"><b>Examen en cours</b><p class="small">${esc(MOCK_FORMATS[M.format].nom)} · ${K.nom}, ` +
+    h += `<div class="box"><b>Examen en cours</b><p class="small">${esc(mockName(M))} · ${K.nom}, ` +
       `${K.sets ? K.unit[0] : "question"} ${Math.min((run ? run.i : 0) + 1, M.stages[M.stage].ids.length)} sur ${M.stages[M.stage].ids.length}` +
       (left != null ? ` · lecture${NB}: ${clock(left)} restantes` : "") + `</p>` +
       `<div class="row" id="mock-btns"><button type="button" class="btn primary" data-act="mock-resume">Reprendre</button>` +
       `<button type="button" class="btn" data-act="mock-drop">Abandonner</button></div></div>`;
   } else {
-    const F = MOCK_FORMATS[S.mockFormat];
+    const from = mockFrom(), n = Number(from) || 0, list = examList(), F = MOCK_FORMATS[n ? "full" : S.mockFormat];
     const listen = !!(F.parts.p2 || F.parts.p3 || F.parts.p4), blocked = listen && !speech.has();
     h += `<p class="intro">${frTypo("Les parties à la suite, dans les conditions du test : une seule écoute, puis la lecture au chronomètre. À la fin, un score estimé sur 990 et ton niveau dans le cadre européen.")}</p>`;
-    h += `<div class="field"><span class="lbl">Format</span>${segHTML("mockFormat", Object.entries(MOCK_FORMATS).map(([k, x]) => [k, x.nom]))}` +
+    if (list.length) h += `<div class="field"><span class="lbl">Questions</span>` +
+      segHTML("mockFrom", [...list.map(x => [String(x), `Examen ${x}`]), ["bank", "Banque"]], from) + (n ? examHTML(n)
+        : `<p class="hint">Les questions de tes séries, les nouvelles d’abord. Avec le temps, tu en reconnais et le score monte trop.</p>`) + `</div>`;
+    if (!n) h += `<div class="field"><span class="lbl">Format</span>${segHTML("mockFormat", Object.entries(MOCK_FORMATS).map(([k, x]) => [k, x.nom]))}` +
       `<p class="hint">${frTypo(mockSummary(F, F.parts))}</p></div>`;
     if (listen) h += voiceLine();
-    h += `<button type="button" class="btn primary big" data-act="mock-start"${blocked ? " disabled" : ""}>Commencer l’examen</button>`;
+    h += `<button type="button" class="btn${n && examEntry(n) ? "" : " primary"} big" data-act="mock-start"${blocked ? " disabled" : ""}>` +
+      `${n && examEntry(n) ? "Refaire" : "Commencer"} l’examen</button>`;
     if (blocked) h += `<p class="hint">L’écoute demande une voix anglaise.</p>`;
-    h += `<p class="hint">Tu peux faire une pause à tout moment (le chronomètre s’arrête) ; tes réponses entrent dans le carnet d’erreurs.</p>`;
+    h += `<p class="hint">Tu peux faire une pause à tout moment (le chronomètre s’arrête)${n ? ". Les corrections viennent à la fin, et tu peux les relire ici." : " ; tes réponses entrent dans le carnet d’erreurs."}</p>`;
+    if (n && list.filter(x => !examEntry(x)).length > 1) h += `<p class="hint">Conseil${NB}: gardes-en un pour les deux dernières semaines avant le vrai test.</p>`;
   }
   const ex = dayOfISO(S.exam), today = dayNum();
   if (ex != null && ex >= today) h += `<p class="small">Le vrai examen${NB}: dans ${plural(ex - today, "jour", "jours")}, le ${dateText(ex)}.</p>`;
@@ -2820,7 +2871,7 @@ function renderExam() {
 function estimator() {                             // → {parts(kind, day): {n, rate}, at(day): {L, R, total, margin}}
   const by = {};
   for (const k in EST_PARTS) {
-    const qs = pool(k), tags = new Map();
+    const qs = pool(k).concat(examQs(k)), tags = new Map();   // a reserved test counts too: all its answers are first ones
     for (const q of qs) {
       if (!tags.has(q.tag)) tags.set(q.tag, { n: 0, a: [] });
       const T = tags.get(q.tag), s = state.q[q.id];
@@ -3206,7 +3257,7 @@ function renderSettings() {
 
   const parts = Object.keys(KINDS).sort().filter(k => !KINDS[k].extra && pool(k).length).map(k => `${KINDS[k].nom.slice(5)}${NB}: ${pool(k).length}`)
     .concat(TAB_EXTRAS.lecture.filter(k => pool(k).length).map(k => `${KINDS[k].nom.toLowerCase()}${NB}: ${pool(k).length}`));
-  h += `<h2>Appli</h2><div class="box"><div class="switchrow"><div class="txt">Version du ${esc(BUILD)}<small>${plural(WORDS.filter(w => !w.mine).length, "mot", "mots")} ; questions par partie, ${parts.join(", ")}` +
+  h += `<h2>Appli</h2><div class="box"><div class="switchrow"><div class="txt">Version du ${esc(BUILD)}<small>${plural(WORDS.filter(w => !w.mine).length, "mot", "mots")} ; questions par partie, ${parts.join(", ")}${examList().length ? ` ; ${plural(examList().length, "examen réservé", "examens réservés")}` : ""}` +
     `${missingFiles.length ? `. Fichiers non lus${NB}: ${esc(missingFiles.join(", "))}` : ""}</small></div><button type="button" class="btn small" id="app-update">Vérifier</button></div></div>`;
   if (installEvt) h += `<div class="box"><div class="switchrow"><div class="txt">Installer sur cet appareil<small>Dans sa propre fenêtre, ` +
     `avec son icône, et hors ligne.</small></div><button type="button" class="btn small primary" id="app-install">Installer</button></div></div>`;
@@ -4112,7 +4163,8 @@ function bind() {
     const act = t.closest("[data-act]");
     if (!act) return;
     const a = act.dataset.act;
-    if (a === "mock-start") startMock(state.settings.mockFormat);
+    if (a === "mock-start") startMock(mockFrom());
+    else if (a === "mock-review") { mockDone = examReview(Number(mockFrom())); renderExam(); $("#main").scrollTop = 0; }
     else if (a === "mock-resume") mockResume();
     else if (a === "mock-drop") $("#mock-btns").innerHTML =
       dropAskHTML(`Abandonner l’examen${NB}? Il n’aura pas de score${NB}; tes réponses restent comptées dans tes statistiques.`, "mock-drop-yes", "mock-keep", "Continuer");

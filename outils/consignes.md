@@ -375,7 +375,8 @@ réunion, publicité, présentation d'un intervenant, consignes d'atelier. Quest
 
 - `kind` : `e-mail`, `lettre`, `note de service`, `avis`, `article`, `publicité`, `page web`, `communiqué`.
 - `text` : 90 à 160 mots ; `\n` sépare les lignes (en-têtes d'un courriel), `\n\n` les paragraphes. **Exactement
-  quatre trous**, écrits `[1]`, `[2]`, `[3]`, `[4]` dans l'ordre. `text_fr` : traduction complète, trous remplis.
+  quatre trous**, écrits `[1]`, `[2]`, `[3]`, `[4]` dans l'ordre. `text_fr` : traduction complète, trous remplis. Autant de
+  lignes (non vides) en français qu'en anglais : c'est ainsi que l'appli retrouve la traduction d'une phrase.
 - `questions` : exactement **4**, dans l'ordre des trous. `type` : les compétences de la Part 5 (`forme`, `verbe`,
   `vocab`, `lien`, `prep`, `pronom`, `compar`) et **une** question `phrase` par texte : quatre phrases complètes,
   une seule s'insère logiquement (suite des idées, référents, connecteurs) ; les autres sont correctes mais hors
@@ -410,6 +411,22 @@ réunion, publicité, présentation d'un intervenant, consignes d'atelier. Quest
   `intention` (*At 10:42 A.M., what does Ms. Ortiz most likely mean when she writes, “…”?*), `croise` (la réponse
   demande deux documents : en lot double ou triple, au moins une question `croise` par lot).
 - Longueurs : 60 à 300 mots par document, plus court pour un formulaire ou des textos.
+
+## Examens réservés : `banque/part2-xa.tsv` … `banque/part7-xa.json`
+
+Un examen réservé est un examen blanc complet, dont les questions n'apparaissent dans aucune série. Six fichiers, un
+par partie, au même format que les autres ; lettre `xa` pour l'examen 1, `xb` pour le 2, `xc` pour le 3 (identifiants
+`2xa-001`, `7xb-012`…). Chacun est inscrit dans `banque.json` avec `"examen": n`. `banque.py verifier` refuse un examen
+qui n'a pas exactement :
+- Part 2 : 25 questions ; Part 3 : 13 conversations (39 questions, 3 tableaux) ; Part 4 : 10 exposés (30 questions,
+  2 tableaux) ; Part 5 : 30 phrases ; Part 6 : 4 textes (16 trous) ;
+- Part 7 : 15 lots, dans cet ordre : 10 documents simples (2, 2, 2, 2, 3, 3, 3, 4, 4, 4 questions, du plus court au plus
+  long), 2 doubles, 3 triples (5 questions chacun), soit 54 questions.
+
+En plus des règles de chaque partie : aucun sujet, nom de personne ou d'entreprise déjà pris dans la banque ou dans un autre
+examen ; `banque.py doublons` après l'écriture. Les phrases de Part 5 ont leur place dans `fiches.json` comme les autres
+(la correction montre la règle). Un examen déjà publié ne change plus, sauf pour corriger une faute : quelqu'un l'a
+peut-être passé.
 
 ## Relecture
 

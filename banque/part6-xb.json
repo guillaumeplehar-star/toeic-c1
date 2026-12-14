@@ -1,0 +1,212 @@
+{
+  "sets": [
+    {
+      "id": "6xb-001",
+      "kind": "e-mail",
+      "text": "To: Apartment Owners, Juniper Hill Terrace\nFrom: Yasmina Prewitt, Building Manager\nDate: September 4\nSubject: Garden on the roof\n\nI am pleased to report that work on the rooftop garden will begin on September 16. The project, [1] you approved at our annual meeting in May, is expected to last five weeks.\n\nFor safety reasons, the roof will be off-limits to residents during this period. [2] Anyone who usually hangs laundry there is welcome to use the drying room in the basement instead.\n\nDeliveries of soil and plants will be made early in the morning, and some noise is therefore [3]. We have asked the crew not to start before eight o’clock.\n\nOnce the garden is finished, we will need volunteers to water it in turns. If you would enjoy [4] after a few tomato plants, please reply to this message by the end of the month.",
+      "text_fr": "À : copropriétaires, Juniper Hill Terrace\nDe : Yasmina Prewitt, gérante de l’immeuble\nDate : 4 septembre\nObjet : jardin sur le toit\n\nJ’ai le plaisir de vous annoncer que les travaux du jardin sur le toit commenceront le 16 septembre. Le projet, que vous avez approuvé lors de notre assemblée annuelle en mai, devrait durer cinq semaines.\n\nPour des raisons de sécurité, le toit sera interdit aux résidents pendant cette période. La porte au dernier étage de l’escalier restera fermée à clé. Les personnes qui y étendent d’ordinaire leur linge peuvent utiliser à la place le séchoir du sous-sol.\n\nLes livraisons de terre et de plantes se feront tôt le matin ; un certain bruit est donc inévitable. Nous avons demandé à l’équipe de ne pas commencer avant huit heures.\n\nUne fois le jardin terminé, il nous faudra des bénévoles pour l’arroser à tour de rôle. Si cela vous plairait de vous occuper de quelques plants de tomates, merci de répondre à ce message d’ici la fin du mois.",
+      "questions": [
+        {
+          "opts": [
+            "which",
+            "what",
+            "whose",
+            "when"
+          ],
+          "ans": "A",
+          "type": "pronom",
+          "expl": "Le pronom reprend *the project* et complète *approved* : *which*, entre virgules. *What* n’a pas d’antécédent, et *whose* demanderait un nom juste après."
+        },
+        {
+          "opts": [
+            "Tomatoes grow best in a sunny spot.",
+            "The annual meeting will be held in the basement.",
+            "The door at the top of the stairs will be kept locked.",
+            "Residents may therefore go up there at any time of day."
+          ],
+          "ans": "C",
+          "type": "phrase",
+          "expl": "La phrase précise l’interdiction d’accès au toit. *There*, dans la suite, renvoie au toit, pas au sous-sol, et un accès *at any time* contredirait *off-limits*."
+        },
+        {
+          "opts": [
+            "unfamiliar",
+            "unavoidable",
+            "unreliable",
+            "unwilling"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "Des livraisons à l’aube font du bruit : on ne peut pas l’éviter, *unavoidable*. *Unfamiliar* veut dire « inconnu » et *unreliable* « peu fiable »."
+        },
+        {
+          "opts": [
+            "looking",
+            "to look",
+            "look",
+            "looked"
+          ],
+          "ans": "A",
+          "type": "verbe",
+          "expl": "*Enjoy* se construit avec un verbe en *-ing* : *enjoy looking after*. *To look* irait avec *would like*, pas avec *would enjoy*."
+        }
+      ]
+    },
+    {
+      "id": "6xb-002",
+      "kind": "communiqué de presse",
+      "text": "Larrow Glass Opens School for Glassmakers\n\nLARROW FALLS, March 3 — Larrow Glass announced today that it will open a training school [1] to its main factory. The two-year program, which is free of charge, will accept its first twelve students in September.\n\n“Half of our master glassmakers will retire within the next eight years,” said company president Imogen Tarkowski. “[2]”\n\nStudents will spend their mornings in class and their afternoons in the workshop, where they will learn [3] by working alongside experienced staff. [4] who complete the program successfully will be offered a full-time position.\n\nNo previous experience is required. Application forms are available on the company’s Web site and at the reception desk of the factory until May 15.",
+      "text_fr": "Larrow Glass ouvre une école de verriers\n\nLARROW FALLS, 3 mars — Larrow Glass a annoncé aujourd’hui l’ouverture d’une école de formation à côté de sa principale usine. Le cursus de deux ans, gratuit, accueillera ses douze premiers élèves en septembre.\n\n« La moitié de nos maîtres verriers prendront leur retraite dans les huit prochaines années, a déclaré la présidente de l’entreprise, Imogen Tarkowski. Si nous n’agissons pas maintenant, leur savoir disparaîtra avec eux. »\n\nLes élèves passeront leurs matinées en classe et leurs après-midi à l’atelier, où ils apprendront directement en travaillant aux côtés d’employés expérimentés. Ceux qui réussiront la formation se verront proposer un poste à temps plein.\n\nAucune expérience n’est exigée. Les formulaires de candidature sont disponibles sur le site de l’entreprise et à l’accueil de l’usine jusqu’au 15 mai.",
+      "questions": [
+        {
+          "opts": [
+            "near",
+            "beside",
+            "along",
+            "next"
+          ],
+          "ans": "D",
+          "type": "prep",
+          "expl": "Devant *to*, seul *next* convient : *next to its main factory*. *Near* et *beside* se construisent directement avec le nom, sans *to*."
+        },
+        {
+          "opts": [
+            "If we do not act now, their knowledge will disappear with them.",
+            "They have asked us to keep the factory open on weekends.",
+            "Our glasses are sold in more than thirty countries.",
+            "None of them plans to leave the company before then."
+          ],
+          "ans": "A",
+          "type": "phrase",
+          "expl": "*Their* et *them* renvoient aux maîtres verriers qui partent à la retraite : la phrase explique pourquoi l’école est nécessaire. Dire qu’aucun ne part contredirait la phrase précédente."
+        },
+        {
+          "opts": [
+            "direct",
+            "directness",
+            "director",
+            "directly"
+          ],
+          "ans": "D",
+          "type": "forme",
+          "expl": "Le trou précise la façon d’apprendre (*learn*) : il faut un adverbe, *directly*. *Direct* est l’adjectif."
+        },
+        {
+          "opts": [
+            "Them",
+            "Those",
+            "Whoever",
+            "Anyone"
+          ],
+          "ans": "B",
+          "type": "pronom",
+          "expl": "*Those who complete* : « ceux qui terminent », pluriel comme le verbe *complete*. *Anyone who* demanderait le singulier *completes*, et *whoever* ne se combine pas avec *who*."
+        }
+      ]
+    },
+    {
+      "id": "6xb-003",
+      "kind": "note de service",
+      "text": "To: Sales representatives\nFrom: Rustam Alekperov, Fleet Services\nDate: June 11\nSubject: Electric cars\n\nAs of July 1, all company cars will be replaced with electric models. The new vehicles can travel about 400 kilometers on a full battery, which is [1] than enough for a normal day of customer visits.\n\nCharging stations have been installed in the parking garage on level one. [2] When you are on the road, use the payment card that you will find in the glove compartment.\n\nPlease return your current car to Fleet Services by June 28. Remember to remove your personal belongings, [3] any parking permits attached to the windshield.\n\nA short introduction to the new vehicles will be held on June 25 at 4:00 p.m. Although attendance is not [4], we strongly recommend it to anyone who has never driven an electric car.",
+      "text_fr": "À : commerciaux\nDe : Rustam Alekperov, service du parc automobile\nDate : 11 juin\nObjet : voitures électriques\n\nÀ compter du 1er juillet, toutes les voitures de l’entreprise seront remplacées par des modèles électriques. Les nouveaux véhicules parcourent environ 400 kilomètres avec une batterie pleine, ce qui est plus que suffisant pour une journée normale de visites chez les clients.\n\nDes bornes de recharge ont été installées au niveau un du parking. Elles sont gratuites et ne nécessitent aucune réservation. Quand vous êtes sur la route, utilisez la carte de paiement qui se trouve dans la boîte à gants.\n\nMerci de rendre votre voiture actuelle au service du parc automobile d’ici le 28 juin. N’oubliez pas de retirer vos effets personnels, y compris les autorisations de stationnement fixées au pare-brise.\n\nUne courte présentation des nouveaux véhicules aura lieu le 25 juin à 16 heures. Même si la présence n’y est pas obligatoire, nous la recommandons vivement à tous ceux qui n’ont jamais conduit de voiture électrique.",
+      "questions": [
+        {
+          "opts": [
+            "most",
+            "much",
+            "more",
+            "many"
+          ],
+          "ans": "C",
+          "type": "compar",
+          "expl": "*More than enough* : « plus que suffisant ». Le mot *than* appelle le comparatif ; *much* et *most* ne se construisent pas avec lui."
+        },
+        {
+          "opts": [
+            "The garage will be closed until the end of the summer.",
+            "Gasoline prices have risen sharply in recent months.",
+            "Your customers will receive them by mail.",
+            "They are free of charge, and no reservation is necessary."
+          ],
+          "ans": "D",
+          "type": "phrase",
+          "expl": "*They* renvoie aux bornes de recharge. La phrase suivante oppose un autre cas, *when you are on the road*, où il faut payer avec une carte."
+        },
+        {
+          "opts": [
+            "including",
+            "in spite of",
+            "except for",
+            "instead of"
+          ],
+          "ans": "A",
+          "type": "lien",
+          "expl": "Les autorisations font partie des affaires à retirer : *including*. *Except for* dirait au contraire de les laisser sur le pare-brise."
+        },
+        {
+          "opts": [
+            "forgetful",
+            "accidental",
+            "mandatory",
+            "confidential"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*Although … we strongly recommend it* : la présence est conseillée mais pas obligatoire, *mandatory*. Les autres adjectifs ne s’appliquent pas à une présence."
+        }
+      ]
+    },
+    {
+      "id": "6xb-004",
+      "kind": "critique",
+      "text": "The Night Market, by Delphine Owusu\n\nOwusu’s third novel takes place over a single night, in a market that opens at midnight and vanishes before dawn. The plot is simple: a young cook has six hours [1] a spice that her dying teacher once described to her.\n\nWhat makes the book so [2] is the crowd of people she meets along the way. There is a retired judge who sells umbrellas, and a boy who can tell where anyone was born by tasting their soup. [3] By the final chapter, I was sorry to leave them behind.\n\nThe middle section is perhaps twenty pages too long, and readers hoping for a neat ending may be disappointed. [4], this is Owusu’s best work so far, and it deserves to be read slowly, preferably with something good to eat within reach.",
+      "text_fr": "« The Night Market », de Delphine Owusu\n\nLe troisième roman d’Owusu se déroule en une seule nuit, dans un marché qui ouvre à minuit et disparaît avant l’aube. L’intrigue est simple : une jeune cuisinière a six heures pour trouver une épice que son maître mourant lui a décrite un jour.\n\nCe qui rend le livre si mémorable, c’est la foule de personnages qu’elle croise en chemin. Il y a un juge à la retraite qui vend des parapluies, et un garçon capable de dire où chacun est né en goûtant sa soupe. Chacun d’eux n’a droit qu’à quelques pages, et pourtant ils semblent tous réels. Au dernier chapitre, j’étais triste de les quitter.\n\nLa partie centrale compte peut-être vingt pages de trop, et les lecteurs qui espèrent une fin bien nette risquent d’être déçus. Malgré tout, c’est la meilleure œuvre d’Owusu à ce jour, et elle mérite d’être lue lentement, de préférence avec quelque chose de bon à manger à portée de main.",
+      "questions": [
+        {
+          "opts": [
+            "finding",
+            "to find",
+            "found",
+            "finds"
+          ],
+          "ans": "B",
+          "type": "verbe",
+          "expl": "*Have six hours to do something* : le temps dont on dispose se complète par un infinitif, *to find*. *Finding* irait avec *spend six hours*."
+        },
+        {
+          "opts": [
+            "memorized",
+            "memorable",
+            "respectable",
+            "repetitive"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "La critique fait l’éloge de personnages étonnants : *memorable*, « inoubliable ». *Memorized* veut dire « appris par cœur », et *repetitive* serait un reproche."
+        },
+        {
+          "opts": [
+            "The market is located near the city’s main train station.",
+            "Umbrellas are cheaper there than in most shops.",
+            "Each of them gets only a few pages, yet they all feel real.",
+            "The cook never speaks to anyone."
+          ],
+          "ans": "C",
+          "type": "phrase",
+          "expl": "*Them* renvoie aux personnages cités, et la suite (*I was sorry to leave them behind*) confirme qu’on s’y attache. Dire que la cuisinière ne parle à personne contredirait *the people she meets*."
+        },
+        {
+          "opts": [
+            "For instance",
+            "As a result",
+            "In that case",
+            "Even so"
+          ],
+          "ans": "D",
+          "type": "lien",
+          "expl": "Deux réserves, puis un éloge : *Even so*, « malgré tout ». *As a result* ferait du compliment la conséquence des défauts."
+        }
+      ]
+    }
+  ]
+}

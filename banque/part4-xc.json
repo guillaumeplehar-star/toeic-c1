@@ -1,0 +1,1017 @@
+{
+  "sets": [
+    {
+      "id": "4xc-001",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Hello, Ms. Vandermeer, it’s Thaddeus, the building superintendent."
+        ],
+        [
+          "M",
+          "I’m letting all the fourth-floor tenants know that the water will be off tomorrow between nine and one."
+        ],
+        [
+          "M",
+          "We’ve traced the damp patch on your ceiling to a joint in the pipe above it, and the plumber wants to replace the whole section."
+        ],
+        [
+          "M",
+          "You might want to fill a few bottles tonight."
+        ],
+        [
+          "M",
+          "He’ll also have to cut a small opening in your kitchen wall, so could you move whatever’s standing against it? I seem to remember a tall bookcase."
+        ],
+        [
+          "M",
+          "If it’s too heavy, ring me this evening, and my son and I will come up and do it."
+        ],
+        [
+          "M",
+          "And don’t worry about the paint. The owner’s paying for that."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, madame Vandermeer, c’est Thaddeus, le gardien de l’immeuble.",
+        "Je préviens tous les locataires du quatrième que l’eau sera coupée demain entre neuf heures et treize heures.",
+        "Nous avons trouvé l’origine de la tache d’humidité à votre plafond : un raccord du tuyau qui passe au-dessus. Le plombier veut remplacer toute la section.",
+        "Vous voudrez peut-être remplir quelques bouteilles ce soir.",
+        "Il devra aussi faire une petite ouverture dans le mur de votre cuisine ; pourriez-vous donc déplacer ce qui se trouve contre ? Il me semble qu’il y a une grande bibliothèque.",
+        "Si elle est trop lourde, appelez-moi ce soir : mon fils et moi monterons le faire.",
+        "Et ne vous inquiétez pas pour la peinture. C’est le propriétaire qui paie."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the message mainly about?",
+          "opts": [
+            "Some plumbing work",
+            "A noisy neighbor",
+            "The sale of an apartment",
+            "A delivery of furniture"
+          ],
+          "ans": "A",
+          "type": "sujet",
+          "expl": "Un raccord fuit, et le plombier change une partie du tuyau : l’eau sera coupée. La bibliothèque est seulement un meuble à déplacer.",
+          "ev": [
+            "We’ve traced the damp patch on your ceiling to a joint"
+          ],
+          "q_fr": "De quoi le message parle-t-il surtout ?"
+        },
+        {
+          "q": "What does the speaker ask the listener to do?",
+          "opts": [
+            "Repaint a ceiling",
+            "Clear some space",
+            "Pay for a repair",
+            "Return some bottles"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "Il faut dégager le mur de la cuisine où le plombier fera une ouverture. La peinture est à la charge du propriétaire.",
+          "ev": [
+            "He’ll also have to cut a small opening in your kitchen"
+          ],
+          "q_fr": "Que demande l’intervenant à la destinataire ?"
+        },
+        {
+          "q": "What does the speaker offer to do?",
+          "opts": [
+            "Contact the owner",
+            "Change the time of a visit",
+            "Move a heavy object",
+            "Carry up some water"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*If it’s too heavy, ring me this evening, and my son and I will come up and do it* : déplacer la bibliothèque.",
+          "ev": [
+            "If it’s too heavy, ring me this evening, and my son"
+          ],
+          "q_fr": "Que propose l’intervenant ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-002",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good afternoon, ladies and gentlemen. This is your conductor, Mireille Duchesne."
+        ],
+        [
+          "W",
+          "As you’ll have noticed, we’ve been standing outside Arden for a quarter of an hour. A herd of cows has found its way onto the line."
+        ],
+        [
+          "W",
+          "The farmer’s here, and he’s making progress, but he can’t rush them."
+        ],
+        [
+          "W",
+          "I’ve spoken to the control center, and the connecting train to Withercombe will wait for us."
+        ],
+        [
+          "W",
+          "If you’re changing for the airport, though, please come and see me in coach five, and I’ll arrange a taxi at the next station."
+        ],
+        [
+          "W",
+          "Meanwhile, the dining car is offering everybody a free hot drink."
+        ],
+        [
+          "W",
+          "I’d suggest going in small groups, as there’s only one person behind the counter."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, mesdames et messieurs. Ici votre cheffe de train, Mireille Duchesne.",
+        "Comme vous l’avez remarqué, nous sommes arrêtés devant Arden depuis un quart d’heure. Un troupeau de vaches s’est retrouvé sur la voie.",
+        "L’agriculteur est là et il avance, mais il ne peut pas les brusquer.",
+        "J’ai parlé au centre de contrôle : la correspondance pour Withercombe nous attendra.",
+        "En revanche, si vous avez une correspondance pour l’aéroport, venez me voir à la voiture cinq, et je vous organiserai un taxi à la prochaine gare.",
+        "En attendant, la voiture-restaurant offre une boisson chaude à tout le monde.",
+        "Je vous conseille d’y aller par petits groupes, car il n’y a qu’une personne au comptoir."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What has caused the delay?",
+          "opts": [
+            "A problem with a signal",
+            "Passengers boarding slowly",
+            "Animals on the track",
+            "Repairs to a station"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*A herd of cows has found its way onto the line.* Le train est arrêté en pleine voie, avant la gare d’Arden.",
+          "ev": [
+            "A herd of cows has found its way onto the line."
+          ],
+          "q_fr": "Qu’est-ce qui a causé le retard ?"
+        },
+        {
+          "q": "What does the speaker imply when she says, “he can’t rush them”?",
+          "opts": [
+            "The farmer needs some assistance.",
+            "The passengers should stay in their seats.",
+            "The connecting train is already full.",
+            "The delay will continue for a while."
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "On n’accélère pas un troupeau de vaches : il faudra encore patienter. L’agriculteur avance et n’a rien demandé, et la correspondance attendra.",
+          "ev": [
+            "The farmer’s here, and he’s making progress, but he can’t rush"
+          ],
+          "q_fr": "Que laisse entendre l’intervenante quand elle dit « il ne peut pas les brusquer » ?"
+        },
+        {
+          "q": "Who is asked to go to coach five?",
+          "opts": [
+            "People who are traveling to Withercombe",
+            "People who have a flight to catch",
+            "People who would like a hot drink",
+            "People who are in large groups"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "Ceux qui vont à l’aéroport : elle leur trouvera un taxi. Pour Withercombe, la correspondance attendra, et la boisson se prend à la voiture-restaurant.",
+          "ev": [
+            "If you’re changing for the airport, though, please come and see"
+          ],
+          "q_fr": "À qui demande-t-on d’aller à la voiture cinq ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-003",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "OK, let’s look at why people are leaving our bike-sharing service."
+        ],
+        [
+          "M",
+          "We always assumed it was the price. So last month we lowered it, and almost nothing changed."
+        ],
+        [
+          "M",
+          "Then Philippa had a better idea. She called fifty former customers and simply asked them."
+        ],
+        [
+          "M",
+          "Thirty-one gave the same answer: in the morning, there are no bikes near their homes, and in the evening, there’s nowhere to park near their offices."
+        ],
+        [
+          "M",
+          "We have four thousand bikes. They’re just never where people want them."
+        ],
+        [
+          "M",
+          "So here’s the plan: instead of spending the budget on new bikes, we’ll hire eight more drivers to move the ones we’ve got at night."
+        ],
+        [
+          "M",
+          "Human Resources will post the jobs tomorrow."
+        ]
+      ],
+      "lines_fr": [
+        "Bon, voyons pourquoi les gens quittent notre service de vélos partagés.",
+        "Nous avons toujours supposé que c’était le prix. Le mois dernier, nous l’avons donc baissé, et presque rien n’a changé.",
+        "Puis Philippa a eu une meilleure idée. Elle a appelé cinquante anciens clients et leur a tout simplement posé la question.",
+        "Trente et un ont donné la même réponse : le matin, il n’y a pas de vélos près de chez eux, et le soir, plus de place où se garer près de leur bureau.",
+        "Nous avons quatre mille vélos. Ils ne sont simplement jamais là où les gens les veulent.",
+        "Voici donc le plan : au lieu de consacrer le budget à de nouveaux vélos, nous embaucherons huit chauffeurs de plus pour déplacer la nuit ceux que nous avons.",
+        "Les ressources humaines publieront les offres demain."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "How did the company find out about a problem?",
+          "opts": [
+            "By lowering its prices",
+            "By contacting former customers",
+            "By counting its bicycles at night",
+            "By comparing itself with competitors"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Philippa a appelé cinquante anciens clients. La baisse de prix, elle, n’a rien appris : *almost nothing changed*.",
+          "ev": [
+            "She called fifty former customers and simply asked them."
+          ],
+          "q_fr": "Comment l’entreprise a-t-elle découvert un problème ?"
+        },
+        {
+          "q": "What does the speaker imply when he says, “We have four thousand bikes”?",
+          "opts": [
+            "The number of bicycles is sufficient.",
+            "The company has grown too quickly.",
+            "The bicycles are in poor condition.",
+            "The service is popular in the evening."
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "La suite l’explique : *They’re just never where people want them*. Il y en a assez, mais ils sont mal répartis ; inutile d’en acheter.",
+          "ev": [
+            "We have four thousand bikes.",
+            "They’re just never where people want them."
+          ],
+          "q_fr": "Que laisse entendre l’intervenant quand il dit « nous avons quatre mille vélos » ?"
+        },
+        {
+          "q": "What does the company plan to do?",
+          "opts": [
+            "Purchase newer bicycles",
+            "Build larger parking areas",
+            "Offer rides at a lower price",
+            "Employ additional workers"
+          ],
+          "ans": "D",
+          "type": "action",
+          "expl": "*We’ll hire eight more drivers* pour déplacer les vélos la nuit, au lieu d’acheter de nouveaux vélos.",
+          "ev": [
+            "So here’s the plan: instead of spending the budget on new"
+          ],
+          "q_fr": "Que prévoit l’entreprise ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-004",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "In local news, the old flour mill on Canal Street will open its doors again this Saturday, for the first time in nineteen years."
+        ],
+        [
+          "W",
+          "The four-story brick building now houses an indoor market with twenty-six stalls, most of them run by people starting their first business."
+        ],
+        [
+          "W",
+          "Rents have been kept low thanks to a grant from the county."
+        ],
+        [
+          "W",
+          "Architect Johanna Bridgewater told us the hardest part was the great wooden water wheel, which she was determined to keep."
+        ],
+        [
+          "W",
+          "It took a team of carpenters seven months, but the wheel is turning again, and it produces enough power to light the whole market."
+        ],
+        [
+          "W",
+          "Parking in the area is limited, so the city is running a free shuttle bus from the train station all weekend."
+        ]
+      ],
+      "lines_fr": [
+        "Dans l’actualité locale, l’ancien moulin à farine de Canal Street rouvrira ses portes ce samedi, pour la première fois depuis dix-neuf ans.",
+        "Ce bâtiment en brique de quatre étages abrite désormais un marché couvert de vingt-six étals, tenus pour la plupart par des gens qui créent leur première entreprise.",
+        "Les loyers ont pu rester bas grâce à une subvention du comté.",
+        "L’architecte Johanna Bridgewater nous a confié que le plus difficile avait été la grande roue à eau en bois, qu’elle tenait absolument à conserver.",
+        "Il a fallu sept mois à une équipe de charpentiers, mais la roue tourne de nouveau, et elle produit assez d’électricité pour éclairer tout le marché.",
+        "Le stationnement est limité dans le quartier ; la ville met donc en place une navette gratuite depuis la gare tout le week-end."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the news report about?",
+          "opts": [
+            "A plan to clean a canal",
+            "A new use for an old building",
+            "The closing of a local factory",
+            "A shortage of flour in bakeries"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "L’ancien moulin devient un marché couvert. La farine et le canal rappellent seulement ce qu’il était et où il se trouve.",
+          "ev": [
+            "The four-story brick building now houses an indoor market with twenty-six"
+          ],
+          "q_fr": "De quoi parle ce reportage ?"
+        },
+        {
+          "q": "What does the speaker say about the water wheel?",
+          "opts": [
+            "It was replaced by a modern copy.",
+            "It is too damaged to turn.",
+            "It was paid for by the stall owners.",
+            "It supplies electricity to the market."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*It produces enough power to light the whole market.* La roue d’origine a été restaurée, à la demande de l’architecte.",
+          "ev": [
+            "It took a team of carpenters seven months, but the wheel"
+          ],
+          "q_fr": "Que dit l’intervenante de la roue à eau ?"
+        },
+        {
+          "q": "How are visitors encouraged to travel to the event?",
+          "opts": [
+            "By boat",
+            "By car",
+            "By bicycle",
+            "By bus"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Les places de stationnement sont rares, et la ville propose *a free shuttle bus from the train station*.",
+          "ev": [
+            "Parking in the area is limited, so the city is running"
+          ],
+          "q_fr": "Comment encourage-t-on les visiteurs à venir ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-005",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "How many times a year do you actually use your electric drill?"
+        ],
+        [
+          "M",
+          "If the answer is “twice,” you’re like most people."
+        ],
+        [
+          "M",
+          "That’s why we started the Borrowdale Tool Library."
+        ],
+        [
+          "M",
+          "For twenty-five dollars a year, members can take home any of our nine hundred tools, from hedge cutters to sewing machines, and keep them for up to a week."
+        ],
+        [
+          "M",
+          "Never used one before? No problem. Our volunteers are retired carpenters, electricians, and tailors, and they love to explain."
+        ],
+        [
+          "M",
+          "This Sunday, come and meet them at our open house."
+        ],
+        [
+          "M",
+          "Bring something that’s broken, and they’ll help you fix it, free of charge."
+        ],
+        [
+          "M",
+          "And if you have a tool gathering dust in your garage, donate it to us and your first year of membership is on the house."
+        ]
+      ],
+      "lines_fr": [
+        "Combien de fois par an utilisez-vous vraiment votre perceuse ?",
+        "Si la réponse est « deux fois », vous êtes comme la plupart des gens.",
+        "C’est pour cela que nous avons créé la bibliothèque d’outils de Borrowdale.",
+        "Pour vingt-cinq dollars par an, les membres peuvent emprunter n’importe lequel de nos neuf cents outils, du taille-haie à la machine à coudre, et les garder jusqu’à une semaine.",
+        "Vous n’en avez jamais utilisé ? Pas de problème. Nos bénévoles sont des charpentiers, des électriciens et des tailleurs à la retraite, et ils adorent expliquer.",
+        "Dimanche, venez les rencontrer lors de notre journée portes ouvertes.",
+        "Apportez un objet cassé, et ils vous aideront à le réparer gratuitement.",
+        "Et si un outil prend la poussière dans votre garage, donnez-le-nous : votre première année d’adhésion sera offerte."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What can members of the organization do?",
+          "opts": [
+            "Buy tools at a discount",
+            "Rent a workshop",
+            "Borrow equipment",
+            "Take classes to become an electrician"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Members can take home any of our nine hundred tools* et les garder une semaine : c’est un prêt. Les électriciens à la retraite y sont bénévoles.",
+          "ev": [
+            "For twenty-five dollars a year, members can take home any of"
+          ],
+          "q_fr": "Que peuvent faire les membres de l’association ?"
+        },
+        {
+          "q": "What does the speaker mention about the volunteers?",
+          "opts": [
+            "They work only on Sundays.",
+            "They each own hundreds of tools.",
+            "They are former professionals.",
+            "They are paid for their advice."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Retired carpenters, electricians, and tailors* : d’anciens professionnels. Le dimanche n’est que le jour des portes ouvertes.",
+          "ev": [
+            "Our volunteers are retired carpenters, electricians, and tailors, and they love"
+          ],
+          "q_fr": "Que dit l’intervenant des bénévoles ?"
+        },
+        {
+          "q": "How can someone receive a free membership?",
+          "opts": [
+            "By bringing in a broken object",
+            "By giving a tool to the organization",
+            "By attending an open house",
+            "By repairing something for a neighbor"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Donate it to us and your first year of membership is on the house* : en donnant un outil. L’objet cassé, lui, est réparé gratuitement.",
+          "ev": [
+            "And if you have a tool gathering dust in your garage,"
+          ],
+          "q_fr": "Comment obtenir une adhésion gratuite ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-006",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "This is where it all happens."
+        ],
+        [
+          "W",
+          "Every night at eleven, the finished pages arrive from the newsroom, and by half past one, sixty thousand copies of the Harbor Gazette are on their way out of that door."
+        ],
+        [
+          "W",
+          "The press you see behind me is as long as a tennis court, and it needs only four people to run it. When my father worked here, it took thirty."
+        ],
+        [
+          "W",
+          "You’ll be able to see it running from the glass gallery upstairs."
+        ],
+        [
+          "W",
+          "Please don’t lean on the rolls of paper as we pass. They weigh over a ton each, and the ink comes off on your clothes."
+        ],
+        [
+          "W",
+          "At the end, you’ll each get tomorrow’s paper, several hours before anybody else in town."
+        ]
+      ],
+      "lines_fr": [
+        "C’est ici que tout se passe.",
+        "Chaque soir à vingt-trois heures, les pages terminées arrivent de la rédaction, et dès une heure et demie, soixante mille exemplaires de la « Harbor Gazette » sortent par cette porte.",
+        "La presse que vous voyez derrière moi est aussi longue qu’un court de tennis, et quatre personnes suffisent pour la faire fonctionner. Quand mon père travaillait ici, il en fallait trente.",
+        "Vous pourrez la voir tourner depuis la galerie vitrée, à l’étage.",
+        "Ne vous appuyez pas sur les rouleaux de papier au passage, s’il vous plaît. Ils pèsent plus d’une tonne chacun, et l’encre tache les vêtements.",
+        "À la fin, vous recevrez chacun le journal de demain, plusieurs heures avant tout le monde en ville."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Where does the talk most likely take place?",
+          "opts": [
+            "At a tennis club",
+            "At a paper recycling center",
+            "At a television station",
+            "At a printing plant"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Une presse, des rouleaux de papier, soixante mille exemplaires d’un journal : c’est une imprimerie. Le court de tennis sert seulement à donner la taille de la machine.",
+          "ev": [
+            "The press you see behind me is as long as a"
+          ],
+          "q_fr": "Où cette présentation a-t-elle sans doute lieu ?"
+        },
+        {
+          "q": "What does the speaker say has changed since her father’s time?",
+          "opts": [
+            "The newspaper sells fewer copies.",
+            "The pages arrive later at night.",
+            "Fewer workers are needed.",
+            "Visitors are no longer allowed downstairs."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Quatre personnes au lieu de trente font tourner la presse. Elle ne compare ni les ventes ni les horaires.",
+          "ev": [
+            "When my father worked here, it took thirty."
+          ],
+          "q_fr": "Qu’est-ce qui a changé, selon l’intervenante, depuis l’époque de son père ?"
+        },
+        {
+          "q": "What will the listeners receive at the end?",
+          "opts": [
+            "A copy of a newspaper",
+            "A piece of clothing",
+            "A photograph of the gallery",
+            "A ticket for another tour"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*You’ll each get tomorrow’s paper*, avant tout le monde. Les vêtements sont ceux que l’encre risque de tacher.",
+          "ev": [
+            "At the end, you’ll each get tomorrow’s paper, several hours before"
+          ],
+          "q_fr": "Que recevront les visiteurs à la fin ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-007",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "When the organizers of this sales conference told me they’d invited a mountain climber, I had my doubts."
+        ],
+        [
+          "M",
+          "Then I read Solveig Aasen’s book on the flight here, and I’ve changed my mind."
+        ],
+        [
+          "M",
+          "Ms. Aasen has reached the top of eleven of the world’s highest mountains."
+        ],
+        [
+          "M",
+          "But what impressed me most is the chapter about the one she didn’t climb."
+        ],
+        [
+          "M",
+          "With two hundred meters to go and perfect weather, she told her team to turn back, because one of them was getting slower."
+        ],
+        [
+          "M",
+          "Everyone came home. I think there’s a lesson there for anybody who leads a team."
+        ],
+        [
+          "M",
+          "After her talk, she’ll be signing books in the lobby. They’re sold out in most shops, so I’d get in line early."
+        ],
+        [
+          "M",
+          "Please welcome Solveig Aasen."
+        ]
+      ],
+      "lines_fr": [
+        "Quand les organisateurs de ce congrès de vendeurs m’ont dit avoir invité une alpiniste, j’ai eu des doutes.",
+        "Puis j’ai lu le livre de Solveig Aasen dans l’avion, et j’ai changé d’avis.",
+        "Mme Aasen a atteint le sommet de onze des plus hautes montagnes du monde.",
+        "Mais ce qui m’a le plus impressionné, c’est le chapitre sur celle qu’elle n’a pas gravie.",
+        "À deux cents mètres du but, par un temps parfait, elle a dit à son équipe de faire demi-tour, parce que l’un d’eux ralentissait.",
+        "Tout le monde est rentré. Je crois qu’il y a là une leçon pour tous ceux qui dirigent une équipe.",
+        "Après son intervention, elle dédicacera ses livres dans le hall. Ils sont épuisés dans la plupart des librairies ; à votre place, je ferais la queue tôt.",
+        "Merci d’accueillir Solveig Aasen."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who is the audience for this talk?",
+          "opts": [
+            "Sales professionals",
+            "Mountain guides",
+            "Bookstore owners",
+            "Airline employees"
+          ],
+          "ans": "A",
+          "type": "sujet",
+          "expl": "*This sales conference* : ce sont des commerciaux. D’où le doute de l’orateur quand il a appris qu’on avait invité une alpiniste.",
+          "ev": [
+            "When the organizers of this sales conference told me they’d invited"
+          ],
+          "q_fr": "À qui s’adresse cette présentation ?"
+        },
+        {
+          "q": "What does the speaker admire about Ms. Aasen?",
+          "opts": [
+            "The speed at which she climbs",
+            "Her ability to predict the weather",
+            "The number of books she has written",
+            "A decision she made for her team"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Elle a fait demi-tour tout près du sommet parce qu’un équipier ralentissait, et *everyone came home*. C’est ce chapitre qui l’a le plus marqué, plus que les onze sommets.",
+          "ev": [
+            "But what impressed me most is the chapter about the one",
+            "With two hundred meters to go and perfect weather, she told"
+          ],
+          "q_fr": "Qu’est-ce que l’intervenant admire chez Mme Aasen ?"
+        },
+        {
+          "q": "What does the speaker recommend?",
+          "opts": [
+            "Reading a book during a flight",
+            "Arriving early for a book signing",
+            "Saving questions for the end",
+            "Ordering a book from a shop"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*I’d get in line early* : le livre est épuisé presque partout, il y aura du monde. C’est lui qui a lu le livre dans l’avion.",
+          "ev": [
+            "They’re sold out in most shops, so I’d get in line"
+          ],
+          "q_fr": "Que recommande l’intervenant ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-008",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Thank you all for getting up so early to help with the city marathon."
+        ],
+        [
+          "W",
+          "You’ll be in charge of the water station at kilometer thirty, which is where a lot of runners start to struggle."
+        ],
+        [
+          "W",
+          "Fill the cups only halfway. A full one ends up on their shoes."
+        ],
+        [
+          "W",
+          "Hold it out flat on your palm, so they can grab it without slowing down."
+        ],
+        [
+          "W",
+          "They’ll drop the cups on the road, and that’s fine. We sweep once the last runner has gone by, not before."
+        ],
+        [
+          "W",
+          "If somebody looks unwell, don’t try to help on your own. Raise the red flag that’s on the table, and a medic on a bicycle will be there in two minutes."
+        ],
+        [
+          "W",
+          "Now, who’s willing to wear the giant water bottle costume?"
+        ]
+      ],
+      "lines_fr": [
+        "Merci à tous de vous être levés si tôt pour aider au marathon de la ville.",
+        "Vous serez chargés du point d’eau du trentième kilomètre, là où beaucoup de coureurs commencent à souffrir.",
+        "Ne remplissez les gobelets qu’à moitié. Plein, il finit sur leurs chaussures.",
+        "Tendez-le à plat sur la paume, pour qu’ils puissent l’attraper sans ralentir.",
+        "Ils jetteront les gobelets sur la route, et ce n’est pas grave. On balaie quand le dernier coureur est passé, pas avant.",
+        "Si quelqu’un a l’air mal en point, n’essayez pas d’aider seuls. Levez le drapeau rouge posé sur la table, et un secouriste à vélo sera là en deux minutes.",
+        "Bon, qui veut bien porter le costume de bouteille d’eau géante ?"
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who most likely are the listeners?",
+          "opts": [
+            "Runners preparing for a race",
+            "Doctors at a city hospital",
+            "Volunteers at a sports event",
+            "Workers for a street cleaning service"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Ils tiennent un point d’eau sur le parcours du marathon. Les coureurs sont ceux qu’ils vont servir, et le balayage n’est qu’une partie de leur tâche.",
+          "ev": [
+            "You’ll be in charge of the water station at kilometer thirty,"
+          ],
+          "q_fr": "Qui sont sans doute les auditeurs ?"
+        },
+        {
+          "q": "Why should the cups be only half full?",
+          "opts": [
+            "To avoid spilling water on runners",
+            "To make sure nobody drinks too quickly",
+            "To save water for later in the day",
+            "To make the cups easier to stack"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*A full one ends up on their shoes* : plein, le gobelet déborde sur le coureur. Il n’est pas question d’économiser l’eau.",
+          "ev": [
+            "A full one ends up on their shoes."
+          ],
+          "q_fr": "Pourquoi faut-il remplir les gobelets à moitié seulement ?"
+        },
+        {
+          "q": "What should the listeners do if a runner seems sick?",
+          "opts": [
+            "Offer some food",
+            "Give a signal",
+            "Call a hospital",
+            "Walk beside the runner"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*Raise the red flag* : on lève le drapeau et un secouriste arrive. On ne doit pas aider seul.",
+          "ev": [
+            "Raise the red flag that’s on the table, and a medic"
+          ],
+          "q_fr": "Que faire si un coureur semble malade ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-009",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Hello, this is Kwabena from the Riverside Convention Center, with some last-minute information for everybody exhibiting at the Home and Garden Show."
+        ],
+        [
+          "M",
+          "The cheapest parking area, which we recommended in our e-mail, is under water after the weekend’s storms and will stay closed all week."
+        ],
+        [
+          "M",
+          "Please use the twelve-dollar one instead. We’ll pay the difference, so keep your tickets."
+        ],
+        [
+          "M",
+          "It’s a longer walk to the main hall, but a small electric train will run every ten minutes from seven in the morning."
+        ],
+        [
+          "M",
+          "Drivers who are unloading plants or furniture can still go straight to the loading doors, but for no longer than half an hour."
+        ],
+        [
+          "M",
+          "We’re expecting a record number of visitors, so please be set up by nine."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, ici Kwabena, du centre de congrès Riverside, avec des informations de dernière minute pour tous les exposants du salon de la maison et du jardin.",
+        "Le parking le moins cher, que nous recommandions dans notre courriel, est sous l’eau depuis les tempêtes du week-end et restera fermé toute la semaine.",
+        "Utilisez plutôt celui à douze dollars. Nous paierons la différence ; gardez donc vos tickets.",
+        "Il faut marcher davantage jusqu’au hall principal, mais un petit train électrique passera toutes les dix minutes à partir de sept heures.",
+        "Les conducteurs qui déchargent des plantes ou des meubles peuvent toujours aller directement aux portes de chargement, mais pour une demi-heure au plus.",
+        "Nous attendons un nombre record de visiteurs ; soyez donc installés pour neuf heures."
+      ],
+      "graphic": {
+        "title": "Riverside Convention Center: Parking",
+        "rows": [
+          [
+            "Area",
+            "Price per Day"
+          ],
+          [
+            "North",
+            "$12"
+          ],
+          [
+            "East",
+            "$18"
+          ],
+          [
+            "South",
+            "$9"
+          ],
+          [
+            "West",
+            "$25"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Look at the graphic. Which parking area should the exhibitors use?",
+          "opts": [
+            "North",
+            "East",
+            "South",
+            "West"
+          ],
+          "ans": "A",
+          "type": "graphique",
+          "expl": "*The twelve-dollar one* : dans le tableau, 12 dollars correspond au parking nord. Le moins cher, au sud, est inondé.",
+          "ev": [
+            "Please use the twelve-dollar one instead.",
+            "North"
+          ],
+          "q_fr": "Regardez le document. Quel parking les exposants doivent-ils utiliser ?"
+        },
+        {
+          "q": "Why should the listeners keep their tickets?",
+          "opts": [
+            "To ride on a small train",
+            "To enter the main hall",
+            "To use the loading doors",
+            "To receive some money back"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*We’ll pay the difference* : on leur rendra ce qu’ils ont payé en plus. Aucun ticket n’est demandé pour le petit train.",
+          "ev": [
+            "We’ll pay the difference, so keep your tickets."
+          ],
+          "q_fr": "Pourquoi les exposants doivent-ils garder leurs tickets ?"
+        },
+        {
+          "q": "What is limited to 30 minutes?",
+          "opts": [
+            "Access to the loading doors",
+            "Parking in the east area",
+            "The wait for a train",
+            "Visits to each stand"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les portes de chargement restent ouvertes, *but for no longer than half an hour*. Le train, lui, passe toutes les dix minutes.",
+          "ev": [
+            "Drivers who are unloading plants or furniture can still go straight"
+          ],
+          "q_fr": "Qu’est-ce qui est limité à trente minutes ?"
+        }
+      ]
+    },
+    {
+      "id": "4xc-010",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Hello again, food lovers! I’m Bernadine, your host on the cooking stage."
+        ],
+        [
+          "W",
+          "Wasn’t that soup wonderful? A big thank-you to Amadou, who’ll be selling his cookbook at stand forty."
+        ],
+        [
+          "W",
+          "Now, our next chef has called to say her van is stuck behind a tractor, so we’re moving the curry up."
+        ],
+        [
+          "W",
+          "Livia will make her pasta at two o’clock instead."
+        ],
+        [
+          "W",
+          "For the curry, we need three people from the audience to chop vegetables."
+        ],
+        [
+          "W",
+          "You don’t have to be fast. Just be careful. Our first-aid box is very small!"
+        ],
+        [
+          "W",
+          "If you’d like to join in, come up to the side of the stage, and my assistant will give you an apron."
+        ]
+      ],
+      "lines_fr": [
+        "Rebonjour, amis gourmands ! Je suis Bernadine, votre animatrice de la scène de cuisine.",
+        "N’était-ce pas une soupe merveilleuse ? Un grand merci à Amadou, qui vendra son livre de cuisine au stand quarante.",
+        "Notre prochaine cheffe vient d’appeler : sa camionnette est coincée derrière un tracteur. Nous avançons donc le curry.",
+        "Livia fera ses pâtes à quatorze heures à la place.",
+        "Pour le curry, il nous faut trois personnes du public pour couper les légumes.",
+        "Pas besoin d’être rapide. Soyez simplement prudents. Notre trousse de secours est toute petite !",
+        "Si vous voulez participer, venez sur le côté de la scène, et mon assistant vous donnera un tablier."
+      ],
+      "graphic": {
+        "title": "Cooking Stage: Saturday",
+        "rows": [
+          [
+            "Time",
+            "Dish",
+            "Chef"
+          ],
+          [
+            "11:00",
+            "Fish soup",
+            "Amadou Keita"
+          ],
+          [
+            "12:30",
+            "Fresh pasta",
+            "Livia Carraro"
+          ],
+          [
+            "2:00",
+            "Vegetable curry",
+            "Priyanka Nair"
+          ],
+          [
+            "3:30",
+            "Apple tart",
+            "Denis Maes"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Why has the schedule been changed?",
+          "opts": [
+            "Some ingredients are missing.",
+            "A chef has been held up.",
+            "A cooking stage is being cleaned.",
+            "A dish took too long to prepare."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "La camionnette de la cheffe est *stuck behind a tractor* : elle aura du retard. La soupe, elle, est terminée.",
+          "ev": [
+            "Now, our next chef has called to say her van is"
+          ],
+          "q_fr": "Pourquoi le programme a-t-il été modifié ?"
+        },
+        {
+          "q": "Look at the graphic. Who will cook next?",
+          "opts": [
+            "Amadou Keita",
+            "Livia Carraro",
+            "Priyanka Nair",
+            "Denis Maes"
+          ],
+          "ans": "C",
+          "type": "graphique",
+          "expl": "On avance le curry, que le programme attribue à Priyanka Nair. Livia Carraro, prévue à 12 h 30, passera à 14 heures.",
+          "ev": [
+            "Livia will make her pasta at two o’clock instead.",
+            "Priyanka Nair"
+          ],
+          "q_fr": "Regardez le document. Qui va cuisiner ensuite ?"
+        },
+        {
+          "q": "Why does the speaker say, “Our first-aid box is very small”?",
+          "opts": [
+            "To remind volunteers to be careful",
+            "To ask for some medical supplies",
+            "To explain why a chef is absent",
+            "To show that the stage is crowded"
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Les volontaires vont couper des légumes : elle plaisante pour qu’ils fassent attention (*Just be careful*). La cheffe absente est seulement retardée par un tracteur.",
+          "ev": [
+            "Just be careful.",
+            "Our first-aid box is very small!"
+          ],
+          "q_fr": "Pourquoi l’intervenante dit-elle « notre trousse de secours est toute petite » ?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1327 @@
+{
+  "sets": [
+    {
+      "id": "7xb-001",
+      "docs": [
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Leocadia Brenner (10:41 A.M.): Small problem. The cooling system in the van has stopped working.\nFemi Alade (10:42 A.M.): With the salmon inside? How far are you from the museum?\nLeocadia Brenner (10:43 A.M.): Twenty-five minutes, if the traffic is kind. It’s already eleven degrees in the back.\nFemi Alade (10:44 A.M.): There’s a fish market on Water Street. You’re practically in front of it.\nLeocadia Brenner (10:45 A.M.): You’re right! I’ll ask them for some ice.\nFemi Alade (10:46 A.M.): Keep the receipt so we can pay you back. I’ll warn our cooks. They’re already setting up for the lunch, and they’ll want to check everything.\nLeocadia Brenner (10:52 A.M.): Done. I got two bags, and they wouldn’t take any money. We should order from them next time.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Leocadia Brenner (10 h 41) : Petit problème. Le système de refroidissement de la camionnette est en panne.\nFemi Alade (10 h 42) : Avec le saumon dedans ? Tu es loin du musée ?\nLeocadia Brenner (10 h 43) : À vingt-cinq minutes, si la circulation est clémente. Il fait déjà onze degrés à l’arrière.\nFemi Alade (10 h 44) : Il y a un marché aux poissons dans Water Street. Tu es pratiquement devant.\nLeocadia Brenner (10 h 45) : Tu as raison ! Je vais leur demander de la glace.\nFemi Alade (10 h 46) : Garde le reçu pour qu’on te rembourse. Je préviens nos cuisiniers. Ils s’installent déjà pour le déjeuner, et ils voudront tout vérifier.\nLeocadia Brenner (10 h 52) : C’est fait. J’ai eu deux sacs, et ils n’ont pas voulu d’argent. On devrait commander chez eux la prochaine fois."
+      ],
+      "questions": [
+        {
+          "q": "At 10:44 A.M., why does Mr. Alade most likely write, “There’s a fish market on Water Street”?",
+          "opts": [
+            "To change the place of a delivery",
+            "To explain why traffic is heavy",
+            "To suggest where to find help",
+            "To recommend a different menu"
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Le froid est en panne, et une poissonnerie a forcément de la glace : Leocadia le comprend aussitôt. La livraison se fait toujours au musée.",
+          "ev": [
+            "You’re practically in front of it.",
+            "I’ll ask them for some ice."
+          ],
+          "q_fr": "À 10 h 44, pourquoi M. Alade écrit-il sans doute « Il y a un marché aux poissons dans Water Street » ?"
+        },
+        {
+          "q": "What kind of business do the writers most likely work for?",
+          "opts": [
+            "An art museum",
+            "A catering company",
+            "A seafood market",
+            "A repair garage"
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "Ils livrent du saumon à leurs cuisiniers, qui préparent un déjeuner au musée : c’est un traiteur. Le marché aux poissons est une autre entreprise, chez qui ils pourraient commander.",
+          "ev": [
+            "They’re already setting up for the lunch, and they’ll",
+            "With the salmon inside?"
+          ],
+          "q_fr": "Pour quel type d’entreprise travaillent-ils sans doute ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-002",
+      "docs": [
+        {
+          "kind": "avis",
+          "title": "Fernley Community Garden: Saving Water",
+          "text": "Because of the dry spring, the following rules will apply to all plots from June 1 until further notice.\n\nPlots may be watered only before 8:00 A.M. or after 7:00 P.M. Hoses are not allowed. Please use one of the green watering cans by the gate, and put it back when you have finished. What we collect from the roof of the toolshed whenever it rains is stored in two barrels and may be used at any hour.\n\nIf you are going away, tie a yellow ribbon to your fence, and a member of the committee will look after your plants. There is no charge for this service, but a jar of homemade jam is always welcome.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Jardin communautaire de Fernley : économiser l’eau\nEn raison du printemps sec, les règles suivantes s’appliqueront à toutes les parcelles à partir du 1er juin et jusqu’à nouvel ordre.\n\nLes parcelles ne peuvent être arrosées qu’avant 8 h ou après 19 h. Les tuyaux d’arrosage sont interdits. Utilisez l’un des arrosoirs verts près du portail, et remettez-le en place quand vous avez fini. L’eau que nous recueillons du toit de la cabane à outils chaque fois qu’il pleut est conservée dans deux tonneaux et peut être utilisée à toute heure.\n\nSi vous partez, nouez un ruban jaune à votre clôture, et un membre du comité s’occupera de vos plantes. Ce service est gratuit, mais un pot de confiture maison est toujours le bienvenu."
+      ],
+      "questions": [
+        {
+          "q": "What can gardeners use at noon?",
+          "opts": [
+            "A hose near the gate",
+            "Water from the kitchen tap",
+            "Nothing at all",
+            "Rainwater from the barrels"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "L’eau de pluie conservée dans les tonneaux *may be used at any hour*. Les autres arrosages se font tôt le matin ou le soir, et les tuyaux sont interdits.",
+          "ev": [
+            "What we collect from the roof of the toolshed"
+          ],
+          "q_fr": "Que peuvent utiliser les jardiniers à midi ?"
+        },
+        {
+          "q": "How can gardeners let the committee know that they will be absent?",
+          "opts": [
+            "By marking their fence",
+            "By returning a watering can",
+            "By offering some jam",
+            "By paying a small fee"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Il suffit d’attacher un ruban jaune à la clôture. La confiture est un remerciement facultatif, et le service est gratuit.",
+          "ev": [
+            "If you are going away, tie a yellow ribbon"
+          ],
+          "q_fr": "Comment les jardiniers peuvent-ils signaler leur absence au comité ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-003",
+      "docs": [
+        {
+          "kind": "publicité",
+          "title": "Hens on Loan",
+          "text": "Fresh eggs from your own garden? It’s easier than you think. We bring you two friendly hens, a wooden henhouse, and enough feed for the whole season. We’ll even show you how to pick them up without losing your dignity.\n\nKeep them from April to September. When the cold weather comes, we take everything away again, and the birds spend the winter on our farm. Fallen in love? Reserve the same pair for next year.\n\nThe price is $380, and schools pay half. We serve all addresses within sixty kilometers of Barnaby.\n\nGoing away in the summer? A weekend is no trouble for a hen. For longer trips, bring them back to us, and we’ll look after them for $5 a day.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Poules en prêt\nDes œufs frais de votre propre jardin ? C’est plus facile qu’on ne le croit. Nous vous apportons deux gentilles poules, un poulailler en bois et de quoi les nourrir toute la saison. Nous vous montrerons même comment les prendre dans vos bras sans perdre votre dignité.\n\nGardez-les d’avril à septembre. Quand le froid arrive, nous remportons le tout, et les poules passent l’hiver à la ferme. Vous êtes tombé sous le charme ? Réservez le même couple pour l’année suivante.\n\nLe prix est de 380 dollars, et les écoles paient moitié prix. Nous desservons toutes les adresses à moins de soixante kilomètres de Barnaby.\n\nVous partez en été ? Un week-end ne pose aucun problème à une poule. Pour les voyages plus longs, rapportez-les-nous : nous nous en occuperons pour 5 dollars par jour."
+      ],
+      "questions": [
+        {
+          "q": "According to the advertisement, what happens at the end of the season?",
+          "opts": [
+            "The company collects the hens.",
+            "The customer builds a warmer shelter.",
+            "The birds are given to a school.",
+            "The price is reduced by half."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*When the cold weather comes, we take everything away again* : la ferme les reprend pour l’hiver. Les écoles ont seulement droit au demi-tarif.",
+          "ev": [
+            "When the cold weather comes, we take everything away"
+          ],
+          "q_fr": "D’après la publicité, que se passe-t-il à la fin de la saison ?"
+        },
+        {
+          "q": "What is NOT included in the price of $380?",
+          "opts": [
+            "A place for the hens to sleep",
+            "Care during long vacations",
+            "A supply of food",
+            "A short demonstration"
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "La garde pendant les longs voyages coûte 5 dollars par jour. Le poulailler, la nourriture et la leçon pour bien les porter sont compris.",
+          "ev": [
+            "For longer trips, bring them back to us, and",
+            "We bring you two friendly hens, a wooden henhouse",
+            "We’ll even show you how to pick them up"
+          ],
+          "q_fr": "Qu’est-ce qui n’est PAS compris dans le prix de 380 dollars ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-004",
+      "docs": [
+        {
+          "kind": "formulaire",
+          "title": "Repair Ticket No. 2206",
+          "text": "Fell & Daughter, Watchmakers\nCustomer: Philomena Adeyinka\nReceived: February 3\nReady on: February 17\nItem: Silver pocket watch, about 1910\n\nCustomer’s comments: This belonged to my grandfather. It stops every night at around two o’clock, however carefully I wind it. Please do not polish the case, as I am fond of the scratches.\n\nWatchmaker’s notes: Dust and old oil removed. One wheel was badly worn, and since it is no longer manufactured, I had to make a new one by hand. Customer informed by telephone on February 9; she accepted the extra cost. – J. Fell",
+          "table": {
+            "title": "Work done",
+            "rows": [
+              [
+                "Work",
+                "Price"
+              ],
+              [
+                "Cleaning and oiling",
+                "$60"
+              ],
+              [
+                "New wheel",
+                "$85"
+              ]
+            ]
+          }
+        }
+      ],
+      "docs_fr": [
+        "Bon de réparation no 2206\nFell & Daughter, horlogers\nCliente : Philomena Adeyinka\nReçu le : 3 février\nPrêt le : 17 février\nObjet : montre de poche en argent, vers 1910\n\nRemarques de la cliente : elle appartenait à mon grand-père. Elle s’arrête chaque nuit vers deux heures, quel que soit le soin que je mets à la remonter. Merci de ne pas polir le boîtier : je tiens aux rayures.\n\nNotes de l’horloger : poussière et huile ancienne retirées. Une roue était très usée et, comme elle n’est plus fabriquée, j’ai dû en faire une neuve à la main. Cliente prévenue par téléphone le 9 février ; elle a accepté le supplément. – J. Fell\nTravaux effectués\nNettoyage et huilage : 60 dollars\nRoue neuve : 85 dollars"
+      ],
+      "questions": [
+        {
+          "q": "What did Ms. Adeyinka ask the watchmaker to do?",
+          "opts": [
+            "Remove the scratches from the case",
+            "Replace the glass of the watch",
+            "Look for information about its history",
+            "Leave some marks on the watch"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Please do not polish the case, as I am fond of the scratches* : elle veut garder les rayures. Les faire disparaître serait l’inverse de sa demande.",
+          "ev": [
+            "Please do not polish the case, as I am"
+          ],
+          "q_fr": "Qu’a demandé Mme Adeyinka à l’horloger ?"
+        },
+        {
+          "q": "What is suggested about the repair?",
+          "opts": [
+            "It was completed ahead of schedule.",
+            "It was more expensive than first planned.",
+            "It required a part from another shop.",
+            "It was paid for by a relative."
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "Il a fallu prévenir la cliente, qui *accepted the extra cost* : le prix a donc augmenté en cours de route. La roue a été faite à la main, pas achetée.",
+          "ev": [
+            "Customer informed by telephone on February 9; she accepted"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de la réparation ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-005",
+      "docs": [
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Wendeline Krebs, Krebs Umbrellas\nFrom: Matthias Odera, Long Field Films\nDate: March 2\nSubject: Filming at your workshop\n\nDear Ms. Krebs,\n\nMy company makes short documentaries about trades that are slowly vanishing, and I have just learned that yours is one of the last workshops in the country where umbrellas are sewn by hand. I would love to spend two days there with a camera in April.\n\nWe are a crew of three, and we travel light: no lamps, no cables, no director’s chair. Your employees could carry on as usual. I would also need about an hour of your time for an interview, if possible near a window.\n\nThe film will last twelve minutes and will be shown on public television in the fall. I am afraid we cannot pay a fee, but you would receive a copy and be free to use it on your Web site or at trade fairs.\n\nIf the idea appeals to you, may I come and look around on March 14? I will be in your area that week, finishing a film about a bell foundry.\n\nKind regards,\n\nMatthias Odera",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : Wendeline Krebs, Krebs Umbrellas\nDe : Matthias Odera, Long Field Films\nDate : 2 mars\nObjet : tournage dans votre atelier\n\nMadame,\n\nMa société réalise de courts documentaires sur les métiers qui disparaissent peu à peu, et je viens d’apprendre que votre atelier est l’un des derniers du pays où l’on coud les parapluies à la main. J’aimerais beaucoup y passer deux jours avec une caméra en avril.\n\nNous sommes une équipe de trois et voyageons léger : ni projecteurs, ni câbles, ni fauteuil de metteur en scène. Vos employés pourraient travailler comme d’habitude. J’aurais aussi besoin d’environ une heure de votre temps pour un entretien, si possible près d’une fenêtre.\n\nLe film durera douze minutes et sera diffusé à la télévision publique à l’automne. Nous ne pouvons malheureusement pas vous rémunérer, mais vous en recevriez une copie que vous seriez libre d’utiliser sur votre site ou dans des salons professionnels.\n\nSi l’idée vous séduit, puis-je venir visiter les lieux le 14 mars ? Je serai dans votre région cette semaine-là pour terminer un film sur une fonderie de cloches.\n\nCordialement,\n\nMatthias Odera"
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Odera write the e-mail?",
+          "opts": [
+            "To order some handmade umbrellas",
+            "To request access to a workplace",
+            "To apply for a job on a film crew",
+            "To invite Ms. Krebs to a screening"
+          ],
+          "ans": "B",
+          "type": "idee",
+          "expl": "Il souhaite filmer deux jours dans l’atelier de Mme Krebs. Le film existe seulement à l’état de projet : il n’y a pas encore de projection.",
+          "ev": [
+            "I would love to spend two days there with"
+          ],
+          "q_fr": "Pourquoi M. Odera a-t-il écrit ce courriel ?"
+        },
+        {
+          "q": "What does Mr. Odera offer Ms. Krebs?",
+          "opts": [
+            "A copy of the film",
+            "Payment for her time",
+            "A stand at a trade fair",
+            "New lighting for her workshop"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*You would receive a copy*, qu’elle pourra montrer sur son site ou dans des salons. Il précise justement qu’il ne peut pas payer.",
+          "ev": [
+            "I am afraid we cannot pay a fee, but"
+          ],
+          "q_fr": "Que propose M. Odera à Mme Krebs ?"
+        },
+        {
+          "q": "What is suggested about Mr. Odera?",
+          "opts": [
+            "He has already visited Ms. Krebs’s workshop.",
+            "He prefers to work on his own.",
+            "He is currently working on another film.",
+            "He owns a factory that makes bells."
+          ],
+          "ans": "C",
+          "type": "inference",
+          "expl": "Il termine *a film about a bell foundry* dans la région : un autre tournage est en cours. Son équipe compte trois personnes, et il ne connaît pas encore l’atelier.",
+          "ev": [
+            "I will be in your area that week, finishing"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de M. Odera ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-006",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Feathered Staff Keep Runways Clear",
+          "text": "CORBRIDGE, October 19 — The newest members of staff at Corbridge Airport work four-hour shifts, live on raw chicken, and have never missed a day. Since January, five trained hawks have been patrolling the runways to scare off the gulls that gather there.\n\nThe airport had tried everything else: recorded cries, colored lights, even a man with a drum. “The gulls got used to each of them within a week,” says wildlife officer Lucinda Adisa. “Nobody gets used to a hawk.”\n\nThe hawks rarely catch anything. Their mere shadow is enough. Over the past nine months, the number of collisions between birds and planes has fallen from thirty-one to four, saving airlines an estimated $600,000 in repairs.\n\nThe program costs $90,000 a year, most of which pays for the two handlers. A neighboring airport has asked to borrow the hawks, but Ms. Adisa declined. “They know this place now,” she says. “It’s theirs.”",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Des employés à plumes pour dégager les pistes\nCORBRIDGE, 19 octobre — Les dernières recrues de l’aéroport de Corbridge travaillent par équipes de quatre heures, se nourrissent de poulet cru et n’ont jamais manqué un jour. Depuis janvier, cinq faucons dressés patrouillent sur les pistes pour faire fuir les mouettes qui s’y rassemblent.\n\nL’aéroport avait tout essayé : des cris enregistrés, des lumières de couleur, et même un homme avec un tambour. « Les mouettes s’habituaient à chacun en une semaine, dit Lucinda Adisa, responsable de la faune. Personne ne s’habitue à un faucon. »\n\nLes faucons attrapent rarement quoi que ce soit. Leur ombre suffit. Ces neuf derniers mois, le nombre de collisions entre oiseaux et avions est passé de trente et une à quatre, ce qui a épargné aux compagnies environ 600 000 dollars de réparations.\n\nLe programme coûte 90 000 dollars par an, dont l’essentiel sert à payer les deux fauconniers. Un aéroport voisin a demandé à emprunter les faucons, mais Mme Adisa a refusé. « Ils connaissent cet endroit, maintenant, dit-elle. C’est chez eux. »"
+      ],
+      "questions": [
+        {
+          "q": "Why did the airport’s earlier methods fail?",
+          "opts": [
+            "They disturbed the airport’s passengers.",
+            "They were too expensive to continue.",
+            "The gulls stopped reacting to them.",
+            "The staff refused to work at night."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*The gulls got used to each of them within a week* : les oiseaux n’avaient plus peur. Le coût mentionné est celui du programme actuel.",
+          "ev": [
+            "“The gulls got used to each of them within"
+          ],
+          "q_fr": "Pourquoi les méthodes précédentes de l’aéroport ont-elles échoué ?"
+        },
+        {
+          "q": "The word “mere” in paragraph 3 is closest in meaning to",
+          "opts": [
+            "simple",
+            "dark",
+            "rapid",
+            "giant"
+          ],
+          "ans": "A",
+          "type": "vocab",
+          "expl": "*Their mere shadow is enough* : leur simple ombre, rien que leur ombre, suffit. *Dark* décrit bien une ombre, mais ce n’est pas le sens de *mere*.",
+          "ev": [
+            "Their mere shadow is enough."
+          ],
+          "q_fr": "Le mot *mere*, au troisième paragraphe, est le plus proche de"
+        },
+        {
+          "q": "According to the article, what has decreased since January?",
+          "opts": [
+            "The price of flights",
+            "The length of shifts",
+            "The salaries of the handlers",
+            "Damage to aircraft"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Les collisions sont passées de trente et une à quatre, ce qui évite aux compagnies des réparations. Les salaires des fauconniers sont la principale dépense du programme.",
+          "ev": [
+            "Over the past nine months, the number of collisions"
+          ],
+          "q_fr": "D’après l’article, qu’est-ce qui a diminué depuis janvier ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-007",
+      "docs": [
+        {
+          "kind": "note de service",
+          "title": null,
+          "text": "To: All staff, Brightmoor Software\nFrom: Anneliese Trudeau, Operations\nDate: May 30\nSubject: Wednesdays without meetings\n\nThree months ago, we agreed to keep Wednesdays free of meetings. Thank you to the 142 of you who completed our survey about the experiment.\n\nThe results are encouraging. Four out of five employees say that Wednesday is the day on which they complete their most demanding work, and nobody wants to return to the old system.\n\nThere is one drawback, however. The meetings have not vanished. Many of them have simply moved to Tuesday, when it has become almost impossible to find an empty room.\n\nWe will therefore continue until the end of the year, but with one addition. From June 10, no meeting may last more than forty minutes, whatever the day. The booking system will refuse longer reservations unless a department head has approved them.\n\nIf you have ideas for making meetings shorter, or for doing without them altogether, please post them on the staff forum.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : l’ensemble du personnel, Brightmoor Software\nDe : Anneliese Trudeau, opérations\nDate : 30 mai\nObjet : mercredis sans réunion\n\nIl y a trois mois, nous avons décidé de ne tenir aucune réunion le mercredi. Merci aux 142 d’entre vous qui ont répondu à notre enquête sur cette expérience.\n\nLes résultats sont encourageants. Quatre employés sur cinq disent que le mercredi est le jour où ils viennent à bout de leurs tâches les plus exigeantes, et personne ne veut revenir à l’ancien système.\n\nIl y a cependant un inconvénient. Les réunions n’ont pas disparu. Beaucoup ont simplement été déplacées au mardi, jour où il est devenu presque impossible de trouver une salle libre.\n\nNous continuerons donc jusqu’à la fin de l’année, mais avec un ajout. À partir du 10 juin, aucune réunion ne pourra durer plus de quarante minutes, quel que soit le jour. Le système de réservation refusera les réservations plus longues, sauf accord d’un chef de service.\n\nSi vous avez des idées pour raccourcir les réunions, ou pour s’en passer complètement, publiez-les sur le forum du personnel."
+      ],
+      "questions": [
+        {
+          "q": "What is the main purpose of the memo?",
+          "opts": [
+            "To invite employees to take part in a survey",
+            "To announce the end of a company policy",
+            "To explain how to use a booking system",
+            "To report on a trial and its next steps"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "La note résume les résultats de l’expérience, puis annonce qu’elle continue avec une règle de plus. L’enquête est déjà terminée.",
+          "ev": [
+            "We will therefore continue until the end of the"
+          ],
+          "q_fr": "Quel est le but principal de cette note ?"
+        },
+        {
+          "q": "What problem does Ms. Trudeau mention?",
+          "opts": [
+            "Rooms are scarce on certain days.",
+            "Employees work too late on Wednesdays.",
+            "The survey received too few answers.",
+            "Department heads disagree with each other."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les réunions se sont reportées sur le mardi, où les salles manquent. Elle remercie au contraire les 142 personnes qui ont répondu.",
+          "ev": [
+            "Many of them have simply moved to Tuesday, when"
+          ],
+          "q_fr": "Quel problème Mme Trudeau mentionne-t-elle ?"
+        },
+        {
+          "q": "What will change on June 10?",
+          "opts": [
+            "Meetings will be allowed on Wednesdays again.",
+            "A new staff forum will be opened.",
+            "All reservations will require approval.",
+            "The length of meetings will be limited."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*No meeting may last more than forty minutes.* L’accord d’un chef de service n’est nécessaire que pour aller au-delà.",
+          "ev": [
+            "From June 10, no meeting may last more than"
+          ],
+          "q_fr": "Qu’est-ce qui changera le 10 juin ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-008",
+      "docs": [
+        {
+          "kind": "discussion en ligne",
+          "title": null,
+          "text": "Yusra Halabi (2:15 P.M.): A question about the folding tent. A customer in Lisbon says the Portuguese instructions tell you to attach the roof before you put up the poles.\nGwendolyn Pryce (2:17 P.M.): Surely not. The English version says the opposite.\nDario Fontaine (2:18 P.M.): I have the leaflet in front of me. Steps 3 and 4 have been swapped, but only in Portuguese.\nYusra Halabi (2:19 P.M.): How many have gone out?\nGwendolyn Pryce (2:21 P.M.): About 1,800, all to one distributor. Another 3,000 are in the warehouse, and they leave on Thursday.\nDario Fontaine (2:22 P.M.): I can correct the leaflet in an hour, but the printer always needs three days.\nGwendolyn Pryce (2:23 P.M.): Why reprint it? A sticker did the trick for the camping stove.\nDario Fontaine (2:24 P.M.): True. I’ll design one right away.\nYusra Halabi (2:25 P.M.): Great. And I’ll write to the distributor, so they can put the right version on their Web site. Gwendolyn, could you find a few people to lend a hand in the warehouse tomorrow?\nGwendolyn Pryce (2:26 P.M.): Way ahead of you. Four have said yes.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Yusra Halabi (14 h 15) : Une question sur la tente pliante. Un client de Lisbonne dit que la notice en portugais demande de fixer le toit avant de monter les piquets.\nGwendolyn Pryce (14 h 17) : Sûrement pas. La version anglaise dit le contraire.\nDario Fontaine (14 h 18) : J’ai la notice sous les yeux. Les étapes 3 et 4 ont été inversées, mais seulement en portugais.\nYusra Halabi (14 h 19) : Combien sont parties ?\nGwendolyn Pryce (14 h 21) : Environ 1 800, toutes chez un seul distributeur. Il y en a encore 3 000 à l’entrepôt, et elles partent jeudi.\nDario Fontaine (14 h 22) : Je peux corriger la notice en une heure, mais il faut toujours trois jours à l’imprimeur.\nGwendolyn Pryce (14 h 23) : Pourquoi la réimprimer ? Un autocollant a suffi pour le réchaud de camping.\nDario Fontaine (14 h 24) : C’est vrai. J’en dessine un tout de suite.\nYusra Halabi (14 h 25) : Parfait. Et moi, j’écris au distributeur, pour qu’il mette la bonne version sur son site. Gwendolyn, tu pourrais trouver quelques personnes pour donner un coup de main à l’entrepôt demain ?\nGwendolyn Pryce (14 h 26) : J’ai pris de l’avance. Quatre ont dit oui."
+      ],
+      "questions": [
+        {
+          "q": "What is wrong with the instructions?",
+          "opts": [
+            "They describe a different tent.",
+            "Two steps are in the wrong order.",
+            "They were sent in the wrong language.",
+            "One page is missing."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Steps 3 and 4 have been swapped* : les deux étapes sont inversées. La langue est la bonne, c’est la version portugaise qui contient l’erreur.",
+          "ev": [
+            "Steps 3 and 4 have been swapped, but only"
+          ],
+          "q_fr": "Qu’est-ce qui ne va pas dans la notice ?"
+        },
+        {
+          "q": "What is suggested about the camping stove?",
+          "opts": [
+            "It is no longer being sold.",
+            "It was returned by many customers.",
+            "It is delivered with the tent.",
+            "Its leaflet also had to be corrected."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "*A sticker did the trick for the camping stove* : un autocollant a déjà servi à corriger la notice d’un autre produit. Rien ne dit qu’il ait été retiré ou renvoyé.",
+          "ev": [
+            "A sticker did the trick for the camping stove.",
+            "Why reprint it?"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet du réchaud de camping ?"
+        },
+        {
+          "q": "At 2:26 P.M., what does Ms. Pryce mean when she writes, “Way ahead of you”?",
+          "opts": [
+            "She will reach the warehouse first.",
+            "She has finished designing a sticker.",
+            "She has already found some helpers.",
+            "She wants the tents to leave earlier."
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "On lui demande de trouver du monde, et elle répond que quatre personnes ont déjà accepté. C’est Dario qui s’occupe de l’autocollant.",
+          "ev": [
+            "Gwendolyn, could you find a few people to lend",
+            "Four have said yes."
+          ],
+          "q_fr": "À 14 h 26, que veut dire Mme Pryce quand elle écrit « J’ai pris de l’avance » ?"
+        },
+        {
+          "q": "What will Ms. Halabi most likely do next?",
+          "opts": [
+            "Telephone a printing company",
+            "Contact a business partner",
+            "Travel to Lisbon",
+            "Update the English instructions"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*I’ll write to the distributor* : elle prévient l’entreprise qui a reçu les 1 800 tentes. Personne n’aura besoin de l’imprimeur.",
+          "ev": [
+            "And I’ll write to the distributor, so they can"
+          ],
+          "q_fr": "Que va sans doute faire Mme Halabi ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-009",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Open While the City Sleeps",
+          "text": "GRAYHAVEN — At three in the morning, most of Grayhaven is dark. On Foundry Street, however, a yellow door is wide open, and the smell of onion soup drifts as far as the corner. [1] This is the Owl’s Table, a restaurant that opens at ten at night and closes at six in the morning.\n\nIts founder, Tomasz Reed, was a nurse for eleven years. “I ate my dinners out of a machine,” he recalls. “I promised myself that one day there would be soup.” [2] Four banks turned him down, convinced that nobody would come. In the end, he borrowed the money from former colleagues.\n\nThey have not regretted it. Grayhaven has a hospital, a port, and a bus depot, and on a typical night the Owl’s Table welcomes some 220 guests. [3] Nurses sit beside dockworkers, and taxi drivers help students with their essays. The menu changes every day, and nothing costs more than twelve dollars.\n\nNext spring, Mr. Reed will add another service. Many people have told him that when you sleep until four in the afternoon, it is hard to find a dentist or get a haircut. He cannot help with their teeth, but from May, a barber will set up his chair in the back room. [4]",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Ouvert quand la ville dort\nGRAYHAVEN — À trois heures du matin, presque tout Grayhaven est plongé dans le noir. Dans Foundry Street, pourtant, une porte jaune est grande ouverte, et l’odeur de la soupe à l’oignon flotte jusqu’au coin de la rue. [1] C’est l’Owl’s Table, un restaurant qui ouvre à vingt-deux heures et ferme à six heures du matin.\n\nSon fondateur, Tomasz Reed, a été infirmier pendant onze ans. « Mon dîner sortait d’un distributeur, se souvient-il. Je me suis promis qu’un jour il y aurait de la soupe. » [2] Quatre banques lui ont dit non, persuadées que personne ne viendrait. Il a fini par emprunter l’argent à d’anciens collègues.\n\nIls ne l’ont pas regretté. Grayhaven a un hôpital, un port et un dépôt de bus, et l’Owl’s Table accueille quelque 220 convives lors d’une nuit ordinaire. [3] Des infirmières s’assoient à côté de dockers, et des chauffeurs de taxi aident des étudiants à rédiger leurs devoirs. La carte change tous les jours, et rien ne coûte plus de douze dollars.\n\nAu printemps prochain, M. Reed ajoutera un autre service. Beaucoup lui ont dit que, quand on dort jusqu’à seize heures, il est difficile de trouver un dentiste ou de se faire couper les cheveux. Il ne peut rien pour leurs dents, mais à partir de mai, un coiffeur installera son fauteuil dans l’arrière-salle. [4]"
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Reed most likely open the restaurant?",
+          "opts": [
+            "He knew what night workers lacked.",
+            "He had always wanted to be a chef.",
+            "A hospital asked him to do so.",
+            "A bank offered him a loan."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "Infirmier de nuit, il dînait *out of a machine* et s’était promis qu’un jour il y aurait de la soupe. Les banques, elles, ont refusé.",
+          "ev": [
+            "“I ate my dinners out of a machine,” he",
+            "“I promised myself that one day there would be"
+          ],
+          "q_fr": "Pourquoi M. Reed a-t-il sans doute ouvert ce restaurant ?"
+        },
+        {
+          "q": "Why did the banks reject Mr. Reed’s request?",
+          "opts": [
+            "They thought his prices were too low.",
+            "They considered the street unsafe.",
+            "They had already lent money to a rival.",
+            "They expected too few customers."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Convinced that nobody would come* : elles ne croyaient pas à la clientèle de nuit. Les prix bas sont mentionnés plus loin, sans rapport avec les banques.",
+          "ev": [
+            "Four banks turned him down, convinced that nobody would"
+          ],
+          "q_fr": "Pourquoi les banques ont-elles rejeté la demande de M. Reed ?"
+        },
+        {
+          "q": "What will the Owl’s Table offer from May?",
+          "opts": [
+            "Dental care",
+            "Haircuts",
+            "Writing classes",
+            "Lunch"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Un coiffeur s’installera dans l’arrière-salle. Pour les dents, M. Reed *cannot help*.",
+          "ev": [
+            "He cannot help with their teeth, but from May"
+          ],
+          "q_fr": "Que proposera l’Owl’s Table à partir de mai ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Some of them have eaten there every evening since it opened.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*Some of them* renvoie aux 220 convives, et *there* au restaurant, juste avant [3]. En [2], aucun nom au pluriel ne désigne des clients.",
+          "ev": [
+            "Grayhaven has a hospital, a port, and a bus"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Certains d’entre eux y ont mangé chaque soir depuis l’ouverture. »"
+        }
+      ]
+    },
+    {
+      "id": "7xb-010",
+      "docs": [
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "Mount Tarrow Cable Car Company\n4 Station Square, Upper Lindal\n\nSeptember 22\n\nDear Mr. Oyebanji,\n\nAs an annual pass holder, you will know our two red cabins well. They have been carrying visitors to the top of Mount Tarrow since 1978, and the time has come for them to retire. [1]\n\nFrom November 3 to March 27, the cable car will be closed while new cabins and a stronger cable are installed. Each of the new cabins will hold sixty passengers instead of thirty-five, and part of the floor will be made of glass. [2]\n\nWe realize that you have paid for a full year. Your pass will therefore be extended by five months, at no cost to you. [3] If you would rather have a refund for the period in question, please return the enclosed form by October 31.\n\nDuring the closure, the summit restaurant will stay open. On Saturdays and Sundays, a minibus will take pass holders there by the forest road, free of charge. [4]\n\nFinally, a word about the old cabins. One will become a shelter in the town park. The other is for sale, and we are open to offers.\n\nYours sincerely,\n\nOttoline Brandvold\nDirector",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Compagnie du téléphérique du mont Tarrow\n4 Station Square, Upper Lindal\n\n22 septembre\n\nMonsieur,\n\nEn tant que titulaire d’un abonnement annuel, vous connaissez bien nos deux cabines rouges. Elles emmènent les visiteurs au sommet du mont Tarrow depuis 1978, et l’heure de la retraite a sonné pour elles. [1]\n\nDu 3 novembre au 27 mars, le téléphérique sera fermé pendant l’installation de nouvelles cabines et d’un câble plus solide. Chacune des nouvelles cabines pourra accueillir soixante passagers au lieu de trente-cinq, et une partie du plancher sera en verre. [2]\n\nNous savons que vous avez payé pour une année entière. Votre abonnement sera donc prolongé de cinq mois, sans frais pour vous. [3] Si vous préférez être remboursé pour la période en question, renvoyez le formulaire ci-joint avant le 31 octobre.\n\nPendant la fermeture, le restaurant du sommet restera ouvert. Le samedi et le dimanche, un minibus y conduira gratuitement les abonnés par la route forestière. [4]\n\nEnfin, un mot sur les anciennes cabines. L’une deviendra un abri dans le parc de la ville. L’autre est à vendre, et nous sommes ouverts aux propositions.\n\nVeuillez agréer, Monsieur, nos salutations distinguées.\n\nOttoline Brandvold\nDirectrice"
+      ],
+      "questions": [
+        {
+          "q": "Why was the letter written?",
+          "opts": [
+            "To advertise a new type of pass",
+            "To apologize for an accident",
+            "To invite guests to a reopening party",
+            "To announce a temporary closure"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "Le téléphérique ferme du 3 novembre au 27 mars pour travaux. L’abonnement de M. Oyebanji est prolongé, pas remplacé par un autre.",
+          "ev": [
+            "From November 3 to March 27, the cable car"
+          ],
+          "q_fr": "Pourquoi cette lettre a-t-elle été écrite ?"
+        },
+        {
+          "q": "The word “hold” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "accommodate",
+            "grip",
+            "delay",
+            "organize"
+          ],
+          "ans": "A",
+          "type": "vocab",
+          "expl": "*Hold sixty passengers* : la cabine peut contenir soixante personnes, *accommodate*. *Grip* reprend le sens courant de *hold*, « tenir dans la main ».",
+          "ev": [
+            "Each of the new cabins will hold sixty passengers"
+          ],
+          "q_fr": "Le mot *hold*, au deuxième paragraphe, est le plus proche de"
+        },
+        {
+          "q": "What can pass holders do on weekends during the closure?",
+          "opts": [
+            "Eat in the restaurant for free",
+            "Travel to the summit by road",
+            "Visit an old cabin in the park",
+            "Test the new cabins"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Un minibus gratuit les conduit au restaurant du sommet *by the forest road*. C’est le trajet qui est offert, pas le repas.",
+          "ev": [
+            "On Saturdays and Sundays, a minibus will take pass"
+          ],
+          "q_fr": "Que peuvent faire les abonnés le week-end pendant la fermeture ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “A card showing the later date will reach you in October.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*The later date* suppose que l’abonnement vient d’être prolongé (*extended by five months*), juste avant [3]. Les autres positions ne parlent d’aucune date d’expiration.",
+          "ev": [
+            "Your pass will therefore be extended by five months"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Une carte portant la nouvelle date vous parviendra en octobre. »"
+        }
+      ]
+    },
+    {
+      "id": "7xb-011",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Safety Notice: Tarn Electric Kettles",
+          "text": "Tarn Home Appliances has discovered that the handle of certain kettles may come loose when the kettle is full. Nobody has been hurt, but we ask customers to stop using the models listed below.\n\nThe month of manufacture is printed on the bottom of every kettle. Kettles made after August are not affected.\n\nPlease do not take your kettle back to the shop. Register it on our Web site, and we will send you a box with the postage already paid. Once your kettle has reached us, you may choose between a stronger handle, a new kettle, and a refund.",
+          "table": {
+            "title": "Models",
+            "rows": [
+              [
+                "Model",
+                "Color",
+                "Made in",
+                "Refund"
+              ],
+              [
+                "T10",
+                "White",
+                "March",
+                "$35"
+              ],
+              [
+                "T20",
+                "Black",
+                "April",
+                "$48"
+              ],
+              [
+                "T30",
+                "Steel",
+                "June",
+                "$62"
+              ],
+              [
+                "T40",
+                "Green",
+                "July",
+                "$55"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Tarn Customer Care\nFrom: Evander Tolliver\nDate: October 11\nSubject: Problem with registration\n\nHello,\n\nI own one of the kettles in your notice, a copy of which was hanging in my dentist’s waiting room. Mine is the green one.\n\nI have tried three times to enter the details on your Web site, but it keeps telling me that the product does not exist. Perhaps that is because the last letters on the bottom have worn away. I should add that the handle did come off last week. Fortunately, my tea was the only victim.\n\nI do not want my money back. I am attached to this kettle, which was a present from my sister, so all I ask is that you make it safe again.\n\nThat brings me to another question. She has a steel one herself, and the word on the bottom is “September.” Does she need to do anything?\n\nKind regards,\n\nEvander Tolliver",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Avis de sécurité : bouilloires électriques Tarn\nTarn Home Appliances a découvert que la poignée de certaines bouilloires peut se détacher quand la bouilloire est pleine. Personne n’a été blessé, mais nous demandons aux clients de ne plus utiliser les modèles indiqués ci-dessous.\n\nLe mois de fabrication est imprimé sous chaque bouilloire. Les bouilloires fabriquées après août ne sont pas concernées.\n\nNe rapportez pas votre bouilloire au magasin. Enregistrez-la sur notre site, et nous vous enverrons une boîte déjà affranchie. Quand votre bouilloire nous sera parvenue, vous aurez le choix entre une poignée plus solide, une bouilloire neuve et un remboursement.\nModèles\nT10 : blanc, fabriqué en mars, remboursé 35 dollars\nT20 : noir, fabriqué en avril, remboursé 48 dollars\nT30 : acier, fabriqué en juin, remboursé 62 dollars\nT40 : vert, fabriqué en juillet, remboursé 55 dollars",
+        "À : service client de Tarn\nDe : Evander Tolliver\nDate : 11 octobre\nObjet : problème d’enregistrement\n\nBonjour,\n\nJe possède l’une des bouilloires de votre avis, dont un exemplaire était affiché dans la salle d’attente de mon dentiste. La mienne est la verte.\n\nJ’ai essayé trois fois de saisir les informations sur votre site, mais il me répond toujours que le produit n’existe pas. C’est peut-être parce que les dernières lettres, sous la bouilloire, se sont effacées. J’ajoute que la poignée s’est bel et bien détachée la semaine dernière. Heureusement, mon thé a été la seule victime.\n\nJe ne veux pas être remboursé. Je tiens à cette bouilloire, qui est un cadeau de ma sœur ; tout ce que je vous demande, c’est de la rendre sûre.\n\nCela m’amène à une autre question. Elle en a elle-même une en acier, et le mot inscrit dessous est « septembre ». Doit-elle faire quelque chose ?\n\nCordialement,\n\nEvander Tolliver"
+      ],
+      "questions": [
+        {
+          "q": "What are customers told to do with their kettles?",
+          "opts": [
+            "Return them to the shop",
+            "Throw them away",
+            "Send them to the manufacturer",
+            "Fill them only halfway"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "On les renvoie à Tarn dans une boîte affranchie, après les avoir enregistrées. L’avis demande justement de ne pas les rapporter au magasin.",
+          "ev": [
+            "Register it on our Web site, and we will"
+          ],
+          "q_fr": "Que demande-t-on aux clients de faire de leurs bouilloires ?"
+        },
+        {
+          "q": "Which model does Mr. Tolliver own?",
+          "opts": [
+            "T10",
+            "T20",
+            "T30",
+            "T40"
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Il a la verte, et le tableau indique que le modèle vert est le T40. La bouilloire en acier (T30) est celle de sa sœur.",
+          "ev": [
+            "Mine is the green one.",
+            "T40"
+          ],
+          "q_fr": "Quel modèle possède M. Tolliver ?"
+        },
+        {
+          "q": "What is the problem with Mr. Tolliver’s registration?",
+          "opts": [
+            "He has forgotten when he bought his kettle.",
+            "He has sent the wrong form.",
+            "The Web site does not recognize his product.",
+            "His address is no longer correct."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*It keeps telling me that the product does not exist.* Il pense que c’est à cause d’une inscription en partie effacée.",
+          "ev": [
+            "I have tried three times to enter the details"
+          ],
+          "q_fr": "Quel est le problème avec l’enregistrement de M. Tolliver ?"
+        },
+        {
+          "q": "What will Mr. Tolliver most likely receive from Tarn?",
+          "opts": [
+            "A refund of $55",
+            "A kettle in another color",
+            "A free box of tea",
+            "His kettle with a new handle"
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Il ne veut pas d’argent et demande seulement que sa bouilloire redevienne sûre ; parmi les trois choix de l’avis, c’est la poignée plus solide. Les 55 dollars sont le remboursement qu’il refuse.",
+          "ev": [
+            "I am attached to this kettle, which was a",
+            "Once your kettle has reached us, you may choose"
+          ],
+          "q_fr": "Que recevra sans doute M. Tolliver de la part de Tarn ?"
+        },
+        {
+          "q": "What is suggested about the kettle that belongs to Mr. Tolliver’s sister?",
+          "opts": [
+            "It can be used without danger.",
+            "It must be registered immediately.",
+            "It has already been repaired.",
+            "It was made before her brother’s."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "La sienne date de septembre, et celles *made after August are not affected*. Elle n’a donc rien à faire, même si le modèle en acier figure dans le tableau.",
+          "ev": [
+            "Kettles made after August are not affected.",
+            "She has a steel one herself, and the word"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de la bouilloire de la sœur de M. Tolliver ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-012",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Polyglot Interpreters: Rates",
+          "text": "Polyglot provides experienced interpreters in more than forty languages. The rates below are per interpreter. A half day is up to four hours.\n\nFor any assignment of more than three hours, two interpreters are required, so that they can take turns. Travel costs are added outside the city of Wexcombe. Assignments canceled less than five working days in advance are charged in full.\n\nAny documents that could help our interpreters prepare, such as slides or lists of terms, should reach us at least one week before the assignment.",
+          "table": {
+            "title": "Rates",
+            "rows": [
+              [
+                "Assignment",
+                "Half day",
+                "Full day"
+              ],
+              [
+                "Video call",
+                "$220",
+                "$390"
+              ],
+              [
+                "Business meeting",
+                "$280",
+                "$490"
+              ],
+              [
+                "Factory tour",
+                "$310",
+                "$540"
+              ],
+              [
+                "Conference",
+                "$420",
+                "$760"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Polyglot Interpreters\nFrom: Rosamund Etxeberria, Colbeck Ceramics\nDate: June 3\nSubject: June 24\n\nHello,\n\nOn June 24, our factory in Wexcombe will welcome five buyers from a Japanese department store. We will need an interpreter from nine until eleven, while we show them the workshops and the kilns. They will then have lunch with our president, who studied in Osaka and insists on managing without help.\n\nSome of our processes are rather technical. I am preparing a list of about fifty terms in English, which I will send you in the coming days. Would you be able to send Mr. Hasegawa again? He was with us at a trade fair in March and put everyone at ease. People still repeat his jokes.\n\nVisitors must wear a helmet and closed shoes. We will supply the former.\n\nCould you send me a quote by Friday?\n\nKind regards,\n\nRosamund Etxeberria",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Polyglot Interpreters : tarifs\nPolyglot met à votre disposition des interprètes expérimentés dans plus de quarante langues. Les tarifs ci-dessous s’entendent par interprète. Une demi-journée compte quatre heures au plus.\n\nPour toute mission de plus de trois heures, deux interprètes sont nécessaires, afin qu’ils puissent se relayer. Des frais de déplacement s’ajoutent en dehors de la ville de Wexcombe. Les missions annulées moins de cinq jours ouvrables à l’avance sont facturées en totalité.\n\nTout document pouvant aider nos interprètes à se préparer (diapositives, listes de termes) doit nous parvenir au moins une semaine avant la mission.\nTarifs (demi-journée, journée entière)\nAppel vidéo : 220 dollars, 390 dollars\nRéunion d’affaires : 280 dollars, 490 dollars\nVisite d’usine : 310 dollars, 540 dollars\nConférence : 420 dollars, 760 dollars",
+        "À : Polyglot Interpreters\nDe : Rosamund Etxeberria, Colbeck Ceramics\nDate : 3 juin\nObjet : 24 juin\n\nBonjour,\n\nLe 24 juin, notre usine de Wexcombe accueillera cinq acheteurs d’un grand magasin japonais. Nous aurons besoin d’un interprète de neuf heures à onze heures, pendant que nous leur montrerons les ateliers et les fours. Ils déjeuneront ensuite avec notre président, qui a fait ses études à Osaka et tient à se débrouiller sans aide.\n\nCertains de nos procédés sont assez techniques. Je prépare une liste d’une cinquantaine de termes en anglais, que je vous enverrai dans les prochains jours. Pourriez-vous nous envoyer de nouveau M. Hasegawa ? Il était avec nous dans un salon professionnel en mars et a mis tout le monde à l’aise. On répète encore ses plaisanteries.\n\nLes visiteurs doivent porter un casque et des chaussures fermées. Nous fournirons le premier.\n\nPourriez-vous m’envoyer un devis d’ici vendredi ?\n\nCordialement,\n\nRosamund Etxeberria"
+      ],
+      "questions": [
+        {
+          "q": "How much will Ms. Etxeberria most likely pay?",
+          "opts": [
+            "$220",
+            "$280",
+            "$310",
+            "$540"
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Il s’agit d’une visite d’usine de deux heures : le tarif d’une demi-journée, 310 dollars, pour un seul interprète. 540 dollars est le tarif de la journée entière.",
+          "ev": [
+            "We will need an interpreter from nine until eleven",
+            "$310"
+          ],
+          "q_fr": "Combien Mme Etxeberria paiera-t-elle sans doute ?"
+        },
+        {
+          "q": "According to the Web page, why are two interpreters sometimes necessary?",
+          "opts": [
+            "To share long assignments",
+            "To cover two languages",
+            "To help very large groups",
+            "To reduce travel costs"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Au-delà de trois heures, il en faut deux *so that they can take turns*. Le nombre de personnes n’entre pas en compte.",
+          "ev": [
+            "For any assignment of more than three hours, two"
+          ],
+          "q_fr": "D’après la page web, pourquoi faut-il parfois deux interprètes ?"
+        },
+        {
+          "q": "By what date should Ms. Etxeberria send her list?",
+          "opts": [
+            "June 3",
+            "June 17",
+            "June 19",
+            "June 24"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Les documents doivent arriver une semaine avant la mission, qui a lieu le 24 juin : donc le 17 juin. Le 19 juin, il ne resterait que cinq jours.",
+          "ev": [
+            "Any documents that could help our interpreters prepare, such",
+            "On June 24, our factory in Wexcombe will welcome"
+          ],
+          "q_fr": "Avant quelle date Mme Etxeberria doit-elle envoyer sa liste ?"
+        },
+        {
+          "q": "What is suggested about the president of Colbeck Ceramics?",
+          "opts": [
+            "He will lead the factory tour.",
+            "He speaks some Japanese.",
+            "He met Mr. Hasegawa in Osaka.",
+            "He will be absent on June 24."
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "Il a étudié à Osaka et veut déjeuner avec les acheteurs *without help*, sans interprète. Rien ne dit qu’il connaisse M. Hasegawa.",
+          "ev": [
+            "They will then have lunch with our president, who"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet du président de Colbeck Ceramics ?"
+        },
+        {
+          "q": "In the e-mail, the phrase “put everyone at ease” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "gave people time to rest",
+            "simplified people’s work",
+            "made people feel comfortable",
+            "persuaded people to leave"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*At ease*, c’est « à l’aise » : il a détendu l’atmosphère, comme le montrent ses plaisanteries. L’expression ne parle pas de travail plus facile (*easy*).",
+          "ev": [
+            "He was with us at a trade fair in",
+            "People still repeat his jokes."
+          ],
+          "q_fr": "Dans le courriel, l’expression *put everyone at ease*, au deuxième paragraphe, est la plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7xb-013",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Wanted: Two Caretakers for Skerra Island",
+          "text": "The Skerra Trust is looking for a couple or two friends to look after its small island from April 1 to September 30. You will welcome up to forty visitors a day, run the tearoom, maintain the paths, and count the nesting birds.\n\nYou will live in a stone cottage, free of charge, and earn $1,600 a month each. There is no shop on the island. A boat brings food every Tuesday, weather permitting.\n\nOne of you must have a first-aid certificate, and one must be able to handle a small boat. Experience in a café or hotel is an advantage. Write to us by January 20, telling us why you would be happy far from everything.",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Skerra Trust\nFrom: Juniper Torgersen\nDate: January 12\nSubject: Caretaker positions\n\nDear members of the Trust,\n\nMy brother Caspian and I would like to apply for the positions on Skerra. We grew up on a farm ten kilometers from the nearest neighbor, so silence does not frighten us.\n\nCaspian is a carpenter. He has sailed since he was six, and he can repair almost anything. I have managed a campsite café for the past five summers, and I keep a diary of the birds in my garden.\n\nI must be honest about two things. Neither of us has the certificate you require, but I have signed up for a course that ends on March 8. I also have an old dog, Biscuit, who is afraid of birds. May he come with us?\n\nWe are free for an interview on any day but Thursday.\n\nSincerely,\n\nJuniper Torgersen",
+          "table": null
+        },
+        {
+          "kind": "article",
+          "title": "A Summer on Skerra",
+          "text": "September 27 — On Wednesday, Juniper and Caspian Torgersen will lock the door of the cottage on Skerra for the last time this year. “We arrived with eleven boxes of books,” says Juniper. “We opened one.”\n\nThe pair received more than 4,500 visitors, the highest number since the island opened to the public. Twice, storms kept the supply boat away, once for sixteen days. “We ate potatoes for breakfast,” recalls Caspian, who used the time to rebuild the landing stage.\n\nThe season brought good news, too: 212 pairs of puffins were counted, up from 160 last year. The Trust has already asked the two to come back in April. They have agreed, on one condition. “We need a bigger basket,” says Juniper. “Biscuit has put on weight.”",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Recherchons : deux gardiens pour l’île de Skerra\nLe Skerra Trust recherche un couple ou deux amis pour s’occuper de sa petite île du 1er avril au 30 septembre. Vous accueillerez jusqu’à quarante visiteurs par jour, tiendrez le salon de thé, entretiendrez les sentiers et compterez les oiseaux qui nichent.\n\nVous logerez gratuitement dans une maisonnette en pierre et gagnerez 1 600 dollars par mois chacun. Il n’y a pas de magasin sur l’île. Un bateau apporte des provisions tous les mardis, si le temps le permet.\n\nL’un de vous doit avoir un brevet de secourisme, et l’un de vous doit savoir manœuvrer un petit bateau. Une expérience dans un café ou un hôtel est un atout. Écrivez-nous avant le 20 janvier en nous disant pourquoi vous seriez heureux loin de tout.",
+        "À : Skerra Trust\nDe : Juniper Torgersen\nDate : 12 janvier\nObjet : postes de gardiens\n\nChers membres du Trust,\n\nMon frère Caspian et moi souhaitons poser notre candidature aux postes proposés à Skerra. Nous avons grandi dans une ferme à dix kilomètres du voisin le plus proche : le silence ne nous fait pas peur.\n\nCaspian est charpentier. Il navigue depuis l’âge de six ans et sait réparer à peu près tout. Pour ma part, j’ai dirigé le café d’un camping ces cinq derniers étés, et je tiens un journal des oiseaux de mon jardin.\n\nJe dois être honnête sur deux points. Aucun de nous n’a le brevet que vous demandez, mais je me suis inscrite à une formation qui se termine le 8 mars. J’ai aussi un vieux chien, Biscuit, qui a peur des oiseaux. Peut-il venir avec nous ?\n\nNous sommes libres pour un entretien tous les jours sauf le jeudi.\n\nCordialement,\n\nJuniper Torgersen",
+        "Un été à Skerra\n27 septembre — Mercredi, Juniper et Caspian Torgersen fermeront à clé la porte de la maisonnette de Skerra pour la dernière fois de l’année. « Nous sommes arrivés avec onze cartons de livres, raconte Juniper. Nous en avons ouvert un. »\n\nLe duo a reçu plus de 4 500 visiteurs, un record depuis l’ouverture de l’île au public. Par deux fois, des tempêtes ont empêché le bateau de ravitaillement de venir, dont une fois pendant seize jours. « Nous mangions des pommes de terre au petit déjeuner », se souvient Caspian, qui en a profité pour reconstruire le débarcadère.\n\nLa saison a aussi apporté de bonnes nouvelles : 212 couples de macareux ont été comptés, contre 160 l’an dernier. Le Trust a déjà demandé aux deux gardiens de revenir en avril. Ils ont accepté, à une condition. « Il nous faut un panier plus grand, dit Juniper. Biscuit a pris du poids. »"
+      ],
+      "questions": [
+        {
+          "q": "What does the Skerra Trust provide?",
+          "opts": [
+            "A place to live",
+            "A shop with fresh food",
+            "A first-aid course",
+            "A new boat"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*You will live in a stone cottage, free of charge* : le logement est offert. Il n’y a pas de magasin, et le brevet est exigé, pas proposé.",
+          "ev": [
+            "You will live in a stone cottage, free of"
+          ],
+          "q_fr": "Que fournit le Skerra Trust ?"
+        },
+        {
+          "q": "Which requirement had the applicants NOT yet met on January 12?",
+          "opts": [
+            "Experience on the water",
+            "Training in first aid",
+            "Work in a café",
+            "Knowledge of birds"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Juniper reconnaît que ni l’un ni l’autre n’a le brevet exigé par l’annonce, et suit une formation jusqu’au 8 mars. Caspian navigue depuis l’enfance, et elle a tenu un café.",
+          "ev": [
+            "One of you must have a first-aid certificate, and",
+            "Neither of us has the certificate you require, but"
+          ],
+          "q_fr": "Quelle condition les candidats ne remplissaient-ils PAS encore le 12 janvier ?"
+        },
+        {
+          "q": "For which task was Mr. Torgersen most likely better prepared than his sister?",
+          "opts": [
+            "Serving visitors tea",
+            "Handling a boat",
+            "Counting the nests",
+            "Treating injuries"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "L’annonce demande une personne qui sache manœuvrer un bateau, et il navigue *since he was six*. Le café et les oiseaux sont les points forts de Juniper.",
+          "ev": [
+            "One of you must have a first-aid certificate, and one must be able to handle a small boat.",
+            "He has sailed since he was six, and he"
+          ],
+          "q_fr": "Pour quelle tâche M. Torgersen était-il sans doute mieux préparé que sa sœur ?"
+        },
+        {
+          "q": "According to the article, what difficulty did the caretakers face?",
+          "opts": [
+            "A drop in the number of visitors",
+            "Damage to the cottage",
+            "The disappearance of the puffins",
+            "Interrupted deliveries"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Par deux fois, les tempêtes ont empêché le bateau de ravitaillement de venir. Les visiteurs et les macareux, au contraire, ont été plus nombreux que jamais.",
+          "ev": [
+            "Twice, storms kept the supply boat away, once for"
+          ],
+          "q_fr": "D’après l’article, quelle difficulté les gardiens ont-ils rencontrée ?"
+        },
+        {
+          "q": "What is suggested about Ms. Torgersen’s dog?",
+          "opts": [
+            "It was allowed to stay on the island.",
+            "It was left on the family farm.",
+            "It scared many of the birds away.",
+            "It fell ill during the summer."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Elle demandait si Biscuit pouvait venir ; l’article dit qu’il a grossi et qu’il lui faut un plus grand panier. Il a donc passé l’été à Skerra.",
+          "ev": [
+            "I also have an old dog, Biscuit, who is",
+            "“Biscuit has put on weight.”"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet du chien de Mme Torgersen ?"
+        }
+      ]
+    },
+    {
+      "id": "7xb-014",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Backdrop Rentals: How It Works",
+          "text": "Backdrop rents furniture, lamps, and curiosities to theaters, photographers, and film crews.\n\nThe minimum rental period is three days. We ask for a deposit equal to half of the rental price, which is given back as soon as everything has been returned clean and undamaged. For items that come back late, each extra day is charged at double the normal price.\n\nOur drivers deliver and collect most items free of charge within the city. They do not carry anything made of glass, which customers must pick up and bring back themselves.\n\nStudents receive a 15 percent discount on presentation of a valid card.",
+          "table": null
+        },
+        {
+          "kind": "facture",
+          "title": "Invoice No. 5583",
+          "text": "Backdrop Rentals\nCustomer: Lorcan Adair, Blue Door Theater\nRental period: May 5 to May 11 (seven days)\nTotal: $518\nDeposit received: $259",
+          "table": {
+            "title": "Items",
+            "rows": [
+              [
+                "Item",
+                "Price per day",
+                "Price for seven days"
+              ],
+              [
+                "Velvet armchair",
+                "$18",
+                "$126"
+              ],
+              [
+                "Brass telephone",
+                "$9",
+                "$63"
+              ],
+              [
+                "Glass chandelier",
+                "$40",
+                "$280"
+              ],
+              [
+                "Wooden owl",
+                "$7",
+                "$49"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Backdrop Rentals\nFrom: Lorcan Adair\nDate: May 11\nSubject: The owl\n\nHello,\n\nOur play closed last night in front of a full house, and your armchair received a round of applause all of its own. Your driver came this morning, and I will bring you the last item myself this afternoon.\n\nI am sorry to say that the owl was not in the van. One of our actors packed it with her costumes by accident and has left for a festival in Alder Bay. She is sending it by express mail, and you should have it on May 13.\n\nI know that this will cost us something, and I am happy for you to take it out of our deposit.\n\nHas anyone ever offered to buy the owl, by the way? The whole company has grown fond of it, and we would love to give it a permanent home.\n\nBest wishes,\n\nLorcan Adair",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Backdrop Rentals : comment ça marche\nBackdrop loue des meubles, des lampes et des curiosités aux théâtres, aux photographes et aux équipes de tournage.\n\nLa durée minimale de location est de trois jours. Nous demandons une caution égale à la moitié du prix de la location, rendue dès que tout est revenu propre et en bon état. Pour les objets rendus en retard, chaque jour supplémentaire est facturé le double du prix normal.\n\nNos chauffeurs livrent et reprennent gratuitement la plupart des objets dans la ville. Ils ne transportent rien de ce qui est en verre : les clients doivent venir le chercher et le rapporter eux-mêmes.\n\nLes étudiants bénéficient d’une remise de 15 % sur présentation d’une carte valide.",
+        "Facture no 5583\nBackdrop Rentals\nClient : Lorcan Adair, théâtre Blue Door\nPériode de location : du 5 au 11 mai (sept jours)\nTotal : 518 dollars\nCaution reçue : 259 dollars\nObjets (prix par jour, prix pour sept jours)\nFauteuil en velours : 18 dollars, 126 dollars\nTéléphone en laiton : 9 dollars, 63 dollars\nLustre en verre : 40 dollars, 280 dollars\nHibou en bois : 7 dollars, 49 dollars",
+        "À : Backdrop Rentals\nDe : Lorcan Adair\nDate : 11 mai\nObjet : le hibou\n\nBonjour,\n\nNotre pièce s’est achevée hier soir devant une salle comble, et votre fauteuil a reçu des applaudissements rien que pour lui. Votre chauffeur est passé ce matin, et je vous apporterai moi-même le dernier objet cet après-midi.\n\nJ’ai le regret de vous dire que le hibou n’était pas dans la camionnette. L’une de nos actrices l’a rangé par mégarde avec ses costumes et est partie pour un festival à Alder Bay. Elle l’envoie en express, et vous devriez l’avoir le 13 mai.\n\nJe sais que cela nous coûtera quelque chose, et je veux bien que vous le déduisiez de notre caution.\n\nAu fait, quelqu’un a-t-il déjà proposé d’acheter le hibou ? Toute la troupe s’y est attachée, et nous aimerions beaucoup lui offrir un foyer définitif.\n\nBien à vous,\n\nLorcan Adair"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about Backdrop Rentals?",
+          "opts": [
+            "It rents items for one day at a time.",
+            "It produces plays and films.",
+            "It offers lower prices to some customers.",
+            "It charges for delivery within the city."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "Les étudiants ont 15 % de remise. La durée minimale est de trois jours, et la livraison en ville est gratuite.",
+          "ev": [
+            "Students receive a 15 percent discount on presentation of"
+          ],
+          "q_fr": "Qu’indique-t-on au sujet de Backdrop Rentals ?"
+        },
+        {
+          "q": "Which item will Mr. Adair most likely bring back himself?",
+          "opts": [
+            "The chandelier",
+            "The armchair",
+            "The telephone",
+            "The owl"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Les chauffeurs ne transportent *anything made of glass*, et le lustre est le seul objet en verre de la facture. Le hibou, lui, arrivera par la poste.",
+          "ev": [
+            "They do not carry anything made of glass, which",
+            "Glass chandelier",
+            "Your driver came this morning, and I will bring"
+          ],
+          "q_fr": "Quel objet M. Adair rapportera-t-il sans doute lui-même ?"
+        },
+        {
+          "q": "Why was the owl not returned on May 11?",
+          "opts": [
+            "It was damaged on stage.",
+            "It was bought by an actor.",
+            "It was packed by mistake.",
+            "It was lost in the mail."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Une actrice l’a rangé avec ses costumes *by accident*. C’est la troupe qui aimerait l’acheter, et il n’est pas encore posté.",
+          "ev": [
+            "One of our actors packed it with her costumes"
+          ],
+          "q_fr": "Pourquoi le hibou n’a-t-il pas été rendu le 11 mai ?"
+        },
+        {
+          "q": "How much will be charged for each extra day that the owl is kept?",
+          "opts": [
+            "$7",
+            "$14",
+            "$18",
+            "$49"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Le hibou coûte 7 dollars par jour, et un jour de retard est facturé le double : 14 dollars. 49 dollars est le prix des sept jours.",
+          "ev": [
+            "For items that come back late, each extra day",
+            "$7"
+          ],
+          "q_fr": "Combien sera facturé chaque jour supplémentaire pour le hibou ?"
+        },
+        {
+          "q": "In the e-mail, the word “company” in paragraph 4 is closest in meaning to",
+          "opts": [
+            "factory",
+            "visit from friends",
+            "audience",
+            "group of actors"
+          ],
+          "ans": "D",
+          "type": "vocab",
+          "expl": "La troupe du théâtre : *company* désigne ici les comédiens. Le public (*a full house*) n’a vu le hibou qu’un soir.",
+          "ev": [
+            "The whole company has grown fond of it, and"
+          ],
+          "q_fr": "Dans le courriel, le mot *company*, au quatrième paragraphe, est le plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7xb-015",
+      "docs": [
+        {
+          "kind": "programme",
+          "title": "Radio Cormorant: New Weekday Schedule",
+          "text": "From January 8, our weekday programs will be broadcast at the times below. If you miss one, you can listen to it on our Web site for the following thirty days.\n\nDo you have a question about the changes? Write to our listener relations team. We will read out some of your letters and answer them every Friday at 5:50 P.M.",
+          "table": {
+            "title": "Programs",
+            "rows": [
+              [
+                "Time",
+                "Program",
+                "Host"
+              ],
+              [
+                "6:00 A.M.",
+                "Wind and Weather",
+                "Ebbe Lindstad"
+              ],
+              [
+                "7:00 A.M.",
+                "Morning News",
+                "Carmela Osman"
+              ],
+              [
+                "10:00 A.M.",
+                "The Kitchen Table",
+                "Pascal Ayodele"
+              ],
+              [
+                "3:00 P.M.",
+                "Stories from the Sea",
+                "Isadora Cho"
+              ],
+              [
+                "9:00 P.M.",
+                "Night Jazz",
+                "Reuben Falk"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "January 15\n\nDear Radio Cormorant,\n\nI have listened to your station every day for thirty-two years, most of them on the bridge of a fishing boat. Moving the weather from five to six o’clock may look like a small thing from an office. At sea, it is not. By six, my sons, who have the boat now, are already out of the harbor. They need to know about the wind before they leave, not after.\n\nEverything else I can live with. I even enjoy the new afternoon program, although the host speaks too fast for my taste.\n\nI know that the forecast is on the Internet. So are many things. But you cannot look at a telephone when you have a rope in each hand.\n\nYours faithfully,\n\nBarnabas Quill",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Barnabas Quill\nFrom: Hyacinth Morvan, Listener Relations\nDate: January 24\nSubject: Your letter\n\nDear Mr. Quill,\n\nYour letter was read aloud at our Monday meeting, and for a while nobody spoke. You were not the only one to write, but you put it best.\n\nFrom February 5, Ebbe will present a five-minute forecast for the coast at 4:55 A.M. His full program will stay where it is. This means that he will have to get up an hour earlier, but he asked me to tell you that he does not hold it against you.\n\nWe would also like to share your letter with our listeners, if you have no objection. And if your sons were willing to talk about their work, the host of our afternoon program would gladly meet them at the harbor. She has promised to speak slowly.\n\nWarm regards,\n\nHyacinth Morvan",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Radio Cormorant : nouvelle grille de la semaine\nÀ partir du 8 janvier, nos émissions de la semaine seront diffusées aux heures ci-dessous. Si vous en manquez une, vous pourrez l’écouter sur notre site pendant les trente jours suivants.\n\nUne question sur ces changements ? Écrivez à notre équipe chargée des auditeurs. Nous lirons certaines de vos lettres et y répondrons tous les vendredis à 17 h 50.\nÉmissions\n6 h : « Wind and Weather », Ebbe Lindstad\n7 h : « Morning News », Carmela Osman\n10 h : « The Kitchen Table », Pascal Ayodele\n15 h : « Stories from the Sea », Isadora Cho\n21 h : « Night Jazz », Reuben Falk",
+        "15 janvier\n\nChère Radio Cormorant,\n\nJ’écoute votre station tous les jours depuis trente-deux ans, la plupart du temps dans la cabine d’un bateau de pêche. Déplacer la météo de cinq heures à six heures peut sembler peu de chose, vu d’un bureau. En mer, ce n’est pas le cas. À six heures, mes fils, à qui le bateau appartient désormais, sont déjà sortis du port. Ils ont besoin de connaître le vent avant de partir, pas après.\n\nTout le reste, je m’en accommode. J’apprécie même la nouvelle émission de l’après-midi, bien que l’animatrice parle trop vite à mon goût.\n\nJe sais que les prévisions sont sur Internet. Comme beaucoup de choses. Mais on ne peut pas regarder un téléphone quand on tient une corde dans chaque main.\n\nJe vous prie d’agréer mes salutations distinguées.\n\nBarnabas Quill",
+        "À : Barnabas Quill\nDe : Hyacinth Morvan, relations avec les auditeurs\nDate : 24 janvier\nObjet : votre lettre\n\nCher Monsieur Quill,\n\nVotre lettre a été lue à voix haute lors de notre réunion de lundi, et pendant un moment personne n’a parlé. Vous n’êtes pas le seul à nous avoir écrit, mais c’est vous qui l’avez le mieux dit.\n\nÀ partir du 5 février, Ebbe présentera à 4 h 55 un bulletin de cinq minutes pour la côte. Son émission complète restera à sa place. Cela l’oblige à se lever une heure plus tôt, mais il m’a demandé de vous dire qu’il ne vous en veut pas.\n\nNous aimerions aussi faire entendre votre lettre à nos auditeurs, si vous n’y voyez pas d’objection. Et si vos fils voulaient bien parler de leur travail, l’animatrice de notre émission de l’après-midi serait ravie de les rencontrer au port. Elle a promis de parler lentement.\n\nBien cordialement,\n\nHyacinth Morvan"
+      ],
+      "questions": [
+        {
+          "q": "According to the schedule, what can listeners do online?",
+          "opts": [
+            "Vote for their favorite host",
+            "Read letters from other listeners",
+            "Ask for a program to be moved",
+            "Hear programs they have missed"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Chaque émission reste disponible trente jours sur le site. Les lettres, elles, sont lues à l’antenne le vendredi.",
+          "ev": [
+            "If you miss one, you can listen to it"
+          ],
+          "q_fr": "D’après la grille, que peuvent faire les auditeurs en ligne ?"
+        },
+        {
+          "q": "What is suggested about Mr. Quill?",
+          "opts": [
+            "His children have taken over his boat.",
+            "He works in the office of a radio station.",
+            "He has only recently discovered the station.",
+            "He has never used the Internet."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "*My sons, who have the boat now* : il a pris sa retraite et laissé le bateau à ses fils. Il écoute la station depuis trente-deux ans.",
+          "ev": [
+            "By six, my sons, who have the boat now"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de M. Quill ?"
+        },
+        {
+          "q": "Whose program does Mr. Quill say he likes?",
+          "opts": [
+            "Ebbe Lindstad’s",
+            "Pascal Ayodele’s",
+            "Isadora Cho’s",
+            "Reuben Falk’s"
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Il apprécie *the new afternoon program*, et la seule émission de l’après-midi est celle de 15 heures, présentée par Isadora Cho. Celle d’Ebbe Lindstad est celle dont il conteste l’horaire.",
+          "ev": [
+            "I even enjoy the new afternoon program, although the",
+            "Isadora Cho"
+          ],
+          "q_fr": "De qui M. Quill dit-il apprécier l’émission ?"
+        },
+        {
+          "q": "When will Mr. Quill’s letter most likely be read on the radio?",
+          "opts": [
+            "On a Monday morning",
+            "On a Friday afternoon",
+            "On February 5",
+            "Early on a weekday morning"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "La station veut la faire entendre aux auditeurs, et les lettres sont lues *every Friday at 5:50 P.M.* Le lundi, elle a été lue en réunion, entre collègues.",
+          "ev": [
+            "We would also like to share your letter with",
+            "We will read out some of your letters and"
+          ],
+          "q_fr": "Quand la lettre de M. Quill sera-t-elle sans doute lue à la radio ?"
+        },
+        {
+          "q": "In the e-mail, the phrase “hold it against you” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "blame you for it",
+            "keep it from you",
+            "compare it with yours",
+            "lean on you"
+          ],
+          "ans": "A",
+          "type": "vocab",
+          "expl": "*Hold something against someone*, c’est en vouloir à quelqu’un : Ebbe devra se lever plus tôt, mais ne lui en veut pas. *Lean on* reprend le sens physique de *against*, « contre ».",
+          "ev": [
+            "This means that he will have to get up"
+          ],
+          "q_fr": "Dans le courriel, l’expression *hold it against you*, au deuxième paragraphe, est la plus proche de"
+        }
+      ]
+    }
+  ]
+}

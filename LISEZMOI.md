@@ -193,6 +193,21 @@ plus lentement. Une dictée commencée est gardée, comme une série.
 L’onglet **Examen** enchaîne les parties dans les conditions du test, puis donne un **score estimé** sur 990 (ou
 sur 495 pour une seule section) et ton niveau dans le cadre européen (CECRL), section par section.
 
+Le choix **Questions** dit d’où elles viennent :
+
+- **Examen 1**, **Examen 2**, **Examen 3** : trois examens complets de 194 questions, écrits exprès. Leurs questions
+  n’apparaissent jamais ailleurs, ni dans les séries, ni dans la dictée, ni dans les fiches de règles : tu les découvres le jour où tu
+  passes l’examen, comme au vrai test. Ce sont tes scores les plus fiables. L’appli propose le premier que tu n’as pas fait.
+- **Banque** : les questions de tes séries, celles que tu n’as jamais vues d’abord, dans quatre formats. Quand tu auras fait
+  presque toute la banque, tu en reconnaîtras et le score montera trop.
+
+Un examen réservé ne sert vraiment qu’une fois : après, tu connais ses questions. Espace-les, et garde le dernier pour les
+deux semaines d’avant le test. Ses erreurs n’entrent pas dans le carnet d’erreurs, pour ne pas reparaître dans les séries ; **Revoir les
+corrections**, dans l’onglet Examen, les rouvre quand tu veux, sur tous tes appareils. Si tu le refais, l’historique dit
+« refait ».
+
+Les formats de la banque :
+
 - **Complet** (2 h environ) : Part 2 (25 questions), Part 3 (13 conversations), Part 4 (10 exposés), puis 75 minutes
   de lecture pour Part 5 (30 phrases), Part 6 (4 textes) et Part 7 (29 questions sur documents simples, 2 lots doubles
   et 3 triples), comme le vrai test sans la Part 1.
@@ -201,7 +216,7 @@ sur 495 pour une seule section) et ton niveau dans le cadre européen (CECRL), s
 
 L’écoute se fait comme en mode examen : une seule écoute, le temps de répondre, puis la suite. La lecture a **une
 seule horloge** pour les trois parties : à toi de répartir ton temps ; quand elle arrive à zéro, ce qui reste compte
-faux. Les questions choisies sont d’abord celles que tu n’as jamais vues. **Pause** (en haut à droite) arrête le
+faux. **Pause** (en haut à droite) arrête le
 chronomètre et ramène à l’onglet Examen, d’où tu reprends ou abandonnes.
 
 Le résultat donne le score de chaque section, ton niveau (objectif C1 : écoute 490, lecture 455, soit 945), la
@@ -268,7 +283,7 @@ comptent pas. Chaque partie pèse comme dans le test, puis le résultat est conv
   lire un autre jour. Elle tient compte de tes réponses d’avant cette fonction ; pour une question déjà refaite, le jour
   de la première réponse est approché.
 - C’est une estimation : l’entraînement sans chronomètre est plus facile que le test, et ETS ne publie pas ses tables.
-  Un examen blanc complet reste le meilleur repère.
+  Un examen blanc complet, surtout un des trois examens réservés, reste le meilleur repère. Ses réponses comptent aussi ici.
 
 ## 6. Sauvegarde et mises à jour
 

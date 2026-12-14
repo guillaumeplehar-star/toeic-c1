@@ -1,0 +1,212 @@
+{
+  "sets": [
+    {
+      "id": "6xc-001",
+      "kind": "lettre",
+      "text": "Dear Ms. Achterhof,\n\nThank you for your letter about the swallows’ nests above the entrance of our Millford branch. I understand your concern, and I would like to assure you that they will not be removed.\n\nWhen the front of the building was cleaned last month, the contractor covered the nests [1] them from dust and water. [2] As you may have noticed, the birds have already returned.\n\nWe have also placed a small wooden shelf under the nests so that customers [3] under them without any unpleasant surprises. The idea came from one of our cashiers, who is a keen birdwatcher.\n\nI hope that you will continue to bank with us, and that you will enjoy the sight of the young birds learning to fly. They should [4] by the end of June.\n\nSincerely,\n\nCasimir Boateng\nBranch Manager, Millford",
+      "text_fr": "Madame,\n\nMerci pour votre lettre au sujet des nids d’hirondelles situés au-dessus de l’entrée de notre agence de Millford. Je comprends votre inquiétude, et je tiens à vous assurer qu’ils ne seront pas retirés.\n\nLors du nettoyage de la façade le mois dernier, l’entreprise a recouvert les nids pour les protéger de la poussière et de l’eau. Les protections ont été retirées dès la fin des travaux. Comme vous l’avez peut-être remarqué, les oiseaux sont déjà revenus.\n\nNous avons aussi posé une petite planche en bois sous les nids pour que les clients puissent passer dessous sans mauvaise surprise. L’idée vient d’une de nos caissières, passionnée d’oiseaux.\n\nJ’espère que vous resterez cliente de notre banque, et que vous prendrez plaisir à voir les jeunes oiseaux apprendre à voler. Ils devraient être prêts d’ici la fin juin.\n\nVeuillez agréer, Madame, nos salutations distinguées.\n\nCasimir Boateng\nDirecteur de l’agence de Millford",
+      "questions": [
+        {
+          "opts": [
+            "protects",
+            "to protect",
+            "protected",
+            "protection"
+          ],
+          "ans": "B",
+          "type": "verbe",
+          "expl": "Le but de l’action s’exprime par l’infinitif : *covered the nests to protect them*. *Protects* et *protected* feraient un second verbe conjugué sans liaison."
+        },
+        {
+          "opts": [
+            "The covers were taken off as soon as the work was finished.",
+            "The contractor had never worked for a bank before.",
+            "Our other branches will be cleaned next year.",
+            "The nests were then moved to a nearby tree."
+          ],
+          "ans": "A",
+          "type": "phrase",
+          "expl": "*The covers* renvoie à *covered the nests*, et le retour des oiseaux vient logiquement après. Déplacer les nids contredirait la promesse du premier paragraphe."
+        },
+        {
+          "opts": [
+            "are walked",
+            "can walk",
+            "walking",
+            "have walked"
+          ],
+          "ans": "B",
+          "type": "verbe",
+          "expl": "Après *so that*, le but se construit souvent avec *can* : *so that customers can walk under them*. *Are walked* serait un passif sans aucun sens ici."
+        },
+        {
+          "opts": [
+            "readily",
+            "readiness",
+            "to be ready",
+            "be ready"
+          ],
+          "ans": "D",
+          "type": "forme",
+          "expl": "Après le modal *should*, il faut une base verbale : *should be ready*. *To be ready* ajouterait un *to* que les modaux n’acceptent pas."
+        }
+      ]
+    },
+    {
+      "id": "6xc-002",
+      "kind": "article",
+      "text": "Station Clock Will Run Five Minutes Fast No More\n\nASHCOMBE — For as long as anyone can remember, the clock at Ashcombe station has been five minutes fast. According to local legend, a stationmaster changed it in 1923 [1] his brother would stop missing the morning train.\n\nThis week, the national rail company announced that the clock will be corrected. “Passengers from out of town find it [2],” said spokesperson Alicja Wren. “Some have run for trains that were not due for another five minutes.”\n\nNot everyone is happy. [3] The petition argues that the mistake is part of the town’s character. “If they change it, I will simply be late for the [4] of my life,” joked retired teacher Horace Lindeberg, who signed it first.",
+      "text_fr": "L’horloge de la gare n’aura plus cinq minutes d’avance\n\nASHCOMBE — Aussi loin que l’on s’en souvienne, l’horloge de la gare d’Ashcombe a toujours eu cinq minutes d’avance. Selon la légende locale, un chef de gare l’aurait déréglée en 1923 pour que son frère cesse de rater le train du matin.\n\nCette semaine, la compagnie ferroviaire nationale a annoncé que l’horloge serait remise à l’heure. « Les voyageurs de passage s’y perdent, a déclaré la porte-parole Alicja Wren. Certains ont couru pour attraper des trains qui n’arrivaient que cinq minutes plus tard. »\n\nTout le monde n’est pas ravi. Plus de six cents habitants ont demandé à l’entreprise de ne pas toucher à l’horloge. La pétition soutient que cette erreur fait partie du caractère de la ville. « S’ils la changent, je serai tout simplement en retard pour le restant de mes jours », a plaisanté Horace Lindeberg, professeur à la retraite et premier signataire.",
+      "questions": [
+        {
+          "opts": [
+            "in order to",
+            "because of",
+            "even if",
+            "so that"
+          ],
+          "ans": "D",
+          "type": "lien",
+          "expl": "Le but, suivi d’une proposition avec son sujet (*his brother would stop*) : *so that*. *In order to* demanderait un infinitif."
+        },
+        {
+          "opts": [
+            "confusing",
+            "confused",
+            "confuse",
+            "confusedly"
+          ],
+          "ans": "A",
+          "type": "forme",
+          "expl": "L’horloge trouble les voyageurs : participe en *-ing*, *find it confusing*. *Confused* décrirait les voyageurs eux-mêmes."
+        },
+        {
+          "opts": [
+            "The morning train has been canceled since the beginning of the week.",
+            "More than six hundred residents have asked the company to leave the clock alone.",
+            "The clock was repaired free of charge by a local jeweler.",
+            "Most travelers now check the time on their phones."
+          ],
+          "ans": "B",
+          "type": "phrase",
+          "expl": "La phrase suivante parle de *the petition* : il faut d’abord dire que des habitants ont réclamé quelque chose. Les autres phrases ne l’annoncent pas."
+        },
+        {
+          "opts": [
+            "end",
+            "stay",
+            "rest",
+            "pause"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*For the rest of my life* : « pour le restant de mes jours ». *Rest* a ici le sens de « reste » ; *stay* est un séjour et *pause* un arrêt."
+        }
+      ]
+    },
+    {
+      "id": "6xc-003",
+      "kind": "annonce",
+      "text": "Volunteers Needed: The Great Coat Exchange\n\nDo you have a winter coat that no longer fits? Bring it to the Pinehurst Community Hall on Saturday, November 8, and leave with another one. Everyone who donates a clean coat in good [1] may choose one to take home.\n\nWe are looking for twenty volunteers to help us sort, label, and hang the coats on Friday evening. [2] Pizza will be served at seven.\n\nLast year, we exchanged 640 coats and were left with ninety, all of [3] were given to the Pinehurst shelter. This year, we hope to do even better.\n\nTo volunteer, write to Constance at the address below. Please mention [4] you have a car, as a few of our older neighbors need help bringing their coats to the hall.",
+      "text_fr": "Recherche bénévoles : la grande bourse aux manteaux\n\nVous avez un manteau d’hiver qui ne vous va plus ? Apportez-le à la salle communale de Pinehurst le samedi 8 novembre, et repartez avec un autre. Toute personne qui donne un manteau propre et en bon état peut en choisir un.\n\nNous cherchons vingt bénévoles pour nous aider à trier, étiqueter et suspendre les manteaux le vendredi soir. Cela ne devrait pas prendre plus de trois heures. Une pizza sera servie à dix-neuf heures.\n\nL’an dernier, nous avons échangé 640 manteaux, et il nous en est resté quatre-vingt-dix, qui ont tous été donnés au foyer de Pinehurst. Cette année, nous espérons faire encore mieux.\n\nPour vous porter volontaire, écrivez à Constance à l’adresse ci-dessous. Merci de préciser si vous avez une voiture, car quelques-uns de nos voisins âgés ont besoin d’aide pour apporter leurs manteaux à la salle.",
+      "questions": [
+        {
+          "opts": [
+            "habit",
+            "situation",
+            "condition",
+            "position"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*In good condition* : « en bon état ». *Situation* et *position* ne s’emploient pas pour l’état d’un objet."
+        },
+        {
+          "opts": [
+            "This should take no more than three hours.",
+            "The coats were sold at very low prices.",
+            "We regret that the hall is too small for the event.",
+            "It is therefore too late to register."
+          ],
+          "ans": "A",
+          "type": "phrase",
+          "expl": "*This* renvoie au travail de tri du vendredi soir, dont la phrase donne la durée. L’annonce cherche encore des bénévoles : il n’est pas trop tard."
+        },
+        {
+          "opts": [
+            "them",
+            "that",
+            "whom",
+            "which"
+          ],
+          "ans": "D",
+          "type": "pronom",
+          "expl": "*All of which* relie la proposition aux quatre-vingt-dix manteaux. *All of them* commencerait une nouvelle phrase, et *whom* ne se dit que des personnes."
+        },
+        {
+          "opts": [
+            "although",
+            "unless",
+            "despite",
+            "whether"
+          ],
+          "ans": "D",
+          "type": "lien",
+          "expl": "Après *mention*, une question indirecte : *whether you have a car*, « si vous avez une voiture ». *Unless* voudrait dire « sauf si »."
+        }
+      ]
+    },
+    {
+      "id": "6xc-004",
+      "kind": "e-mail",
+      "text": "To: Dagny Solvang\nFrom: Orchard Street Optical\nDate: January 22\nSubject: Your new glasses\n\nDear Ms. Solvang,\n\nYour glasses arrived from the laboratory this morning and are ready [1]. You can pick them up at any time during our opening hours, which are listed below.\n\nWhen you come in, please set aside about ten minutes. [2] If the lenses feel strange at first, do not worry: most people get used [3] new ones within a few days.\n\nAs you asked, we have kept your old frames and can fit them with dark lenses for the summer. The price is $85, or $60 if you [4] before the end of February.\n\nWe look forward to seeing you soon.\n\nOrchard Street Optical\nMonday to Friday, 9:30 a.m. to 6:00 p.m.",
+      "text_fr": "À : Dagny Solvang\nDe : Orchard Street Optical\nDate : 22 janvier\nObjet : vos nouvelles lunettes\n\nMadame,\n\nVos lunettes sont arrivées du laboratoire ce matin et peuvent être retirées. Vous pouvez passer les prendre à tout moment pendant nos heures d’ouverture, indiquées ci-dessous.\n\nQuand vous viendrez, prévoyez une dizaine de minutes. Notre opticien aimerait vérifier que la monture tient bien. Si les verres vous semblent étranges au début, ne vous inquiétez pas : la plupart des gens s’habituent aux nouveaux en quelques jours.\n\nComme vous l’aviez demandé, nous avons gardé votre ancienne monture et pouvons y poser des verres teintés pour l’été. Le prix est de 85 dollars, ou de 60 si vous commandez avant la fin février.\n\nNous nous réjouissons de vous revoir bientôt.\n\nOrchard Street Optical\nDu lundi au vendredi, de 9 h 30 à 18 heures",
+      "questions": [
+        {
+          "opts": [
+            "to collection",
+            "of collecting",
+            "for collection",
+            "by collecting"
+          ],
+          "ans": "C",
+          "type": "prep",
+          "expl": "*Ready for* + nom : *ready for collection*, « prêtes à être retirées ». *Ready to* demanderait un verbe (*ready to be collected*)."
+        },
+        {
+          "opts": [
+            "The laboratory has not yet confirmed the date.",
+            "We are closed on Mondays and Tuesdays.",
+            "Our optician would like to check that the frames fit properly.",
+            "Your eye test will have to be repeated in six months."
+          ],
+          "ans": "C",
+          "type": "phrase",
+          "expl": "La phrase explique pourquoi il faut prévoir dix minutes. Les lunettes sont déjà arrivées, et le magasin ouvre du lundi au vendredi : deux propositions sont fausses."
+        },
+        {
+          "opts": [
+            "with",
+            "to",
+            "for",
+            "at"
+          ],
+          "ans": "B",
+          "type": "prep",
+          "expl": "*Get used to something* : « s’habituer à ». *To* est ici une préposition, suivie d’un nom (*new ones*)."
+        },
+        {
+          "opts": [
+            "order",
+            "will order",
+            "ordered",
+            "had ordered"
+          ],
+          "ans": "A",
+          "type": "verbe",
+          "expl": "Dans la proposition en *if*, le futur se dit au présent : *if you order before the end of February*. *Will* ne s’y emploie pas, et *ordered* demanderait *would be* dans l’autre proposition."
+        }
+      ]
+    }
+  ]
+}

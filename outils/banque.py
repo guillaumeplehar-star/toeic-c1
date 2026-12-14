@@ -71,6 +71,11 @@ def words(s):
     return len(re.findall(r"[A-Za-z’']+(?:-[A-Za-z]+)*|\d[\d,.:]*", s))
 
 
+def filled(s):
+    """the lines of a text that are not empty"""
+    return [x for x in s.splitlines() if x.strip()]
+
+
 def longest(opts, ans):
     """La bonne réponse est-elle strictement la plus longue ? (indice que le candidat apprendrait à suivre)"""
     return all(len(opts[ans]) > len(o) for i, o in enumerate(opts) if i != ans)
@@ -295,6 +300,8 @@ def check_sets(entry, errors, warnings, seen_ids):
             err("apostrophe droite (py outils\\banque.py corriger)")
         if any('"' in t for t in texts):
             err("guillemet droit dans un texte")
+        if any(re.search(r"%%|@@|##|;;|\|\|", t) for t in texts):
+            err("marque de travail dans un texte (%% @@ ## ;; ||)")
         qs = s.get("questions")
         if not isinstance(qs, list) or not qs:
             err("pas de questions")
@@ -335,6 +342,8 @@ def check_sets(entry, errors, warnings, seen_ids):
                 err("le texte doit contenir [1], [2], [3], [4] une fois chacun, dans l'ordre")
             if not str(s.get("text_fr", "")).strip():
                 err("text_fr vide")
+            elif len(filled(text)) != len(filled(s["text_fr"])):
+                err("text_fr : %d lignes pour %d dans le texte" % (len(filled(s["text_fr"])), len(filled(text))))
             if len(qs) != 4:
                 err("%d questions au lieu de 4" % len(qs))
             if sum(1 for q in qs if isinstance(q, dict) and q.get("type") == "phrase") != 1:
@@ -470,6 +479,46 @@ def check_rules(entry, errors, warnings, gaps):
     return {"n": len(sheets), "q": len(where)}
 
 
+EXAM = {"part2": 25, "part3": 13, "part4": 10, "part5": 30, "part6": 4, "part7": 15}   # questions ou lots d'un examen réservé
+
+
+def check_exams(config, errors):
+    """Examens réservés (« examen » : n dans banque.json) : les six parties, au format du test (MOCK_FORMATS.full de index.html)."""
+    exams = {}
+    for entry in config.get("listes", []):
+        n = entry.get("examen")
+        if n is None:
+            continue
+        if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= 9 or entry.get("type") not in EXAM:
+            errors.append("banque.json : « examen » mal placé ou mal écrit (%s)" % entry.get("id"))
+            continue
+        exams.setdefault(n, {}).setdefault(entry["type"], []).append(entry["fichier"])
+    for n, parts in sorted(exams.items()):
+        for kind, want in EXAM.items():
+            names = parts.get(kind, [])
+            if len(names) != 1:
+                errors.append("examen %d : %d fichier(s) de %s au lieu d'un" % (n, len(names), kind))
+                continue
+            path = os.path.join(BANQUE, names[0])
+            if not os.path.exists(path):
+                continue
+            if kind in SET_TYPES:
+                with open(path, encoding="utf-8-sig") as fh:
+                    sets = json.load(fh).get("sets", [])
+                got = len(sets)
+                if kind == "part7":
+                    docs = [len(s.get("docs", [])) for s in sets]
+                    single = sum(len(s.get("questions", [])) for s in sets if len(s.get("docs", [])) == 1)
+                    if (single, docs.count(2), docs.count(3)) != (29, 2, 3) or docs != sorted(docs):
+                        errors.append("examen %d : Part 7, %d questions sur un document, %d lots doubles, %d triples (29, 2 et 3 attendus, dans cet ordre)"
+                                      % (n, single, docs.count(2), docs.count(3)))
+            else:
+                got = len(read_rows(path)[1])
+            if got != want:
+                errors.append("examen %d : %s, %d au lieu de %d" % (n, names[0], got, want))
+    return sorted(exams)
+
+
 def verify(show_stats=False):
     config = load_config()
     errors, warnings, seen_ids, seen_words = [], [], {}, {}
@@ -525,6 +574,9 @@ def verify(show_stats=False):
         st = check_rules(entry, errors, warnings, gaps)
         if st:
             print("%-22s %4d fiches de règles, %d questions" % (entry["fichier"], st["n"], st["q"]))
+    exams = check_exams(config, errors)
+    if exams:
+        print("Examens réservés : %s (comptés dans le total)." % ", ".join(map(str, exams)))
     print("Total : %d mots ; questions : Part 2 %d, Part 3 %d, Part 4 %d, Part 5 %d, Part 6 %d, Part 7 %d ; familles de mots %d, "
           "reformulations %d, collocations %d." % (total["mots"], total["part2"], total["part3"], total["part4"], total["part5"], total["part6"],
                                   total["part7"], total["familles"], total["reformulations"], total["collocations"]))

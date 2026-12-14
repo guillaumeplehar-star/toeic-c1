@@ -1,0 +1,1343 @@
+{
+  "sets": [
+    {
+      "id": "7xa-001",
+      "docs": [
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Ravi Chandran (8:12 A.M.): I’m at the rental yard. They’ve given us a smaller truck than the one we booked.\nPetra Nilsen (8:13 A.M.): Will the stage panels fit?\nRavi Chandran (8:14 A.M.): If we lay them flat, yes. The lighting cases won’t, though. I’d have to come back for them.\nPetra Nilsen (8:15 A.M.): That’s ninety minutes each way. The doors open at two.\nRavi Chandran (8:16 A.M.): I know. They’re offering us a trailer at no charge, but I’m not licensed to pull one.\nPetra Nilsen (8:17 A.M.): Omar is. He’s having breakfast two blocks from you.\nRavi Chandran (8:18 A.M.): Perfect. Can you give me his number?",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Ravi Chandran (8 h 12) : Je suis chez le loueur. Ils nous ont donné un camion plus petit que celui que nous avions réservé.\nPetra Nilsen (8 h 13) : Les panneaux de la scène vont tenir dedans ?\nRavi Chandran (8 h 14) : Si on les couche, oui. Mais pas les caisses d’éclairage. Il faudrait que je revienne les chercher.\nPetra Nilsen (8 h 15) : Ça fait quatre-vingt-dix minutes dans chaque sens. Les portes ouvrent à quatorze heures.\nRavi Chandran (8 h 16) : Je sais. Ils nous proposent une remorque sans frais, mais je n’ai pas le permis pour en tracter une.\nPetra Nilsen (8 h 17) : Omar, si. Il prend son petit déjeuner à deux rues de toi.\nRavi Chandran (8 h 18) : Parfait. Tu peux me donner son numéro ?"
+      ],
+      "questions": [
+        {
+          "q": "At 8:15 A.M., what does Ms. Nilsen most likely mean when she writes, “The doors open at two”?",
+          "opts": [
+            "The rental yard will close soon.",
+            "Mr. Chandran should wait for her at the entrance.",
+            "An event has been postponed.",
+            "There is not enough time for a second trip."
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "M. Chandran vient de dire qu’il devrait revenir chercher les caisses ; à quatre-vingt-dix minutes par trajet, tout ne serait pas prêt à l’ouverture. Les portes sont celles de l’événement, pas du loueur.",
+          "ev": [
+            "I’d have to come back for them.",
+            "That’s ninety minutes each way."
+          ],
+          "q_fr": "À 8 h 15, que veut sans doute dire Mme Nilsen quand elle écrit « Les portes ouvrent à quatorze heures » ?"
+        },
+        {
+          "q": "Why will Mr. Chandran most likely contact Omar?",
+          "opts": [
+            "To ask him to drive",
+            "To borrow some lighting cases",
+            "To invite him to breakfast",
+            "To cancel a reservation"
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "Il faut un permis pour tracter la remorque, et Omar l’a (*Omar is* = *licensed*). Le petit déjeuner indique seulement qu’il est tout près.",
+          "ev": [
+            "They’re offering us a trailer at no charge, but",
+            "Omar is."
+          ],
+          "q_fr": "Pourquoi M. Chandran va-t-il sans doute contacter Omar ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-002",
+      "docs": [
+        {
+          "kind": "avis",
+          "title": "Lost Property at Danforth Leisure Center",
+          "text": "Every month, our staff collect dozens of items left behind in the changing rooms. Towels, goggles, and clothing are kept at the front desk for fourteen days, after which they are washed and given to a local shelter.\n\nWatches, telephones, wallets, and keys are locked in the manager’s office. To claim one of these, please bring identification and be prepared to describe the item in detail.\n\nPlease do not call to ask whether something has been found. Instead, look at the photographs on our Web site, which are updated each evening after closing.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Objets trouvés au centre de loisirs Danforth\nChaque mois, notre personnel ramasse des dizaines d’objets oubliés dans les vestiaires. Les serviettes, les lunettes de natation et les vêtements sont conservés à l’accueil pendant quatorze jours, après quoi ils sont lavés et donnés à un foyer du quartier.\n\nLes montres, téléphones, portefeuilles et clés sont enfermés dans le bureau du directeur. Pour en réclamer un, apportez une pièce d’identité et soyez prêt à décrire l’objet en détail.\n\nMerci de ne pas téléphoner pour demander si un objet a été retrouvé. Consultez plutôt les photos sur notre site, mises à jour chaque soir après la fermeture."
+      ],
+      "questions": [
+        {
+          "q": "What happens to clothing after two weeks?",
+          "opts": [
+            "It is thrown away.",
+            "It is donated.",
+            "It is moved to an office.",
+            "It is sold online."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Washed and given to a local shelter* : les vêtements sont lavés puis donnés. C’est dans le bureau du directeur que l’on garde les objets de valeur.",
+          "ev": [
+            "Towels, goggles, and clothing are kept at the front"
+          ],
+          "q_fr": "Qu’advient-il des vêtements au bout de deux semaines ?"
+        },
+        {
+          "q": "According to the notice, how can visitors find out whether an item has been found?",
+          "opts": [
+            "By calling the front desk",
+            "By checking some pictures",
+            "By completing a form",
+            "By writing to the manager"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Il faut regarder les photos du site (*look at the photographs on our Web site*). Le téléphone est précisément ce que l’on demande d’éviter.",
+          "ev": [
+            "Instead, look at the photographs on our Web site"
+          ],
+          "q_fr": "D’après l’avis, comment les visiteurs peuvent-ils savoir si un objet a été retrouvé ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-003",
+      "docs": [
+        {
+          "kind": "publicité",
+          "title": "Kettle & Crane",
+          "text": "Good tea shouldn’t be a gamble. Tell us what you like in our three-minute quiz, and each month we’ll send you four loose-leaf teas chosen by our tasters, along with a card explaining where each one was grown and how to prepare it.\n\nBoxes cost $24, including shipping. Skip a month or cancel whenever you like. There’s no contract.\n\nDidn’t enjoy one of your teas? Let us know, and we’ll add an extra one to your next box. We’ll also remember your taste, so that each delivery suits you better than the last.\n\nOrder before November 30 and receive a glass teapot with your first box.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Kettle & Crane\nChoisir un bon thé ne devrait pas être un pari. Dites-nous ce que vous aimez dans notre questionnaire de trois minutes, et nous vous enverrons chaque mois quatre thés en feuilles choisis par nos dégustateurs, avec une fiche expliquant où chacun a été cultivé et comment le préparer.\n\nLa boîte coûte 24 dollars, livraison comprise. Sautez un mois ou arrêtez quand vous voulez : il n’y a pas de contrat.\n\nL’un de vos thés ne vous a pas plu ? Dites-le-nous, et nous en ajouterons un de plus à votre prochaine boîte. Nous retiendrons aussi vos goûts, pour que chaque envoi vous convienne mieux que le précédent.\n\nCommandez avant le 30 novembre et recevez une théière en verre avec votre première boîte."
+      ],
+      "questions": [
+        {
+          "q": "What is NOT mentioned as a feature of the service?",
+          "opts": [
+            "Free delivery",
+            "Instructions for making tea",
+            "The option to cancel at any time",
+            "A refund for unwanted teas"
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "Pour un thé qui n’a pas plu, on reçoit un thé de plus, pas de l’argent. La livraison comprise, la fiche de préparation et l’arrêt à tout moment sont bien annoncés.",
+          "ev": [
+            "Boxes cost $24, including shipping.",
+            "Skip a month or cancel whenever you like.",
+            "Tell us what you like in our three-minute quiz, and"
+          ],
+          "q_fr": "Qu’est-ce qui n’est PAS mentionné comme un avantage du service ?"
+        },
+        {
+          "q": "What will new customers receive if they order in November?",
+          "opts": [
+            "A free month of tea",
+            "A discount on shipping",
+            "A piece of kitchenware",
+            "A guided tasting"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Une théière en verre (*a glass teapot*) accompagne la première boîte avant le 30 novembre : la réponse dit « un article de cuisine ». Le thé gratuit, lui, remplace un thé qui a déplu.",
+          "ev": [
+            "Order before November 30 and receive a glass teapot"
+          ],
+          "q_fr": "Que recevront les nouveaux clients s’ils commandent en novembre ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-004",
+      "docs": [
+        {
+          "kind": "formulaire",
+          "title": "Equipment Loan Form",
+          "text": "Name: Dolores Quintanar\nDepartment: Field Surveys\nDate out: Thursday, June 11\nDate due: Monday, June 15\n\nNotes from the borrower: The tripod I was given last time had a loose leg, so please check it before I collect everything. I will be at the Otter Creek site all weekend and won’t be able to exchange anything.\n\nFor office use: Tripod replaced. Battery charged. Ms. Quintanar to collect the items before 9:00 A.M., as the storeroom will be closed for inventory from then on. – L. Haverford",
+          "table": {
+            "title": "Items",
+            "rows": [
+              [
+                "Item",
+                "Number"
+              ],
+              [
+                "Laser level",
+                "LL-04"
+              ],
+              [
+                "Tripod",
+                "TR-11"
+              ],
+              [
+                "Drone with two batteries",
+                "DR-02"
+              ]
+            ]
+          }
+        }
+      ],
+      "docs_fr": [
+        "Formulaire de prêt de matériel\nNom : Dolores Quintanar\nService : relevés de terrain\nDate de sortie : jeudi 11 juin\nDate de retour : lundi 15 juin\n\nRemarques de l’emprunteuse : le trépied que l’on m’a donné la dernière fois avait un pied qui ne tenait pas ; merci de le vérifier avant que je vienne tout chercher. Je serai sur le site d’Otter Creek tout le week-end et ne pourrai rien échanger.\n\nRéservé au bureau : trépied remplacé. Batterie chargée. Mme Quintanar doit retirer le matériel avant 9 h, car la réserve sera ensuite fermée pour inventaire. – L. Haverford\nMatériel\nNiveau laser : LL-04\nTrépied : TR-11\nDrone avec deux batteries : DR-02"
+      ],
+      "questions": [
+        {
+          "q": "What is suggested about Ms. Quintanar?",
+          "opts": [
+            "She damaged a tripod.",
+            "She works in the storeroom.",
+            "She will return the items on Thursday.",
+            "She has borrowed equipment before."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "*The tripod I was given last time* : ce n’est donc pas son premier emprunt. Elle a reçu un trépied défectueux, elle ne l’a pas abîmé, et jeudi est le jour de sortie.",
+          "ev": [
+            "The tripod I was given last time had a"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de Mme Quintanar ?"
+        },
+        {
+          "q": "What will happen at 9:00 A.M. on June 11?",
+          "opts": [
+            "A count of supplies will begin.",
+            "A battery will be charged.",
+            "A survey of a creek will start.",
+            "A tripod will be repaired."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "La réserve ferme à partir de 9 heures *for inventory* : on y comptera le matériel. Le trépied a déjà été remplacé et la batterie déjà chargée.",
+          "ev": [
+            "Ms. Quintanar to collect the items before 9:00 A.M."
+          ],
+          "q_fr": "Que se passera-t-il le 11 juin à 9 heures ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-005",
+      "docs": [
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Ines Barroso\nFrom: Callum Whitlock, Finch & Fable Books\nDate: October 6\nSubject: Illustrations for The Clockmaker’s Cat\n\nDear Ms. Barroso,\n\nEveryone here was charmed by your first six drawings, and we would be delighted to have you illustrate the entire book. You will find a contract attached. The fee is the one we discussed by telephone, half of which is payable on signature and the rest on delivery of the final files.\n\nI do have one request. On page 12, the cat has a white front paw; everywhere else, both paws are black. Our young readers are merciless about such things, so could you settle on one version?\n\nThe text will go through one last round of editing this month. No scene will be added or removed, but a few sentences may change, so I would suggest leaving the lettering on the shop signs until November 1.\n\nI look forward to working with you.\n\nCallum Whitlock",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : Ines Barroso\nDe : Callum Whitlock, Finch & Fable Books\nDate : 6 octobre\nObjet : illustrations de « The Clockmaker’s Cat »\n\nMadame,\n\nTout le monde ici a été charmé par vos six premiers dessins, et nous serions ravis que vous illustriez le livre entier. Vous trouverez un contrat en pièce jointe. La rémunération est celle dont nous avons parlé au téléphone : la moitié à la signature, le reste à la remise des fichiers définitifs.\n\nJ’ai toutefois une demande. À la page 12, le chat a une patte avant blanche ; partout ailleurs, les deux pattes sont noires. Nos jeunes lecteurs sont impitoyables sur ce genre de choses ; pourriez-vous choisir une seule version ?\n\nLe texte fera l’objet d’une dernière relecture ce mois-ci. Aucune scène ne sera ajoutée ni supprimée, mais quelques phrases peuvent changer ; je vous suggère donc de garder le lettrage des enseignes pour après le 1er novembre.\n\nAu plaisir de travailler avec vous.\n\nCallum Whitlock"
+      ],
+      "questions": [
+        {
+          "q": "What is one purpose of the e-mail?",
+          "opts": [
+            "To order copies of a book",
+            "To offer an assignment",
+            "To negotiate a fee",
+            "To reject some drawings"
+          ],
+          "ans": "B",
+          "type": "idee",
+          "expl": "*We would be delighted to have you illustrate the entire book*, contrat joint : il lui confie le travail. La rémunération est déjà fixée, et les dessins ont plu.",
+          "ev": [
+            "Everyone here was charmed by your first six drawings"
+          ],
+          "q_fr": "Quel est l’un des buts de ce courriel ?"
+        },
+        {
+          "q": "What does Mr. Whitlock point out about the cat?",
+          "opts": [
+            "It is drawn inconsistently.",
+            "It should have white paws.",
+            "It appears on too few pages.",
+            "It may frighten young readers."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Une patte blanche à la page 12, deux pattes noires ailleurs : le dessin n’est pas cohérent. Il ne dit pas quelle version choisir.",
+          "ev": [
+            "On page 12, the cat has a white front",
+            "Our young readers are merciless about such things, so"
+          ],
+          "q_fr": "Que signale M. Whitlock au sujet du chat ?"
+        },
+        {
+          "q": "What does Mr. Whitlock advise Ms. Barroso to postpone?",
+          "opts": [
+            "Signing a contract",
+            "Adding words to some pictures",
+            "Drawing some additional scenes",
+            "Sending a bill"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Leaving the lettering on the shop signs until November 1* : il vaut mieux attendre le texte définitif pour écrire les enseignes. Aucune scène ne sera ajoutée.",
+          "ev": [
+            "No scene will be added or removed, but a"
+          ],
+          "q_fr": "Que M. Whitlock conseille-t-il à Mme Barroso de remettre à plus tard ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-006",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "From Scrap Heap to Showroom",
+          "text": "HALDERSLEY, April 22 — For most of its sixty-year history, Corvina Ceramics paid to have its broken plates and cups taken away. Today, those fragments are the company’s fastest-growing source of income.\n\nThe idea came from Yolanda Petrie, then a trainee in the glazing department, who noticed that crushed porcelain gave her test tiles an unusual sparkle. Two years later, Corvina’s “Second Fire” tiles, made with 70 percent waste, cover the floors of three hotels and a subway station.\n\n“Architects used to ask about price first,” says sales director Anton Reyle. “Now they ask what the tile was in its previous life.”\n\nDemand has grown so quickly that Corvina no longer produces enough scrap of its own. Since January, it has been buying broken dishes from restaurants across the region. Ms. Petrie, who now heads a team of nine, admits that she finds this amusing. “People think our biggest challenge is making the tiles,” she says. “It’s finding enough accidents.”",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "De la benne à la salle d’exposition\nHALDERSLEY, 22 avril — Pendant la plus grande partie de ses soixante ans d’histoire, Corvina Ceramics a payé pour faire enlever ses assiettes et ses tasses cassées. Aujourd’hui, ces débris sont la source de revenus de l’entreprise qui croît le plus vite.\n\nL’idée vient de Yolanda Petrie, alors stagiaire au service d’émaillage, qui avait remarqué que la porcelaine broyée donnait à ses carreaux d’essai un éclat inhabituel. Deux ans plus tard, les carreaux « Second Fire » de Corvina, composés à 70 % de déchets, recouvrent les sols de trois hôtels et d’une station de métro.\n\n« Avant, les architectes demandaient d’abord le prix, dit le directeur commercial Anton Reyle. Maintenant, ils demandent ce qu’était le carreau dans sa vie précédente. »\n\nLa demande a augmenté si vite que Corvina ne produit plus assez de débris elle-même. Depuis janvier, elle achète de la vaisselle cassée à des restaurants de toute la région. Mme Petrie, qui dirige aujourd’hui une équipe de neuf personnes, avoue que cela l’amuse. « Les gens croient que le plus difficile est de fabriquer les carreaux, dit-elle. C’est de trouver assez d’accidents. »"
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "opts": [
+            "A partnership between two hotels",
+            "A successful use of waste material",
+            "The reopening of a factory",
+            "A shortage of trained ceramics workers"
+          ],
+          "ans": "B",
+          "type": "idee",
+          "expl": "Des débris de porcelaine deviennent des carreaux vendus à des hôtels et à un métro. Les hôtels sont des clients, et ce sont les débris qui manquent, pas le personnel.",
+          "ev": [
+            "Today, those fragments are the company’s fastest-growing source of"
+          ],
+          "q_fr": "De quoi parle surtout l’article ?"
+        },
+        {
+          "q": "What is indicated about Ms. Petrie?",
+          "opts": [
+            "She has been promoted.",
+            "She owns a restaurant.",
+            "She founded the company.",
+            "She is an architect."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Stagiaire au moment de son idée (*then a trainee*), elle dirige maintenant une équipe de neuf personnes. L’entreprise a soixante ans : elle ne l’a pas fondée.",
+          "ev": [
+            "The idea came from Yolanda Petrie, then a trainee",
+            "Ms. Petrie, who now heads a team of nine"
+          ],
+          "q_fr": "Qu’indique-t-on au sujet de Mme Petrie ?"
+        },
+        {
+          "q": "What does Ms. Petrie suggest is difficult?",
+          "opts": [
+            "Obtaining enough raw material",
+            "Persuading architects to buy",
+            "Keeping the prices low",
+            "Reducing accidents at work"
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "*It’s finding enough accidents* : par plaisanterie, les « accidents » sont la vaisselle cassée, dont Corvina manque désormais. Il ne s’agit pas de sécurité au travail, ni de vente, puisque la demande est forte.",
+          "ev": [
+            "Demand has grown so quickly that Corvina no longer",
+            "“It’s finding enough accidents.”"
+          ],
+          "q_fr": "Qu’est-ce qui est difficile, selon Mme Petrie ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-007",
+      "docs": [
+        {
+          "kind": "note de service",
+          "title": null,
+          "text": "To: All production staff, Larkin Street plant\nFrom: Moira Delacourt, Plant Manager\nDate: September 3\nSubject: Guided tours\n\nAs you may have heard, the plant will open its doors to the public on the first Saturday of every month, starting in October. Groups of no more than twelve people will follow a marked route along the upper walkway, from which they can see the assembly lines without entering the work area.\n\nWe are looking for six employees to act as guides. No experience is necessary: you will receive two afternoons of paid training, as well as a script that you are free to adapt. Guides will be paid at the weekend rate and may choose a day off during the following week.\n\nPlease remember that visitors will take photographs. Any document showing customer names must therefore be removed from the walls by September 25. If you would like to become a guide, see your supervisor before the end of next week.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : tout le personnel de production, usine de Larkin Street\nDe : Moira Delacourt, directrice de l’usine\nDate : 3 septembre\nObjet : visites guidées\n\nComme vous l’avez peut-être appris, l’usine ouvrira ses portes au public le premier samedi de chaque mois, à partir d’octobre. Des groupes de douze personnes au plus suivront un parcours balisé le long de la passerelle supérieure, d’où l’on voit les chaînes de montage sans entrer dans la zone de travail.\n\nNous cherchons six employés pour servir de guides. Aucune expérience n’est nécessaire : vous recevrez deux après-midi de formation rémunérée, ainsi qu’un texte que vous pourrez adapter librement. Les guides seront payés au tarif du week-end et pourront choisir un jour de repos la semaine suivante.\n\nN’oubliez pas que les visiteurs prendront des photos. Tout document où figurent des noms de clients doit donc être retiré des murs avant le 25 septembre. Si vous souhaitez devenir guide, voyez votre responsable avant la fin de la semaine prochaine."
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the tours?",
+          "opts": [
+            "They will pass through the work area.",
+            "They are intended for customers only.",
+            "They will begin in September.",
+            "They will take place once a month."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*On the first Saturday of every month* : une fois par mois. Le parcours passe au-dessus de la zone de travail sans y entrer, et les visites commencent en octobre.",
+          "ev": [
+            "As you may have heard, the plant will open"
+          ],
+          "q_fr": "Qu’indique-t-on au sujet des visites ?"
+        },
+        {
+          "q": "What is NOT offered to employees who become guides?",
+          "opts": [
+            "Paid training",
+            "A permanent promotion",
+            "A day off",
+            "A prepared text"
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "La note promet une formation rémunérée, un jour de repos et un texte à adapter (*a script*), mais pas de promotion.",
+          "ev": [
+            "No experience is necessary: you will receive two afternoons",
+            "Guides will be paid at the weekend rate and may"
+          ],
+          "q_fr": "Qu’est-ce qui n’est PAS proposé aux employés qui deviennent guides ?"
+        },
+        {
+          "q": "What must be done by September 25?",
+          "opts": [
+            "Certain papers must be taken down.",
+            "Volunteers must see a supervisor.",
+            "Photographs must be approved.",
+            "A route must be marked on the floor."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Les documents portant des noms de clients doivent quitter les murs. Les volontaires, eux, ont jusqu’à la fin de la semaine prochaine, bien avant le 25.",
+          "ev": [
+            "Any document showing customer names must therefore be removed"
+          ],
+          "q_fr": "Que faut-il faire avant le 25 septembre ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-008",
+      "docs": [
+        {
+          "kind": "discussion en ligne",
+          "title": null,
+          "text": "Bettina Reuter (10:02 A.M.): Morning, all. The invitations for the gallery opening went to the printer an hour ago. Four hundred, as agreed.\nIdris Falana (10:04 A.M.): Did they get the version with the new parking information?\nBettina Reuter (10:05 A.M.): New version? I sent the one from Tuesday.\nIdris Falana (10:06 A.M.): The garage on Vine Street closes next week, so I replaced it with the one on Mercer. I uploaded the file last night.\nCheng Li (10:08 A.M.): I have the printer on the other line about our brochures. Shall I tell them to stop the invitations?\nBettina Reuter (10:08 A.M.): Please! I’ll send the right file straightaway.\nCheng Li (10:13 A.M.): You’re in luck. They hadn’t even cut the paper. But with the holiday, they can’t have them ready before Friday.\nIdris Falana (10:15 A.M.): Friday’s fine. We’re not mailing them until Monday anyway.\nBettina Reuter (10:16 A.M.): Thank you both. From now on, could we put the date in the file name?\nIdris Falana (10:17 A.M.): Good idea. I’ll rename the ones already in the folder.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Bettina Reuter (10 h 02) : Bonjour à tous. Les invitations pour l’ouverture de la galerie sont parties chez l’imprimeur il y a une heure. Quatre cents, comme convenu.\nIdris Falana (10 h 04) : Ils ont bien la version avec les nouvelles informations sur le stationnement ?\nBettina Reuter (10 h 05) : La nouvelle version ? J’ai envoyé celle de mardi.\nIdris Falana (10 h 06) : Le parking de Vine Street ferme la semaine prochaine ; je l’ai donc remplacé par celui de Mercer. J’ai mis le fichier en ligne hier soir.\nCheng Li (10 h 08) : J’ai l’imprimeur sur l’autre ligne au sujet de nos brochures. Je leur dis d’arrêter les invitations ?\nBettina Reuter (10 h 08) : S’il te plaît ! J’envoie le bon fichier tout de suite.\nCheng Li (10 h 13) : Tu as de la chance. Ils n’avaient même pas coupé le papier. Mais avec le jour férié, elles ne seront pas prêtes avant vendredi.\nIdris Falana (10 h 15) : Vendredi, ça va. De toute façon, on ne les poste que lundi.\nBettina Reuter (10 h 16) : Merci à vous deux. Désormais, est-ce qu’on pourrait mettre la date dans le nom du fichier ?\nIdris Falana (10 h 17) : Bonne idée. Je vais renommer ceux qui sont déjà dans le dossier."
+      ],
+      "questions": [
+        {
+          "q": "What is wrong with the invitations that Ms. Reuter sent?",
+          "opts": [
+            "There are too few of them.",
+            "They were sent to the wrong company.",
+            "They give the wrong date for an event.",
+            "They contain outdated information."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Elle a envoyé la version de mardi, qui indique encore le parking de Vine Street, bientôt fermé. Le nombre (quatre cents) est bien celui prévu.",
+          "ev": [
+            "The garage on Vine Street closes next week, so",
+            "I sent the one from Tuesday."
+          ],
+          "q_fr": "Qu’est-ce qui ne va pas dans les invitations envoyées par Mme Reuter ?"
+        },
+        {
+          "q": "At 10:13 A.M., what does Cheng Li mean when writing, “You’re in luck”?",
+          "opts": [
+            "A delivery has arrived ahead of time.",
+            "A discount has been granted.",
+            "An error can still be corrected.",
+            "A holiday has been moved."
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "L’imprimeur n’avait pas encore commencé (*hadn’t even cut the paper*) : on peut remplacer le fichier. Le jour férié, lui, retarde la livraison.",
+          "ev": [
+            "Shall I tell them to stop the invitations?",
+            "They hadn’t even cut the paper."
+          ],
+          "q_fr": "À 10 h 13, que veut dire Cheng Li en écrivant « Tu as de la chance » ?"
+        },
+        {
+          "q": "What is suggested about the invitations?",
+          "opts": [
+            "They will be printed during the holiday weekend.",
+            "They will be delivered by hand.",
+            "They will be sent by e-mail.",
+            "They will be ready before they are needed."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "Elles seront prêtes vendredi, et l’envoi est prévu lundi : elles arriveront à temps. Elles seront postées (*mailing*), ni remises en main propre ni envoyées par courriel.",
+          "ev": [
+            "We’re not mailing them until Monday anyway.",
+            "But with the holiday, they can’t have them ready"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet des invitations ?"
+        },
+        {
+          "q": "What will Mr. Falana most likely do next?",
+          "opts": [
+            "Drive to Mercer Street",
+            "Contact the printer",
+            "Change the names of some files",
+            "Prepare some envelopes for mailing"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*I’ll rename the ones already in the folder* : il ajoutera la date au nom des fichiers. C’est Cheng Li qui parle avec l’imprimeur.",
+          "ev": [
+            "I’ll rename the ones already in the folder."
+          ],
+          "q_fr": "Que va sans doute faire M. Falana ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-009",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Fix It, Don’t Toss It",
+          "text": "TILBROOK, March 8 — On the last Sunday of each month, the cafeteria of Tilbrook High School smells of solder and fresh coffee. [1] At long tables, retired engineers, tailors, and one clock enthusiast bring toasters, coats, and lamps back to life, free of charge.\n\nThe Tilbrook Repair Morning was started four years ago by Wilhelmina Oduro, a former physics teacher. “I took a kettle to be repaired and was told that it would be cheaper to buy a new one,” she recalls. “It was a two-cent fuse.” [2]\n\nSince then, volunteers have repaired more than 3,000 objects. Owners are asked to stay and watch, and, whenever possible, to hold the screwdriver themselves. “People come for the toaster,” says Ms. Oduro, “but they leave with a skill.” [3]\n\nNot everything can be saved. About one item in five goes home broken, usually because the manufacturer no longer sells the part. Last autumn, however, the school acquired a 3D printer, and students have begun to make the missing pieces. [4]",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Réparer plutôt que jeter\nTILBROOK, 8 mars — Le dernier dimanche de chaque mois, la cafétéria du lycée de Tilbrook sent la soudure et le café frais. [1] Autour de longues tables, des ingénieurs à la retraite, des tailleurs et un passionné d’horlogerie redonnent vie à des grille-pain, des manteaux et des lampes, gratuitement.\n\nLa Matinée de la réparation de Tilbrook a été lancée il y a quatre ans par Wilhelmina Oduro, ancienne professeure de physique. « J’avais apporté une bouilloire à réparer, et on m’a dit qu’il serait moins cher d’en acheter une neuve, se souvient-elle. C’était un fusible à deux centimes. » [2]\n\nDepuis, les bénévoles ont réparé plus de 3 000 objets. On demande aux propriétaires de rester pour regarder et, si possible, de tenir eux-mêmes le tournevis. « Les gens viennent pour le grille-pain, dit Mme Oduro, mais ils repartent avec un savoir-faire. » [3]\n\nTout ne peut pas être sauvé. Environ un objet sur cinq repart cassé, en général parce que le fabricant ne vend plus la pièce. L’automne dernier, cependant, le lycée a acquis une imprimante 3D, et les élèves ont commencé à fabriquer les pièces manquantes. [4]"
+      ],
+      "questions": [
+        {
+          "q": "Why does Ms. Oduro mention a fuse?",
+          "opts": [
+            "To explain how a kettle works",
+            "To recommend a particular shop",
+            "To complain about the price of spare parts",
+            "To show that a repair would have been simple"
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "On lui conseillait d’acheter une bouilloire neuve, alors qu’il suffisait d’un fusible à deux centimes : l’anecdote montre l’absurdité du gaspillage. Deux centimes, ce n’est pas une plainte sur le prix.",
+          "ev": [
+            "“I took a kettle to be repaired and was",
+            "“It was a two-cent fuse.”"
+          ],
+          "q_fr": "Pourquoi Mme Oduro parle-t-elle d’un fusible ?"
+        },
+        {
+          "q": "What are the owners of the objects encouraged to do?",
+          "opts": [
+            "Make a donation",
+            "Bring their own tools",
+            "Return the following month",
+            "Take part in the work"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "On leur demande de rester et, si possible, *to hold the screwdriver themselves*. Le service est gratuit, et aucun don n’est évoqué.",
+          "ev": [
+            "Owners are asked to stay and watch, and, whenever"
+          ],
+          "q_fr": "Qu’encourage-t-on les propriétaires des objets à faire ?"
+        },
+        {
+          "q": "Why are some objects not repaired?",
+          "opts": [
+            "The volunteers lack experience.",
+            "The owners decide to replace them.",
+            "Certain parts are no longer available.",
+            "The repairs would take more than one morning."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*The manufacturer no longer sells the part* : la pièce n’existe plus dans le commerce. C’est le problème que l’imprimante 3D commence à résoudre.",
+          "ev": [
+            "About one item in five goes home broken, usually"
+          ],
+          "q_fr": "Pourquoi certains objets ne sont-ils pas réparés ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “The first ones, a knob for a radio and a hinge for a pair of glasses, worked perfectly.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "D",
+          "type": "insertion",
+          "expl": "*The first ones* renvoie aux pièces manquantes que les élèves fabriquent avec l’imprimante 3D (*the missing pieces*), juste avant [4]. Ailleurs, rien ne donne de sens à *ones*.",
+          "ev": [
+            "Last autumn, however, the school acquired a 3D printer"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Les premières, un bouton de radio et une charnière de lunettes, ont parfaitement fonctionné. »"
+        }
+      ]
+    },
+    {
+      "id": "7xa-010",
+      "docs": [
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "Sable & Finch Insurance\n900 Dunmore Avenue, Port Cavell\n\nJanuary 18\n\nDear Ms. Yamauchi,\n\nThank you for speaking with us last week about the position of regional trainer. The panel was impressed by the workshop you led, particularly by the way you handled the two participants who arrived late. [1]\n\nAfter careful thought, we have decided to appoint someone who already lives in the northern region, where most of the sessions will take place. [2] This was a close call, and I want to assure you that it does not reflect any doubt about your abilities.\n\nIn fact, I am writing with a proposal. In April, we will be launching an online training program for our agents overseas, and we need someone to design the first ten modules. [3] The contract would run for six months and could be carried out entirely from your home. It might well lead to a permanent post, although I cannot promise this at present.\n\nIf the idea appeals to you, please call me directly at 555-0163. [4] I would be happy to answer any questions before you decide.\n\nSincerely,\n\nLeopold Anane\nDirector of Learning and Development",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Sable & Finch Insurance\n900 Dunmore Avenue, Port Cavell\n\n18 janvier\n\nMadame,\n\nMerci de nous avoir parlé la semaine dernière du poste de formatrice régionale. Le jury a été impressionné par l’atelier que vous avez animé, et en particulier par la façon dont vous avez géré les deux participants arrivés en retard. [1]\n\nAprès mûre réflexion, nous avons décidé de nommer une personne qui vit déjà dans la région nord, où auront lieu la plupart des sessions. [2] La décision a été très serrée, et je tiens à vous assurer qu’elle ne traduit aucun doute sur vos compétences.\n\nEn fait, je vous écris pour vous faire une proposition. En avril, nous lancerons un programme de formation en ligne pour nos agents à l’étranger, et il nous faut quelqu’un pour concevoir les dix premiers modules. [3] Le contrat durerait six mois et pourrait être exécuté entièrement depuis chez vous. Il pourrait bien déboucher sur un poste permanent, même si je ne peux pas vous le promettre pour l’instant.\n\nSi l’idée vous séduit, appelez-moi directement au 555-0163. [4] Je répondrai volontiers à vos questions avant que vous ne preniez votre décision.\n\nVeuillez agréer, Madame, mes salutations distinguées.\n\nLeopold Anane\nDirecteur de la formation et du développement"
+      ],
+      "questions": [
+        {
+          "q": "What is one purpose of the letter?",
+          "opts": [
+            "To confirm a job offer",
+            "To schedule an interview",
+            "To suggest an alternative role",
+            "To request an additional training session"
+          ],
+          "ans": "C",
+          "type": "idee",
+          "expl": "Le poste de formatrice est attribué à quelqu’un d’autre, mais M. Anane propose un contrat de six mois pour concevoir des modules. L’entretien a déjà eu lieu.",
+          "ev": [
+            "In fact, I am writing with a proposal."
+          ],
+          "q_fr": "Quel est l’un des buts de cette lettre ?"
+        },
+        {
+          "q": "The word “close” in paragraph 2, line 2, is closest in meaning to",
+          "opts": [
+            "near",
+            "final",
+            "friendly",
+            "difficult"
+          ],
+          "ans": "D",
+          "type": "vocab",
+          "expl": "*A close call*, pour une décision, c’est un choix serré, où les candidats se valaient : donc difficile. *Near* est le sens le plus courant de *close*, mais il s’agit ici d’une décision, pas d’une distance.",
+          "ev": [
+            "This was a close call, and I want to"
+          ],
+          "q_fr": "Le mot *close*, au deuxième paragraphe, est le plus proche de"
+        },
+        {
+          "q": "What is indicated about the online program?",
+          "opts": [
+            "It is intended for staff in other countries.",
+            "It has already been launched.",
+            "It will last for ten months.",
+            "It will be taught in the northern region."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*For our agents overseas* : il s’adresse aux agents à l’étranger. Il sera lancé en avril, et *ten* est le nombre de modules, pas de mois.",
+          "ev": [
+            "In April, we will be launching an online training"
+          ],
+          "q_fr": "Qu’indique-t-on au sujet du programme en ligne ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “Your skill in explaining complicated matters simply is exactly what this requires.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*This* renvoie à la conception des dix modules, annoncée juste avant [3]. En [2], *this* désignerait le poste attribué à quelqu’un d’autre, et la phrase contredirait le refus.",
+          "ev": [
+            "In April, we will be launching an online training"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Votre talent pour expliquer simplement des sujets compliqués est exactement ce que cela demande. »"
+        }
+      ]
+    },
+    {
+      "id": "7xa-011",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Small Museums Fund: Call for Applications",
+          "text": "The Small Museums Fund supports institutions with fewer than fifteen employees. This year, grants will be awarded in the following categories.\n\nApplications must include a description of the project, a budget, and two letters of support from local organizations. The deadline is May 31, and the results will be announced on July 15. Projects must begin within six months of that date. Museums that received a grant last year may not apply again until next year.",
+          "table": {
+            "title": "Grants",
+            "rows": [
+              [
+                "Category",
+                "Purpose",
+                "Maximum award"
+              ],
+              [
+                "A",
+                "Repairs to buildings",
+                "$40,000"
+              ],
+              [
+                "B",
+                "Care of collections",
+                "$25,000"
+              ],
+              [
+                "C",
+                "Programs for schools",
+                "$15,000"
+              ],
+              [
+                "D",
+                "Digital access",
+                "$10,000"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Small Museums Fund\nFrom: Thandiwe Ndlovu, Harrow Mill Museum\nDate: May 12\nSubject: Question about eligibility\n\nDear Madam or Sir,\n\nOur museum, housed in a former paper mill, would like to apply for a grant to protect our collection of nineteenth-century wallpaper. The samples are stored in wooden drawers, which give off acids that are slowly turning them yellow. With your help, we could buy acid-free cabinets. The supplier’s quote comes to $21,500.\n\nI have a letter of support from the Harrow Historical Society and am expecting another from the town’s art college. However, the college is in the middle of its examinations, and the director has told me that I may not receive it until the first week of June. Would it be possible to send it separately?\n\nI should add that we have eleven permanent employees, but up to twenty people work here during the summer. I hope that this does not rule us out.\n\nKind regards,\n\nThandiwe Ndlovu",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Fonds pour les petits musées : appel à candidatures\nLe Fonds pour les petits musées soutient les établissements de moins de quinze employés. Cette année, des subventions seront attribuées dans les catégories suivantes.\n\nLes dossiers doivent comprendre une description du projet, un budget et deux lettres de soutien d’organisations locales. La date limite est le 31 mai, et les résultats seront annoncés le 15 juillet. Les projets doivent commencer dans les six mois qui suivent cette date. Les musées ayant reçu une subvention l’an dernier ne peuvent pas se porter de nouveau candidats avant l’année prochaine.\nSubventions\nA : réparations de bâtiments, 40 000 dollars au plus\nB : entretien des collections, 25 000 dollars au plus\nC : programmes pour les écoles, 15 000 dollars au plus\nD : accès numérique, 10 000 dollars au plus",
+        "À : Fonds pour les petits musées\nDe : Thandiwe Ndlovu, musée de Harrow Mill\nDate : 12 mai\nObjet : question sur les conditions\n\nMadame, Monsieur,\n\nNotre musée, installé dans une ancienne papeterie, souhaite demander une subvention pour protéger sa collection de papiers peints du dix-neuvième siècle. Les échantillons sont rangés dans des tiroirs en bois, qui dégagent des acides et les font jaunir peu à peu. Avec votre aide, nous pourrions acheter des armoires sans acide. Le devis du fournisseur s’élève à 21 500 dollars.\n\nJ’ai une lettre de soutien de la Société historique de Harrow et j’en attends une autre de l’école d’art de la ville. Cependant, l’école est en pleine période d’examens, et le directeur m’a dit que je ne la recevrais peut-être pas avant la première semaine de juin. Serait-il possible de l’envoyer séparément ?\n\nJ’ajoute que nous avons onze employés permanents, mais que jusqu’à vingt personnes travaillent ici pendant l’été. J’espère que cela ne nous exclut pas.\n\nCordialement,\n\nThandiwe Ndlovu"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the grants?",
+          "opts": [
+            "They are awarded twice a year.",
+            "They are intended for museums in large cities.",
+            "They are not available to last year’s recipients.",
+            "They must be spent within six months."
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "*Museums that received a grant last year may not apply again until next year*. Les six mois concernent le début du projet, pas la dépense de l’argent.",
+          "ev": [
+            "Museums that received a grant last year may not"
+          ],
+          "q_fr": "Qu’indique-t-on au sujet des subventions ?"
+        },
+        {
+          "q": "For which category will Ms. Ndlovu most likely apply?",
+          "opts": [
+            "Repairs to buildings",
+            "Care of collections",
+            "Programs for schools",
+            "Digital access"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Elle veut protéger une collection de papiers peints en achetant des armoires : c’est la catégorie B, dont le plafond de 25 000 dollars couvre son devis. L’ancienne papeterie n’a pas besoin de réparations.",
+          "ev": [
+            "Our museum, housed in a former paper mill, would",
+            "Care of collections"
+          ],
+          "q_fr": "Dans quelle catégorie Mme Ndlovu va-t-elle sans doute se porter candidate ?"
+        },
+        {
+          "q": "Why might Ms. Ndlovu’s application be a problem?",
+          "opts": [
+            "Her budget exceeds the maximum amount.",
+            "Her project would start too late.",
+            "A required document may arrive after the deadline.",
+            "Her museum has already received a grant this year."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Il faut deux lettres de soutien avant le 31 mai, et la seconde n’arrivera peut-être que début juin. Son devis (21 500 dollars) reste sous le plafond.",
+          "ev": [
+            "The deadline is May 31, and the results will",
+            "However, the college is in the middle of its"
+          ],
+          "q_fr": "Pourquoi la candidature de Mme Ndlovu pourrait-elle poser problème ?"
+        },
+        {
+          "q": "According to the e-mail, what is damaging the wallpaper?",
+          "opts": [
+            "The humidity of the building’s basement",
+            "The furniture in which it is kept",
+            "The light in an exhibition room",
+            "The handling by visitors"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Les tiroirs en bois *give off acids that are slowly turning them yellow* : c’est le meuble de rangement qui est en cause. L’humidité et la lumière ne sont pas évoquées.",
+          "ev": [
+            "The samples are stored in wooden drawers, which give"
+          ],
+          "q_fr": "D’après le courriel, qu’est-ce qui abîme les papiers peints ?"
+        },
+        {
+          "q": "In the e-mail, the phrase “rule us out” in paragraph 3 is closest in meaning to",
+          "opts": [
+            "govern us",
+            "measure us",
+            "delay us",
+            "exclude us"
+          ],
+          "ans": "D",
+          "type": "vocab",
+          "expl": "Elle craint de dépasser la limite de quinze employés en été : *rule out*, c’est « exclure ». *Govern* reprend le sens de *rule* seul, « diriger ».",
+          "ev": [
+            "I hope that this does not rule us out."
+          ],
+          "q_fr": "Dans le courriel, l’expression *rule us out*, au troisième paragraphe, est la plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7xa-012",
+      "docs": [
+        {
+          "kind": "programme",
+          "title": "Highcliff Museum of Transport: Volunteer Shifts, Week of August 10",
+          "text": "Volunteers are asked to arrive fifteen minutes before their shift. If you cannot attend, please find a replacement yourself and inform the coordinator, Rhoda Pennington. Note that the engine shed is not heated and has no elevator.",
+          "table": {
+            "title": "Shifts",
+            "rows": [
+              [
+                "Day",
+                "Time",
+                "Place",
+                "Volunteer"
+              ],
+              [
+                "Tuesday",
+                "9:00–1:00",
+                "Ticket desk",
+                "Janek Wolski"
+              ],
+              [
+                "Wednesday",
+                "1:00–5:00",
+                "Engine shed",
+                "Marguerite Roy"
+              ],
+              [
+                "Thursday",
+                "9:00–1:00",
+                "Gift shop",
+                "Salma Idris"
+              ],
+              [
+                "Friday",
+                "1:00–5:00",
+                "Ticket desk",
+                "Walter Beecham"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Rhoda Pennington\nFrom: Walter Beecham\nDate: August 7\nSubject: Next week\n\nDear Rhoda,\n\nMy granddaughter’s graduation has been moved to Friday afternoon, so I won’t be able to take my usual place. I’ve already spoken with Marguerite, who has kindly agreed to swap with me. She’ll be at the ticket desk on Friday, and I’ll look after the locomotives in her place.\n\nI do have one concern. Since my knee operation in May, I haven’t been able to climb the ladder to the driver’s cabin. Could one of the younger volunteers do that part of the visit? I’d be glad to talk to people on the ground and show them my old railway uniform.\n\nBy the way, the card reader at the desk was acting up again last week. It rejected every third card. You may want to have it looked at before the long weekend.\n\nBest,\n\nWalter",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Musée des transports de Highcliff : permanences des bénévoles, semaine du 10 août\nLes bénévoles sont priés d’arriver quinze minutes avant leur permanence. Si vous ne pouvez pas venir, trouvez vous-même un remplaçant et prévenez la coordinatrice, Rhoda Pennington. Notez que le hangar des locomotives n’est pas chauffé et n’a pas d’ascenseur.\nPermanences\nMardi, 9 h–13 h, billetterie, Janek Wolski\nMercredi, 13 h–17 h, hangar des locomotives, Marguerite Roy\nJeudi, 9 h–13 h, boutique, Salma Idris\nVendredi, 13 h–17 h, billetterie, Walter Beecham",
+        "À : Rhoda Pennington\nDe : Walter Beecham\nDate : 7 août\nObjet : la semaine prochaine\n\nChère Rhoda,\n\nLa remise de diplôme de ma petite-fille a été déplacée à vendredi après-midi ; je ne pourrai donc pas occuper ma place habituelle. J’en ai déjà parlé à Marguerite, qui a gentiment accepté d’échanger avec moi. Elle sera à la billetterie vendredi, et je m’occuperai des locomotives à sa place.\n\nJ’ai toutefois une inquiétude. Depuis mon opération du genou en mai, je ne peux plus monter à l’échelle de la cabine du conducteur. L’un des bénévoles plus jeunes pourrait-il assurer cette partie de la visite ? Je parlerai volontiers aux gens au sol et leur montrerai mon ancien uniforme de cheminot.\n\nAu fait, le lecteur de cartes du guichet a encore fait des siennes la semaine dernière. Il refusait une carte sur trois. Il faudrait peut-être le faire vérifier avant le long week-end.\n\nAmicalement,\n\nWalter"
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Beecham write the e-mail?",
+          "opts": [
+            "To report a change to the schedule",
+            "To resign from his volunteer work",
+            "To recommend a new volunteer",
+            "To ask for help finding a replacement"
+          ],
+          "ans": "A",
+          "type": "idee",
+          "expl": "Il annonce un échange de permanences qu’il a déjà organisé avec Marguerite. Il n’a donc pas besoin qu’on lui trouve un remplaçant, et il reste bénévole.",
+          "ev": [
+            "I’ve already spoken with Marguerite, who has kindly agreed"
+          ],
+          "q_fr": "Pourquoi M. Beecham a-t-il écrit ce courriel ?"
+        },
+        {
+          "q": "When will Mr. Beecham most likely work at the museum?",
+          "opts": [
+            "On Tuesday",
+            "On Thursday",
+            "On Wednesday",
+            "On Friday"
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Il prend la permanence de Marguerite (*I’ll look after the locomotives in her place*), que le tableau place le mercredi dans le hangar des locomotives. Vendredi est son jour habituel.",
+          "ev": [
+            "She’ll be at the ticket desk on Friday, and",
+            "Marguerite Roy",
+            "Wednesday"
+          ],
+          "q_fr": "Quand M. Beecham travaillera-t-il sans doute au musée ?"
+        },
+        {
+          "q": "What does Mr. Beecham request?",
+          "opts": [
+            "Assistance with part of a tour",
+            "A new uniform",
+            "A place to sit",
+            "Permission to leave early on Friday"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Il ne peut plus monter à l’échelle et demande qu’un bénévole plus jeune s’en charge. L’uniforme est le sien, qu’il montrera aux visiteurs.",
+          "ev": [
+            "Could one of the younger volunteers do that part"
+          ],
+          "q_fr": "Que demande M. Beecham ?"
+        },
+        {
+          "q": "What is suggested about Mr. Beecham?",
+          "opts": [
+            "He recently graduated.",
+            "He coordinates the volunteers.",
+            "He designed a locomotive.",
+            "He used to work for a railway."
+          ],
+          "ans": "D",
+          "type": "inference",
+          "expl": "*My old railway uniform* : il a été cheminot. C’est sa petite-fille qui reçoit son diplôme, et la coordinatrice est Rhoda Pennington.",
+          "ev": [
+            "I’d be glad to talk to people on the"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de M. Beecham ?"
+        },
+        {
+          "q": "In the e-mail, the phrase “acting up” in paragraph 3 is closest in meaning to",
+          "opts": [
+            "performing on stage",
+            "rising",
+            "malfunctioning",
+            "behaving politely"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "Le lecteur refusait une carte sur trois : il fonctionnait mal. *Performing on stage* joue sur le sens de *act*, « jouer la comédie ».",
+          "ev": [
+            "By the way, the card reader at the desk",
+            "It rejected every third card."
+          ],
+          "q_fr": "Dans le courriel, l’expression *acting up*, au troisième paragraphe, est la plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7xa-013",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Golden Ladle Cooking Contest: Rules",
+          "text": "The contest is open to professional cooks with at least three years of experience. In the first round, competitors prepare a dish at home and submit a short video. The twelve finalists will be invited to the Marlowe Convention Center on October 3, where they will have ninety minutes to create a dish using a surprise ingredient.\n\nFinalists must bring their own knives. All other equipment will be provided. Assistants are not permitted on the day of the final, except for competitors who can show a medical need.\n\nFirst prize: $10,000 and a three-month residency at the restaurant Aubergine in Lyon. Second prize: $4,000. Third prize: a set of copper pans.",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Golden Ladle Organizing Committee\nFrom: Kirsten Vang\nDate: September 14\nSubject: The final\n\nDear organizers,\n\nI was thrilled to learn that I am one of the finalists. I do have a question, however. I broke my left wrist last week and will be wearing a cast until the middle of October. I can still cook, but I cannot lift heavy pots or open tins on my own.\n\nWould it be possible for my sister to help me with those tasks? She is not a cook, and she would not touch the food. My doctor has written a letter explaining my situation, which I have attached.\n\nI would also be grateful for the address of a hotel within walking distance of the venue.\n\nSincerely,\n\nKirsten Vang",
+          "table": null
+        },
+        {
+          "kind": "article",
+          "title": "Local Chef Wins Over Judges with Humble Root",
+          "text": "October 5 — When the cloth was lifted to reveal a basket of beets, several finalists in Saturday’s Golden Ladle contest groaned. Kirsten Vang smiled. “My grandmother cooked them every Sunday,” said the 31-year-old, who runs the kitchen at the Old Customs House in Port Sorrel.\n\nHer beet dumplings in smoked butter earned her second place. “The flavor was extraordinary,” said head judge Maurice Tembe, “and one would never have guessed that she was working with one hand.”\n\nThe top prize went to Rashid Karimov of Dellwood for a beet and chocolate tart. Mr. Karimov, 24, only just met the entry requirements. “I counted the months,” he laughed. He will leave for France in January.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Concours de cuisine « Golden Ladle » : règlement\nLe concours est ouvert aux cuisiniers professionnels ayant au moins trois ans d’expérience. Au premier tour, les candidats préparent un plat chez eux et envoient une courte vidéo. Les douze finalistes seront invités au centre des congrès Marlowe le 3 octobre, où ils auront quatre-vingt-dix minutes pour créer un plat à partir d’un ingrédient surprise.\n\nLes finalistes doivent apporter leurs propres couteaux. Tout le reste du matériel sera fourni. Les assistants ne sont pas autorisés le jour de la finale, sauf pour les candidats qui justifient d’un besoin médical.\n\nPremier prix : 10 000 dollars et une résidence de trois mois au restaurant Aubergine, à Lyon. Deuxième prix : 4 000 dollars. Troisième prix : une batterie de casseroles en cuivre.",
+        "À : comité d’organisation du concours Golden Ladle\nDe : Kirsten Vang\nDate : 14 septembre\nObjet : la finale\n\nChers organisateurs,\n\nJ’ai été ravie d’apprendre que je fais partie des finalistes. J’ai cependant une question. Je me suis cassé le poignet gauche la semaine dernière et je porterai un plâtre jusqu’à la mi-octobre. Je peux encore cuisiner, mais je ne peux ni soulever de grosses marmites ni ouvrir des boîtes de conserve seule.\n\nMa sœur pourrait-elle m’aider pour ces tâches ? Elle n’est pas cuisinière, et elle ne toucherait pas à la nourriture. Mon médecin a rédigé une lettre qui explique ma situation ; je la joins à ce message.\n\nJe vous serais aussi reconnaissante de m’indiquer l’adresse d’un hôtel accessible à pied depuis le lieu du concours.\n\nCordialement,\n\nKirsten Vang",
+        "Une cheffe de la région séduit le jury avec une humble racine\n5 octobre — Quand le voile s’est levé sur un panier de betteraves, plusieurs finalistes du concours Golden Ladle de samedi ont soupiré. Kirsten Vang, elle, a souri. « Ma grand-mère en cuisinait tous les dimanches », raconte cette femme de 31 ans, qui dirige la cuisine de l’Old Customs House, à Port Sorrel.\n\nSes raviolis de betterave au beurre fumé lui ont valu la deuxième place. « La saveur était extraordinaire, a déclaré le président du jury, Maurice Tembe, et l’on n’aurait jamais deviné qu’elle travaillait d’une seule main. »\n\nLe premier prix est allé à Rashid Karimov, de Dellwood, pour une tarte à la betterave et au chocolat. M. Karimov, 24 ans, remplissait tout juste les conditions d’inscription. « J’ai compté les mois », a-t-il dit en riant. Il partira pour la France en janvier."
+      ],
+      "questions": [
+        {
+          "q": "What must finalists supply themselves?",
+          "opts": [
+            "Some tools",
+            "A list of ingredients",
+            "A video camera",
+            "A set of pans"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Ils doivent apporter leurs couteaux (*their own knives*) ; tout le reste est fourni. Les casseroles en cuivre sont le troisième prix.",
+          "ev": [
+            "Finalists must bring their own knives."
+          ],
+          "q_fr": "Que doivent apporter les finalistes eux-mêmes ?"
+        },
+        {
+          "q": "Why was Ms. Vang’s sister most likely allowed to assist her?",
+          "opts": [
+            "Ms. Vang had provided medical evidence.",
+            "Her sister is also a professional cook.",
+            "All finalists may have an assistant.",
+            "The rules were changed in September."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Le règlement n’admet un assistant qu’en cas de besoin médical justifié ; Mme Vang a joint une lettre de son médecin. Sa sœur, elle, n’est pas cuisinière.",
+          "ev": [
+            "Assistants are not permitted on the day of the",
+            "My doctor has written a letter explaining my situation"
+          ],
+          "q_fr": "Pourquoi la sœur de Mme Vang a-t-elle sans doute été autorisée à l’aider ?"
+        },
+        {
+          "q": "How much money did Ms. Vang receive?",
+          "opts": [
+            "$3,000",
+            "$4,000",
+            "$10,000",
+            "$12,000"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "L’article dit qu’elle a terminé deuxième, et le règlement fixe le deuxième prix à 4 000 dollars. 10 000 dollars est le premier prix, celui de M. Karimov.",
+          "ev": [
+            "Her beet dumplings in smoked butter earned her second",
+            "Second prize: $4,000."
+          ],
+          "q_fr": "Combien Mme Vang a-t-elle reçu ?"
+        },
+        {
+          "q": "What is suggested about Mr. Karimov?",
+          "opts": [
+            "He will open a restaurant in Lyon.",
+            "He grew up eating beets.",
+            "He has about three years of professional experience.",
+            "He had taken part in the contest before."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Il *only just met the entry requirements* ; or il faut au moins trois ans d’expérience. Il part en France pour la résidence de trois mois, pas pour ouvrir un restaurant, et les betteraves de l’enfance sont celles de Mme Vang.",
+          "ev": [
+            "Mr. Karimov, 24, only just met the entry requirements.",
+            "The contest is open to professional cooks with at"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de M. Karimov ?"
+        },
+        {
+          "q": "In the article, the word “runs” in paragraph 1 is closest in meaning to",
+          "opts": [
+            "manages",
+            "hurries",
+            "operates on",
+            "competes in"
+          ],
+          "ans": "A",
+          "type": "vocab",
+          "expl": "*Runs the kitchen* : elle dirige la cuisine. *Hurries* et *competes in* reprennent le sens de « courir ».",
+          "ev": [
+            "Kirsten Vang smiled.",
+            "“My grandmother cooked them every Sunday,” said the 31-year-old"
+          ],
+          "q_fr": "Dans l’article, le mot *runs*, au premier paragraphe, est le plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7xa-014",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Brewline Office Coffee Machines",
+          "text": "All machines come with free installation and a two-year guarantee. Filters and cleaning tablets are sold separately. Companies that order two or more machines receive a 10 percent discount.",
+          "table": {
+            "title": "Models",
+            "rows": [
+              [
+                "Model",
+                "Cups per day",
+                "Milk drinks",
+                "Price"
+              ],
+              [
+                "Solo",
+                "up to 20",
+                "No",
+                "$390"
+              ],
+              [
+                "Duo",
+                "up to 50",
+                "No",
+                "$640"
+              ],
+              [
+                "Forum",
+                "up to 50",
+                "Yes",
+                "$980"
+              ],
+              [
+                "Grand",
+                "up to 120",
+                "Yes",
+                "$1,750"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "critique",
+          "title": "“Happy staff, happy wallet”",
+          "text": "Our accounting firm bought a Brewline machine in February. We are a team of eighteen, and we drink around forty cups a day, half of them cappuccinos, so the choice was easy. The coffee is better than what I get at the station, and we no longer lose twenty minutes every morning in the line downstairs.\n\nTwo small complaints. The water tank is at the back, which means pulling the machine away from the wall each time it needs filling. And the first cup of the day is never quite hot enough. Let it run once with plain water, and the problem disappears.\n— Conrad Amsel, March 30",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Conrad Amsel\nFrom: Brewline Customer Care\nDate: April 2\nSubject: Your review\n\nDear Mr. Amsel,\n\nThank you for your thoughtful review. You are not the first customer to mention the tank, and I am happy to say that we now make a side-mounted version for your model. Since you bought yours less than six months ago, we will send you one at no cost. It can be fitted in five minutes without tools.\n\nYour advice about the first cup is excellent. With your permission, we would like to include it in our printed user guide, along with your name.\n\nCould you confirm your delivery address? The one in our records is a post office box, and our courier needs someone to sign for the package.\n\nBest regards,\n\nAnnelise Tran",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Machines à café de bureau Brewline\nToutes les machines sont livrées avec une installation gratuite et une garantie de deux ans. Les filtres et les pastilles de nettoyage sont vendus séparément. Les entreprises qui commandent deux machines ou plus bénéficient d’une remise de 10 %.\nModèles\nSolo : jusqu’à 20 tasses par jour, pas de boissons lactées, 390 dollars\nDuo : jusqu’à 50 tasses par jour, pas de boissons lactées, 640 dollars\nForum : jusqu’à 50 tasses par jour, boissons lactées, 980 dollars\nGrand : jusqu’à 120 tasses par jour, boissons lactées, 1 750 dollars",
+        "« Des salariés contents, un portefeuille content »\nNotre cabinet comptable a acheté une machine Brewline en février. Nous sommes dix-huit et buvons une quarantaine de tasses par jour, dont la moitié de cappuccinos ; le choix a donc été facile. Le café est meilleur que celui que je prends à la gare, et nous ne perdons plus vingt minutes chaque matin dans la file d’attente en bas.\n\nDeux petits reproches. Le réservoir d’eau est à l’arrière, ce qui oblige à écarter la machine du mur chaque fois qu’il faut le remplir. Et la première tasse de la journée n’est jamais tout à fait assez chaude. Faites couler une fois de l’eau seule, et le problème disparaît.\n— Conrad Amsel, 30 mars",
+        "À : Conrad Amsel\nDe : service clientèle de Brewline\nDate : 2 avril\nObjet : votre avis\n\nMonsieur,\n\nMerci pour votre avis réfléchi. Vous n’êtes pas le premier client à parler du réservoir, et j’ai le plaisir de vous dire que nous fabriquons désormais une version à fixation latérale pour votre modèle. Comme vous avez acheté le vôtre il y a moins de six mois, nous vous en enverrons un gratuitement. Il se monte en cinq minutes, sans outils.\n\nVotre conseil sur la première tasse est excellent. Avec votre permission, nous aimerions le reprendre dans notre guide d’utilisation imprimé, accompagné de votre nom.\n\nPourriez-vous confirmer votre adresse de livraison ? Celle de nos fichiers est une boîte postale, et notre coursier a besoin d’une signature à la remise du colis.\n\nCordialement,\n\nAnnelise Tran"
+      ],
+      "questions": [
+        {
+          "q": "What is included with every machine?",
+          "opts": [
+            "Filters",
+            "Cleaning tablets",
+            "Installation",
+            "A bag of coffee"
+          ],
+          "ans": "C",
+          "type": "vrai-faux",
+          "expl": "*All machines come with free installation and a two-year guarantee*. Les filtres et les pastilles sont vendus séparément.",
+          "ev": [
+            "All machines come with free installation and a two-year"
+          ],
+          "q_fr": "Qu’est-ce qui est compris avec chaque machine ?"
+        },
+        {
+          "q": "Which model did Mr. Amsel’s firm most likely buy?",
+          "opts": [
+            "Solo",
+            "Forum",
+            "Duo",
+            "Grand"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Quarante tasses par jour, dont la moitié de cappuccinos : il faut un modèle jusqu’à 50 tasses avec boissons lactées, donc *Forum*. Le *Duo* a la bonne capacité, mais pas de lait ; le *Grand* est bien trop gros.",
+          "ev": [
+            "We are a team of eighteen, and we drink",
+            "$980"
+          ],
+          "q_fr": "Quel modèle le cabinet de M. Amsel a-t-il sans doute acheté ?"
+        },
+        {
+          "q": "What does Mr. Amsel recommend?",
+          "opts": [
+            "Placing the machine farther away from the wall",
+            "Running some water through the machine first",
+            "Buying coffee at the station",
+            "Filling the tank every evening"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Let it run once with plain water* : il faut la faire tourner une fois à vide avant la première tasse. Le café de la gare est, lui, jugé moins bon.",
+          "ev": [
+            "Let it run once with plain water, and the"
+          ],
+          "q_fr": "Que recommande M. Amsel ?"
+        },
+        {
+          "q": "What will Brewline most likely send Mr. Amsel?",
+          "opts": [
+            "A redesigned water tank",
+            "A printed copy of a user guide",
+            "A larger machine",
+            "A discount coupon"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Il se plaignait du réservoir placé à l’arrière ; Brewline lui offre *a side-mounted version*, un réservoir fixé sur le côté. Le guide n’est mentionné que pour y reprendre son conseil.",
+          "ev": [
+            "The water tank is at the back, which means",
+            "Since you bought yours less than six months ago, we"
+          ],
+          "q_fr": "Qu’est-ce que Brewline va sans doute envoyer à M. Amsel ?"
+        },
+        {
+          "q": "What is Mr. Amsel asked to provide?",
+          "opts": [
+            "A receipt for his purchase",
+            "A photograph of his machine",
+            "A signature on a contract",
+            "An address where a parcel can be received"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "La seule adresse connue est une boîte postale, or le coursier a besoin de quelqu’un pour signer. La signature est celle de la livraison, pas d’un contrat.",
+          "ev": [
+            "The one in our records is a post office",
+            "Could you confirm your delivery address?"
+          ],
+          "q_fr": "Que demande-t-on à M. Amsel ?"
+        }
+      ]
+    },
+    {
+      "id": "7xa-015",
+      "docs": [
+        {
+          "kind": "page web",
+          "title": "Larkspur Community College: Evening Courses, Spring Term",
+          "text": "All courses are held from 6:30 to 8:30 P.M. and last eight weeks. Registration closes on January 20. Students who enroll in two courses pay half price for the less expensive one. A course may be canceled if fewer than ten people sign up, in which case fees are refunded in full.",
+          "table": {
+            "title": "Courses",
+            "rows": [
+              [
+                "Course",
+                "Day",
+                "Instructor",
+                "Fee"
+              ],
+              [
+                "Bookkeeping Basics",
+                "Monday",
+                "F. Guzman",
+                "$160"
+              ],
+              [
+                "Public Speaking",
+                "Tuesday",
+                "N. Abiola",
+                "$140"
+              ],
+              [
+                "Business Writing",
+                "Wednesday",
+                "P. Sinclair",
+                "$150"
+              ],
+              [
+                "Spreadsheets for Managers",
+                "Thursday",
+                "F. Guzman",
+                "$180"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Registration Office\nFrom: Tobiah Grant\nDate: January 11\nSubject: Enrollment\n\nHello,\n\nI manage a small plumbing company and would like to sign up for two courses this spring. The first is Bookkeeping Basics, since my accountant retires in June. The second is Public Speaking: I have been asked to give a talk at a trade association meeting in April, and the mere thought of it keeps me awake.\n\nI coach a youth football team on Wednesday and Thursday evenings, so I hope that neither course will be moved. Can I pay for both by bank transfer?\n\nThank you,\n\nTobiah Grant",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Tobiah Grant\nFrom: Registration Office\nDate: January 22\nSubject: RE: Enrollment\n\nDear Mr. Grant,\n\nThank you for your payment, which we received on January 15. I am sorry to tell you that only seven people registered for the Tuesday course, and it will not be going ahead. Your fee for it will be returned to your account within five working days.\n\nMs. Abiola will, however, be holding a one-day workshop on the same subject on Saturday, March 7. It costs $60, and places are limited to twelve. Since your talk is coming up soon, I have taken the liberty of holding one for you until January 31.\n\nYour other course will begin on February 2 in Room 14, as planned.\n\nKind regards,\n\nCecily Vaughn",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Larkspur Community College : cours du soir, session de printemps\nTous les cours ont lieu de 18 h 30 à 20 h 30 et durent huit semaines. Les inscriptions ferment le 20 janvier. Les étudiants qui s’inscrivent à deux cours paient le moins cher des deux à moitié prix. Un cours peut être annulé s’il compte moins de dix inscrits ; les frais sont alors intégralement remboursés.\nCours\nInitiation à la comptabilité, lundi, F. Guzman, 160 dollars\nPrise de parole en public, mardi, N. Abiola, 140 dollars\nRédaction professionnelle, mercredi, P. Sinclair, 150 dollars\nTableurs pour responsables, jeudi, F. Guzman, 180 dollars",
+        "À : bureau des inscriptions\nDe : Tobiah Grant\nDate : 11 janvier\nObjet : inscription\n\nBonjour,\n\nJe dirige une petite entreprise de plomberie et souhaite m’inscrire à deux cours ce printemps. Le premier est l’initiation à la comptabilité, car mon comptable prend sa retraite en juin. Le second est la prise de parole en public : on m’a demandé d’intervenir à une réunion de mon association professionnelle en avril, et rien que d’y penser, je n’en dors plus.\n\nJ’entraîne une équipe de football de jeunes le mercredi et le jeudi soir ; j’espère donc qu’aucun des deux cours ne changera de jour. Puis-je payer les deux par virement bancaire ?\n\nMerci,\n\nTobiah Grant",
+        "À : Tobiah Grant\nDe : bureau des inscriptions\nDate : 22 janvier\nObjet : RE : inscription\n\nMonsieur,\n\nMerci pour votre paiement, que nous avons reçu le 15 janvier. J’ai le regret de vous annoncer que sept personnes seulement se sont inscrites au cours du mardi, et qu’il n’aura pas lieu. Les frais correspondants seront reversés sur votre compte dans les cinq jours ouvrables.\n\nMme Abiola animera toutefois un atelier d’une journée sur le même sujet le samedi 7 mars. Il coûte 60 dollars, et le nombre de places est limité à douze. Comme votre intervention approche, je me suis permis de vous en réserver une jusqu’au 31 janvier.\n\nVotre autre cours commencera le 2 février en salle 14, comme prévu.\n\nCordialement,\n\nCecily Vaughn"
+      ],
+      "questions": [
+        {
+          "q": "Why does Mr. Grant want to take a course on bookkeeping?",
+          "opts": [
+            "He would like to become an accountant.",
+            "An employee is leaving his company.",
+            "He must prepare a talk.",
+            "His company is growing quickly."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*My accountant retires in June* : il devra se débrouiller sans lui. L’exposé est la raison de l’autre cours.",
+          "ev": [
+            "The first is Bookkeeping Basics, since my accountant retires"
+          ],
+          "q_fr": "Pourquoi M. Grant veut-il suivre un cours de comptabilité ?"
+        },
+        {
+          "q": "How much did Mr. Grant most likely pay for the Public Speaking course?",
+          "opts": [
+            "$80",
+            "$70",
+            "$140",
+            "$160"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Pour deux cours, le moins cher est à moitié prix : 140 dollars pour *Public Speaking* contre 160 pour la comptabilité, donc 70 dollars. 80 serait la moitié du prix de l’autre cours.",
+          "ev": [
+            "Students who enroll in two courses pay half price",
+            "$140",
+            "I manage a small plumbing company and would like"
+          ],
+          "q_fr": "Combien M. Grant a-t-il sans doute payé le cours de prise de parole ?"
+        },
+        {
+          "q": "Why will the Tuesday course not take place?",
+          "opts": [
+            "The instructor is unavailable.",
+            "The room is too small.",
+            "Too few students enrolled.",
+            "A payment arrived late."
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Sept inscrits, alors qu’il en faut au moins dix. Mme Abiola est disponible, puisqu’elle anime l’atelier du 7 mars, et le paiement est arrivé à temps.",
+          "ev": [
+            "I am sorry to tell you that only seven",
+            "A course may be canceled if fewer than ten"
+          ],
+          "q_fr": "Pourquoi le cours du mardi n’aura-t-il pas lieu ?"
+        },
+        {
+          "q": "What has Ms. Vaughn done for Mr. Grant?",
+          "opts": [
+            "She has reserved a place for him.",
+            "She has moved his course to Saturday.",
+            "She has paid for a workshop.",
+            "She has invited him to give a talk."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*I have taken the liberty of holding one for you* : elle lui garde une place à l’atelier jusqu’au 31 janvier. Il devra encore payer les 60 dollars.",
+          "ev": [
+            "Since your talk is coming up soon, I have"
+          ],
+          "q_fr": "Qu’a fait Mme Vaughn pour M. Grant ?"
+        },
+        {
+          "q": "On what day of the week will Mr. Grant attend classes in Room 14?",
+          "opts": [
+            "Tuesday",
+            "Monday",
+            "Thursday",
+            "Saturday"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "*Your other course* est *Bookkeeping Basics*, le seul maintenu ; le programme le place le lundi. Le samedi est le jour de l’atelier de Mme Abiola.",
+          "ev": [
+            "Your other course will begin on February 2 in",
+            "Monday"
+          ],
+          "q_fr": "Quel jour de la semaine M. Grant suivra-t-il des cours en salle 14 ?"
+        }
+      ]
+    }
+  ]
+}

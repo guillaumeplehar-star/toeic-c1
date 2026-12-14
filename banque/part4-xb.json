@@ -1,0 +1,1037 @@
+{
+  "sets": [
+    {
+      "id": "4xb-001",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Hi, Mr. Baptiste, this is Henrike, the piano tuner."
+        ],
+        [
+          "W",
+          "I’m supposed to come to your music school tomorrow at nine, but I’ve just finished at the concert hall, and it took me twice as long as planned."
+        ],
+        [
+          "W",
+          "Two strings snapped, and I used the last ones I had in my van."
+        ],
+        [
+          "W",
+          "I don’t want to turn up at your place without any, especially since one of your pianos is over eighty years old."
+        ],
+        [
+          "W",
+          "The supplier opens at ten, so could we say eleven thirty instead?"
+        ],
+        [
+          "W",
+          "I know your students have a recital on Saturday, and I promise all four pianos will be ready."
+        ],
+        [
+          "W",
+          "If you’ll be teaching at that time, just leave the key with the bakery next door, as you did last year."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, monsieur Baptiste, ici Henrike, l’accordeuse de pianos.",
+        "Je dois venir à votre école de musique demain à neuf heures, mais je sors à peine de la salle de concert, et cela m’a pris deux fois plus de temps que prévu.",
+        "Deux cordes ont cassé, et j’ai utilisé les dernières que j’avais dans ma camionnette.",
+        "Je ne veux pas arriver chez vous sans cordes, d’autant que l’un de vos pianos a plus de quatre-vingts ans.",
+        "Le fournisseur ouvre à dix heures ; pourrions-nous dire onze heures trente à la place ?",
+        "Je sais que vos élèves donnent une audition samedi, et je vous promets que les quatre pianos seront prêts.",
+        "Si vous donnez cours à cette heure-là, laissez simplement la clé à la boulangerie d’à côté, comme l’an dernier."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the speaker calling?",
+          "opts": [
+            "To ask for directions to a school",
+            "To offer to sell an old piano",
+            "To cancel a music lesson",
+            "To change the time of an appointment"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Attendue à neuf heures, elle propose onze heures trente. Le vieux piano est l’un de ceux qu’elle doit accorder, il n’est pas à vendre.",
+          "ev": [
+            "The supplier opens at ten, so could we say eleven thirty instead?"
+          ],
+          "q_fr": "Pourquoi l’intervenante appelle-t-elle ?"
+        },
+        {
+          "q": "What does the speaker need to do before she arrives?",
+          "opts": [
+            "Buy some supplies",
+            "Repair her van",
+            "Attend a concert",
+            "Pick up a key"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Elle a utilisé ses dernières cordes et doit passer chez le fournisseur, qui ouvre à dix heures. La clé, elle la prendra sur place, à la boulangerie.",
+          "ev": [
+            "Two strings snapped, and I used the last ones I had"
+          ],
+          "q_fr": "Que doit faire l’intervenante avant d’arriver ?"
+        },
+        {
+          "q": "What will take place on Saturday?",
+          "opts": [
+            "A piano sale",
+            "A bakery opening",
+            "A student performance",
+            "A teachers’ meeting"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Your students have a recital on Saturday* : une audition d’élèves, pour laquelle les pianos doivent être prêts.",
+          "ev": [
+            "I know your students have a recital on Saturday, and"
+          ],
+          "q_fr": "Qu’est-ce qui aura lieu samedi ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-002",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "May I have your attention, please."
+        ],
+        [
+          "M",
+          "The Elmgate Library will be closing at four o’clock today instead of eight."
+        ],
+        [
+          "M",
+          "An electrician has found a fault in the wiring on the upper floors, and the power will have to be switched off while it’s being repaired."
+        ],
+        [
+          "M",
+          "If you’re using one of our computers, please save your work and print anything you need within the next twenty minutes."
+        ],
+        [
+          "M",
+          "Books that are due today may be returned tomorrow without a late fee."
+        ],
+        [
+          "M",
+          "This evening’s talk by travel writer Ines Carraway will go ahead, but at the community center across the street, starting at seven as planned."
+        ],
+        [
+          "M",
+          "We’re sorry for the inconvenience, and we look forward to seeing you again tomorrow morning."
+        ]
+      ],
+      "lines_fr": [
+        "Votre attention, s’il vous plaît.",
+        "La bibliothèque Elmgate fermera aujourd’hui à seize heures au lieu de vingt heures.",
+        "Un électricien a trouvé un défaut dans le câblage des étages supérieurs, et le courant devra être coupé pendant la réparation.",
+        "Si vous utilisez l’un de nos ordinateurs, veuillez enregistrer votre travail et imprimer ce dont vous avez besoin dans les vingt prochaines minutes.",
+        "Les livres à rendre aujourd’hui peuvent être rendus demain sans pénalité.",
+        "La conférence de ce soir de l’écrivaine voyageuse Ines Carraway est maintenue, mais au centre communautaire d’en face, à dix-neuf heures comme prévu.",
+        "Nous sommes désolés pour la gêne occasionnée et nous nous réjouissons de vous revoir demain matin."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the library closing early?",
+          "opts": [
+            "A storm is approaching the city.",
+            "Too few employees are available.",
+            "A special event is being held there.",
+            "Electrical work has to be done."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*A fault in the wiring* : il faut couper le courant pour réparer. La conférence n’est pas la cause : elle a lieu ailleurs.",
+          "ev": [
+            "An electrician has found a fault in the wiring on"
+          ],
+          "q_fr": "Pourquoi la bibliothèque ferme-t-elle plus tôt ?"
+        },
+        {
+          "q": "What are computer users asked to do?",
+          "opts": [
+            "Finish their tasks quickly",
+            "Move to the upper floors",
+            "Switch off the machines themselves",
+            "Come back at eight o’clock"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "Ils ont vingt minutes pour enregistrer et imprimer. Les étages supérieurs sont justement ceux où se trouve la panne.",
+          "ev": [
+            "If you’re using one of our computers, please save your"
+          ],
+          "q_fr": "Que demande-t-on aux utilisateurs des ordinateurs ?"
+        },
+        {
+          "q": "What is mentioned about the evening talk?",
+          "opts": [
+            "It has been postponed until tomorrow.",
+            "It has been moved to another building.",
+            "It will start later than planned.",
+            "It will be given by a local electrician."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Elle aura lieu *at the community center across the street*, à l’heure prévue. Seul le lieu change.",
+          "ev": [
+            "This evening’s talk by travel writer Ines Carraway will go"
+          ],
+          "q_fr": "Que dit-on de la conférence du soir ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-003",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Before we wrap up, let’s talk about the thousand-piece puzzles."
+        ],
+        [
+          "W",
+          "In the last two months, we’ve had ninety letters from customers who got to the end and found one piece missing."
+        ],
+        [
+          "W",
+          "Now, ninety out of forty thousand boxes may not sound like much."
+        ],
+        [
+          "W",
+          "But have you ever spent three weeks on a puzzle?"
+        ],
+        [
+          "W",
+          "We’ve been sending out a whole new box each time, which is expensive, and frankly, nobody wants to start again from the beginning."
+        ],
+        [
+          "W",
+          "Our engineer in Leeds thinks he can cut single pieces on request from the original pattern."
+        ],
+        [
+          "W",
+          "All the customer has to do is send a photo of the hole."
+        ],
+        [
+          "W",
+          "I’d like to try this for six months, so please think about how we can announce it on the boxes."
+        ]
+      ],
+      "lines_fr": [
+        "Avant de terminer, parlons des puzzles de mille pièces.",
+        "Ces deux derniers mois, nous avons reçu quatre-vingt-dix lettres de clients qui, arrivés à la fin, ont constaté qu’il manquait une pièce.",
+        "Bon, quatre-vingt-dix boîtes sur quarante mille, cela peut sembler peu.",
+        "Mais avez-vous déjà passé trois semaines sur un puzzle ?",
+        "Nous envoyons chaque fois une boîte neuve entière, ce qui coûte cher, et franchement, personne n’a envie de tout recommencer.",
+        "Notre ingénieur de Leeds pense pouvoir découper des pièces à l’unité, sur demande, d’après le modèle d’origine.",
+        "Le client n’a qu’à envoyer une photo du trou.",
+        "J’aimerais essayer pendant six mois ; réfléchissez donc à la manière de l’annoncer sur les boîtes."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the talk mainly about?",
+          "opts": [
+            "Responding to a customer complaint",
+            "Designing a more difficult puzzle",
+            "Increasing sales of a new toy",
+            "Reducing the size of some boxes"
+          ],
+          "ans": "A",
+          "type": "sujet",
+          "expl": "Des clients signalent une pièce manquante, et elle cherche une meilleure réponse que l’envoi d’une boîte neuve. Le puzzle lui-même ne change pas.",
+          "ev": [
+            "In the last two months, we’ve had ninety letters from"
+          ],
+          "q_fr": "De quoi parle surtout l’intervenante ?"
+        },
+        {
+          "q": "Why does the speaker ask, “have you ever spent three weeks on a puzzle”?",
+          "opts": [
+            "To find volunteers to test a new product",
+            "To explain why production has been slow",
+            "To help the listeners understand how customers feel",
+            "To suggest that a product is too difficult"
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Quatre-vingt-dix boîtes sur quarante mille, *may not sound like much* : elle fait sentir la déception de celui à qui il manque la dernière pièce.",
+          "ev": [
+            "Now, ninety out of forty thousand boxes may not sound like",
+            "But have you ever spent three weeks on a puzzle?"
+          ],
+          "q_fr": "Pourquoi l’intervenante demande-t-elle « avez-vous déjà passé trois semaines sur un puzzle » ?"
+        },
+        {
+          "q": "What will customers be asked to send?",
+          "opts": [
+            "A sample piece",
+            "An empty box",
+            "A picture",
+            "A written description"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*All the customer has to do is send a photo of the hole.* La pièce sera découpée d’après le modèle d’origine ; inutile d’en envoyer une.",
+          "ev": [
+            "All the customer has to do is send a photo of"
+          ],
+          "q_fr": "Que demandera-t-on aux clients d’envoyer ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-004",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Welcome back to Second Helpings, the podcast about the recipes our families forgot."
+        ],
+        [
+          "M",
+          "I’m Osric Penhale, and last week I asked you for help."
+        ],
+        [
+          "M",
+          "I’d found a handwritten card for a lemon cake at a flea market, but the bottom half was torn off."
+        ],
+        [
+          "M",
+          "Well, more than three hundred of you wrote in, and I’ve been baking every night since. My neighbors are delighted."
+        ],
+        [
+          "M",
+          "One message came from a woman named Greta, who recognized the handwriting. It was her grandmother’s!"
+        ],
+        [
+          "M",
+          "Greta will join us in a moment to tell us about the village bakery where that cake was sold for forty years."
+        ],
+        [
+          "M",
+          "And at the end of the episode, I’ll read out the complete recipe, so have a pencil ready."
+        ]
+      ],
+      "lines_fr": [
+        "Bienvenue dans « Second Helpings », le podcast sur les recettes que nos familles ont oubliées.",
+        "Je suis Osric Penhale, et la semaine dernière, je vous ai demandé de l’aide.",
+        "J’avais trouvé dans une brocante la fiche manuscrite d’un gâteau au citron, mais la moitié du bas était arrachée.",
+        "Eh bien, vous avez été plus de trois cents à écrire, et depuis, je fais des gâteaux tous les soirs. Mes voisins sont ravis.",
+        "Un message venait d’une femme prénommée Greta, qui a reconnu l’écriture. C’était celle de sa grand-mère !",
+        "Greta nous rejoindra dans un instant pour nous parler de la boulangerie de village où ce gâteau a été vendu pendant quarante ans.",
+        "Et à la fin de l’épisode, je lirai la recette complète, alors préparez un crayon."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What was wrong with the recipe the speaker found?",
+          "opts": [
+            "It was written in another language.",
+            "It had been copied incorrectly.",
+            "It made too much cake for one person.",
+            "Part of it was missing."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*The bottom half was torn off* : la moitié du bas avait disparu. D’où l’appel à l’aide de la semaine précédente.",
+          "ev": [
+            "I’d found a handwritten card for a lemon cake at a"
+          ],
+          "q_fr": "Qu’est-ce qui n’allait pas dans la recette trouvée par l’intervenant ?"
+        },
+        {
+          "q": "What does the speaker imply when he says, “My neighbors are delighted”?",
+          "opts": [
+            "He has solved a noise problem.",
+            "His neighbors appeared on the podcast.",
+            "He has been giving away cakes.",
+            "His neighbors own a bakery."
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Il fait des gâteaux tous les soirs pour essayer les réponses reçues : ce sont les voisins qui les mangent.",
+          "ev": [
+            "Well, more than three hundred of you wrote in, and I’ve",
+            "My neighbors are delighted."
+          ],
+          "q_fr": "Que laisse entendre l’intervenant quand il dit « mes voisins sont ravis » ?"
+        },
+        {
+          "q": "Who is Greta?",
+          "opts": [
+            "The owner of a village bakery",
+            "A relative of the recipe’s author",
+            "A seller at a flea market",
+            "The host of another podcast"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Elle a reconnu l’écriture de sa grand-mère, qui avait donc écrit la fiche. La boulangerie a vendu le gâteau pendant quarante ans, mais Greta n’en est pas la propriétaire.",
+          "ev": [
+            "It was her grandmother’s!"
+          ],
+          "q_fr": "Qui est Greta ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-005",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Moving your company to a new office?"
+        ],
+        [
+          "W",
+          "Then you’re about to buy several hundred cardboard boxes, tape them up, and throw them all away a week later."
+        ],
+        [
+          "W",
+          "At Cratewise, we think there’s a better way."
+        ],
+        [
+          "W",
+          "We’ll lend you sturdy plastic crates that stack, lock, and never need a single piece of tape."
+        ],
+        [
+          "W",
+          "We bring them to your door two weeks before the move, and we pick them up when you’ve finished unpacking."
+        ],
+        [
+          "W",
+          "Need them a little longer? The third week is always free."
+        ],
+        [
+          "W",
+          "Not sure how many you’ll need? Our online calculator will tell you in less than a minute. Just enter the number of desks."
+        ],
+        [
+          "W",
+          "Cratewise. Because moving is hard enough."
+        ]
+      ],
+      "lines_fr": [
+        "Votre entreprise change de bureaux ?",
+        "Alors vous allez acheter plusieurs centaines de cartons, les fermer avec du ruban adhésif, puis tout jeter une semaine plus tard.",
+        "Chez Cratewise, nous pensons qu’il y a mieux à faire.",
+        "Nous vous prêtons de solides caisses en plastique qui s’empilent, se verrouillent et se passent totalement de ruban adhésif.",
+        "Nous les livrons à votre porte deux semaines avant le déménagement, et nous les reprenons quand vous avez fini de déballer.",
+        "Besoin de les garder un peu plus longtemps ? La troisième semaine est toujours gratuite.",
+        "Vous ne savez pas combien il vous en faudra ? Notre calculateur en ligne vous le dira en moins d’une minute. Indiquez simplement le nombre de bureaux.",
+        "Cratewise. Parce que déménager est déjà assez compliqué."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is being advertised?",
+          "opts": [
+            "A container rental service",
+            "An office furniture store",
+            "A recycling center for businesses",
+            "A real estate agency"
+          ],
+          "ans": "A",
+          "type": "sujet",
+          "expl": "Cratewise prête des caisses en plastique et vient les reprendre : c’est une location. Elle évite de jeter des cartons, mais ne recycle rien elle-même.",
+          "ev": [
+            "We’ll lend you sturdy plastic crates that stack, lock, and"
+          ],
+          "q_fr": "De quel service fait-on la publicité ?"
+        },
+        {
+          "q": "What can customers receive at no extra cost?",
+          "opts": [
+            "An additional week",
+            "A roll of tape",
+            "Help with unpacking",
+            "A visit from an expert"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*The third week is always free.* Le déballage reste à la charge du client, et le ruban adhésif est inutile.",
+          "ev": [
+            "The third week is always free."
+          ],
+          "q_fr": "Que peuvent obtenir les clients sans supplément ?"
+        },
+        {
+          "q": "According to the speaker, what can listeners do online?",
+          "opts": [
+            "Choose a new desk for an office",
+            "Find out how many items to order",
+            "Read the opinions of other customers",
+            "Follow the progress of a delivery"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "Le calculateur indique le nombre de caisses à partir du nombre de bureaux. On n’y commande pas de bureaux, on les compte.",
+          "ev": [
+            "Our online calculator will tell you in less than a"
+          ],
+          "q_fr": "Selon l’intervenante, que peut-on faire en ligne ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-006",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Good morning, and welcome to the Desmarais chocolate factory."
+        ],
+        [
+          "M",
+          "Before we go in, everyone needs a hairnet and a white coat. You’ll find them on the hooks to your left, and yes, I’m afraid beards have to be covered too."
+        ],
+        [
+          "M",
+          "Please leave your bags and phones in the lockers."
+        ],
+        [
+          "M",
+          "We’ll follow the path of the cocoa bean, from the roasting room to the packing hall."
+        ],
+        [
+          "M",
+          "It’s quite loud near the grinders, so I’ll explain how they work before we walk in, not inside."
+        ],
+        [
+          "M",
+          "As for the question everybody asks: the tasting comes at the end, and nobody has ever left hungry."
+        ],
+        [
+          "M",
+          "If you have any allergies, though, come and speak to me now. We work with nuts on all three lines."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, et bienvenue à la chocolaterie Desmarais.",
+        "Avant d’entrer, tout le monde doit porter une charlotte et une blouse blanche. Vous les trouverez aux crochets à votre gauche, et oui, les barbes doivent aussi être couvertes, désolé.",
+        "Laissez vos sacs et vos téléphones dans les casiers, s’il vous plaît.",
+        "Nous suivrons le trajet de la fève de cacao, de la salle de torréfaction à la salle d’emballage.",
+        "C’est assez bruyant près des broyeurs ; j’expliquerai donc leur fonctionnement avant que nous entrions, pas à l’intérieur.",
+        "Quant à la question que tout le monde pose : la dégustation a lieu à la fin, et personne n’est jamais reparti le ventre vide.",
+        "En revanche, si vous avez des allergies, venez me voir maintenant. Nous utilisons des fruits à coque sur les trois lignes."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What are the listeners told to do first?",
+          "opts": [
+            "Wash their hands",
+            "Put on special clothing",
+            "Show their tickets",
+            "Taste some chocolate"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Charlotte et blouse blanche avant d’entrer. La dégustation n’a lieu qu’à la fin de la visite.",
+          "ev": [
+            "Before we go in, everyone needs a hairnet and a white"
+          ],
+          "q_fr": "Que demande-t-on d’abord aux visiteurs ?"
+        },
+        {
+          "q": "What does the speaker imply when he says, “nobody has ever left hungry”?",
+          "opts": [
+            "Lunch is served after the tour.",
+            "Visitors should eat before they begin.",
+            "There will be plenty to taste.",
+            "The tour does not last long."
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Il répond à la question de la dégustation : elle sera généreuse. On goûte du chocolat à la fin, mais aucun déjeuner n’est annoncé.",
+          "ev": [
+            "As for the question everybody asks: the tasting comes at the"
+          ],
+          "q_fr": "Que laisse entendre l’intervenant quand il dit « personne n’est jamais reparti le ventre vide » ?"
+        },
+        {
+          "q": "Who should speak to the speaker before the tour?",
+          "opts": [
+            "People who arrived late",
+            "People who brought a camera",
+            "People who want to buy gifts",
+            "People with food allergies"
+          ],
+          "ans": "D",
+          "type": "action",
+          "expl": "*If you have any allergies, though, come and speak to me now* : l’usine travaille des fruits à coque. Les appareils, comme les téléphones, vont aux casiers.",
+          "ev": [
+            "If you have any allergies, though, come and speak to me"
+          ],
+          "q_fr": "Qui doit parler à l’intervenant avant la visite ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-007",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good evening, everyone. I know Captain Aldous hates speeches, so I’ll keep this short."
+        ],
+        [
+          "W",
+          "When I joined the ferry company as a deckhand, he was the first person who spoke to me."
+        ],
+        [
+          "W",
+          "He said, “You’ve tied that rope wrong.” Then he spent his whole lunch break showing me how to do it right."
+        ],
+        [
+          "W",
+          "In thirty-six years, he has crossed this bay more than fifty thousand times, and he can still tell you what the weather was like on most of those days."
+        ],
+        [
+          "W",
+          "Tomorrow at six, he’ll take the first boat out for the last time."
+        ],
+        [
+          "W",
+          "A few of us are planning to be on board."
+        ],
+        [
+          "W",
+          "Captain, we’ve all signed this old ship’s wheel for you. Please come up here and get it."
+        ]
+      ],
+      "lines_fr": [
+        "Bonsoir à tous. Je sais que le capitaine Aldous déteste les discours, je serai donc brève.",
+        "Quand je suis entrée à la compagnie de ferries comme matelot, il a été la première personne à me parler.",
+        "Il m’a dit : « Cette corde est mal attachée. » Puis il a passé toute sa pause déjeuner à me montrer comment faire.",
+        "En trente-six ans, il a traversé cette baie plus de cinquante mille fois, et il peut encore vous dire le temps qu’il faisait la plupart de ces jours-là.",
+        "Demain à six heures, il sortira le premier bateau pour la dernière fois.",
+        "Nous serons quelques-uns à bord.",
+        "Capitaine, nous avons tous signé pour vous cette ancienne barre de navire. Venez donc la chercher."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the purpose of the speech?",
+          "opts": [
+            "To welcome a new ship’s captain",
+            "To honor a colleague who is leaving",
+            "To announce a change of schedule",
+            "To thank passengers for their loyalty"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "Demain, il sortira le bateau *for the last time*, après trente-six ans : c’est un départ à la retraite. C’est l’oratrice qui était nouvelle à l’époque.",
+          "ev": [
+            "Tomorrow at six, he’ll take the first boat out for the"
+          ],
+          "q_fr": "Quel est le but de ce discours ?"
+        },
+        {
+          "q": "What does the speaker say about her first day at the company?",
+          "opts": [
+            "She was taught a skill.",
+            "She missed her lunch break.",
+            "She got lost on a ferry.",
+            "She worked in bad weather."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Il lui a montré comment attacher une corde, pendant toute sa pause à lui. C’est donc lui qui n’a pas déjeuné.",
+          "ev": [
+            "Then he spent his whole lunch break showing me how to"
+          ],
+          "q_fr": "Que dit l’intervenante de ses débuts dans l’entreprise ?"
+        },
+        {
+          "q": "What will Captain Aldous probably do next?",
+          "opts": [
+            "Give a long speech",
+            "Accept a gift",
+            "Board a ferry",
+            "Sign a document"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*Please come up here and get it* : on lui offre une barre de navire signée par tous. Le bateau, c’est pour le lendemain, et il déteste les discours.",
+          "ev": [
+            "Captain, we’ve all signed this old ship’s wheel for you.",
+            "Please come up here and get it."
+          ],
+          "q_fr": "Que va sans doute faire le capitaine Aldous ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-008",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Thank you for calling the Hollybrook Veterinary Clinic."
+        ],
+        [
+          "M",
+          "Our office is closed on Friday and Saturday while we move to our new location at 60 Orchard Lane, right behind the sports center."
+        ],
+        [
+          "M",
+          "We’ll open there on Monday at eight, and our telephone number will stay the same."
+        ],
+        [
+          "M",
+          "If you have an appointment next week, you don’t need to do anything, but please allow a few extra minutes to find us, because the signs aren’t up yet."
+        ],
+        [
+          "M",
+          "If your pet is sick or injured before then, call the emergency service at the university, which is open day and night."
+        ],
+        [
+          "M",
+          "To hear that number, press one."
+        ],
+        [
+          "M",
+          "To order more of your pet’s regular medicine, press two and leave a message. We’ll have it ready for you on Monday."
+        ]
+      ],
+      "lines_fr": [
+        "Merci d’appeler la clinique vétérinaire Hollybrook.",
+        "Nous sommes fermés vendredi et samedi, le temps d’emménager dans nos nouveaux locaux, au 60 Orchard Lane, juste derrière le centre sportif.",
+        "Nous y ouvrirons lundi à huit heures, et notre numéro de téléphone restera le même.",
+        "Si vous avez rendez-vous la semaine prochaine, vous n’avez rien à faire, mais prévoyez quelques minutes de plus pour nous trouver, car les panneaux ne sont pas encore posés.",
+        "Si votre animal est malade ou blessé d’ici là, appelez le service d’urgence de l’université, ouvert jour et nuit.",
+        "Pour entendre ce numéro, appuyez sur un.",
+        "Pour recommander le médicament habituel de votre animal, appuyez sur deux et laissez un message. Il sera prêt lundi."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the clinic closed?",
+          "opts": [
+            "Its staff is attending a training course.",
+            "Its telephone system is being repaired.",
+            "It is being used for a sports event.",
+            "It is changing its address."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*While we move to our new location* : la clinique déménage. Le centre sportif sert seulement de repère, et le numéro de téléphone ne change pas.",
+          "ev": [
+            "Our office is closed on Friday and Saturday while we move"
+          ],
+          "q_fr": "Pourquoi la clinique est-elle fermée ?"
+        },
+        {
+          "q": "What are people with an appointment next week told?",
+          "opts": [
+            "They should call to confirm the time.",
+            "They should enter through the sports center.",
+            "They should ask the university for help.",
+            "They should plan more time for the trip."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Les panneaux ne sont pas encore posés : *please allow a few extra minutes to find us*. Aucune confirmation n’est demandée.",
+          "ev": [
+            "If you have an appointment next week, you don’t need to"
+          ],
+          "q_fr": "Que dit-on aux personnes qui ont rendez-vous la semaine prochaine ?"
+        },
+        {
+          "q": "Why should a caller press two?",
+          "opts": [
+            "To request medication",
+            "To report an emergency",
+            "To hear a telephone number",
+            "To make an appointment"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "La touche deux sert à recommander un médicament. Le numéro des urgences s’obtient avec la touche un.",
+          "ev": [
+            "To order more of your pet’s regular medicine, press two and"
+          ],
+          "q_fr": "Pourquoi appuyer sur deux ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-009",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good morning, and thanks for choosing Stonebridge Guides for your company outing."
+        ],
+        [
+          "W",
+          "I have a small change to announce."
+        ],
+        [
+          "W",
+          "We were going to spend two hours walking to the falls and back, but last night’s rain has washed away part of the path."
+        ],
+        [
+          "W",
+          "So we’ll take the eight-kilometer route instead. It’s longer, but it’s almost completely flat, and the view over the lake is worth every step."
+        ],
+        [
+          "W",
+          "That does mean we’ll have lunch on the trail rather than back at the visitor center."
+        ],
+        [
+          "W",
+          "Your sandwiches are in the blue cooler, so please put one in your backpack before we set off."
+        ],
+        [
+          "W",
+          "And if anyone would rather not walk that far, Tobias is leading a birdwatching session right here."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, et merci d’avoir choisi Stonebridge Guides pour la sortie de votre entreprise.",
+        "J’ai un petit changement à vous annoncer.",
+        "Nous devions marcher deux heures pour aller aux chutes et en revenir, mais la pluie de la nuit a emporté une partie du sentier.",
+        "Nous prendrons donc plutôt l’itinéraire de huit kilomètres. Il est plus long, mais presque entièrement plat, et la vue sur le lac en vaut la peine.",
+        "Cela veut dire que nous déjeunerons en chemin plutôt qu’au centre d’accueil.",
+        "Vos sandwichs sont dans la glacière bleue ; mettez-en un dans votre sac à dos avant le départ.",
+        "Et si certains préfèrent ne pas marcher autant, Tobias anime ici même une séance d’observation des oiseaux."
+      ],
+      "graphic": {
+        "title": "Stonebridge Park: Walking Trails",
+        "rows": [
+          [
+            "Trail",
+            "Distance",
+            "Walking Time"
+          ],
+          [
+            "Heron",
+            "3 km",
+            "1 hour"
+          ],
+          [
+            "Waterfall",
+            "5 km",
+            "2 hours"
+          ],
+          [
+            "Old Quarry",
+            "8 km",
+            "3 hours"
+          ],
+          [
+            "Summit",
+            "12 km",
+            "5 hours"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "What caused the change of plan?",
+          "opts": [
+            "The group arrived late.",
+            "The visitor center is closed.",
+            "A path was damaged.",
+            "Heavy rain is expected."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*Last night’s rain has washed away part of the path* : la pluie est déjà tombée, et c’est le sentier abîmé qui pose problème.",
+          "ev": [
+            "We were going to spend two hours walking to the falls"
+          ],
+          "q_fr": "Qu’est-ce qui a causé le changement de programme ?"
+        },
+        {
+          "q": "Look at the graphic. Which trail will the group take?",
+          "opts": [
+            "Heron",
+            "Waterfall",
+            "Old Quarry",
+            "Summit"
+          ],
+          "ans": "C",
+          "type": "graphique",
+          "expl": "*The eight-kilometer route* : dans le tableau, 8 km correspond à *Old Quarry*. *Waterfall* était la sortie prévue au départ.",
+          "ev": [
+            "So we’ll take the eight-kilometer route instead.",
+            "Old Quarry"
+          ],
+          "q_fr": "Regardez le document. Quel sentier le groupe va-t-il prendre ?"
+        },
+        {
+          "q": "What are the listeners asked to do before leaving?",
+          "opts": [
+            "Pack some food",
+            "Buy a trail map",
+            "Sign up for birdwatching",
+            "Return to the visitor center"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "On déjeunera en chemin : chacun doit mettre un sandwich dans son sac. L’observation des oiseaux est réservée à ceux qui ne marchent pas.",
+          "ev": [
+            "Your sandwiches are in the blue cooler, so please put one"
+          ],
+          "q_fr": "Que demande-t-on aux participants avant de partir ?"
+        }
+      ]
+    },
+    {
+      "id": "4xb-010",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Welcome to day two of the Small Business Forum."
+        ],
+        [
+          "M",
+          "I hope you all managed to find coffee, because we’re starting a little differently from what’s printed in your program."
+        ],
+        [
+          "M",
+          "Mr. Iwata has to catch a train at ten thirty, so he has kindly agreed to open the morning."
+        ],
+        [
+          "M",
+          "Ms. Onyeka will take his place at the end. Everything in between stays the same."
+        ],
+        [
+          "M",
+          "Since yesterday’s discussions ran over, each speaker has promised to leave ten minutes for questions."
+        ],
+        [
+          "M",
+          "Write yours on the cards you’ll find on your seats, and our volunteers will collect them."
+        ],
+        [
+          "M",
+          "One more thing: a gray scarf was left in the dining room last night. It’s at the registration desk, waiting for its owner."
+        ]
+      ],
+      "lines_fr": [
+        "Bienvenue à cette deuxième journée du forum des petites entreprises.",
+        "J’espère que vous avez tous trouvé du café, car nous commençons un peu différemment de ce qui est imprimé dans votre programme.",
+        "M. Iwata doit prendre un train à dix heures trente ; il a donc gentiment accepté d’ouvrir la matinée.",
+        "Mme Onyeka prendra sa place à la fin. Tout ce qu’il y a entre les deux reste inchangé.",
+        "Comme les discussions d’hier ont débordé, chaque intervenant a promis de garder dix minutes pour les questions.",
+        "Écrivez les vôtres sur les cartes que vous trouverez sur vos sièges, et nos bénévoles les ramasseront.",
+        "Encore une chose : une écharpe grise a été oubliée hier soir dans la salle à manger. Elle attend son propriétaire au bureau des inscriptions."
+      ],
+      "graphic": {
+        "title": "Day Two: Morning Program",
+        "rows": [
+          [
+            "Time",
+            "Session",
+            "Speaker"
+          ],
+          [
+            "9:00",
+            "Building a Brand",
+            "L. Onyeka"
+          ],
+          [
+            "9:45",
+            "Pricing for Profit",
+            "R. Hanley"
+          ],
+          [
+            "10:30",
+            "Hiring Your First Employee",
+            "M. Szalai"
+          ],
+          [
+            "11:15",
+            "Selling Abroad",
+            "T. Iwata"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Why has the program been changed?",
+          "opts": [
+            "A session was canceled yesterday.",
+            "A speaker has to leave early.",
+            "A room is no longer available.",
+            "A train was delayed this morning."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "M. Iwata a un train à dix heures trente et parlera donc en premier. Son train n’est pas en retard : c’est lui qui ne doit pas l’être.",
+          "ev": [
+            "Mr. Iwata has to catch a train at ten thirty, so he"
+          ],
+          "q_fr": "Pourquoi le programme a-t-il été modifié ?"
+        },
+        {
+          "q": "Look at the graphic. When will Ms. Onyeka speak?",
+          "opts": [
+            "At 9:00",
+            "At 9:45",
+            "At 10:30",
+            "At 11:15"
+          ],
+          "ans": "D",
+          "type": "graphique",
+          "expl": "Elle échange sa place avec M. Iwata, prévu à 11 h 15 dans le programme. 9 h 00 est l’heure imprimée, qui n’est plus la bonne.",
+          "ev": [
+            "Ms. Onyeka will take his place at the end.",
+            "11:15"
+          ],
+          "q_fr": "Regardez le document. À quelle heure Mme Onyeka parlera-t-elle ?"
+        },
+        {
+          "q": "What should listeners do if they have questions?",
+          "opts": [
+            "Raise a hand",
+            "Write them down",
+            "Go to the registration desk",
+            "Speak to a volunteer after lunch"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*Write yours on the cards you’ll find on your seats.* Le bureau des inscriptions garde seulement une écharpe oubliée.",
+          "ev": [
+            "Write yours on the cards you’ll find on your seats, and"
+          ],
+          "q_fr": "Que doivent faire les auditeurs qui ont des questions ?"
+        }
+      ]
+    }
+  ]
+}

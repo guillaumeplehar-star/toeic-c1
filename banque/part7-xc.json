@@ -1,0 +1,1344 @@
+{
+  "sets": [
+    {
+      "id": "7xc-001",
+      "docs": [
+        {
+          "kind": "échange de textos",
+          "title": null,
+          "text": "Anouk Fonseca (9:31 A.M.): I’m at the gallery with the bronze horse. The crate is ten centimeters too tall for the freight elevator.\nDesmond Yildiz (9:32 A.M.): Have you tried tilting it?\nAnouk Fonseca (9:33 A.M.): The label says to keep it upright at all times. I’m not touching that horse unless the owner agrees.\nDesmond Yildiz (9:34 A.M.): Fair enough. What about the front entrance?\nAnouk Fonseca (9:35 A.M.): Fourteen steps. We’d need a ramp and four more people.\nDesmond Yildiz (9:36 A.M.): I can have both there by eleven. Meanwhile, I’ll phone the owner. She may let us take the horse out of its crate.\nAnouk Fonseca (9:37 A.M.): Good idea. The curator has just offered me a coffee, so there’s no rush.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Anouk Fonseca (9 h 31) : Je suis à la galerie avec le cheval en bronze. La caisse est trop haute de dix centimètres pour le monte-charge.\nDesmond Yildiz (9 h 32) : Tu as essayé de la pencher ?\nAnouk Fonseca (9 h 33) : L’étiquette dit de la garder debout en permanence. Je ne touche pas à ce cheval sans l’accord de la propriétaire.\nDesmond Yildiz (9 h 34) : Ça se comprend. Et l’entrée principale ?\nAnouk Fonseca (9 h 35) : Quatorze marches. Il nous faudrait une rampe et quatre personnes de plus.\nDesmond Yildiz (9 h 36) : Je peux avoir les deux sur place pour onze heures. En attendant, j’appelle la propriétaire. Elle nous laissera peut-être sortir le cheval de sa caisse.\nAnouk Fonseca (9 h 37) : Bonne idée. La conservatrice vient de m’offrir un café, alors rien ne presse."
+      ],
+      "questions": [
+        {
+          "q": "At 9:34 A.M., what does Mr. Yildiz mean when he writes, “Fair enough”?",
+          "opts": [
+            "He thinks the price is reasonable.",
+            "He believes the crate will fit.",
+            "He accepts Ms. Fonseca’s decision.",
+            "He is satisfied with the gallery’s service."
+          ],
+          "ans": "C",
+          "type": "intention",
+          "expl": "Mme Fonseca refuse de pencher la caisse sans accord ; il lui donne raison et cherche une autre solution. Il n’est pas question de prix, malgré *fair*.",
+          "ev": [
+            "I’m not touching that horse unless the owner agrees.",
+            "What about the front entrance?"
+          ],
+          "q_fr": "À 9 h 34, que veut dire M. Yildiz quand il écrit « Ça se comprend » ?"
+        },
+        {
+          "q": "What will Mr. Yildiz most likely do next?",
+          "opts": [
+            "Carry a crate up some steps",
+            "Order a larger elevator",
+            "Meet the curator for coffee",
+            "Request permission for something"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Il va téléphoner à la propriétaire pour savoir s’il peut sortir le cheval de sa caisse. Le café, c’est Mme Fonseca qui le boit.",
+          "ev": [
+            "Meanwhile, I’ll phone the owner.",
+            "She may let us take the horse out of its"
+          ],
+          "q_fr": "Que va sans doute faire M. Yildiz ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-002",
+      "docs": [
+        {
+          "kind": "avis",
+          "title": "Aldwick Concert Hall: For Everyone’s Comfort",
+          "text": "Concerts begin on time. Guests who arrive late will be shown to a seat at the first suitable pause, which may not be until the intermission. Until then, you can follow the performance live on the screen in the lobby.\n\nA cough coming on? Free cough drops are available at every door. They are wrapped in cloth, as our musicians can hear a paper wrapper from forty meters away.\n\nYou may take photographs before and after the music, but not during it. Telephones must be turned off completely. Putting them on silent is not enough, because a bright display distracts the people sitting behind you.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Salle de concert Aldwick : pour le confort de tous\nLes concerts commencent à l’heure. Les retardataires seront conduits à une place lors de la première pause convenable, qui n’aura peut-être lieu qu’à l’entracte. D’ici là, vous pouvez suivre le concert en direct sur l’écran du hall.\n\nUne toux qui vient ? Des pastilles gratuites sont à votre disposition à chaque porte. Elles sont emballées dans du tissu, car nos musiciens entendent un papier de bonbon à quarante mètres.\n\nVous pouvez prendre des photos avant et après la musique, mais pas pendant. Les téléphones doivent être complètement éteints. Les mettre en silencieux ne suffit pas, car un écran lumineux distrait les personnes assises derrière vous."
+      ],
+      "questions": [
+        {
+          "q": "What can guests do if they arrive late?",
+          "opts": [
+            "Enter quietly through a side door",
+            "Watch the concert in the lobby",
+            "Exchange their tickets for another day",
+            "Stand at the back of the hall"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Un écran du hall retransmet le concert jusqu’à la première pause. Personne n’entre pendant que l’on joue.",
+          "ev": [
+            "Until then, you can follow the performance live on"
+          ],
+          "q_fr": "Que peuvent faire les spectateurs s’ils arrivent en retard ?"
+        },
+        {
+          "q": "Why must telephones be switched off?",
+          "opts": [
+            "Their signals affect the microphones.",
+            "Musicians can hear them vibrate.",
+            "Filming the concert is forbidden.",
+            "Their light bothers other guests."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*A bright display distracts the people sitting behind you* : c’est la lumière qui gêne. Ce que les musiciens entendent, c’est le papier des bonbons.",
+          "ev": [
+            "Putting them on silent is not enough, because a"
+          ],
+          "q_fr": "Pourquoi faut-il éteindre les téléphones ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-003",
+      "docs": [
+        {
+          "kind": "publicité",
+          "title": "White Morning: Snow Removal for Businesses",
+          "text": "Most companies charge you for the whole winter, even if not a single flake falls. With White Morning, you pay only for the mornings on which we actually turn up.\n\nOur drivers set out as soon as three centimeters have settled, and your parking lot will be clear before seven o’clock. You will receive a photograph to prove it.\n\nWe use sand, never salt. Your customers’ shoes will thank you, and so will their dogs.\n\nSign a contract before October 15, and we will come back in April to sweep up the sand at no extra charge.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "White Morning : déneigement pour les entreprises\nLa plupart des entreprises vous font payer tout l’hiver, même s’il ne tombe pas un seul flocon. Avec White Morning, vous ne payez que les matins où nous venons vraiment.\n\nNos chauffeurs partent dès que la couche atteint trois centimètres, et votre parking sera dégagé avant sept heures. Vous recevrez une photo qui le prouve.\n\nNous utilisons du sable, jamais de sel. Les chaussures de vos clients vous diront merci, et leurs chiens aussi.\n\nSignez un contrat avant le 15 octobre, et nous reviendrons en avril balayer le sable sans supplément."
+      ],
+      "questions": [
+        {
+          "q": "What is NOT mentioned as an advantage of the service?",
+          "opts": [
+            "Payment only when snow is removed",
+            "Evidence that the work has been done",
+            "Materials that are kind to shoes",
+            "A refund if the work is late"
+          ],
+          "ans": "D",
+          "type": "vrai-faux",
+          "expl": "Aucun remboursement n’est promis en cas de retard. On paie selon les passages, on reçoit une photo, et le sable n’abîme pas les chaussures.",
+          "ev": [
+            "With White Morning, you pay only for the mornings",
+            "You will receive a photograph to prove it.",
+            "Your customers’ shoes will thank you, and so will"
+          ],
+          "q_fr": "Qu’est-ce qui n’est PAS mentionné comme un avantage du service ?"
+        },
+        {
+          "q": "What will customers who sign up early receive?",
+          "opts": [
+            "A bag of sand",
+            "A framed photograph",
+            "A spring cleaning",
+            "A free month of service"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Avant le 15 octobre, l’entreprise s’engage à revenir en avril *to sweep up the sand* gratuitement. La photo, elle, est envoyée à tous les clients.",
+          "ev": [
+            "Sign a contract before October 15, and we will"
+          ],
+          "q_fr": "Que recevront les clients qui s’inscrivent tôt ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-004",
+      "docs": [
+        {
+          "kind": "formulaire",
+          "title": "Employee Idea Form No. 88",
+          "text": "Marlpit Foods\nName: Cosima Aldenham\nDepartment: Packing, night shift\nDate: November 4\n\nWhat is the problem? Our machines use up about 300 rolls of plastic film each night. The cardboard tubes inside them go straight into the trash.\n\nWhat do you suggest? Offer the tubes to local schools for art projects. My son’s teacher would gladly take a hundred tomorrow.\n\nWhat would it cost? Nothing. One of us could drive them over once a month.\n\nFor management use: Approved on November 12. We will begin with two schools in January. Ms. Aldenham will receive the usual award of $150, plus an additional day of vacation, as this is her third successful suggestion. – R. Oyinlola",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Formulaire d’idée no 88\nMarlpit Foods\nNom : Cosima Aldenham\nService : emballage, équipe de nuit\nDate : 4 novembre\n\nQuel est le problème ? Nos machines utilisent environ 300 rouleaux de film plastique chaque nuit. Les tubes en carton qui se trouvent à l’intérieur partent directement à la poubelle.\n\nQue proposez-vous ? Donner les tubes aux écoles des environs pour les travaux d’art. La maîtresse de mon fils en prendrait volontiers cent dès demain.\n\nCombien cela coûterait-il ? Rien. L’un de nous pourrait les apporter en voiture une fois par mois.\n\nRéservé à la direction : approuvé le 12 novembre. Nous commencerons avec deux écoles en janvier. Mme Aldenham recevra la prime habituelle de 150 dollars, plus un jour de congé supplémentaire, car c’est sa troisième suggestion retenue. – R. Oyinlola"
+      ],
+      "questions": [
+        {
+          "q": "What does Ms. Aldenham suggest?",
+          "opts": [
+            "Giving away unwanted material",
+            "Using less plastic film",
+            "Teaching art to employees",
+            "Buying cheaper cardboard tubes"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Au lieu de jeter les tubes en carton, elle propose de les donner aux écoles. La quantité de film plastique ne changerait pas.",
+          "ev": [
+            "Offer the tubes to local schools for art projects."
+          ],
+          "q_fr": "Que propose Mme Aldenham ?"
+        },
+        {
+          "q": "What is suggested about Ms. Aldenham?",
+          "opts": [
+            "She would like to change to a day shift.",
+            "She has made useful suggestions before.",
+            "She has taught at a local school.",
+            "She will start a new job in January."
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "*This is her third successful suggestion* : deux autres ont donc déjà été retenues. L’école est celle de son fils, pas la sienne.",
+          "ev": [
+            "Ms. Aldenham will receive the usual award of $150"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de Mme Aldenham ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-005",
+      "docs": [
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Volunteers, Cielo Regional Airways\nFrom: Benedikta Salo, Uniform Project\nDate: April 4\nSubject: Your new clothes\n\nDear colleagues,\n\nThank you for agreeing to wear our new uniform for six weeks. Your package, which should reach you by Friday, contains two jackets, three shirts, and two pairs of trousers.\n\nPlease treat them exactly as you treat your usual clothes. Spill coffee on them. Fall asleep in them. Wash them and see what becomes of them. We would rather discover the weak points now than after we have ordered 4,000 jackets.\n\nYou will also find a small notebook. Write down everything you notice: a pocket that is too shallow, a button that catches on the seat belt, a compliment from a passenger.\n\nI have only one request. The new design will be presented to the press on July 1, so please do not put any pictures of it on social media before then.\n\nWe will meet on May 20 to compare notes. Lunch is on us.\n\nBenedikta Salo",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : volontaires, Cielo Regional Airways\nDe : Benedikta Salo, projet uniforme\nDate : 4 avril\nObjet : vos nouveaux vêtements\n\nChers collègues,\n\nMerci d’avoir accepté de porter notre nouvel uniforme pendant six semaines. Votre colis, qui devrait vous parvenir d’ici vendredi, contient deux vestes, trois chemises et deux pantalons.\n\nTraitez-les exactement comme vos vêtements habituels. Renversez du café dessus. Endormez-vous avec. Lavez-les et voyez ce qu’ils deviennent. Mieux vaut découvrir les points faibles maintenant qu’après avoir commandé 4 000 vestes.\n\nVous trouverez aussi un petit carnet. Notez tout ce que vous remarquez : une poche trop peu profonde, un bouton qui s’accroche à la ceinture de sécurité, un compliment d’un passager.\n\nJe n’ai qu’une demande. Le nouveau modèle sera présenté à la presse le 1er juillet ; merci donc de n’en publier aucune photo sur les réseaux sociaux avant cette date.\n\nNous nous réunirons le 20 mai pour comparer nos notes. Le déjeuner est pour nous.\n\nBenedikta Salo"
+      ],
+      "questions": [
+        {
+          "q": "What is the main purpose of the e-mail?",
+          "opts": [
+            "To explain how to carry out a test",
+            "To invite employees to a press event",
+            "To remind staff of the dress code",
+            "To apologize for the poor quality of some clothes"
+          ],
+          "ans": "A",
+          "type": "idee",
+          "expl": "Les volontaires vont porter l’uniforme pendant six semaines et noter ce qu’ils remarquent. La présentation à la presse n’est citée que pour demander la discrétion.",
+          "ev": [
+            "Thank you for agreeing to wear our new uniform",
+            "Write down everything you notice: a pocket that is"
+          ],
+          "q_fr": "Quel est le but principal de ce courriel ?"
+        },
+        {
+          "q": "Why does Ms. Salo mention 4,000 jackets?",
+          "opts": [
+            "To boast about the size of the airline",
+            "To explain why the package is late",
+            "To show that mistakes would be costly",
+            "To encourage employees to buy their own"
+          ],
+          "ans": "C",
+          "type": "inference",
+          "expl": "Elle veut connaître les défauts *now*, avant une commande aussi importante. Le colis, lui, arrivera d’ici vendredi.",
+          "ev": [
+            "We would rather discover the weak points now than"
+          ],
+          "q_fr": "Pourquoi Mme Salo parle-t-elle de 4 000 vestes ?"
+        },
+        {
+          "q": "What are the employees asked NOT to do?",
+          "opts": [
+            "Share photographs online",
+            "Wash the uniform at home",
+            "Sleep in the new clothes",
+            "Talk to passengers about the design"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Aucune photo *on social media* avant le 1er juillet. Laver l’uniforme et dormir avec font au contraire partie de l’essai.",
+          "ev": [
+            "The new design will be presented to the press"
+          ],
+          "q_fr": "Que demande-t-on aux employés de NE PAS faire ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-006",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Moviegoers Take the Plunge",
+          "text": "PELHAM HARBOR, July 2 — For nine years, there was nothing in the old public pool in Pelham Harbor but leaves. On Friday evening it was full again, this time with people.\n\nThe pool, which closed when a larger one opened across town, has been turned into an outdoor cinema. Viewers walk down the steps at the shallow end and settle into deck chairs facing a screen that hangs above the diving board. The sloping floor, designed for swimmers, gives everyone a clear view.\n\nThe idea came from Solomon Adjei, who worked at the town’s last movie theater until it shut its doors in March. “I needed a slope, a wall, and some peace and quiet,” he says. “It turned out that the town already owned all three.”\n\nThe council charges him rent of one dollar a year. In return, schoolchildren get in free on Wednesdays. So far, there has been one complaint. It came from a man who had arrived with a towel.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Les cinéphiles font le grand plongeon\nPELHAM HARBOR, 2 juillet — Pendant neuf ans, il n’y a eu que des feuilles mortes dans l’ancienne piscine municipale de Pelham Harbor. Vendredi soir, elle était de nouveau pleine, de monde cette fois.\n\nLa piscine, fermée lorsqu’une plus grande a ouvert à l’autre bout de la ville, a été transformée en cinéma de plein air. Les spectateurs descendent les marches du petit bain et s’installent dans des chaises longues face à un écran suspendu au-dessus du plongeoir. Le sol en pente, conçu pour les nageurs, offre à tous une vue dégagée.\n\nL’idée vient de Solomon Adjei, qui travaillait dans le dernier cinéma de la ville jusqu’à sa fermeture en mars. « Il me fallait une pente, un mur et un peu de calme, dit-il. Il se trouve que la ville possédait déjà les trois. »\n\nLa mairie lui demande un loyer d’un dollar par an. En échange, les écoliers entrent gratuitement le mercredi. Pour l’instant, il n’y a eu qu’une plainte. Elle émanait d’un homme venu avec une serviette."
+      ],
+      "questions": [
+        {
+          "q": "According to the article, what makes the pool suitable for its new purpose?",
+          "opts": [
+            "Its location near the harbor",
+            "The comfort of its benches",
+            "The shape of its floor",
+            "Its recently installed roof"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Le fond en pente *gives everyone a clear view*. Le cinéma est en plein air, et l’on s’assoit dans des chaises longues.",
+          "ev": [
+            "The sloping floor, designed for swimmers, gives everyone a"
+          ],
+          "q_fr": "D’après l’article, qu’est-ce qui rend la piscine adaptée à son nouvel usage ?"
+        },
+        {
+          "q": "The word “clear” in paragraph 2 is closest in meaning to",
+          "opts": [
+            "obvious",
+            "sunny",
+            "unblocked",
+            "transparent"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*A clear view* : une vue que rien ne cache, *unblocked*. *Transparent* conviendrait pour de l’eau ou du verre, *obvious* pour une explication.",
+          "ev": [
+            "The sloping floor, designed for swimmers, gives everyone a clear view."
+          ],
+          "q_fr": "Le mot *clear*, au deuxième paragraphe, est le plus proche de"
+        },
+        {
+          "q": "What does Mr. Adjei do in exchange for a low rent?",
+          "opts": [
+            "He keeps the old pool clean.",
+            "He gives swimming lessons on Wednesdays.",
+            "He shows films made by the council.",
+            "He lets children watch films for free."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Schoolchildren get in free on Wednesdays* : c’est la contrepartie du loyer d’un dollar. On ne nage plus dans cette piscine.",
+          "ev": [
+            "In return, schoolchildren get in free on Wednesdays."
+          ],
+          "q_fr": "Que fait M. Adjei en échange d’un loyer modeste ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-007",
+      "docs": [
+        {
+          "kind": "note de service",
+          "title": null,
+          "text": "To: Greenhouse staff, Verdant Rows Nursery\nFrom: Octavio Renner\nDate: June 18\nSubject: Hot weather\n\nFrom July 1 to August 31, the working day in the greenhouses will start at 6:00 A.M. and end at 2:00 P.M. Last summer, the temperature under the glass reached forty-three degrees by midafternoon, and nobody should have to repot orchids in that.\n\nSeveral parents have pointed out that day care centers do not open before seven. If this concerns you, please see your team leader by June 25. A few later shifts will be available in the packing hall, which is air-conditioned.\n\nCold water and fruit will be provided throughout the day. In addition, all staff will take a fifteen-minute break in the shade every two hours. This is not a suggestion.\n\nThe garden shop will keep its usual hours. Suppliers, on the other hand, have been told to deliver before noon.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "À : personnel des serres, Verdant Rows Nursery\nDe : Octavio Renner\nDate : 18 juin\nObjet : grosses chaleurs\n\nDu 1er juillet au 31 août, la journée de travail dans les serres commencera à 6 heures et se terminera à 14 heures. L’été dernier, la température sous les verrières a atteint quarante-trois degrés en milieu d’après-midi, et personne ne devrait avoir à rempoter des orchidées dans ces conditions.\n\nPlusieurs parents ont fait remarquer que les crèches n’ouvrent pas avant sept heures. Si vous êtes concerné, voyez votre chef d’équipe avant le 25 juin. Quelques postes commençant plus tard seront disponibles dans le hall d’emballage, qui est climatisé.\n\nDe l’eau fraîche et des fruits seront fournis toute la journée. De plus, tous les employés feront une pause d’un quart d’heure à l’ombre toutes les deux heures. Ce n’est pas une suggestion.\n\nLa jardinerie gardera ses horaires habituels. Les fournisseurs, en revanche, ont été priés de livrer avant midi."
+      ],
+      "questions": [
+        {
+          "q": "What is the memo mainly about?",
+          "opts": [
+            "The installation of air-conditioning",
+            "New opening hours for a shop",
+            "A shortage of greenhouse staff",
+            "A temporary change of schedule"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "Pendant deux mois, on travaillera de 6 heures à 14 heures à cause de la chaleur. La jardinerie, elle, ne change rien à ses horaires.",
+          "ev": [
+            "From July 1 to August 31, the working day"
+          ],
+          "q_fr": "De quoi parle surtout cette note ?"
+        },
+        {
+          "q": "Who is asked to speak to a team leader?",
+          "opts": [
+            "People who prefer to work outdoors",
+            "People who deliver plants",
+            "People who cannot start at six",
+            "People who want a longer break"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Il s’agit des parents dont la crèche n’ouvre qu’à sept heures : des postes plus tardifs existent à l’emballage. Les pauses sont les mêmes pour tous.",
+          "ev": [
+            "Several parents have pointed out that day care centers",
+            "If this concerns you, please see your team leader"
+          ],
+          "q_fr": "À qui demande-t-on de parler à un chef d’équipe ?"
+        },
+        {
+          "q": "What does Mr. Renner imply when he writes, “This is not a suggestion”?",
+          "opts": [
+            "Breaks are compulsory.",
+            "Fruit must be eaten outside.",
+            "Ideas from staff are welcome.",
+            "The schedule may change again."
+          ],
+          "ans": "A",
+          "type": "inference",
+          "expl": "La phrase suit la règle de la pause toutes les deux heures : elle n’est pas laissée au choix. Il n’invite pas à proposer des idées.",
+          "ev": [
+            "In addition, all staff will take a fifteen-minute break",
+            "This is not a suggestion."
+          ],
+          "q_fr": "Que laisse entendre M. Renner quand il écrit « Ce n’est pas une suggestion » ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-008",
+      "docs": [
+        {
+          "kind": "discussion en ligne",
+          "title": null,
+          "text": "Ingeborg Takeda (5:02 P.M.): The airport just called. This evening’s flight to Oslo has been canceled, and they’d like to send us fifty-four passengers.\nNikhil Barreto (5:03 P.M.): We have thirty-one free rooms. Are there any couples?\nIngeborg Takeda (5:04 P.M.): Families, mostly. They’d get here at seven.\nNikhil Barreto (5:05 P.M.): Then we can do it, if we bring up the folding beds from the basement.\nClementine Roux (5:07 P.M.): Not so fast. My cooks are busy with a wedding dinner for eighty.\nIngeborg Takeda (5:08 P.M.): The airline is paying for a hot meal. It can be something simple.\nClementine Roux (5:10 P.M.): Soup and sandwiches in the breakfast room, then. But I’ll need two extra pairs of hands to serve.\nNikhil Barreto (5:11 P.M.): You can have mine, and Teodor’s. The beds won’t take long.\nIngeborg Takeda (5:12 P.M.): Wonderful. I’ll tell the airport yes and ask for a list of names.\nClementine Roux (5:13 P.M.): And allergies, please.\nIngeborg Takeda (5:14 P.M.): Of course.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Ingeborg Takeda (17 h 02) : L’aéroport vient d’appeler. Le vol de ce soir pour Oslo est annulé, et ils aimeraient nous envoyer cinquante-quatre passagers.\nNikhil Barreto (17 h 03) : Nous avons trente et une chambres libres. Il y a des couples ?\nIngeborg Takeda (17 h 04) : Surtout des familles. Ils arriveraient à dix-neuf heures.\nNikhil Barreto (17 h 05) : Alors c’est possible, si nous montons les lits pliants du sous-sol.\nClementine Roux (17 h 07) : Pas si vite. Mes cuisiniers sont occupés par un dîner de mariage de quatre-vingts couverts.\nIngeborg Takeda (17 h 08) : La compagnie paie un repas chaud. Cela peut être quelque chose de simple.\nClementine Roux (17 h 10) : Soupe et sandwichs dans la salle du petit déjeuner, alors. Mais il me faudra deux paires de bras de plus pour servir.\nNikhil Barreto (17 h 11) : Tu peux avoir les miens, et ceux de Teodor. Les lits ne prendront pas longtemps.\nIngeborg Takeda (17 h 12) : Formidable. Je dis oui à l’aéroport et je demande une liste de noms.\nClementine Roux (17 h 13) : Et les allergies, s’il te plaît.\nIngeborg Takeda (17 h 14) : Bien sûr."
+      ],
+      "questions": [
+        {
+          "q": "Why did the airport contact the hotel?",
+          "opts": [
+            "Some travelers need accommodation.",
+            "A wedding party will arrive late.",
+            "A guest has missed a flight.",
+            "Some suitcases were left behind."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Le vol pour Oslo est annulé, et cinquante-quatre passagers doivent passer la nuit quelque part. Le mariage est déjà en cours à l’hôtel.",
+          "ev": [
+            "This evening’s flight to Oslo has been canceled, and"
+          ],
+          "q_fr": "Pourquoi l’aéroport a-t-il contacté l’hôtel ?"
+        },
+        {
+          "q": "At 5:07 P.M., why does Ms. Roux most likely write, “Not so fast”?",
+          "opts": [
+            "She needs more time to carry the beds.",
+            "She cannot follow the discussion.",
+            "She wants the wedding to begin later.",
+            "She sees a difficulty with the plan."
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Nikhil vient de dire que c’était possible ; elle rappelle que ses cuisiniers servent déjà quatre-vingts personnes. Les lits sont l’affaire de Nikhil.",
+          "ev": [
+            "Then we can do it, if we bring up",
+            "My cooks are busy with a wedding dinner for eighty."
+          ],
+          "q_fr": "À 17 h 07, pourquoi Mme Roux écrit-elle sans doute « Pas si vite » ?"
+        },
+        {
+          "q": "What does Mr. Barreto offer to do?",
+          "opts": [
+            "Cook some soup",
+            "Help serve a meal",
+            "Drive to the airport",
+            "Give up his own room"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*You can have mine* renvoie aux paires de bras demandées pour servir. La soupe sera préparée par la cuisine.",
+          "ev": [
+            "But I’ll need two extra pairs of hands to",
+            "You can have mine, and Teodor’s."
+          ],
+          "q_fr": "Que propose M. Barreto ?"
+        },
+        {
+          "q": "What will Ms. Takeda ask the airport for?",
+          "opts": [
+            "Payment for the rooms",
+            "Details about the passengers",
+            "The time of the next flight",
+            "Some additional beds"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Elle veut une liste des noms, et Mme Roux y ajoute les allergies : ce sont des renseignements sur les passagers.",
+          "ev": [
+            "I’ll tell the airport yes and ask for a"
+          ],
+          "q_fr": "Que demandera Mme Takeda à l’aéroport ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-009",
+      "docs": [
+        {
+          "kind": "article",
+          "title": "The World in Her Hands",
+          "text": "MARSH END — In a former bakery on Tollgate Lane, Perpetua Saldanha is painting the Indian Ocean. It will take her most of the week. [1] “You can’t hurry an ocean,” she says. “The drips end up in Antarctica.”\n\nMs. Saldanha is one of the few people in the country who still make globes by hand. She spent six years drawing bus maps before she found her calling, and she found it by accident, while looking for a present for her father. [2] “Everything in the shops was crooked,” she recalls. “I thought, how hard can it be?” Her first globe took two years.\n\nEach ball is covered with twenty-four strips of paper, which are wetted, stretched, and glued by hand. [3] If one of them is half a millimeter too long, a small country may vanish under its neighbor.\n\nToday, nine people work in the bakery, and there is a waiting list of eighteen months. Museums and film studios order from Ms. Saldanha, but most of her customers simply want to show a child where the family comes from. [4] When a border moves or a city changes its name, owners can bring their globe back and have it repainted, free of charge, for life. “It keeps us busy,” she says.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Le monde entre ses mains\nMARSH END — Dans une ancienne boulangerie de Tollgate Lane, Perpetua Saldanha peint l’océan Indien. Il lui faudra presque toute la semaine. [1] « On ne peut pas presser un océan, dit-elle. Les coulures finissent en Antarctique. »\n\nMme Saldanha est l’une des rares personnes du pays à fabriquer encore des globes à la main. Elle a passé six ans à dessiner des plans de bus avant de trouver sa vocation, et elle l’a trouvée par hasard, en cherchant un cadeau pour son père. [2] « Dans les magasins, tout était de travers, se souvient-elle. Je me suis dit : est-ce si difficile que ça ? » Son premier globe lui a pris deux ans.\n\nChaque boule est recouverte de vingt-quatre bandes de papier, que l’on mouille, étire et colle à la main. [3] Si l’une d’elles est trop longue d’un demi-millimètre, un petit pays peut disparaître sous son voisin.\n\nAujourd’hui, neuf personnes travaillent dans la boulangerie, et la liste d’attente est de dix-huit mois. Des musées et des studios de cinéma lui passent commande, mais la plupart de ses clients veulent simplement montrer à un enfant d’où vient la famille. [4] Quand une frontière bouge ou qu’une ville change de nom, les propriétaires peuvent rapporter leur globe et le faire repeindre gratuitement, à vie. « Cela nous occupe », dit-elle."
+      ],
+      "questions": [
+        {
+          "q": "What led Ms. Saldanha to start making globes?",
+          "opts": [
+            "She inherited a family business.",
+            "She lost her job with a bus company.",
+            "She was asked to by a museum.",
+            "She could not find a good gift."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Elle cherchait un cadeau pour son père, et *everything in the shops was crooked*. Les plans de bus étaient son métier d’avant, qu’elle n’a pas perdu.",
+          "ev": [
+            "“Everything in the shops was crooked,” she recalls.",
+            "She spent six years drawing bus maps before she found"
+          ],
+          "q_fr": "Qu’est-ce qui a amené Mme Saldanha à fabriquer des globes ?"
+        },
+        {
+          "q": "What is mentioned about the strips of paper?",
+          "opts": [
+            "They are printed in another country.",
+            "They must be cut very precisely.",
+            "They are replaced every two years.",
+            "They must be glued while dry."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Un demi-millimètre de trop, et un petit pays disparaît. On les colle mouillées, pas sèches.",
+          "ev": [
+            "If one of them is half a millimeter too"
+          ],
+          "q_fr": "Que dit-on des bandes de papier ?"
+        },
+        {
+          "q": "According to the article, what can owners of the globes receive?",
+          "opts": [
+            "Free updates",
+            "A guided tour of the bakery",
+            "A second globe at half price",
+            "A map of their family’s city"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Quand une frontière change, on fait repeindre son globe *free of charge, for life*. La boulangerie est l’atelier, qui n’organise pas de visites.",
+          "ev": [
+            "When a border moves or a city changes its"
+          ],
+          "q_fr": "D’après l’article, que peuvent obtenir les propriétaires des globes ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “It takes a new employee about a year to learn to do this without tearing them.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*Them* renvoie aux bandes de papier et *do this* aux gestes qui viennent d’être décrits (mouiller, étirer, coller), juste avant [3]. Rien d’autre, dans l’article, ne peut se déchirer.",
+          "ev": [
+            "Each ball is covered with twenty-four strips of paper"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « Il faut environ un an à un nouvel employé pour apprendre à le faire sans les déchirer. »"
+        }
+      ]
+    },
+    {
+      "id": "7xc-010",
+      "docs": [
+        {
+          "kind": "lettre",
+          "title": null,
+          "text": "Museum of Everyday Life\n77 Ropewalk, Ormsby Bay\n\nFebruary 9\n\nDear Mr. Castellan,\n\nLast year, you kindly allowed our students to photograph your late aunt’s tailoring workshop. Their pictures have been admired by all of our visitors. [1]\n\nOur curator, Dr. Winifred Loma, is now preparing an exhibition called “Made to Measure,” which will open on October 4 and last for six months. She would be honored to include your aunt’s sewing machine, together with the wooden table that your grandfather built for it. [2]\n\nWe would naturally cover all costs. A specialized company would pack both objects and bring them to the museum, and they would be insured from the moment they left your home. [3] In the exhibition, they would stand in a glass case, and nobody would be allowed to operate the machine.\n\nWe are also trying to find customers who still own a coat or a dress that was made in the workshop. [4] If your family has kept your aunt’s order books, might we consult them?\n\nI would be glad to visit you to discuss the details, on whatever day suits you.\n\nYours sincerely,\n\nRupert Eklund\nHead of Collections",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Musée de la vie quotidienne\n77 Ropewalk, Ormsby Bay\n\n9 février\n\nMonsieur,\n\nL’an dernier, vous avez aimablement permis à nos étudiants de photographier l’atelier de couture de votre défunte tante. Leurs photos ont été admirées par tous nos visiteurs. [1]\n\nNotre conservatrice, la Dre Winifred Loma, prépare maintenant une exposition intitulée « Made to Measure », qui ouvrira le 4 octobre et durera six mois. Elle serait honorée d’y présenter la machine à coudre de votre tante, ainsi que la table en bois que votre grand-père a fabriquée pour elle. [2]\n\nNous prendrions bien sûr tous les frais en charge. Une entreprise spécialisée emballerait les deux objets et les apporterait au musée, et ils seraient assurés dès leur départ de chez vous. [3] Dans l’exposition, ils seraient placés dans une vitrine, et personne ne serait autorisé à faire fonctionner la machine.\n\nNous essayons aussi de retrouver des clients qui possèdent encore un manteau ou une robe confectionnés dans l’atelier. [4] Si votre famille a gardé les carnets de commandes de votre tante, pourrions-nous les consulter ?\n\nJe serais heureux de vous rendre visite pour parler des détails, le jour qui vous conviendra.\n\nVeuillez agréer, Monsieur, mes salutations distinguées.\n\nRupert Eklund\nResponsable des collections"
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Eklund write the letter?",
+          "opts": [
+            "To order a coat made to measure",
+            "To thank a photographer for some pictures",
+            "To offer to buy a tailoring workshop",
+            "To ask for the loan of some objects"
+          ],
+          "ans": "D",
+          "type": "idee",
+          "expl": "Le musée souhaite exposer pendant six mois la machine à coudre et sa table. *Made to Measure* est le titre de l’exposition, pas une commande.",
+          "ev": [
+            "She would be honored to include your aunt’s sewing"
+          ],
+          "q_fr": "Pourquoi M. Eklund a-t-il écrit cette lettre ?"
+        },
+        {
+          "q": "The word “cover” in paragraph 3 is closest in meaning to",
+          "opts": [
+            "hide",
+            "pay",
+            "protect",
+            "report"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "*Cover all costs*, c’est prendre tous les frais en charge, donc les payer. *Protect* conviendrait à la vitrine, pas aux frais.",
+          "ev": [
+            "We would naturally cover all costs."
+          ],
+          "q_fr": "Le mot *cover*, au troisième paragraphe, est le plus proche de"
+        },
+        {
+          "q": "What additional help does Mr. Eklund request?",
+          "opts": [
+            "The address of a transport company",
+            "Access to some business records",
+            "A lesson in using a sewing machine",
+            "Permission to take more photographs"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Il aimerait consulter *your aunt’s order books* pour retrouver d’anciens clients. Les photos ont déjà été prises l’an dernier.",
+          "ev": [
+            "If your family has kept your aunt’s order books"
+          ],
+          "q_fr": "Quelle autre aide M. Eklund demande-t-il ?"
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “The same firm would return them to you in April.”",
+          "opts": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "ans": "C",
+          "type": "insertion",
+          "expl": "*The same firm* suppose que l’on vient de parler d’une entreprise (*a specialized company*), et *them* désigne les deux objets. En [2], aucune entreprise n’a encore été mentionnée.",
+          "ev": [
+            "A specialized company would pack both objects and bring"
+          ],
+          "q_fr": "À laquelle des positions [1], [2], [3] et [4] la phrase suivante s’insère-t-elle le mieux ? « La même entreprise vous les rapporterait en avril. »"
+        }
+      ]
+    },
+    {
+      "id": "7xc-011",
+      "docs": [
+        {
+          "kind": "formulaire",
+          "title": "Safety Inspection Report",
+          "text": "Site: Hollin Warehouse, Dock Road\nInspector: Ignatius Mbaye\nDate of visit: March 6\nResult: Passed with conditions\n\nThe problems listed below must be corrected by the dates shown. For minor and medium problems, it is enough to send us photographs of the finished work. Serious problems require a second visit. If a serious problem has not been corrected by the date shown, the area concerned must be closed.",
+          "table": {
+            "title": "Problems",
+            "rows": [
+              [
+                "Place",
+                "Problem",
+                "Rating",
+                "Correct by"
+              ],
+              [
+                "Aisle 3",
+                "Bent shelf support",
+                "Serious",
+                "March 13"
+              ],
+              [
+                "Loading dock",
+                "Broken light",
+                "Minor",
+                "March 27"
+              ],
+              [
+                "Staircase",
+                "Loose handrail",
+                "Medium",
+                "March 20"
+              ],
+              [
+                "Staff kitchen",
+                "Missing fire blanket",
+                "Medium",
+                "March 20"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Ignatius Mbaye\nFrom: Loretta Winslade, Hollin Warehouse\nDate: March 12\nSubject: Your report\n\nDear Mr. Mbaye,\n\nThank you for your thorough report. The light was replaced the same afternoon, and the handrail was tightened the next morning. You will find photographs attached.\n\nThe fire blanket turned up behind the refrigerator, where somebody had put it away with the baking trays. It is now back on the wall.\n\nThat leaves the shelves. The manufacturer cannot deliver the part we need before March 18, five days after your deadline. In the meantime, we have emptied them and put up barriers, so that nobody can enter the aisle. Would you be prepared to come on March 19 instead of tomorrow?\n\nI should mention that this is where we keep our school desks, and that the new term starts in April. The sooner the aisle is open again, the better.\n\nKind regards,\n\nLoretta Winslade",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Rapport d’inspection de sécurité\nSite : entrepôt Hollin, Dock Road\nInspecteur : Ignatius Mbaye\nDate de la visite : 6 mars\nRésultat : favorable sous conditions\n\nLes problèmes ci-dessous doivent être corrigés avant les dates indiquées. Pour les problèmes mineurs et moyens, il suffit de nous envoyer des photos du travail terminé. Les problèmes graves nécessitent une seconde visite. Si un problème grave n’est pas corrigé à la date indiquée, la zone concernée doit être fermée.\nProblèmes\nAllée 3 : support d’étagère tordu, grave, avant le 13 mars\nQuai de chargement : lampe cassée, mineur, avant le 27 mars\nEscalier : rampe mal fixée, moyen, avant le 20 mars\nCuisine du personnel : couverture antifeu manquante, moyen, avant le 20 mars",
+        "À : Ignatius Mbaye\nDe : Loretta Winslade, entrepôt Hollin\nDate : 12 mars\nObjet : votre rapport\n\nMonsieur,\n\nMerci pour votre rapport très complet. La lampe a été remplacée l’après-midi même, et la rampe resserrée le lendemain matin. Vous trouverez des photos en pièce jointe.\n\nLa couverture antifeu a été retrouvée derrière le réfrigérateur, où quelqu’un l’avait rangée avec les plaques de cuisson. Elle est de nouveau accrochée au mur.\n\nRestent les étagères. Le fabricant ne peut pas livrer la pièce qu’il nous faut avant le 18 mars, cinq jours après votre date limite. En attendant, nous les avons vidées et avons posé des barrières pour que personne ne puisse entrer dans l’allée. Accepteriez-vous de venir le 19 mars au lieu de demain ?\n\nJe précise que c’est là que nous gardons nos bureaux d’écolier, et que la rentrée a lieu en avril. Plus vite l’allée sera rouverte, mieux ce sera.\n\nCordialement,\n\nLoretta Winslade"
+      ],
+      "questions": [
+        {
+          "q": "According to the report, what can be sent to the inspector?",
+          "opts": [
+            "A request for more time",
+            "A plan of the warehouse",
+            "Proof that a repair has been made",
+            "The cost of each repair"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Pour les problèmes mineurs et moyens, des photos du travail terminé suffisent. Le délai supplémentaire est une demande de Mme Winslade, que le rapport ne prévoit pas.",
+          "ev": [
+            "For minor and medium problems, it is enough to"
+          ],
+          "q_fr": "D’après le rapport, que peut-on envoyer à l’inspecteur ?"
+        },
+        {
+          "q": "Why is a second visit necessary?",
+          "opts": [
+            "One of the problems was rated serious.",
+            "Some photographs were not clear enough.",
+            "The staff kitchen was locked on March 6.",
+            "The handrail has come loose again."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Seuls les problèmes graves exigent une visite, et celui des étagères, encore à régler, l’est. Les autres ont été réparés, photos à l’appui.",
+          "ev": [
+            "Serious problems require a second visit.",
+            "Would you be prepared to come on March 19 instead"
+          ],
+          "q_fr": "Pourquoi une seconde visite est-elle nécessaire ?"
+        },
+        {
+          "q": "Where is the work that has not yet been completed?",
+          "opts": [
+            "In aisle 3",
+            "On the loading dock",
+            "On the staircase",
+            "In the staff kitchen"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Il ne reste que les étagères, et le rapport situe le support tordu dans l’allée 3. La lampe, la rampe et la couverture antifeu sont réglées.",
+          "ev": [
+            "That leaves the shelves.",
+            "Bent shelf support"
+          ],
+          "q_fr": "Où se trouve le travail qui n’est pas encore terminé ?"
+        },
+        {
+          "q": "What does Ms. Winslade say about the fire blanket?",
+          "opts": [
+            "It was ordered from a manufacturer.",
+            "It was damaged by heat.",
+            "It had been put in the wrong place.",
+            "It will be delivered on March 18."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "On l’a retrouvée derrière le réfrigérateur, *with the baking trays*. La pièce attendue le 18 mars est pour les étagères.",
+          "ev": [
+            "The fire blanket turned up behind the refrigerator, where"
+          ],
+          "q_fr": "Que dit Mme Winslade de la couverture antifeu ?"
+        },
+        {
+          "q": "In the e-mail, the word “prepared” in paragraph 3 is closest in meaning to",
+          "opts": [
+            "trained",
+            "equipped",
+            "willing",
+            "cooked"
+          ],
+          "ans": "C",
+          "type": "vocab",
+          "expl": "*Would you be prepared to* est une façon polie de demander « accepteriez-vous de ». *Trained* et *equipped* parlent de capacité, pas d’accord.",
+          "ev": [
+            "Would you be prepared to come on March 19"
+          ],
+          "q_fr": "Dans le courriel, le mot *prepared*, au troisième paragraphe, est le plus proche de"
+        }
+      ]
+    },
+    {
+      "id": "7xc-012",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Frostgate Winter Market: Call for Stallholders",
+          "text": "The Frostgate Winter Market will be held in Castle Square on the first three weekends of December. We welcome craftspeople, artists, and food producers.\n\nAt least half of the goods on each stall must have been made by the stallholder. Anyone who sells food must have a stall beside the fountain, where water is available.\n\nTo apply, write to us by September 30 and enclose three photographs of your products. Please note that we never accept more than three stalls offering the same kind of goods.",
+          "table": {
+            "title": "Rent",
+            "rows": [
+              [
+                "Stall",
+                "Width",
+                "One weekend",
+                "Three weekends"
+              ],
+              [
+                "Small",
+                "2 meters",
+                "$90",
+                "$240"
+              ],
+              [
+                "Medium",
+                "3 meters",
+                "$130",
+                "$350"
+              ],
+              [
+                "Large",
+                "4 meters",
+                "$170",
+                "$460"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Frostgate Winter Market\nFrom: Aurelio Stamm\nDate: September 12\nSubject: Application\n\nHello,\n\nI make candles from the wax of my own bees, and I would like to take part in your market for the first time. A friend who sells wooden toys there tells me that the atmosphere is wonderful and the coffee terrible.\n\nA three-meter stall would suit me perfectly. I can be there on all three weekends, although on the second Sunday I will have to leave at four, as I play the trumpet in the town band’s Christmas concert. My daughter will take over from me.\n\nAbout two-thirds of what I sell is my own work. The rest consists of candleholders made by a potter in my village.\n\nI had thought of bringing a few jars of honey as well. If that means moving to the fountain, though, I would sooner leave them at home. Candles and splashing water do not mix.\n\nYou will find the photographs attached.\n\nKind regards,\n\nAurelio Stamm",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Marché d’hiver de Frostgate : appel aux exposants\nLe marché d’hiver de Frostgate se tiendra sur Castle Square les trois premiers week-ends de décembre. Nous accueillons artisans, artistes et producteurs alimentaires.\n\nAu moins la moitié des articles de chaque étal doit avoir été fabriquée par l’exposant. Toute personne qui vend de la nourriture doit avoir un étal à côté de la fontaine, où l’eau est disponible.\n\nPour poser votre candidature, écrivez-nous avant le 30 septembre en joignant trois photos de vos produits. Notez que nous n’acceptons jamais plus de trois étals proposant le même type d’articles.\nLoyer (un week-end, trois week-ends)\nPetit, 2 mètres : 90 dollars, 240 dollars\nMoyen, 3 mètres : 130 dollars, 350 dollars\nGrand, 4 mètres : 170 dollars, 460 dollars",
+        "À : marché d’hiver de Frostgate\nDe : Aurelio Stamm\nDate : 12 septembre\nObjet : candidature\n\nBonjour,\n\nJe fabrique des bougies avec la cire de mes propres abeilles, et j’aimerais participer à votre marché pour la première fois. Un ami qui y vend des jouets en bois me dit que l’ambiance est merveilleuse et le café affreux.\n\nUn étal de trois mètres me conviendrait parfaitement. Je peux être présent les trois week-ends, même si, le deuxième dimanche, je devrai partir à seize heures, car je joue de la trompette au concert de Noël de la fanfare municipale. Ma fille prendra le relais.\n\nEnviron deux tiers de ce que je vends est mon propre travail. Le reste se compose de bougeoirs fabriqués par un potier de mon village.\n\nJ’avais pensé apporter aussi quelques pots de miel. Mais si cela m’oblige à m’installer à la fontaine, je préfère les laisser à la maison. Les bougies et les éclaboussures ne font pas bon ménage.\n\nVous trouverez les photos en pièce jointe.\n\nCordialement,\n\nAurelio Stamm"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the market?",
+          "opts": [
+            "It is open every day in December.",
+            "It limits the number of similar stalls.",
+            "It is reserved for local craftspeople.",
+            "It provides coffee for the stallholders."
+          ],
+          "ans": "B",
+          "type": "vrai-faux",
+          "expl": "*Never more than three stalls offering the same kind of goods.* Il n’a lieu que trois week-ends et accueille aussi des artistes et des producteurs.",
+          "ev": [
+            "Please note that we never accept more than three"
+          ],
+          "q_fr": "Qu’indique-t-on au sujet du marché ?"
+        },
+        {
+          "q": "How much rent will Mr. Stamm most likely pay?",
+          "opts": [
+            "$130",
+            "$240",
+            "$350",
+            "$460"
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Il veut un étal de trois mètres pour les trois week-ends : 350 dollars dans le tableau. 130 dollars est le prix d’un seul week-end.",
+          "ev": [
+            "A three-meter stall would suit me perfectly.",
+            "$350"
+          ],
+          "q_fr": "Quel loyer M. Stamm paiera-t-il sans doute ?"
+        },
+        {
+          "q": "What is suggested about the goods that Mr. Stamm wants to sell?",
+          "opts": [
+            "They satisfy one of the market’s rules.",
+            "They are too fragile to be transported.",
+            "They are all made in his village.",
+            "They resemble those of a friend."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Il faut que la moitié des articles soit faite par l’exposant ; chez lui, ce sont les deux tiers. Son ami vend des jouets, pas des bougies.",
+          "ev": [
+            "At least half of the goods on each stall",
+            "About two-thirds of what I sell is my own"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet des articles que M. Stamm veut vendre ?"
+        },
+        {
+          "q": "Why will Mr. Stamm leave early on one of the days?",
+          "opts": [
+            "To collect his daughter",
+            "To look after his bees",
+            "To prepare for a wedding",
+            "To perform in a concert"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Il joue de la trompette dans la fanfare. Sa fille, elle, tiendra l’étal à sa place.",
+          "ev": [
+            "I can be there on all three weekends, although"
+          ],
+          "q_fr": "Pourquoi M. Stamm partira-t-il plus tôt l’un des jours ?"
+        },
+        {
+          "q": "Why will Mr. Stamm most likely decide NOT to sell honey?",
+          "opts": [
+            "He has too few jars this year.",
+            "Food is not allowed at the market.",
+            "Too many people already sell it.",
+            "He would have to change location."
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Qui vend de la nourriture doit être *beside the fountain*, et il préfère laisser le miel chez lui plutôt que de s’y installer. La nourriture est donc bien autorisée.",
+          "ev": [
+            "Anyone who sells food must have a stall beside",
+            "If that means moving to the fountain, though, I"
+          ],
+          "q_fr": "Pourquoi M. Stamm décidera-t-il sans doute de NE PAS vendre de miel ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-013",
+      "docs": [
+        {
+          "kind": "critique",
+          "title": "Four Backpacks, One Very Wet Week",
+          "text": "Four hikers, four popular backpacks, and seven days of rain in the Corrie Hills: the perfect test.\n\nAll four bags were comfortable, and all four come with a guarantee of at least five years. What separated them was the water. Two had let it in by the first evening. The others kept everything dry, even when one of our hikers fell into a stream.\n\nThe lightest bag is also the cheapest, but its owner spent the week in wet socks.",
+          "table": {
+            "title": "Results",
+            "rows": [
+              [
+                "Model",
+                "Weight",
+                "Waterproof",
+                "Price"
+              ],
+              [
+                "Larkfoot",
+                "1.2 kg",
+                "No",
+                "$95"
+              ],
+              [
+                "Moss Trail",
+                "1.4 kg",
+                "No",
+                "$110"
+              ],
+              [
+                "Tarnway",
+                "1.6 kg",
+                "Yes",
+                "$140"
+              ],
+              [
+                "Highgate",
+                "1.9 kg",
+                "Yes",
+                "$185"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Vivienne Ostrow, Purchasing\nFrom: Duncan Farrell\nDate: May 3\nSubject: Backpacks for the rangers\n\nHi Vivienne,\n\nYou asked me which backpack we should order for our eighteen new park rangers. I recommend that you read the test in the last issue of Open Country. You may recognize me in it: I am the one who fell into the stream.\n\nWe obviously need something that keeps the rain out. Of the models that do, I would choose the lighter. Our people walk twenty kilometers a day, and every gram counts. Besides, its pockets can be opened with gloves on.\n\nMy only concern is the color. It comes in gray and dark green, which is ideal for watching deer but not for being found in the fog. Could you ask the manufacturer whether it could be made in orange?\n\nThanks,\n\nDuncan",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Vivienne Ostrow\nFrom: Sunniva Blake, Customer Orders\nDate: May 9\nSubject: RE: Eighteen orange backpacks\n\nDear Ms. Ostrow,\n\nThank you for your message. We do not normally produce special colors for orders of fewer than fifty bags. However, it turns out that our designers have been asking for orange for years, and your request has finally settled the argument. Orange will be part of next season’s collection, and yours will be the first bags to leave the factory.\n\nThey will be ready on June 20. For an order of this size, we can take 10 percent off the normal price. We will also sew the badge of your park onto each bag at no charge.\n\nAs for your question, our guarantee is for ten years. It covers everything except bears.\n\nKind regards,\n\nSunniva Blake",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Quatre sacs à dos, une semaine très humide\nQuatre randonneurs, quatre sacs à dos très vendus et sept jours de pluie dans les Corrie Hills : le test parfait.\n\nLes quatre sacs étaient confortables, et tous sont garantis au moins cinq ans. Ce qui les a départagés, c’est l’eau. Deux l’avaient laissée entrer dès le premier soir. Les autres ont tout gardé au sec, même quand l’un de nos randonneurs est tombé dans un ruisseau.\n\nLe sac le plus léger est aussi le moins cher, mais son propriétaire a passé la semaine avec des chaussettes mouillées.\nRésultats\nLarkfoot : 1,2 kg, pas étanche, 95 dollars\nMoss Trail : 1,4 kg, pas étanche, 110 dollars\nTarnway : 1,6 kg, étanche, 140 dollars\nHighgate : 1,9 kg, étanche, 185 dollars",
+        "À : Vivienne Ostrow, achats\nDe : Duncan Farrell\nDate : 3 mai\nObjet : sacs à dos des gardes\n\nBonjour Vivienne,\n\nTu m’as demandé quel sac à dos commander pour nos dix-huit nouveaux gardes du parc. Je te conseille de lire le test paru dans le dernier numéro d’« Open Country ». Tu m’y reconnaîtras peut-être : c’est moi qui suis tombé dans le ruisseau.\n\nIl nous faut évidemment quelque chose qui protège de la pluie. Parmi les modèles qui le font, je choisirais le plus léger. Nos gardes marchent vingt kilomètres par jour, et chaque gramme compte. De plus, ses poches s’ouvrent même avec des gants.\n\nMa seule inquiétude, c’est la couleur. Il existe en gris et en vert foncé, ce qui est idéal pour observer les cerfs, mais pas pour être retrouvé dans le brouillard. Pourrais-tu demander au fabricant s’il serait possible de le faire en orange ?\n\nMerci,\n\nDuncan",
+        "À : Vivienne Ostrow\nDe : Sunniva Blake, commandes\nDate : 9 mai\nObjet : RE : dix-huit sacs à dos orange\n\nMadame,\n\nMerci pour votre message. Nous ne produisons normalement pas de couleurs spéciales pour les commandes de moins de cinquante sacs. Il se trouve cependant que nos créateurs réclament de l’orange depuis des années, et votre demande a fini par trancher le débat. L’orange fera partie de la collection de la saison prochaine, et vos sacs seront les premiers à sortir de l’usine.\n\nIls seront prêts le 20 juin. Pour une commande de cette taille, nous pouvons vous accorder 10 % sur le prix normal. Nous coudrons aussi gratuitement l’insigne de votre parc sur chaque sac.\n\nQuant à votre question, notre garantie est de dix ans. Elle couvre tout, sauf les ours.\n\nCordialement,\n\nSunniva Blake"
+      ],
+      "questions": [
+        {
+          "q": "According to the review, what do all four backpacks have in common?",
+          "opts": [
+            "They dry very quickly.",
+            "They are comfortable to wear.",
+            "They weigh less than 1.5 kilograms.",
+            "They cost more than $100."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*All four bags were comfortable.* Deux pèsent plus de 1,5 kilo, et le Larkfoot coûte 95 dollars.",
+          "ev": [
+            "All four bags were comfortable, and all four come"
+          ],
+          "q_fr": "D’après le test, qu’ont en commun les quatre sacs à dos ?"
+        },
+        {
+          "q": "What is suggested about Mr. Farrell?",
+          "opts": [
+            "He had chosen the cheapest bag.",
+            "He wrote an article about his hike.",
+            "He lost a backpack in the hills.",
+            "His bag protected his belongings."
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "C’est lui qui est tombé dans le ruisseau, et le test précise que les bons sacs ont alors *kept everything dry*. Les chaussettes mouillées sont celles du porteur du sac le moins cher.",
+          "ev": [
+            "The others kept everything dry, even when one of",
+            "You may recognize me in it: I am the"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet de M. Farrell ?"
+        },
+        {
+          "q": "Which backpack does Mr. Farrell recommend?",
+          "opts": [
+            "Tarnway",
+            "Larkfoot",
+            "Moss Trail",
+            "Highgate"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "Il veut un sac étanche et, des deux qui le sont, le plus léger : Tarnway (1,6 kg) plutôt que Highgate (1,9 kg). Larkfoot est plus léger encore, mais il prend l’eau.",
+          "ev": [
+            "Of the models that do, I would choose the",
+            "1.6 kg"
+          ],
+          "q_fr": "Quel sac à dos M. Farrell recommande-t-il ?"
+        },
+        {
+          "q": "How much will the park most likely pay for each bag?",
+          "opts": [
+            "$99",
+            "$126",
+            "$140",
+            "$166.50"
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Le Tarnway coûte 140 dollars, et la remise est de 10 % : 126 dollars. 166,50 dollars serait le prix réduit du Highgate.",
+          "ev": [
+            "For an order of this size, we can take",
+            "$140"
+          ],
+          "q_fr": "Combien le parc paiera-t-il sans doute chaque sac ?"
+        },
+        {
+          "q": "Why did the manufacturer agree to Ms. Ostrow’s request?",
+          "opts": [
+            "Her order was unusually large.",
+            "Its designers already liked the idea.",
+            "Orange bags had sold well before.",
+            "Her park is close to its factory."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Les créateurs demandaient de l’orange depuis des années. La commande, dix-huit sacs, est au contraire trop petite pour une couleur spéciale.",
+          "ev": [
+            "However, it turns out that our designers have been"
+          ],
+          "q_fr": "Pourquoi le fabricant a-t-il accepté la demande de Mme Ostrow ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-014",
+      "docs": [
+        {
+          "kind": "programme",
+          "title": "Halloway Boatyard: Your First Year as an Apprentice",
+          "text": "Welcome to Halloway Boatyard! During your first year, you will spend three months in each of our four departments. At the end of each period, your supervisor will assess your work and sign your logbook.\n\nApprentices attend classes at Millgate Technical College every Monday. The yard is closed for the last two weeks of August.",
+          "table": {
+            "title": "Program",
+            "rows": [
+              [
+                "Months",
+                "Department",
+                "Supervisor"
+              ],
+              [
+                "September to November",
+                "Timber store",
+                "Gunnar Pelt"
+              ],
+              [
+                "December to February",
+                "Carpentry",
+                "Amina Duval"
+              ],
+              [
+                "March to May",
+                "Paint shop",
+                "Felix Obi"
+              ],
+              [
+                "June to August",
+                "Sail loft",
+                "Ruth Winter"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Stella Marchetti, Training\nFrom: Gunnar Pelt\nDate: November 21\nSubject: Noemi Castellane\n\nHi Stella,\n\nNoemi leaves us at the end of next week, and I wanted you to hear it from me before you read it in her logbook: she is the best apprentice we have had in years. She can tell oak from elm by the smell. She also rearranged all the shelves, so that we now find a plank in two minutes instead of twenty.\n\nThere is one thing you should know, though. Last week, she opened a can of our usual varnish for me, and within an hour, her hands were red and swollen. The doctor says that it is an allergy and nothing to worry about, as long as she stays away from the stuff. They use it every day in the paint shop.\n\nI would keep her if I could.\n\nGunnar",
+          "table": null
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Noemi Castellane\nFrom: Stella Marchetti\nDate: December 3\nSubject: Your program\n\nDear Noemi,\n\nI hope that you are settling in well with Amina and her team.\n\nFollowing a message from Gunnar, I have made a change to your program. You will go to the sail loft in March and to the paint shop in June. By then, we will have replaced the varnish with one that is made from plants. You are not the only person who will be glad to see it go.\n\nGunnar also told me about your new system in the timber store. Could you present it to the heads of the other departments on January 15? Ten minutes will be plenty. It is a Wednesday, so you will not miss any classes.\n\nNo apprentice has ever been asked to do this before. Enjoy it!\n\nStella Marchetti",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Chantier naval Halloway : votre première année d’apprentissage\nBienvenue au chantier naval Halloway ! Pendant votre première année, vous passerez trois mois dans chacun de nos quatre services. À la fin de chaque période, votre responsable évaluera votre travail et signera votre carnet.\n\nLes apprentis suivent des cours au lycée technique de Millgate tous les lundis. Le chantier est fermé les deux dernières semaines d’août.\nProgramme\nSeptembre à novembre : réserve de bois, Gunnar Pelt\nDécembre à février : menuiserie, Amina Duval\nMars à mai : atelier de peinture, Felix Obi\nJuin à août : voilerie, Ruth Winter",
+        "À : Stella Marchetti, formation\nDe : Gunnar Pelt\nDate : 21 novembre\nObjet : Noemi Castellane\n\nBonjour Stella,\n\nNoemi nous quitte à la fin de la semaine prochaine, et je voulais que tu l’apprennes de ma bouche avant de le lire dans son carnet : c’est la meilleure apprentie que nous ayons eue depuis des années. Elle distingue le chêne de l’orme à l’odeur. Elle a aussi réorganisé toutes les étagères, si bien que nous trouvons maintenant une planche en deux minutes au lieu de vingt.\n\nIl y a toutefois une chose que tu dois savoir. La semaine dernière, elle a ouvert pour moi un pot de notre vernis habituel, et en moins d’une heure, ses mains étaient rouges et gonflées. Le médecin dit que c’est une allergie et qu’il n’y a pas de quoi s’inquiéter, tant qu’elle évite ce produit. On s’en sert tous les jours à l’atelier de peinture.\n\nJe la garderais si je pouvais.\n\nGunnar",
+        "À : Noemi Castellane\nDe : Stella Marchetti\nDate : 3 décembre\nObjet : votre programme\n\nChère Noemi,\n\nJ’espère que vous prenez vos marques avec Amina et son équipe.\n\nÀ la suite d’un message de Gunnar, j’ai modifié votre programme. Vous irez à la voilerie en mars et à l’atelier de peinture en juin. D’ici là, nous aurons remplacé le vernis par un autre, fabriqué à base de plantes. Vous n’êtes pas la seule à vous réjouir de le voir disparaître.\n\nGunnar m’a aussi parlé de votre nouveau système dans la réserve de bois. Pourriez-vous le présenter aux responsables des autres services le 15 janvier ? Dix minutes suffiront largement. C’est un mercredi, vous ne manquerez donc aucun cours.\n\nAucun apprenti n’a jamais été invité à le faire. Profitez-en !\n\nStella Marchetti"
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the apprentices?",
+          "opts": [
+            "They study at a college once a week.",
+            "They choose their own departments.",
+            "They work without a break in August.",
+            "They write reports about their supervisors."
+          ],
+          "ans": "A",
+          "type": "vrai-faux",
+          "expl": "Ils ont cours *every Monday* au lycée technique. Ce sont les responsables qui évaluent les apprentis, et non l’inverse.",
+          "ev": [
+            "Apprentices attend classes at Millgate Technical College every Monday."
+          ],
+          "q_fr": "Qu’indique-t-on au sujet des apprentis ?"
+        },
+        {
+          "q": "In which department was Ms. Castellane working on December 3?",
+          "opts": [
+            "Paint shop",
+            "Sail loft",
+            "Timber store",
+            "Carpentry"
+          ],
+          "ans": "D",
+          "type": "croise",
+          "expl": "Elle vient d’arriver *with Amina and her team*, et Amina Duval dirige la menuiserie. Elle a quitté la réserve de bois fin novembre.",
+          "ev": [
+            "I hope that you are settling in well with",
+            "Amina Duval"
+          ],
+          "q_fr": "Dans quel service Mme Castellane travaillait-elle le 3 décembre ?"
+        },
+        {
+          "q": "What did Ms. Castellane improve?",
+          "opts": [
+            "The quality of a varnish",
+            "The design of a logbook",
+            "The training of other apprentices",
+            "The way wood is stored"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Grâce à ses étagères réorganisées, on trouve une planche en deux minutes au lieu de vingt. Le vernis, lui, sera remplacé par l’entreprise.",
+          "ev": [
+            "She also rearranged all the shelves, so that we"
+          ],
+          "q_fr": "Qu’a amélioré Mme Castellane ?"
+        },
+        {
+          "q": "Why was Ms. Castellane’s program changed?",
+          "opts": [
+            "To give her more time for her studies",
+            "To allow a supervisor to take a vacation",
+            "To prevent a health problem",
+            "To reward her for good work"
+          ],
+          "ans": "C",
+          "type": "croise",
+          "expl": "Le vernis de l’atelier de peinture lui donne une allergie ; elle n’y ira qu’une fois le produit remplacé. Sa récompense est une autre invitation, celle du 15 janvier.",
+          "ev": [
+            "The doctor says that it is an allergy and",
+            "You will go to the sail loft in March"
+          ],
+          "q_fr": "Pourquoi le programme de Mme Castellane a-t-il été modifié ?"
+        },
+        {
+          "q": "Who will most likely sign Ms. Castellane’s logbook at the end of May?",
+          "opts": [
+            "Ruth Winter",
+            "Felix Obi",
+            "Gunnar Pelt",
+            "Stella Marchetti"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "De mars à mai, elle sera désormais à la voilerie, que dirige Ruth Winter. Felix Obi, à la peinture, ne la recevra qu’en juin.",
+          "ev": [
+            "At the end of each period, your supervisor will",
+            "You will go to the sail loft in March",
+            "Ruth Winter"
+          ],
+          "q_fr": "Qui signera sans doute le carnet de Mme Castellane fin mai ?"
+        }
+      ]
+    },
+    {
+      "id": "7xc-015",
+      "docs": [
+        {
+          "kind": "annonce",
+          "title": "Clean River Day: Sunday, April 19",
+          "text": "Join us for the tenth Clean River Day! We will be cleaning the banks of the Lymm from nine until noon. Gloves and bags will be provided, but you will need your own boots. The Yellow team travels by boat and is for adults only.\n\nAfterward, everybody is invited to a picnic at the mill. The team that collects the heaviest load will win a trip on the old paddle steamer.\n\nTo register, write to Leontine Sorby by April 12 and tell her which team you would like to join.",
+          "table": {
+            "title": "Teams",
+            "rows": [
+              [
+                "Team",
+                "From",
+                "To"
+              ],
+              [
+                "Red",
+                "The mill",
+                "Iron Bridge"
+              ],
+              [
+                "Blue",
+                "Iron Bridge",
+                "The boathouse"
+              ],
+              [
+                "Green",
+                "The boathouse",
+                "The island"
+              ],
+              [
+                "Yellow",
+                "The island",
+                "The lock"
+              ]
+            ]
+          }
+        },
+        {
+          "kind": "e-mail",
+          "title": null,
+          "text": "To: Leontine Sorby\nFrom: Cornelius Wray\nDate: April 9\nSubject: Registration\n\nDear Ms. Sorby,\n\nEleven of us from Wray’s Bicycles would like to take part again this year. My son, who is nine, has had his boots by the door since Monday.\n\nLast time, we cleaned the stretch that ends at the island. This year, we would like to start at the bridge instead, because that part of the river runs behind our shop, and I am tired of looking at whatever is lying there. Something large sticks out of the mud whenever the water is low.\n\nWe also have a trailer that can carry half a ton, if that is any use to you.\n\nWill the picnic go ahead if it rains? We are bringing a cake in the shape of a fish.\n\nBest wishes,\n\nCornelius Wray",
+          "table": null
+        },
+        {
+          "kind": "article",
+          "title": "Volunteers Fish Piano out of River",
+          "text": "April 21 — Nearly four hundred volunteers pulled 2.3 tons of trash out of the Lymm on Sunday, half a ton more than last year. The haul included forty-one tires, a garden gnome, and, to everyone’s astonishment, a piano.\n\nIt had been lying in the mud behind a bicycle shop, probably since the floods of three years ago. Fifteen people and a trailer were needed to bring it ashore. “It is a little out of tune,” admitted organizer Leontine Sorby.\n\nThe instrument weighed 280 kilos, more than enough to secure first prize for the team that found it.\n\nRain drove the picnic indoors, where a cake in the shape of a fish disappeared in four minutes.",
+          "table": null
+        }
+      ],
+      "docs_fr": [
+        "Journée de la rivière propre : dimanche 19 avril\nRejoignez-nous pour la dixième Journée de la rivière propre ! Nous nettoierons les rives de la Lymm de neuf heures à midi. Gants et sacs seront fournis, mais il vous faudra vos propres bottes. L’équipe jaune se déplace en bateau et est réservée aux adultes.\n\nEnsuite, tout le monde est invité à un pique-nique au moulin. L’équipe qui ramassera le chargement le plus lourd gagnera une promenade sur le vieux bateau à aubes.\n\nPour vous inscrire, écrivez à Leontine Sorby avant le 12 avril en lui indiquant l’équipe que vous souhaitez rejoindre.\nÉquipes\nRouge : du moulin à Iron Bridge\nBleue : d’Iron Bridge au hangar à bateaux\nVerte : du hangar à bateaux à l’île\nJaune : de l’île à l’écluse",
+        "À : Leontine Sorby\nDe : Cornelius Wray\nDate : 9 avril\nObjet : inscription\n\nChère Madame,\n\nNous sommes onze de Wray’s Bicycles à vouloir participer de nouveau cette année. Mon fils, qui a neuf ans, a posé ses bottes près de la porte depuis lundi.\n\nLa dernière fois, nous avons nettoyé la partie qui se termine à l’île. Cette année, nous aimerions plutôt partir du pont, parce que cette partie de la rivière passe derrière notre magasin, et que j’en ai assez de voir ce qui traîne là. Quelque chose de gros dépasse de la vase chaque fois que l’eau est basse.\n\nNous avons aussi une remorque qui peut porter une demi-tonne, si cela peut vous être utile.\n\nLe pique-nique aura-t-il lieu s’il pleut ? Nous apportons un gâteau en forme de poisson.\n\nBien à vous,\n\nCornelius Wray",
+        "Des bénévoles repêchent un piano dans la rivière\n21 avril — Près de quatre cents bénévoles ont sorti 2,3 tonnes de déchets de la Lymm dimanche, une demi-tonne de plus que l’an dernier. La récolte comprenait quarante et un pneus, un nain de jardin et, à la stupéfaction générale, un piano.\n\nIl gisait dans la vase derrière un magasin de vélos, sans doute depuis les inondations d’il y a trois ans. Il a fallu quinze personnes et une remorque pour le ramener sur la rive. « Il est un peu désaccordé », a reconnu l’organisatrice, Leontine Sorby.\n\nL’instrument pesait 280 kilos, plus qu’il n’en fallait pour assurer le premier prix à l’équipe qui l’a trouvé.\n\nLa pluie a chassé le pique-nique à l’intérieur, où un gâteau en forme de poisson a disparu en quatre minutes."
+      ],
+      "questions": [
+        {
+          "q": "What must participants bring?",
+          "opts": [
+            "Protective gloves",
+            "Suitable footwear",
+            "Plastic bags",
+            "Food for a picnic"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*You will need your own boots* : il faut ses bottes. Les gants et les sacs sont fournis, et le pique-nique est une invitation.",
+          "ev": [
+            "Gloves and bags will be provided, but you will"
+          ],
+          "q_fr": "Que doivent apporter les participants ?"
+        },
+        {
+          "q": "Why was the Yellow team NOT suitable for Mr. Wray’s group?",
+          "opts": [
+            "The group included a child.",
+            "The group was too large for a boat.",
+            "The group had registered too late.",
+            "The group had a heavy trailer."
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "L’équipe jaune est *for adults only*, et le fils de M. Wray a neuf ans. L’inscription, le 9 avril, est arrivée avant la date limite.",
+          "ev": [
+            "The Yellow team travels by boat and is for",
+            "My son, who is nine, has had his boots"
+          ],
+          "q_fr": "Pourquoi l’équipe jaune ne convenait-elle PAS au groupe de M. Wray ?"
+        },
+        {
+          "q": "Which team did Mr. Wray’s group most likely belong to last year?",
+          "opts": [
+            "The Green team",
+            "The Red team",
+            "The Blue team",
+            "The Yellow team"
+          ],
+          "ans": "A",
+          "type": "croise",
+          "expl": "L’an dernier, ils ont nettoyé la partie *that ends at the island* : du hangar à bateaux à l’île, l’équipe verte. La bleue est celle qu’ils demandent cette année.",
+          "ev": [
+            "Last time, we cleaned the stretch that ends at",
+            "Green"
+          ],
+          "q_fr": "À quelle équipe le groupe de M. Wray appartenait-il sans doute l’an dernier ?"
+        },
+        {
+          "q": "In the article, the word “haul” in paragraph 1 is closest in meaning to",
+          "opts": [
+            "long journey",
+            "items collected",
+            "team members",
+            "heavy truck"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "*The haul included…* introduit la liste de ce que l’on a sorti de l’eau : la récolte. *Long journey* est un autre sens du mot (*a long haul*).",
+          "ev": [
+            "The haul included forty-one tires, a garden gnome, and"
+          ],
+          "q_fr": "Dans l’article, le mot *haul*, au premier paragraphe, est le plus proche de"
+        },
+        {
+          "q": "What is suggested about Mr. Wray’s group?",
+          "opts": [
+            "It was unable to attend the picnic.",
+            "It won a trip on a boat.",
+            "It repaired a musical instrument.",
+            "It collected less than last year."
+          ],
+          "ans": "B",
+          "type": "croise",
+          "expl": "Le piano se trouvait derrière le magasin de vélos, sur la portion choisie par le groupe, et a valu le premier prix à ceux qui l’ont trouvé : la promenade en bateau. Leur gâteau, lui, a bien été mangé au pique-nique.",
+          "ev": [
+            "The team that collects the heaviest load will win",
+            "The instrument weighed 280 kilos, more than enough to",
+            "This year, we would like to start at the"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet du groupe de M. Wray ?"
+        }
+      ]
+    }
+  ]
+}

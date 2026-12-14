@@ -1,0 +1,212 @@
+{
+  "sets": [
+    {
+      "id": "6xa-001",
+      "kind": "note de service",
+      "text": "To: All laboratory staff\nFrom: Ewa Lindgaard, Safety Coordinator\nDate: February 9\nSubject: Eyewash stations\n\nDuring last month’s inspection, two of our six eyewash stations were found to be out of order. [1] Fortunately, nobody was hurt, but the incident shows that a visual check is not enough.\n\nBeginning this Monday, each station will therefore be tested weekly by running the water for three full minutes. The person [2] out the test must sign and date the card attached to the wall. Supervisors will collect the cards at the end of every month.\n\n[3] Please make sure that nothing is stored in front of a station, even for a short time. In an emergency, a cardboard box can cost someone precious seconds. If you notice a station that is blocked or leaking, report it to me [4] at extension 418.",
+      "text_fr": "À : tout le personnel du laboratoire\nDe : Ewa Lindgaard, coordinatrice de la sécurité\nDate : 9 février\nObjet : douches oculaires\n\nLors de l’inspection du mois dernier, deux de nos six douches oculaires se sont révélées hors service. Personne n’avait remarqué le problème, car elles paraissaient en parfait état. Heureusement, personne n’a été blessé, mais l’incident montre qu’un contrôle visuel ne suffit pas.\n\nÀ partir de ce lundi, chaque douche sera donc testée toutes les semaines en laissant couler l’eau pendant trois minutes entières. La personne qui effectue le test doit signer et dater la carte fixée au mur. Les responsables ramasseront les cartes à la fin de chaque mois.\n\nDe plus, veillez à ce que rien ne soit entreposé devant une douche, même pour peu de temps. En cas d’urgence, un carton peut faire perdre de précieuses secondes. Si vous remarquez une douche bloquée ou qui fuit, signalez-le-moi immédiatement au poste 418.",
+      "questions": [
+        {
+          "opts": [
+            "The new stations will be installed near the main entrance before the end of the year.",
+            "The inspector praised the cleanliness of the laboratory.",
+            "No one had noticed the problem, because they appeared to be in perfect condition.",
+            "Protective glasses are available from the supply room."
+          ],
+          "ans": "C",
+          "type": "phrase",
+          "expl": "La suite dit qu’un *contrôle visuel ne suffit pas* : c’est donc que les douches en panne avaient l’air en bon état. *They* renvoie aux deux douches hors service. Les autres phrases ne préparent pas cette conclusion."
+        },
+        {
+          "opts": [
+            "carries",
+            "carried",
+            "to carry",
+            "carrying"
+          ],
+          "ans": "D",
+          "type": "verbe",
+          "expl": "*The person carrying out the test* : participe présent qui équivaut à *who carries out*. *Carries* donnerait deux verbes conjugués à la phrase, dont le verbe est déjà *must sign*."
+        },
+        {
+          "opts": [
+            "For example,",
+            "Otherwise,",
+            "Instead,",
+            "In addition,"
+          ],
+          "ans": "D",
+          "type": "lien",
+          "expl": "Une seconde consigne s’ajoute à la première, celle des tests : *In addition*. Ce n’est ni un exemple, ni une conséquence, ni un remplacement du test."
+        },
+        {
+          "opts": [
+            "formerly",
+            "immediately",
+            "respectively",
+            "relatively"
+          ],
+          "ans": "B",
+          "type": "vocab",
+          "expl": "Une douche bloquée est dangereuse : on la signale *immediately*. *Formerly* veut dire « autrefois » et *respectively* demande une liste d’éléments."
+        }
+      ]
+    },
+    {
+      "id": "6xa-002",
+      "kind": "article",
+      "text": "Regional Airline to Serve Hot Meals Again\n\nPORT ELLERY — Skerry Air, which stopped serving hot food on its flights six years ago, is bringing it back. Starting in May, passengers on all routes [1] than ninety minutes will be offered a choice of two warm dishes at no extra charge.\n\nThe decision follows a survey of 8,000 customers, who ranked food above both legroom and entertainment. “We honestly expected them to ask for cheaper tickets,” said Marketing Director Jonah Pruitt. “[2]”\n\nThe meals will be prepared by local companies at each airport, an arrangement that will allow the airline to [3] its menus with the seasons. Passengers with dietary restrictions will be able to choose their dish online up to twenty-four hours [4] departure.",
+      "text_fr": "Une compagnie régionale sert de nouveau des repas chauds\n\nPORT ELLERY — Skerry Air, qui avait cessé de servir des plats chauds sur ses vols il y a six ans, les remet à l’honneur. À partir de mai, les passagers de toutes les lignes de plus de quatre-vingt-dix minutes se verront proposer un choix de deux plats chauds sans supplément.\n\nCette décision fait suite à une enquête menée auprès de 8 000 clients, qui ont placé les repas avant l’espace pour les jambes et les divertissements. « Nous nous attendions vraiment à ce qu’ils demandent des billets moins chers, a déclaré le directeur du marketing Jonah Pruitt. Au lieu de cela, ils nous ont dit que la soupe leur manquait. »\n\nLes repas seront préparés par des entreprises locales dans chaque aéroport, ce qui permettra à la compagnie de varier ses menus au fil des saisons. Les passagers qui suivent un régime particulier pourront choisir leur plat en ligne jusqu’à vingt-quatre heures avant le départ.",
+      "questions": [
+        {
+          "opts": [
+            "longer",
+            "long",
+            "longest",
+            "length"
+          ],
+          "ans": "A",
+          "type": "compar",
+          "expl": "*Than ninety minutes* appelle un comparatif : *routes longer than ninety minutes*. *Long* s’emploierait après la durée (*ninety minutes long*)."
+        },
+        {
+          "opts": [
+            "Instead, they told us that they missed the soup.",
+            "Our ticket prices have never been so high.",
+            "The survey will be sent out next week.",
+            "Passengers may now bring their own meals on board."
+          ],
+          "ans": "A",
+          "type": "phrase",
+          "expl": "La phrase précédente dit ce que la compagnie attendait (des billets moins chers) ; *Instead* introduit ce que les clients ont vraiment demandé : de la nourriture chaude. L’enquête est déjà faite."
+        },
+        {
+          "opts": [
+            "stir",
+            "differ",
+            "reply",
+            "vary"
+          ],
+          "ans": "D",
+          "type": "vocab",
+          "expl": "*Vary its menus with the seasons* : changer les menus au fil des saisons. *Differ* a un sens proche mais ne prend pas de complément direct (*menus differ*)."
+        },
+        {
+          "opts": [
+            "until",
+            "since",
+            "before",
+            "by"
+          ],
+          "ans": "C",
+          "type": "prep",
+          "expl": "*Twenty-four hours before departure* : une durée comptée à rebours d’un moment se construit avec *before*. *Until* suivrait une heure, pas une durée."
+        }
+      ]
+    },
+    {
+      "id": "6xa-003",
+      "kind": "lettre",
+      "text": "Dear Mr. Sithebe,\n\nThank you for entrusting the restoration of your grandmother’s dining table to Wrenfield Furniture Workshop. Work began on April 3, and I am pleased to say that the top has now been sanded and [1].\n\nWhile examining the legs, however, our carpenter discovered that one of them is not original. [2] We could leave it as it is, since the difference is visible only at close range. Alternatively, we could carve a new leg to match the other three, [3] would add $180 to the price we agreed on and about ten days to the schedule.\n\nBoth solutions are perfectly safe, so the choice is entirely [4]. Please let us know your decision by April 20.\n\nYours sincerely,\n\nMargit Halloran\nWrenfield Furniture Workshop",
+      "text_fr": "Monsieur,\n\nMerci d’avoir confié la restauration de la table de salle à manger de votre grand-mère à l’atelier Wrenfield. Les travaux ont commencé le 3 avril, et j’ai le plaisir de vous annoncer que le plateau est maintenant poncé et poli.\n\nEn examinant les pieds, cependant, notre menuisier a découvert que l’un d’eux n’est pas d’origine. Il semble avoir été remplacé il y a plusieurs décennies, dans un bois plus clair. Nous pourrions le laisser tel quel, car la différence ne se voit que de près. Nous pourrions aussi sculpter un nouveau pied assorti aux trois autres, ce qui ajouterait 180 dollars au prix convenu et environ dix jours au calendrier.\n\nLes deux solutions sont parfaitement sûres ; le choix vous appartient donc entièrement. Merci de nous faire part de votre décision avant le 20 avril.\n\nVeuillez agréer, Monsieur, nos salutations distinguées.\n\nMargit Halloran\nAtelier Wrenfield",
+      "questions": [
+        {
+          "opts": [
+            "polish",
+            "polishing",
+            "polishes",
+            "polished"
+          ],
+          "ans": "D",
+          "type": "forme",
+          "expl": "Le trou est relié à *sanded* par *and* : il faut un second participe passé, *has been sanded and polished*. *Polishing* ne s’accorderait pas avec *has been* dans ce sens passif."
+        },
+        {
+          "opts": [
+            "The other chairs will be delivered separately, as we discussed on the telephone.",
+            "It appears to have been replaced several decades ago with lighter wood.",
+            "We recommend that the table be cleaned with a damp cloth.",
+            "Your grandmother chose the fabric herself."
+          ],
+          "ans": "B",
+          "type": "phrase",
+          "expl": "*It* renvoie au pied qui n’est pas d’origine, et *lighter wood* prépare *the difference is visible* dans la phrase suivante. Les chaises et le tissu ne sont mentionnés nulle part."
+        },
+        {
+          "opts": [
+            "what",
+            "which",
+            "that",
+            "who"
+          ],
+          "ans": "B",
+          "type": "pronom",
+          "expl": "*Which*, après une virgule, reprend toute la proposition qui précède : « ce qui ajouterait ». *That* ne s’emploie pas après une virgule, et *what* n’a pas d’antécédent."
+        },
+        {
+          "opts": [
+            "yours",
+            "your",
+            "you",
+            "yourself"
+          ],
+          "ans": "A",
+          "type": "pronom",
+          "expl": "*The choice is yours* : après *be*, il faut le pronom possessif. *Your* est un déterminant, qui demande un nom derrière lui."
+        }
+      ]
+    },
+    {
+      "id": "6xa-004",
+      "kind": "page web",
+      "text": "Tansley Public Archives: Using the Reading Room\n\nThe reading room is open to anyone over the age of sixteen, free of charge. Because space is limited, we ask visitors to reserve a seat at least two days [1]. On arrival, you will be given a locker for your coat and bag.\n\nOriginal documents may be consulted one box at a time. [2] Pencils and laptop computers are allowed at the tables, but pens, food, and drinks are not.\n\nYou are welcome to photograph most items for your own research, provided that no flash [3]. Some collections are subject to copyright, in [4] case a member of staff will let you know before you open the box.",
+      "text_fr": "Archives publiques de Tansley : utiliser la salle de lecture\n\nLa salle de lecture est ouverte gratuitement à toute personne de plus de seize ans. L’espace étant limité, nous demandons aux visiteurs de réserver une place au moins deux jours à l’avance. À votre arrivée, on vous remettra un casier pour votre manteau et votre sac.\n\nLes documents originaux se consultent une boîte à la fois. Quand vous aurez terminé, rapportez la boîte au guichet avant d’en demander une autre. Les crayons et les ordinateurs portables sont autorisés aux tables, mais pas les stylos, la nourriture ni les boissons.\n\nVous pouvez photographier la plupart des documents pour vos propres recherches, à condition de ne pas utiliser de flash. Certains fonds sont soumis au droit d’auteur, auquel cas un membre du personnel vous en informera avant que vous n’ouvriez la boîte.",
+      "questions": [
+        {
+          "opts": [
+            "in advance",
+            "on time",
+            "ahead of",
+            "at once"
+          ],
+          "ans": "A",
+          "type": "prep",
+          "expl": "*Two days in advance* : « deux jours à l’avance ». *Ahead of* demanderait un complément (*ahead of your visit*), et *on time* veut dire « à l’heure »."
+        },
+        {
+          "opts": [
+            "The archives were founded by a local historian in 1911.",
+            "The reading room is closed for renovation until further notice.",
+            "When you have finished, return it to the desk before requesting another.",
+            "Coats may be left on the back of your chair."
+          ],
+          "ans": "C",
+          "type": "phrase",
+          "expl": "*It* renvoie à *one box* et *another* à la boîte suivante : la phrase explique la règle « une boîte à la fois ». Les manteaux, eux, vont dans un casier."
+        },
+        {
+          "opts": [
+            "uses",
+            "is using",
+            "is used",
+            "to use"
+          ],
+          "ans": "C",
+          "type": "verbe",
+          "expl": "Le flash est utilisé par quelqu’un : passif, *provided that no flash is used*. *Uses* ferait du flash celui qui agit."
+        },
+        {
+          "opts": [
+            "this",
+            "which",
+            "such",
+            "that"
+          ],
+          "ans": "B",
+          "type": "pronom",
+          "expl": "*In which case* : « auquel cas », tournure figée qui relie les deux propositions. *In this case* ou *in that case* commencerait une nouvelle phrase, après un point."
+        }
+      ]
+    }
+  ]
+}

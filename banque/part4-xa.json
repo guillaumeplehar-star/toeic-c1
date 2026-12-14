@@ -1,0 +1,1025 @@
+{
+  "sets": [
+    {
+      "id": "4xa-001",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Hello, Ms. Obuya, this is Wendell Stroud from Stroud Tree and Garden."
+        ],
+        [
+          "M",
+          "I stopped by your property this morning to look at the oak that’s leaning over the garage."
+        ],
+        [
+          "M",
+          "The good news is that the tree is healthy, so there’s no need to take it down. Cutting back the three largest branches should be enough."
+        ],
+        [
+          "M",
+          "The bad news is that any oak that size is protected by the city, which means we can’t touch it without a permit."
+        ],
+        [
+          "M",
+          "The application has to come from the owner, not from us. It’s only two pages, and I’ve left a copy in your mailbox, already filled out except for the signature."
+        ],
+        [
+          "M",
+          "If you drop it off at city hall this week, we could do the work before the storms start in October."
+        ],
+        [
+          "M",
+          "Oh, and please park on the street that day."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, madame Obuya, ici Wendell Stroud, de Stroud Tree and Garden.",
+        "Je suis passé chez vous ce matin pour voir le chêne qui penche au-dessus du garage.",
+        "La bonne nouvelle, c’est que l’arbre est en bonne santé : inutile de l’abattre. Couper les trois plus grosses branches devrait suffire.",
+        "La mauvaise nouvelle, c’est que tout chêne de cette taille est protégé par la ville : nous ne pouvons donc pas y toucher sans autorisation.",
+        "La demande doit venir du propriétaire, pas de nous. Elle ne fait que deux pages, et je vous en ai laissé un exemplaire dans votre boîte aux lettres, déjà rempli, sauf la signature.",
+        "Si vous la déposez à la mairie cette semaine, nous pourrions faire les travaux avant le début des tempêtes en octobre.",
+        "Ah, et garez-vous dans la rue ce jour-là, s’il vous plaît."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What does the speaker recommend?",
+          "opts": [
+            "Trimming a tree",
+            "Rebuilding a garage",
+            "Planting some oaks",
+            "Removing a dead tree"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*Cutting back the three largest branches should be enough* : il conseille d’élaguer. L’arbre est en bonne santé, il n’y a pas à l’abattre, et le garage n’a rien.",
+          "ev": [
+            "Cutting back the three largest branches should be enough."
+          ],
+          "q_fr": "Que recommande l’intervenant ?"
+        },
+        {
+          "q": "What does the speaker say he has done?",
+          "opts": [
+            "Prepared most of a form",
+            "Signed an application",
+            "Spoken with a city official",
+            "Parked in front of the house"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Il a laissé le formulaire dans la boîte aux lettres, *already filled out except for the signature*. Il ne peut pas le signer : la demande doit venir de la propriétaire.",
+          "ev": [
+            "It’s only two pages, and I’ve left a copy"
+          ],
+          "q_fr": "Que dit avoir fait l’intervenant ?"
+        },
+        {
+          "q": "What is the listener asked to do this week?",
+          "opts": [
+            "Choose a date in October",
+            "Submit a document to the city",
+            "Move some branches",
+            "Pay a deposit"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "Elle doit déposer la demande signée à la mairie (*drop it off at city hall this week*). Octobre est le début des tempêtes, pas la date des travaux.",
+          "ev": [
+            "If you drop it off at city hall this"
+          ],
+          "q_fr": "Que demande-t-on à la destinataire de faire cette semaine ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-002",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good afternoon, visitors, and welcome to the Halpern Planetarium."
+        ],
+        [
+          "W",
+          "The two o’clock showing of Rivers of Mars will begin about twenty-five minutes late, as our technicians are replacing a lamp in the main projector."
+        ],
+        [
+          "W",
+          "All tickets for this showing remain valid, so there’s no need to go back to the box office."
+        ],
+        [
+          "W",
+          "In the meantime, why not head up to the roof? It’s a clear day, and our volunteers have set up telescopes for safely viewing the sun."
+        ],
+        [
+          "W",
+          "Parents, please note that children under six must be accompanied up there at all times."
+        ],
+        [
+          "W",
+          "We’ll ring a bell five minutes before the doors open. Please be in line when you hear it, because latecomers can’t be admitted once the lights go down."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour à tous, et bienvenue au planétarium Halpern.",
+        "La séance de quatorze heures de « Rivers of Mars » commencera avec environ vingt-cinq minutes de retard, car nos techniciens remplacent une lampe du projecteur principal.",
+        "Tous les billets de cette séance restent valables ; inutile de retourner à la billetterie.",
+        "En attendant, pourquoi ne pas monter sur le toit ? Le ciel est dégagé, et nos bénévoles ont installé des télescopes pour observer le soleil sans danger.",
+        "Chers parents, notez que les enfants de moins de six ans doivent y être accompagnés en permanence.",
+        "Nous sonnerons une cloche cinq minutes avant l’ouverture des portes. Soyez dans la file à ce moment-là, car les retardataires ne pourront plus entrer une fois les lumières éteintes."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why will the show be delayed?",
+          "opts": [
+            "Some visitors are still buying tickets.",
+            "A volunteer has not arrived.",
+            "The sky is too cloudy.",
+            "Some equipment is being repaired."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "On remplace la lampe du projecteur principal. Les billets restent valables sans repasser à la caisse, et le ciel est au contraire dégagé (*a clear day*).",
+          "ev": [
+            "The two o’clock showing of Rivers of Mars will"
+          ],
+          "q_fr": "Pourquoi la séance sera-t-elle retardée ?"
+        },
+        {
+          "q": "What does the speaker suggest the listeners do?",
+          "opts": [
+            "Observe the sun",
+            "Exchange their tickets",
+            "Volunteer at the planetarium",
+            "Watch a different film"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "*Why not head up to the roof?* : des télescopes y sont installés pour regarder le soleil. Ce sont les bénévoles qui les ont installés ; on ne demande pas aux visiteurs de le devenir.",
+          "ev": [
+            "In the meantime, why not head up to the",
+            "It’s a clear day, and our volunteers have set"
+          ],
+          "q_fr": "Que suggère l’intervenante aux visiteurs ?"
+        },
+        {
+          "q": "What will happen when the lights go down?",
+          "opts": [
+            "A bell will ring.",
+            "No one else will be allowed in.",
+            "Young children will be seated first.",
+            "The telescopes will be put away."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Latecomers can’t be admitted once the lights go down* : plus personne n’entrera. La cloche, elle, sonne avant l’ouverture des portes.",
+          "ev": [
+            "Please be in line when you hear it, because"
+          ],
+          "q_fr": "Que se passera-t-il quand les lumières s’éteindront ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-003",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Next on the agenda: the Voyager carry-on suitcase."
+        ],
+        [
+          "W",
+          "It’s been our best seller since the launch in March, but it’s also the product customers return most often."
+        ],
+        [
+          "W",
+          "I assumed the wheels were to blame. They weren’t."
+        ],
+        [
+          "W",
+          "I read through two hundred return forms over the weekend, and nearly all of them mention the same thing: the handle gets stuck when it’s fully extended."
+        ],
+        [
+          "W",
+          "Now, our supplier has offered to send us a stronger handle at no extra cost, but switching would hold up production for three weeks."
+        ],
+        [
+          "W",
+          "I know what some of you are thinking. The summer season is just around the corner."
+        ],
+        [
+          "W",
+          "But every returned suitcase costs us twice what we earn on it."
+        ],
+        [
+          "W",
+          "So before we vote, I’d like Dmitri to take us through the numbers."
+        ]
+      ],
+      "lines_fr": [
+        "Point suivant à l’ordre du jour : la valise cabine Voyager.",
+        "C’est notre meilleure vente depuis son lancement en mars, mais c’est aussi le produit que les clients renvoient le plus souvent.",
+        "Je supposais que les roulettes étaient en cause. Ce n’était pas le cas.",
+        "J’ai lu deux cents formulaires de retour ce week-end, et presque tous mentionnent la même chose : la poignée se bloque quand elle est complètement sortie.",
+        "Notre fournisseur propose de nous envoyer une poignée plus solide sans surcoût, mais le changement retarderait la production de trois semaines.",
+        "Je sais ce que certains d’entre vous pensent. La saison d’été est toute proche.",
+        "Mais chaque valise renvoyée nous coûte le double de ce qu’elle nous rapporte.",
+        "Alors, avant de voter, j’aimerais que Dmitri nous présente les chiffres."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What problem does the speaker describe?",
+          "opts": [
+            "A part of a product is defective.",
+            "A product is selling poorly.",
+            "Some forms were filled out incorrectly.",
+            "A supplier has raised its prices."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "La poignée se bloque (*the handle gets stuck*). La valise est au contraire la meilleure vente, et le fournisseur ne demande aucun supplément.",
+          "ev": [
+            "I read through two hundred return forms over the"
+          ],
+          "q_fr": "Quel problème l’intervenante décrit-elle ?"
+        },
+        {
+          "q": "Why does the speaker say, “every returned suitcase costs us twice what we earn on it”?",
+          "opts": [
+            "To argue in favor of a delay",
+            "To announce a price increase",
+            "To criticize the customer service team",
+            "To suggest discontinuing a product"
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "Elle répond à ceux qui craignent de perdre la saison d’été : trois semaines d’arrêt coûteront moins que les retours. Elle veut corriger la valise, pas l’abandonner.",
+          "ev": [
+            "Now, our supplier has offered to send us a",
+            "The summer season is just around the corner.",
+            "But every returned suitcase costs us twice what we"
+          ],
+          "q_fr": "Pourquoi l’intervenante dit-elle « chaque valise renvoyée nous coûte le double de ce qu’elle nous rapporte » ?"
+        },
+        {
+          "q": "What will most likely happen next?",
+          "opts": [
+            "The listeners will cast a vote.",
+            "A new suitcase will be demonstrated.",
+            "The supplier will join the meeting.",
+            "A colleague will present some figures."
+          ],
+          "ans": "D",
+          "type": "action",
+          "expl": "*I’d like Dmitri to take us through the numbers* : Dmitri va commenter les chiffres. Le vote aura lieu après (*before we vote*).",
+          "ev": [
+            "So before we vote, I’d like Dmitri to take"
+          ],
+          "q_fr": "Que va-t-il sans doute se passer ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-004",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "You’re listening to City Hours on Radio Tarrant, and I’m Milo Renquist."
+        ],
+        [
+          "M",
+          "Coming up after the news, I’ll be talking with Safiya Anwar, who looks after forty beehives on the rooftops of downtown office buildings."
+        ],
+        [
+          "M",
+          "Ten years ago, Safiya was an accountant on the twelfth floor of one of those buildings. Today, she sells honey to some of the city’s finest restaurants."
+        ],
+        [
+          "M",
+          "She’ll explain why city bees are often healthier than their country cousins, and what any of us can plant on a balcony to help them."
+        ],
+        [
+          "M",
+          "She’s also agreed to answer your questions, but please send them by text message. Our phone system is still being repaired."
+        ],
+        [
+          "M",
+          "And stay with us until the end. The author of the best question will win a tour of one of Safiya’s rooftops."
+        ]
+      ],
+      "lines_fr": [
+        "Vous écoutez « City Hours » sur Radio Tarrant, et je suis Milo Renquist.",
+        "Après les informations, je recevrai Safiya Anwar, qui s’occupe de quarante ruches sur les toits des immeubles de bureaux du centre-ville.",
+        "Il y a dix ans, Safiya était comptable au douzième étage de l’un de ces immeubles. Aujourd’hui, elle vend son miel à quelques-uns des meilleurs restaurants de la ville.",
+        "Elle nous expliquera pourquoi les abeilles des villes sont souvent en meilleure santé que leurs cousines des champs, et ce que chacun peut planter sur un balcon pour les aider.",
+        "Elle a aussi accepté de répondre à vos questions, mais envoyez-les par SMS. Notre système téléphonique est toujours en réparation.",
+        "Et restez avec nous jusqu’au bout. L’auteur de la meilleure question gagnera la visite de l’un des toits de Safiya."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is mentioned about Safiya Anwar?",
+          "opts": [
+            "She owns a restaurant.",
+            "She lives in the countryside.",
+            "She changed careers.",
+            "She designs office buildings."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Comptable il y a dix ans, apicultrice aujourd’hui : elle a changé de métier. Les restaurants sont ses clients, et ses ruches sont en ville.",
+          "ev": [
+            "Ten years ago, Safiya was an accountant on the",
+            "Today, she sells honey to some of the city’s"
+          ],
+          "q_fr": "Qu’est-il dit de Safiya Anwar ?"
+        },
+        {
+          "q": "What does the speaker ask listeners to do?",
+          "opts": [
+            "Call the radio station",
+            "Plant flowers on a rooftop",
+            "Submit questions in writing",
+            "Repair their telephones"
+          ],
+          "ans": "C",
+          "type": "action",
+          "expl": "Les questions doivent arriver par SMS (*by text message*), car le téléphone de la station est en panne. Appeler est donc justement impossible.",
+          "ev": [
+            "She’s also agreed to answer your questions, but please"
+          ],
+          "q_fr": "Que demande l’animateur aux auditeurs ?"
+        },
+        {
+          "q": "What can a listener win?",
+          "opts": [
+            "A guided visit",
+            "A jar of honey",
+            "A meal at a restaurant",
+            "A set of balcony plants"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "L’auteur de la meilleure question visitera l’un des toits (*a tour of one of Safiya’s rooftops*). Le miel et les restaurants ne sont mentionnés que pour présenter l’invitée.",
+          "ev": [
+            "The author of the best question will win a"
+          ],
+          "q_fr": "Que peut gagner un auditeur ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-005",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Do you own a pair of shoes you love but never wear, because the soles are worn through?"
+        ],
+        [
+          "W",
+          "At Second Step, we believe good shoes deserve another life."
+        ],
+        [
+          "W",
+          "Just order our prepaid box online, put your shoes inside, and leave it at any post office."
+        ],
+        [
+          "W",
+          "Within two days of receiving them, our craftspeople will send you photographs and an exact price."
+        ],
+        [
+          "W",
+          "You decide whether to go ahead, and if you’d rather not, we send your shoes back for nothing."
+        ],
+        [
+          "W",
+          "Other repair services give you a few months to change your mind. We stand behind our work for two full years."
+        ],
+        [
+          "W",
+          "And this month only, every order comes with a free cleaning."
+        ],
+        [
+          "W",
+          "Visit our Web site today. Your favorite shoes have been waiting long enough."
+        ]
+      ],
+      "lines_fr": [
+        "Avez-vous une paire de chaussures que vous adorez mais ne portez jamais, parce que les semelles sont trouées ?",
+        "Chez Second Step, nous pensons que les bonnes chaussures méritent une deuxième vie.",
+        "Commandez simplement notre boîte prépayée en ligne, mettez-y vos chaussures et déposez-la dans n’importe quel bureau de poste.",
+        "Dans les deux jours suivant leur réception, nos artisans vous enverront des photos et un prix exact.",
+        "C’est vous qui décidez de poursuivre ou non, et si vous préférez renoncer, nous vous renvoyons vos chaussures gratuitement.",
+        "D’autres services de réparation vous laissent quelques mois pour changer d’avis. Nous garantissons notre travail pendant deux années entières.",
+        "Et ce mois-ci seulement, chaque commande comprend un nettoyage gratuit.",
+        "Rendez-vous sur notre site dès aujourd’hui. Vos chaussures préférées ont assez attendu."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What type of business is being advertised?",
+          "opts": [
+            "A shoe manufacturer",
+            "A repair service",
+            "A delivery company",
+            "A photography studio"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "On envoie ses chaussures usées, et des artisans les réparent (*Other repair services…*). La poste et les photos font seulement partie du processus.",
+          "ev": [
+            "Other repair services give you a few months to"
+          ],
+          "q_fr": "De quel type d’entreprise fait-on la publicité ?"
+        },
+        {
+          "q": "What is sent to customers after their shoes arrive?",
+          "opts": [
+            "A cost estimate",
+            "A prepaid box",
+            "A cleaning kit",
+            "A list of post offices"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*Photographs and an exact price* : ils reçoivent un prix avant de décider. La boîte prépayée, elle, est commandée avant l’envoi.",
+          "ev": [
+            "Within two days of receiving them, our craftspeople will"
+          ],
+          "q_fr": "Qu’envoie-t-on aux clients après l’arrivée de leurs chaussures ?"
+        },
+        {
+          "q": "What does the speaker emphasize about Second Step?",
+          "opts": [
+            "The number of its stores",
+            "Its low prices",
+            "The length of its guarantee",
+            "Its long history"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*We stand behind our work for two full years*, contre quelques mois ailleurs : c’est la durée de la garantie. Rien n’est dit des prix ni de l’ancienneté, et tout se fait par la poste.",
+          "ev": [
+            "We stand behind our work for two full years."
+          ],
+          "q_fr": "Que souligne la publicité au sujet de Second Step ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-006",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Good morning, everyone. Before the line starts up, let me show you these tablets."
+        ],
+        [
+          "M",
+          "Until now, when one shift took over from another, the supervisors talked for a few minutes and wrote things down on a whiteboard."
+        ],
+        [
+          "M",
+          "Last month, somebody wiped the board clean, and a faulty valve went unnoticed for nine hours."
+        ],
+        [
+          "M",
+          "From today, every issue gets entered here, with a photo if possible. The incoming team has to confirm that they’ve read it before the machines can be restarted."
+        ],
+        [
+          "M",
+          "It takes about two minutes. I’ve tried it. And I still use a paper calendar."
+        ],
+        [
+          "M",
+          "You’ll find one tablet at each workstation. They don’t leave the floor, not even to be charged: there’s a cable under the bench."
+        ],
+        [
+          "M",
+          "Now, let’s split into pairs and record a practice entry."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour à tous. Avant le démarrage de la chaîne, laissez-moi vous montrer ces tablettes.",
+        "Jusqu’ici, quand une équipe prenait la relève d’une autre, les chefs d’équipe discutaient quelques minutes et notaient les choses sur un tableau blanc.",
+        "Le mois dernier, quelqu’un a effacé le tableau, et une vanne défectueuse est passée inaperçue pendant neuf heures.",
+        "À partir d’aujourd’hui, chaque incident est saisi ici, avec une photo si possible. L’équipe qui arrive doit confirmer qu’elle l’a lu avant que les machines puissent redémarrer.",
+        "Ça prend environ deux minutes. Je l’ai essayé. Et moi, j’utilise encore un calendrier en papier.",
+        "Il y a une tablette à chaque poste. Elles ne quittent pas l’atelier, même pour être rechargées : il y a un câble sous l’établi.",
+        "Maintenant, mettez-vous par deux et enregistrez un incident fictif."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the purpose of the talk?",
+          "opts": [
+            "To announce a change in working hours",
+            "To introduce a new reporting procedure",
+            "To explain how to repair a valve",
+            "To welcome a new supervisor"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "Désormais, les incidents sont saisis sur tablette et non plus sur un tableau blanc : c’est une nouvelle procédure de signalement. La vanne n’est que l’exemple qui la justifie.",
+          "ev": [
+            "Before the line starts up, let me show you",
+            "From today, every issue gets entered here, with a"
+          ],
+          "q_fr": "Quel est le but de cet exposé ?"
+        },
+        {
+          "q": "What does the speaker imply when he says, “I still use a paper calendar”?",
+          "opts": [
+            "The old system was more reliable.",
+            "He has not been given a tablet.",
+            "The listeners should write down a date.",
+            "The tablets are easy to use."
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Lui qui n’aime guère la technologie y arrive en deux minutes : tout le monde peut donc s’en servir. L’ancien système est au contraire critiqué, puisqu’une panne y est passée inaperçue.",
+          "ev": [
+            "It takes about two minutes.",
+            "And I still use a paper calendar."
+          ],
+          "q_fr": "Que sous-entend l’intervenant quand il dit « j’utilise encore un calendrier en papier » ?"
+        },
+        {
+          "q": "What are the listeners told about the tablets?",
+          "opts": [
+            "They should be charged at night.",
+            "They must stay in the work area.",
+            "They are shared by two teams.",
+            "They cannot take photographs."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*They don’t leave the floor, not even to be charged* : elles restent dans l’atelier. On y joint au contraire des photos, et chaque poste a la sienne.",
+          "ev": [
+            "They don’t leave the floor, not even to be"
+          ],
+          "q_fr": "Que dit-on aux auditeurs au sujet des tablettes ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-007",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Good evening, everyone, and thank you for supporting the Pelican Coast Aquarium."
+        ],
+        [
+          "W",
+          "Our guest tonight spent much of the last decade on a small boat, following sea turtles across two oceans."
+        ],
+        [
+          "W",
+          "Dr. Emil Sandoval’s research showed that many of them return to the very beach where they were born. Thanks to his maps, three of those beaches are now closed to traffic at night."
+        ],
+        [
+          "W",
+          "His book has been translated into eleven languages, and you’ll find signed copies by the entrance."
+        ],
+        [
+          "W",
+          "All the proceeds will go toward our new animal hospital, so I hope you’ve brought your reading glasses."
+        ],
+        [
+          "W",
+          "Dr. Sandoval will speak for about half an hour while dessert is being served. Please join me in welcoming him."
+        ]
+      ],
+      "lines_fr": [
+        "Bonsoir à tous, et merci de soutenir l’aquarium de Pelican Coast.",
+        "Notre invité de ce soir a passé une bonne partie des dix dernières années sur un petit bateau, à suivre les tortues de mer à travers deux océans.",
+        "Les recherches du docteur Emil Sandoval ont montré que beaucoup d’entre elles reviennent sur la plage même où elles sont nées. Grâce à ses cartes, trois de ces plages sont désormais interdites à la circulation la nuit.",
+        "Son livre a été traduit en onze langues, et vous en trouverez des exemplaires dédicacés près de l’entrée.",
+        "Tous les bénéfices iront à notre nouvel hôpital pour animaux ; j’espère donc que vous avez apporté vos lunettes de lecture.",
+        "Le docteur Sandoval parlera pendant une demi-heure environ, pendant que l’on servira le dessert. Accueillons-le ensemble."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Where most likely is the talk taking place?",
+          "opts": [
+            "At a bookstore opening",
+            "At a medical conference",
+            "At a fund-raising dinner",
+            "On a sightseeing boat"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "On remercie les invités de leur soutien, les ventes du livre financent un hôpital pour animaux et le dessert est servi pendant l’exposé : c’est un dîner de bienfaisance. Le bateau est celui des recherches de l’invité.",
+          "ev": [
+            "Good evening, everyone, and thank you for supporting the",
+            "Dr. Sandoval will speak for about half an hour"
+          ],
+          "q_fr": "Où cet exposé a-t-il sans doute lieu ?"
+        },
+        {
+          "q": "According to the speaker, what did Dr. Sandoval’s work lead to?",
+          "opts": [
+            "The building of an aquarium",
+            "The discovery of a new species",
+            "The closure of a shipping route",
+            "The protection of some beaches"
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*Thanks to his maps, three of those beaches are now closed to traffic at night* : des plages sont protégées. Il a étudié des tortues déjà connues, et ce n’est pas une route maritime qui est fermée.",
+          "ev": [
+            "Thanks to his maps, three of those beaches are"
+          ],
+          "q_fr": "Selon l’intervenante, à quoi le travail du docteur Sandoval a-t-il conduit ?"
+        },
+        {
+          "q": "What does the speaker mean when she says, “I hope you’ve brought your reading glasses”?",
+          "opts": [
+            "She is about to show some small images.",
+            "She wants the listeners to buy a book.",
+            "The menu may be hard to read.",
+            "The lights will soon be turned down."
+          ],
+          "ans": "B",
+          "type": "intention",
+          "expl": "Elle vient de dire que tous les bénéfices du livre iront à l’hôpital pour animaux : c’est une façon plaisante d’inviter à l’acheter.",
+          "ev": [
+            "His book has been translated into eleven languages, and",
+            "All the proceeds will go toward our new animal"
+          ],
+          "q_fr": "Que veut dire l’intervenante par « j’espère que vous avez apporté vos lunettes de lecture » ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-008",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Watch your step on the last few stairs, and welcome to the top of the Gannet Point lighthouse."
+        ],
+        [
+          "M",
+          "You’ve just climbed a hundred and ninety-four steps, which the keeper did at least four times a day, carrying oil for the lamp."
+        ],
+        [
+          "M",
+          "The last keeper, Agnes Thorsby, lived here with her two sons until 1968, when the light was finally automated."
+        ],
+        [
+          "M",
+          "Her logbooks are on display in the cottage below, and I do recommend reading a page or two. She had a wonderful sense of humor."
+        ],
+        [
+          "M",
+          "If you look to your left, you can see the rocks that made this tower necessary."
+        ],
+        [
+          "M",
+          "The wind is stronger than usual today, so we’ll stay inside the glass rather than going out on the balcony as planned."
+        ],
+        [
+          "M",
+          "Take all the pictures you like, and I’ll answer your questions in the meantime."
+        ]
+      ],
+      "lines_fr": [
+        "Attention aux dernières marches, et bienvenue au sommet du phare de Gannet Point.",
+        "Vous venez de monter cent quatre-vingt-quatorze marches, ce que le gardien faisait au moins quatre fois par jour, en portant l’huile de la lampe.",
+        "La dernière gardienne, Agnes Thorsby, a vécu ici avec ses deux fils jusqu’en 1968, année où la lampe a enfin été automatisée.",
+        "Ses journaux de bord sont exposés dans la maisonnette en bas, et je vous recommande d’en lire une page ou deux. Elle avait un merveilleux sens de l’humour.",
+        "Si vous regardez à gauche, vous voyez les rochers qui ont rendu cette tour nécessaire.",
+        "Le vent est plus fort que d’habitude aujourd’hui ; nous resterons donc derrière la vitre au lieu de sortir sur le balcon comme prévu.",
+        "Prenez toutes les photos que vous voulez ; pendant ce temps, je répondrai à vos questions."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who is the speaker?",
+          "opts": [
+            "A lighthouse keeper",
+            "A weather reporter",
+            "A tour guide",
+            "A photographer"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Il accueille un groupe au sommet du phare, raconte son histoire et répond aux questions : c’est un guide. La dernière gardienne a quitté les lieux en 1968.",
+          "ev": [
+            "Watch your step on the last few stairs, and",
+            "Take all the pictures you like, and I’ll answer"
+          ],
+          "q_fr": "Qui est l’intervenant ?"
+        },
+        {
+          "q": "What does the speaker recommend that listeners do?",
+          "opts": [
+            "Climb the stairs more slowly",
+            "Visit the rocks on foot",
+            "Look at some historical records",
+            "Come back on a calmer day"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Il conseille de lire une page ou deux des journaux de bord d’Agnes Thorsby (*logbooks*), exposés dans la maisonnette. Les rochers se regardent d’en haut.",
+          "ev": [
+            "Her logbooks are on display in the cottage below"
+          ],
+          "q_fr": "Que recommande l’intervenant aux visiteurs ?"
+        },
+        {
+          "q": "What has been changed because of the weather?",
+          "opts": [
+            "The tour will end early.",
+            "The balcony has been repaired.",
+            "Photographs are not allowed.",
+            "The group will not go outside."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Le vent est trop fort : *we’ll stay inside the glass rather than going out on the balcony*. Les photos restent permises, et la visite continue.",
+          "ev": [
+            "The wind is stronger than usual today, so we’ll"
+          ],
+          "q_fr": "Qu’est-ce qui a été modifié à cause du temps ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-009",
+      "speakers": {
+        "W": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "Thanks for staying behind, everyone. I know the morning shift has already been a long one."
+        ],
+        [
+          "W",
+          "As you can see on the renovation calendar, we planned to finish with the pool."
+        ],
+        [
+          "W",
+          "Well, the tiles have come in from Portugal two months ahead of schedule, while the new kitchen ovens are stuck at customs."
+        ],
+        [
+          "W",
+          "So phases two and four are going to switch places."
+        ],
+        [
+          "W",
+          "That’s good news for the dining room staff, who will now be open for the conference season."
+        ],
+        [
+          "W",
+          "For those of you at reception, it means telling guests about the change before they arrive, not at check-in. Nobody likes to pack a swimsuit for nothing."
+        ],
+        [
+          "W",
+          "Hamid has written a short message you can send them. He’ll hand out copies now."
+        ]
+      ],
+      "lines_fr": [
+        "Merci d’être restés, tout le monde. Je sais que l’équipe du matin a déjà eu une longue journée.",
+        "Comme vous le voyez sur le calendrier des travaux, nous avions prévu de terminer par la piscine.",
+        "Eh bien, les carreaux sont arrivés du Portugal avec deux mois d’avance, alors que les nouveaux fours de la cuisine sont bloqués à la douane.",
+        "Les phases deux et quatre vont donc échanger leur place.",
+        "C’est une bonne nouvelle pour le personnel de salle, qui pourra donc ouvrir pendant la saison des congrès.",
+        "Pour vous, à la réception, cela veut dire prévenir les clients du changement avant leur arrivée, et non à l’enregistrement. Personne n’aime emporter un maillot de bain pour rien.",
+        "Hamid a rédigé un court message que vous pourrez leur envoyer. Il va vous en distribuer des exemplaires."
+      ],
+      "graphic": {
+        "title": "Renovation Calendar",
+        "rows": [
+          [
+            "Phase",
+            "Area",
+            "Month"
+          ],
+          [
+            "1",
+            "Lobby",
+            "January"
+          ],
+          [
+            "2",
+            "Restaurant",
+            "February"
+          ],
+          [
+            "3",
+            "Guest rooms",
+            "March"
+          ],
+          [
+            "4",
+            "Swimming pool",
+            "April"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Why has the renovation plan changed?",
+          "opts": [
+            "Some workers are unavailable.",
+            "A conference has been canceled.",
+            "A budget has been reduced.",
+            "Some materials arrived early."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Les carreaux de la piscine sont arrivés deux mois plus tôt, alors que les fours sont bloqués à la douane : on inverse les phases. La saison des congrès est maintenue.",
+          "ev": [
+            "Well, the tiles have come in from Portugal two"
+          ],
+          "q_fr": "Pourquoi le plan de rénovation a-t-il changé ?"
+        },
+        {
+          "q": "Look at the graphic. When will the swimming pool be renovated?",
+          "opts": [
+            "In January",
+            "In February",
+            "In March",
+            "In April"
+          ],
+          "ans": "B",
+          "type": "graphique",
+          "expl": "La piscine était prévue en phase 4 (avril), mais les phases 2 et 4 sont échangées : elle passe en février, et le restaurant en avril.",
+          "ev": [
+            "So phases two and four are going to switch",
+            "February"
+          ],
+          "q_fr": "Regardez le document. Quand la piscine sera-t-elle rénovée ?"
+        },
+        {
+          "q": "What are the reception staff asked to do?",
+          "opts": [
+            "Offer guests a discount",
+            "Inform guests in advance",
+            "Close the dining room",
+            "Write a message to a supplier"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "Il faut prévenir les clients *before they arrive, not at check-in*. Le message est déjà écrit par Hamid, et le restaurant, lui, reste ouvert.",
+          "ev": [
+            "For those of you at reception, it means telling"
+          ],
+          "q_fr": "Que demande-t-on au personnel de la réception ?"
+        }
+      ]
+    },
+    {
+      "id": "4xa-010",
+      "speakers": {
+        "M": "m"
+      },
+      "lines": [
+        [
+          "M",
+          "Hi, this is Leonid from Inkwell Shirts, calling for Ms. Castaneda at the Harmon Robotics Club."
+        ],
+        [
+          "M",
+          "We’re printing your T-shirts today, and they’re turning out beautifully. The silver on dark green was an excellent choice."
+        ],
+        [
+          "M",
+          "There’s just one hitch. One of the boxes we opened this morning had been damaged by water, so we’re twenty-five shirts short."
+        ],
+        [
+          "M",
+          "Luckily, it’s the size you ordered sixty of, so thirty-five are ready to go."
+        ],
+        [
+          "M",
+          "I can have the missing ones dyed by Monday, but your competition is this Saturday, isn’t it?"
+        ],
+        [
+          "M",
+          "We do have plenty of plain black in stock, and the printing would look just as good."
+        ],
+        [
+          "M",
+          "If that’s all right with you, call me before noon, and I’ll bring everything to your school myself on Friday, free of charge."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, ici Leonid, d’Inkwell Shirts. Je cherche à joindre Mme Castaneda, du club de robotique Harmon.",
+        "Nous imprimons vos T-shirts aujourd’hui, et le résultat est superbe. L’argenté sur vert foncé était un excellent choix.",
+        "Il y a juste un petit problème. L’un des cartons ouverts ce matin a été abîmé par l’eau ; il nous manque donc vingt-cinq T-shirts.",
+        "Heureusement, c’est la taille que vous avez commandée à soixante exemplaires ; trente-cinq sont donc prêts.",
+        "Je peux faire teindre les manquants d’ici lundi, mais votre concours a lieu ce samedi, n’est-ce pas ?",
+        "Nous avons beaucoup de noir uni en stock, et l’impression rendrait tout aussi bien.",
+        "Si cela vous convient, appelez-moi avant midi, et j’apporterai moi-même le tout à votre école vendredi, sans frais."
+      ],
+      "graphic": {
+        "title": "Order No. 5514: T-shirts",
+        "rows": [
+          [
+            "Size",
+            "Quantity"
+          ],
+          [
+            "Small",
+            "20"
+          ],
+          [
+            "Medium",
+            "45"
+          ],
+          [
+            "Large",
+            "60"
+          ],
+          [
+            "Extra large",
+            "25"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "What caused the problem?",
+          "opts": [
+            "Some shirts got wet.",
+            "A printer broke down.",
+            "A color was not available.",
+            "An order form was incomplete."
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Un carton a été abîmé par l’eau (*damaged by water*). L’impression, elle, se passe très bien.",
+          "ev": [
+            "One of the boxes we opened this morning had"
+          ],
+          "q_fr": "Qu’est-ce qui a causé le problème ?"
+        },
+        {
+          "q": "Look at the graphic. Which size is affected?",
+          "opts": [
+            "Small",
+            "Medium",
+            "Large",
+            "Extra large"
+          ],
+          "ans": "C",
+          "type": "graphique",
+          "expl": "*The size you ordered sixty of* : le tableau indique 60 pour *Large*. 25 est le nombre de T-shirts manquants, mais aussi la quantité commandée en *Extra large* : c’est le piège.",
+          "ev": [
+            "Luckily, it’s the size you ordered sixty of, so",
+            "60"
+          ],
+          "q_fr": "Regardez le document. Quelle taille est concernée ?"
+        },
+        {
+          "q": "Why does the speaker say, “We do have plenty of plain black in stock”?",
+          "opts": [
+            "To promote a sale",
+            "To refuse a request",
+            "To explain a delay in printing",
+            "To suggest an alternative"
+          ],
+          "ans": "D",
+          "type": "intention",
+          "expl": "Les T-shirts verts manquants ne seront prêts que lundi, trop tard pour samedi : il propose d’en imprimer en noir à la place (*If that’s all right with you…*).",
+          "ev": [
+            "I can have the missing ones dyed by Monday",
+            "We do have plenty of plain black in stock",
+            "If that’s all right with you, call me before"
+          ],
+          "q_fr": "Pourquoi l’intervenant dit-il « nous avons beaucoup de noir uni en stock » ?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1463 @@
+{
+  "sets": [
+    {
+      "id": "3xa-001",
+      "speakers": {
+        "W": "f",
+        "M": "m"
+      },
+      "lines": [
+        [
+          "W",
+          "Petal and Stem, good morning. How can I help you?"
+        ],
+        [
+          "M",
+          "Hi. I manage the front desk at the Brantwood Hotel. We’re reopening after our renovation on the fourth, and I’d like fresh arrangements for the lobby."
+        ],
+        [
+          "W",
+          "Congratulations! Is this a one-time order, or something you’d want every week?"
+        ],
+        [
+          "M",
+          "Every week, if the price is right. But nothing with a strong scent. Some of our guests have allergies."
+        ],
+        [
+          "W",
+          "That rules out lilies, then. Orchids last longer anyway, and they’d suit a modern lobby."
+        ],
+        [
+          "M",
+          "That sounds good. Could you put together an estimate?"
+        ],
+        [
+          "W",
+          "I’d like to see the space first. Are you there this afternoon?"
+        ],
+        [
+          "M",
+          "I am, until six. Just ask for Victor."
+        ]
+      ],
+      "lines_fr": [
+        "Petal and Stem, bonjour. Que puis-je pour vous ?",
+        "Bonjour. Je dirige la réception de l’hôtel Brantwood. Nous rouvrons le quatre après notre rénovation, et j’aimerais des compositions fraîches pour le hall.",
+        "Félicitations ! Est-ce une commande unique ou quelque chose que vous voudriez chaque semaine ?",
+        "Chaque semaine, si le prix nous convient. Mais rien de très parfumé. Certains de nos clients sont allergiques.",
+        "Cela exclut donc les lys. De toute façon, les orchidées tiennent plus longtemps, et elles iraient bien dans un hall moderne.",
+        "Très bien. Pourriez-vous me préparer un devis ?",
+        "J’aimerais d’abord voir les lieux. Êtes-vous sur place cet après-midi ?",
+        "Oui, jusqu’à dix-huit heures. Demandez simplement Victor."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Where does the woman work?",
+          "opts": [
+            "At a hotel",
+            "At a paint store",
+            "At a flower shop",
+            "At a perfume counter"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "*Petal and Stem*, des compositions fraîches, des lys, des orchidées : elle est fleuriste. C’est l’homme qui travaille à l’hôtel, et le parfum (*scent*) est celui des fleurs.",
+          "ev": [
+            "Petal and Stem, good morning.",
+            "Orchids last longer anyway, and they’d suit"
+          ],
+          "q_fr": "Où la femme travaille-t-elle ?"
+        },
+        {
+          "q": "What concern does the man mention?",
+          "opts": [
+            "The lobby is not large enough.",
+            "Some guests are sensitive to certain plants.",
+            "The renovation may take longer than planned.",
+            "Fresh arrangements do not last a week."
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*Nothing with a strong scent. Some of our guests have allergies* : il pense aux clients allergiques. La rénovation est terminée, et la tenue des fleurs est un argument de la femme.",
+          "ev": [
+            "Some of our guests have allergies."
+          ],
+          "q_fr": "Quelle préoccupation l’homme exprime-t-il ?"
+        },
+        {
+          "q": "What will the woman most likely do this afternoon?",
+          "opts": [
+            "Deliver some orchids",
+            "Send an estimate by e-mail",
+            "Visit the man’s workplace",
+            "Meet a new supplier"
+          ],
+          "ans": "C",
+          "type": "action",
+          "expl": "Avant de chiffrer, elle veut voir les lieux (*I’d like to see the space first. Are you there this afternoon?*). Le devis viendra ensuite, et rien n’est encore commandé.",
+          "ev": [
+            "I’d like to see the space first.",
+            "Are you there this afternoon?"
+          ],
+          "q_fr": "Que va sans doute faire la femme cet après-midi ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-002",
+      "speakers": {
+        "M": "m",
+        "W": "f"
+      },
+      "lines": [
+        [
+          "M",
+          "Olga, did you see my message about the handheld scanners in aisle nine?"
+        ],
+        [
+          "W",
+          "I did. The batteries are dying after two hours instead of eight, right?"
+        ],
+        [
+          "M",
+          "Exactly. The pickers have to walk back to the charging station three or four times a shift."
+        ],
+        [
+          "W",
+          "That explains why we fell behind yesterday. Are the scanners still under warranty?"
+        ],
+        [
+          "M",
+          "The devices are, but the batteries were only covered for a year."
+        ],
+        [
+          "W",
+          "And we bought them two years ago. All right, how much is a new set?"
+        ],
+        [
+          "M",
+          "About nine hundred dollars for all twenty."
+        ],
+        [
+          "W",
+          "Well, we lose more than that every week in overtime."
+        ],
+        [
+          "M",
+          "I’ll write up the purchase request, then."
+        ],
+        [
+          "W",
+          "Great. Leave it on my desk, and I’ll sign it before lunch."
+        ]
+      ],
+      "lines_fr": [
+        "Olga, as-tu vu mon message sur les lecteurs portables de l’allée neuf ?",
+        "Oui. Les batteries lâchent au bout de deux heures au lieu de huit, c’est ça ?",
+        "Exactement. Les préparateurs doivent retourner à la borne de recharge trois ou quatre fois par service.",
+        "Voilà pourquoi nous avons pris du retard hier. Les lecteurs sont-ils encore sous garantie ?",
+        "Les appareils, oui, mais les batteries n’étaient couvertes que pendant un an.",
+        "Et nous les avons achetés il y a deux ans. Bon, combien coûte un nouveau lot ?",
+        "Environ neuf cents dollars pour les vingt.",
+        "Eh bien, nous perdons plus que ça chaque semaine en heures supplémentaires.",
+        "Alors je rédige la demande d’achat.",
+        "Parfait. Laisse-la sur mon bureau, je la signerai avant le déjeuner."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What problem are the speakers discussing?",
+          "opts": [
+            "Some devices were left in the wrong aisle.",
+            "A charging station has stopped working.",
+            "A shipment of batteries has been delayed.",
+            "Some devices need to be recharged too often."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*The batteries are dying after two hours instead of eight* : il faut recharger les lecteurs sans arrêt. La borne fonctionne ; elle est seulement loin.",
+          "ev": [
+            "The batteries are dying after two hours instead",
+            "The pickers have to walk back to the charging"
+          ],
+          "q_fr": "De quel problème les interlocuteurs parlent-ils ?"
+        },
+        {
+          "q": "What does the woman mean when she says, “we lose more than that every week in overtime”?",
+          "opts": [
+            "The expense is justified.",
+            "The staff should work fewer hours.",
+            "The price is higher than she expected.",
+            "The team’s schedule must be revised."
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "L’homme annonce neuf cents dollars ; elle compare avec ce que le retard leur coûte déjà. Autrement dit, l’achat en vaut la peine, et l’homme prépare aussitôt la demande.",
+          "ev": [
+            "Well, we lose more than that every week",
+            "I’ll write up the purchase request, then."
+          ],
+          "q_fr": "Que veut dire la femme par « nous perdons plus que ça chaque semaine en heures supplémentaires » ?"
+        },
+        {
+          "q": "What does the woman say she will do this morning?",
+          "opts": [
+            "Contact a manufacturer",
+            "Approve a request",
+            "Help prepare some orders",
+            "Look for a warranty"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "*I’ll sign it before lunch* : elle signera la demande d’achat, donc l’approuvera. La garantie des batteries est déjà expirée, inutile de la chercher.",
+          "ev": [
+            "Leave it on my desk, and I’ll sign it"
+          ],
+          "q_fr": "Que dit la femme qu’elle va faire ce matin ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-003",
+      "speakers": {
+        "W": "f",
+        "M": "m",
+        "M2": "m"
+      },
+      "lines": [
+        [
+          "W",
+          "Thanks for coming, both of you. The distributor in Quebec needs the French labels for our soup range by the twentieth."
+        ],
+        [
+          "M",
+          "I finished translating the ingredients yesterday. Hugo’s checking them against the regulations now."
+        ],
+        [
+          "M2",
+          "And there’s a catch. In Canada, the allergens have to appear in a separate statement. Our current layout doesn’t leave any room for it."
+        ],
+        [
+          "W",
+          "Could we make the photograph smaller?"
+        ],
+        [
+          "M",
+          "Marketing won’t like that. They’ve just paid for new photography."
+        ],
+        [
+          "M2",
+          "What if we took out the recipe on the back? It’s on our Web site anyway."
+        ],
+        [
+          "W",
+          "That’s much simpler. I’ll ask the designer for a new version this afternoon. Hugo, can you give me the exact wording for the statement?"
+        ],
+        [
+          "M2",
+          "Sure. You’ll have it in ten minutes."
+        ]
+      ],
+      "lines_fr": [
+        "Merci d’être venus tous les deux. Le distributeur du Québec a besoin des étiquettes en français de notre gamme de soupes pour le vingt.",
+        "J’ai fini de traduire les ingrédients hier. Hugo les vérifie en ce moment par rapport à la réglementation.",
+        "Et il y a un hic. Au Canada, les allergènes doivent figurer dans une mention distincte. Notre mise en page actuelle ne laisse aucune place pour ça.",
+        "Pourrait-on réduire la photo ?",
+        "Le marketing ne va pas aimer. Ils viennent de payer de nouvelles prises de vue.",
+        "Et si on supprimait la recette au dos ? Elle est de toute façon sur notre site.",
+        "C’est bien plus simple. Je demanderai une nouvelle version au graphiste cet après-midi. Hugo, peux-tu me donner le texte exact de la mention ?",
+        "Bien sûr. Tu l’auras dans dix minutes."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What are the speakers working on?",
+          "opts": [
+            "A cookbook for customers",
+            "A contract with a distributor",
+            "Photographs for a Web site",
+            "Packaging for a foreign market"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Il s’agit des étiquettes en français d’une gamme de soupes, destinées au Québec. La recette et les photos ne sont que des éléments de l’étiquette.",
+          "ev": [
+            "The distributor in Quebec needs the French labels"
+          ],
+          "q_fr": "Sur quoi les interlocuteurs travaillent-ils ?"
+        },
+        {
+          "q": "According to Hugo, what is the problem?",
+          "opts": [
+            "Some ingredients are not allowed in Canada.",
+            "A translation contains mistakes.",
+            "Some required information does not fit.",
+            "A photograph is of poor quality."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*The allergens have to appear in a separate statement. Our current layout doesn’t leave any room* : la mention obligatoire n’a pas la place. La traduction est finie et n’est pas critiquée.",
+          "ev": [
+            "In Canada, the allergens have to appear in",
+            "Our current layout doesn’t leave any room for it."
+          ],
+          "q_fr": "Selon Hugo, quel est le problème ?"
+        },
+        {
+          "q": "What do the speakers decide to remove?",
+          "opts": [
+            "A list of ingredients",
+            "A recipe",
+            "A photograph",
+            "A Web site address"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "Hugo propose d’enlever la recette au dos (*What if we took out the recipe*), et la femme approuve. Réduire la photo a été écarté à cause du marketing.",
+          "ev": [
+            "What if we took out the recipe on",
+            "That’s much simpler."
+          ],
+          "q_fr": "Que décident de supprimer les interlocuteurs ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-004",
+      "speakers": {
+        "M": "m",
+        "W": "f"
+      },
+      "lines": [
+        [
+          "M",
+          "Ms. Abebe, congratulations. I hear the Rotterdam office has asked for you by name."
+        ],
+        [
+          "W",
+          "Thank you. It came as a surprise, actually. I’m still thinking it over."
+        ],
+        [
+          "M",
+          "May I ask what’s holding you back?"
+        ],
+        [
+          "W",
+          "Well, I’ve just trained two new analysts here. I’d hate to leave them in the middle of the busy season."
+        ],
+        [
+          "M",
+          "That’s thoughtful of you, but Rotterdam doesn’t need anyone before September. Our busy season is over in July."
+        ],
+        [
+          "W",
+          "Oh, I was told they wanted someone right away."
+        ],
+        [
+          "M",
+          "They did at first. I talked them into waiting."
+        ],
+        [
+          "W",
+          "That changes things. What about housing over there?"
+        ],
+        [
+          "M",
+          "The company covers the first three months. I’ll have Beatrix in mobility send you the details today."
+        ]
+      ],
+      "lines_fr": [
+        "Madame Abebe, félicitations. J’apprends que le bureau de Rotterdam vous a demandée nommément.",
+        "Merci. Cela m’a surprise, à vrai dire. J’y réfléchis encore.",
+        "Puis-je vous demander ce qui vous retient ?",
+        "Eh bien, je viens de former deux nouveaux analystes ici. Je m’en voudrais de les laisser en pleine période de pointe.",
+        "C’est délicat de votre part, mais Rotterdam n’a besoin de personne avant septembre. Notre période de pointe se termine en juillet.",
+        "Oh, on m’avait dit qu’ils voulaient quelqu’un tout de suite.",
+        "Au début, oui. Je les ai convaincus d’attendre.",
+        "Cela change tout. Et pour le logement là-bas ?",
+        "L’entreprise prend en charge les trois premiers mois. Je demanderai à Beatrix, de la mobilité, de vous envoyer les détails aujourd’hui."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What are the speakers discussing?",
+          "opts": [
+            "A training course for analysts",
+            "A transfer to another office",
+            "A business trip to Rotterdam",
+            "A change in the busy season"
+          ],
+          "ans": "B",
+          "type": "sujet",
+          "expl": "Le bureau de Rotterdam la demande, elle réfléchit, il est question de logement : c’est une mutation, pas un simple voyage. Les analystes sont ceux qu’elle vient de former.",
+          "ev": [
+            "I hear the Rotterdam office has asked for",
+            "What about housing over there?"
+          ],
+          "q_fr": "De quoi les interlocuteurs parlent-ils ?"
+        },
+        {
+          "q": "Why is the woman hesitant?",
+          "opts": [
+            "She has not found a place to live.",
+            "She expects a busier job.",
+            "She does not want to abandon some colleagues.",
+            "She has never worked abroad."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*I’d hate to leave them in the middle of the busy season* : elle pense aux deux analystes qu’elle vient de former. Le logement est une question posée ensuite, pas la raison de son hésitation.",
+          "ev": [
+            "I’d hate to leave them in the middle"
+          ],
+          "q_fr": "Pourquoi la femme hésite-t-elle ?"
+        },
+        {
+          "q": "What has the man already done?",
+          "opts": [
+            "Negotiated a later starting date",
+            "Found an apartment for the woman",
+            "Hired two analysts",
+            "Sent some documents"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "*They did at first. I talked them into waiting* : il a obtenu que Rotterdam attende septembre. Les documents seront envoyés par Beatrix, plus tard dans la journée.",
+          "ev": [
+            "I talked them into waiting.",
+            "That’s thoughtful of you, but Rotterdam doesn’t need"
+          ],
+          "q_fr": "Qu’a déjà fait l’homme ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-005",
+      "speakers": {
+        "W": "f",
+        "M": "m"
+      },
+      "lines": [
+        [
+          "W",
+          "Good afternoon. Mr. Pahlavi? Your new glasses came in this morning. Let’s see how they fit."
+        ],
+        [
+          "M",
+          "They feel fine, but everything looks a bit curved around the edges."
+        ],
+        [
+          "W",
+          "That’s common with progressive lenses. Most people adjust within two weeks."
+        ],
+        [
+          "M",
+          "Two weeks? I drive a delivery van for a living."
+        ],
+        [
+          "W",
+          "I see. In that case, keep your old pair in the van for now, and wear the new ones at home in the evening."
+        ],
+        [
+          "M",
+          "And if I still can’t get used to them?"
+        ],
+        [
+          "W",
+          "We’ll exchange them for a different design at no charge, as long as it’s within sixty days."
+        ],
+        [
+          "M",
+          "Fair enough. Could you tighten them a little on the left side?"
+        ],
+        [
+          "W",
+          "Of course. Have a seat. It’ll only take a minute."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour. Monsieur Pahlavi ? Vos nouvelles lunettes sont arrivées ce matin. Voyons si elles vous vont.",
+        "Elles sont confortables, mais tout paraît un peu courbé sur les bords.",
+        "C’est fréquent avec des verres progressifs. La plupart des gens s’habituent en deux semaines.",
+        "Deux semaines ? Je conduis une camionnette de livraison, c’est mon métier.",
+        "Je vois. Dans ce cas, gardez l’ancienne paire dans la camionnette pour l’instant, et portez les nouvelles chez vous le soir.",
+        "Et si je n’arrive toujours pas à m’y habituer ?",
+        "Nous les échangerons contre un autre modèle de verres, sans frais, à condition que ce soit dans les soixante jours.",
+        "Ça me va. Pourriez-vous les resserrer un peu du côté gauche ?",
+        "Bien sûr. Asseyez-vous. Il n’y en a que pour une minute."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Who most likely is the woman?",
+          "opts": [
+            "A driving instructor",
+            "A van mechanic",
+            "A furniture designer",
+            "An optician"
+          ],
+          "ans": "D",
+          "type": "sujet",
+          "expl": "Elle remet des lunettes, parle de verres progressifs et propose un échange : elle est opticienne. La camionnette est celle de l’homme, livreur.",
+          "ev": [
+            "Your new glasses came in this morning."
+          ],
+          "q_fr": "Qui est sans doute la femme ?"
+        },
+        {
+          "q": "Why does the man say, “I drive a delivery van for a living”?",
+          "opts": [
+            "To explain why the adjustment period worries him",
+            "To ask for a professional discount",
+            "To apologize for arriving late",
+            "To explain how the glasses were damaged"
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "On vient de lui annoncer deux semaines d’adaptation ; or il conduit toute la journée. La femme comprend et lui conseille de garder l’ancienne paire pour le travail.",
+          "ev": [
+            "Most people adjust within two weeks.",
+            "I drive a delivery van for a living.",
+            "In that case, keep your old pair in"
+          ],
+          "q_fr": "Pourquoi l’homme dit-il « je conduis une camionnette de livraison, c’est mon métier » ?"
+        },
+        {
+          "q": "What will the woman do next?",
+          "opts": [
+            "Order different lenses",
+            "Give the man a refund",
+            "Schedule an eye exam",
+            "Make a small adjustment"
+          ],
+          "ans": "D",
+          "type": "action",
+          "expl": "Il demande de resserrer la monture à gauche et elle accepte (*It’ll only take a minute*). L’échange des verres n’aura lieu que s’il ne s’habitue pas.",
+          "ev": [
+            "Could you tighten them a little on the",
+            "It’ll only take a minute."
+          ],
+          "q_fr": "Que va faire la femme ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-006",
+      "speakers": {
+        "M": "m",
+        "W": "f"
+      },
+      "lines": [
+        [
+          "M",
+          "We go live in four minutes, Ms. Quispe. Is the microphone comfortable?"
+        ],
+        [
+          "W",
+          "Yes, thanks. I’m a little nervous. I usually talk to ten-year-olds in a swimming pool, not to the whole city."
+        ],
+        [
+          "M",
+          "You’ll be great. I’ll start by asking how the free lessons came about, and then we’ll take calls from listeners."
+        ],
+        [
+          "W",
+          "Could you leave time at the end for me to mention that we’re short of volunteers?"
+        ],
+        [
+          "M",
+          "Absolutely. Is there a number people can call?"
+        ],
+        [
+          "W",
+          "It’s better if they fill out the form on our site. The phone’s rarely answered."
+        ],
+        [
+          "M",
+          "Good to know. Please put your own phone on silent, and watch for the red light. When it comes on, we’re live."
+        ]
+      ],
+      "lines_fr": [
+        "Vous êtes en direct dans quatre minutes, madame Quispe. Le micro est-il bien placé ?",
+        "Oui, merci. Je suis un peu nerveuse. D’habitude, je parle à des enfants de dix ans dans une piscine, pas à toute la ville.",
+        "Vous serez parfaite. Je commencerai par vous demander comment sont nés les cours gratuits, puis nous prendrons des appels d’auditeurs.",
+        "Pourriez-vous garder du temps à la fin pour que je signale que nous manquons de bénévoles ?",
+        "Bien sûr. Y a-t-il un numéro que les gens peuvent appeler ?",
+        "Il vaut mieux qu’ils remplissent le formulaire sur notre site. On répond rarement au téléphone.",
+        "C’est bon à savoir. Mettez votre téléphone en silencieux, et surveillez la lumière rouge. Quand elle s’allume, nous sommes à l’antenne."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the woman about to do?",
+          "opts": [
+            "Take part in a radio program",
+            "Teach a swimming class",
+            "Interview a job candidate",
+            "Record a telephone message"
+          ],
+          "ans": "A",
+          "type": "sujet",
+          "expl": "Micro, auditeurs qui appellent, lumière rouge quand on est à l’antenne : elle est l’invitée d’une émission de radio. Les cours de natation sont son métier, et le sujet de l’entretien.",
+          "ev": [
+            "We go live in four minutes, Ms. Quispe.",
+            "I’ll start by asking how the free lessons"
+          ],
+          "q_fr": "Que s’apprête à faire la femme ?"
+        },
+        {
+          "q": "What would the woman like to announce?",
+          "opts": [
+            "Her lessons will no longer be free.",
+            "A swimming pool is about to reopen.",
+            "Her organization needs more helpers.",
+            "A phone number has changed."
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "*We’re short of volunteers* : il lui manque des bénévoles. Les cours restent gratuits, et le téléphone existe toujours, même si on y répond rarement.",
+          "ev": [
+            "Could you leave time at the end for"
+          ],
+          "q_fr": "Que voudrait annoncer la femme ?"
+        },
+        {
+          "q": "What does the man ask the woman to do?",
+          "opts": [
+            "Silence a device",
+            "Fill out a form",
+            "Speak more slowly",
+            "Turn off a light"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "*Please put your own phone on silent* : elle doit couper le son de son téléphone. Le formulaire est destiné aux futurs bénévoles, et la lumière rouge est un signal à surveiller.",
+          "ev": [
+            "Please put your own phone on silent, and"
+          ],
+          "q_fr": "Que demande l’homme à la femme ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-007",
+      "speakers": {
+        "W": "f",
+        "M": "m"
+      },
+      "lines": [
+        [
+          "W",
+          "Elias, the author just called about the cover of the barbecue book."
+        ],
+        [
+          "M",
+          "Don’t tell me he hates it."
+        ],
+        [
+          "W",
+          "No, he loves the colors. But the knife in the photo is a fish knife, and there isn’t a single fish recipe in the book."
+        ],
+        [
+          "M",
+          "Oh, that’s embarrassing. And the files go to the printer on Thursday."
+        ],
+        [
+          "W",
+          "Can you edit it out?"
+        ],
+        [
+          "M",
+          "Not cleanly. There’s too much smoke behind it. But the photographer took dozens of shots that day. One of them has just the grill and the tongs."
+        ],
+        [
+          "W",
+          "Perfect. If you send it to me by five, I’ll show it to the author this evening."
+        ],
+        [
+          "M",
+          "I’ll get in touch with her right now."
+        ]
+      ],
+      "lines_fr": [
+        "Elias, l’auteur vient d’appeler au sujet de la couverture du livre de barbecue.",
+        "Ne me dis pas qu’il la déteste.",
+        "Non, il adore les couleurs. Mais le couteau de la photo est un couteau à poisson, et il n’y a pas une seule recette de poisson dans le livre.",
+        "Oh, c’est gênant. Et les fichiers partent chez l’imprimeur jeudi.",
+        "Peux-tu l’effacer de l’image ?",
+        "Pas proprement. Il y a trop de fumée derrière. Mais la photographe a pris des dizaines de clichés ce jour-là. Sur l’un d’eux, il n’y a que le gril et les pinces.",
+        "Parfait. Si tu me l’envoies avant dix-sept heures, je la montrerai à l’auteur ce soir.",
+        "Je la contacte tout de suite."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Where do the speakers most likely work?",
+          "opts": [
+            "At a seafood restaurant",
+            "At a kitchen supply store",
+            "At a publishing company",
+            "At a cooking school"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Un auteur, une couverture, des fichiers à envoyer chez l’imprimeur : ils travaillent dans une maison d’édition. Le poisson et le couteau ne concernent que la photo.",
+          "ev": [
+            "Elias, the author just called about the cover",
+            "And the files go to the printer on"
+          ],
+          "q_fr": "Où les interlocuteurs travaillent-ils sans doute ?"
+        },
+        {
+          "q": "What is the problem with the photograph?",
+          "opts": [
+            "Its colors are too dark.",
+            "It is hidden by smoke.",
+            "It belongs to another publisher.",
+            "It shows an unsuitable object."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "Le couteau à poisson n’a rien à faire sur un livre sans poisson. L’auteur aime les couleurs ; la fumée explique seulement pourquoi on ne peut pas retoucher l’image.",
+          "ev": [
+            "But the knife in the photo is a"
+          ],
+          "q_fr": "Quel est le problème avec la photo ?"
+        },
+        {
+          "q": "What will the man most likely do next?",
+          "opts": [
+            "Contact a photographer",
+            "Rewrite a recipe",
+            "Meet with the author",
+            "Visit the printer"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "*I’ll get in touch with her right now* : *her* désigne la photographe, qui a d’autres clichés. C’est la femme qui parlera à l’auteur, le soir même.",
+          "ev": [
+            "But the photographer took dozens of shots that",
+            "I’ll get in touch with her right now."
+          ],
+          "q_fr": "Que va sans doute faire l’homme ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-008",
+      "speakers": {
+        "M": "m",
+        "W": "f"
+      },
+      "lines": [
+        [
+          "M",
+          "Hi, I’m leaving for Oslo on the twelfth, and I’d like to board my dog here for eight nights."
+        ],
+        [
+          "W",
+          "We’d love to have him. Has he stayed with us before?"
+        ],
+        [
+          "M",
+          "No, this is the first time. He’s a four-year-old terrier, very friendly."
+        ],
+        [
+          "W",
+          "Then we’ll need his vaccination record and the name of your veterinarian. We also ask new dogs to spend a trial day here, so we can see how they get along with the others."
+        ],
+        [
+          "M",
+          "Is that included in the price?"
+        ],
+        [
+          "W",
+          "It’s thirty dollars, but we take it off your final bill."
+        ],
+        [
+          "M",
+          "Good. How about this Thursday?"
+        ],
+        [
+          "W",
+          "Thursday’s perfect. Please bring some of his own food. Changing it suddenly can upset his stomach."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, je pars pour Oslo le douze et j’aimerais laisser mon chien chez vous pendant huit nuits.",
+        "Avec grand plaisir. A-t-il déjà séjourné chez nous ?",
+        "Non, c’est la première fois. C’est un terrier de quatre ans, très sociable.",
+        "Il nous faudra alors son carnet de vaccination et le nom de votre vétérinaire. Nous demandons aussi aux nouveaux chiens de passer une journée d’essai ici, pour voir comment ils s’entendent avec les autres.",
+        "C’est compris dans le prix ?",
+        "C’est trente dollars, mais nous les déduisons de votre facture finale.",
+        "Très bien. Pourquoi pas ce jeudi ?",
+        "Jeudi, c’est parfait. Apportez un peu de sa nourriture habituelle. En changer brusquement peut lui déranger l’estomac."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the man visiting the business?",
+          "opts": [
+            "To have a dog vaccinated",
+            "To adopt an animal",
+            "To arrange care for a pet during a trip",
+            "To buy some pet food"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Il part huit nuits à Oslo et veut faire garder son chien (*board my dog*). Le carnet de vaccination et la nourriture sont seulement demandés par la pension.",
+          "ev": [
+            "Hi, I’m leaving for Oslo on the twelfth"
+          ],
+          "q_fr": "Pourquoi l’homme se rend-il dans cet établissement ?"
+        },
+        {
+          "q": "What is suggested about the thirty-dollar fee?",
+          "opts": [
+            "It must be paid again each night.",
+            "It will be deducted from a later payment.",
+            "It is refunded only in cash.",
+            "It covers the cost of food."
+          ],
+          "ans": "B",
+          "type": "inference",
+          "expl": "*We take it off your final bill* : la somme sera déduite de la facture du séjour. Elle paie la journée d’essai, pas la nourriture.",
+          "ev": [
+            "It’s thirty dollars, but we take it off"
+          ],
+          "q_fr": "Que laisse-t-on entendre au sujet des trente dollars ?"
+        },
+        {
+          "q": "What will the man most likely do on Thursday?",
+          "opts": [
+            "Leave for Oslo",
+            "Drop off his dog for a day",
+            "Meet his veterinarian",
+            "Pay his final bill"
+          ],
+          "ans": "B",
+          "type": "action",
+          "expl": "Il propose jeudi pour la journée d’essai (*trial day*), et la femme accepte. Le départ pour Oslo est le douze, et la facture finale viendra après le séjour.",
+          "ev": [
+            "We also ask new dogs to spend a",
+            "Thursday’s perfect."
+          ],
+          "q_fr": "Que va sans doute faire l’homme jeudi ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-009",
+      "speakers": {
+        "W": "f",
+        "M": "m",
+        "W2": "f"
+      },
+      "lines": [
+        [
+          "W",
+          "OK, let’s talk about the trade fair in Milan. Our booth was fine last year, but nobody remembered our name."
+        ],
+        [
+          "M",
+          "What about giving away something useful? Those canvas bags were gone in an hour."
+        ],
+        [
+          "W2",
+          "They were, but did anyone call us because of a bag? I’d rather put the money into a live demonstration."
+        ],
+        [
+          "W",
+          "You mean cutting the glass right there on the stand, Simone?"
+        ],
+        [
+          "W2",
+          "Yes. Our new machine makes almost no noise. People would stop to watch."
+        ],
+        [
+          "M",
+          "I like it. We’d need a bigger space, though, and the rules on moving machinery are strict."
+        ],
+        [
+          "W",
+          "Arturo, could you go through the organizers’ guidelines and see what’s allowed?"
+        ],
+        [
+          "M",
+          "Sure. I’ll summarize them for tomorrow’s meeting."
+        ]
+      ],
+      "lines_fr": [
+        "Bon, parlons du salon de Milan. Notre stand était bien l’an dernier, mais personne n’a retenu notre nom.",
+        "Et si on offrait quelque chose d’utile ? Les sacs en toile étaient partis en une heure.",
+        "C’est vrai, mais est-ce que quelqu’un nous a appelés à cause d’un sac ? Je préférerais mettre l’argent dans une démonstration en direct.",
+        "Tu veux dire découper le verre là, sur le stand, Simone ?",
+        "Oui. Notre nouvelle machine ne fait presque pas de bruit. Les gens s’arrêteraient pour regarder.",
+        "Ça me plaît. Mais il nous faudrait un espace plus grand, et le règlement sur les machines en marche est strict.",
+        "Arturo, peux-tu parcourir le règlement des organisateurs et voir ce qui est permis ?",
+        "Bien sûr. J’en ferai un résumé pour la réunion de demain."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "What is the conversation mainly about?",
+          "opts": [
+            "Whether to repair a machine",
+            "Where to buy promotional bags",
+            "How to attract attention at a trade fair",
+            "How to reduce noise in a workshop"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Ils cherchent comment se faire remarquer au salon de Milan, où *nobody remembered our name*. Les sacs et la machine silencieuse ne sont que des idées pour y parvenir.",
+          "ev": [
+            "OK, let’s talk about the trade fair in",
+            "Our booth was fine last year, but nobody"
+          ],
+          "q_fr": "De quoi parle surtout la conversation ?"
+        },
+        {
+          "q": "What does Simone imply when she says, “did anyone call us because of a bag”?",
+          "opts": [
+            "The giveaway did not bring in business.",
+            "The company’s phone number was missing.",
+            "The bags were of poor quality.",
+            "Some visitors did not receive a bag."
+          ],
+          "ans": "A",
+          "type": "intention",
+          "expl": "L’homme rappelle le succès des sacs ; elle répond qu’aucun client n’est venu grâce à eux, et préfère financer une démonstration. Personne ne critique la qualité des sacs.",
+          "ev": [
+            "Those canvas bags were gone in an hour.",
+            "They were, but did anyone call us because",
+            "I’d rather put the money into a live"
+          ],
+          "q_fr": "Que sous-entend Simone quand elle dit « est-ce que quelqu’un nous a appelés à cause d’un sac » ?"
+        },
+        {
+          "q": "What is the man asked to do?",
+          "opts": [
+            "Review a set of rules",
+            "Book a larger booth",
+            "Order some machinery",
+            "Lead a demonstration"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "La femme lui demande de lire le règlement des organisateurs (*guidelines*) et il en fera un résumé. Un espace plus grand serait nécessaire, mais personne ne lui demande de le réserver.",
+          "ev": [
+            "Arturo, could you go through the organizers’ guidelines"
+          ],
+          "q_fr": "Que demande-t-on à l’homme ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-010",
+      "speakers": {
+        "M": "m",
+        "W": "f"
+      },
+      "lines": [
+        [
+          "M",
+          "Westbrook Insurance, Auberon speaking."
+        ],
+        [
+          "W",
+          "Hello, my name is Ilse Brandt. I filed a claim three weeks ago after a pipe burst in my bakery, and I haven’t heard a thing."
+        ],
+        [
+          "M",
+          "I’m sorry about that, Ms. Brandt. Let me look at your file. It says here we’re missing the repair invoice."
+        ],
+        [
+          "W",
+          "But I sent it twice! Once by post and once through your Web site."
+        ],
+        [
+          "M",
+          "You did, and I can see both. Unfortunately, they’re estimates, not invoices. We need the final bill, with the date the work was completed."
+        ],
+        [
+          "W",
+          "Oh. The plumber never gave me one."
+        ],
+        [
+          "M",
+          "If you get it to me today, I can have the payment issued by Friday."
+        ],
+        [
+          "W",
+          "I’ll call him as soon as we hang up."
+        ]
+      ],
+      "lines_fr": [
+        "Westbrook Insurance, Auberon à l’appareil.",
+        "Bonjour, je m’appelle Ilse Brandt. J’ai déclaré un sinistre il y a trois semaines après la rupture d’une canalisation dans ma boulangerie, et je n’ai aucune nouvelle.",
+        "J’en suis désolé, madame Brandt. Laissez-moi regarder votre dossier. Il est indiqué qu’il nous manque la facture des réparations.",
+        "Mais je l’ai envoyée deux fois ! Une fois par la poste et une fois par votre site.",
+        "C’est exact, et je vois les deux. Malheureusement, ce sont des devis, pas des factures. Il nous faut la facture définitive, avec la date de fin des travaux.",
+        "Oh. Le plombier ne m’en a jamais donné.",
+        "Si vous me la faites parvenir aujourd’hui, je peux faire émettre le paiement d’ici vendredi.",
+        "Je l’appelle dès que nous aurons raccroché."
+      ],
+      "graphic": null,
+      "questions": [
+        {
+          "q": "Why is the woman calling?",
+          "opts": [
+            "To report a burst pipe",
+            "To cancel an insurance policy",
+            "To find out about a delay",
+            "To dispute a plumber’s bill"
+          ],
+          "ans": "C",
+          "type": "detail",
+          "expl": "Elle a déclaré son sinistre il y a trois semaines et n’a *pas de nouvelles* : elle veut savoir où en est son dossier. La fuite a déjà été déclarée, et la facture du plombier n’existe pas encore.",
+          "ev": [
+            "I filed a claim three weeks ago after"
+          ],
+          "q_fr": "Pourquoi la femme appelle-t-elle ?"
+        },
+        {
+          "q": "What does the man say about the documents he received?",
+          "opts": [
+            "They arrived too late.",
+            "They were sent to another office.",
+            "They are impossible to read.",
+            "They are not the right kind."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*They’re estimates, not invoices* : elle a envoyé des devis au lieu de la facture définitive. Ils sont bien arrivés, par deux voies différentes.",
+          "ev": [
+            "Unfortunately, they’re estimates, not invoices."
+          ],
+          "q_fr": "Que dit l’homme des documents qu’il a reçus ?"
+        },
+        {
+          "q": "What will the woman do next?",
+          "opts": [
+            "Ask for a document",
+            "Go to the post office",
+            "Update her Web site",
+            "Make a payment"
+          ],
+          "ans": "A",
+          "type": "action",
+          "expl": "*I’ll call him as soon as we hang up* : elle va réclamer la facture au plombier. C’est l’assureur qui fera un paiement, d’ici vendredi.",
+          "ev": [
+            "I’ll call him as soon as we hang",
+            "The plumber never gave me one."
+          ],
+          "q_fr": "Que va faire la femme ensuite ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-011",
+      "speakers": {
+        "W": "f",
+        "M": "m"
+      },
+      "lines": [
+        [
+          "W",
+          "Excuse me, I’m here for a ten o’clock meeting with Mr. Lindahl, but he isn’t answering his phone."
+        ],
+        [
+          "M",
+          "Let me check. Ah, his team moved over the weekend. They used to share the second floor with Purchasing, but they’ve traded places with the lawyers."
+        ],
+        [
+          "W",
+          "So I should go to where they were until last week?"
+        ],
+        [
+          "M",
+          "That’s right. The sign by the elevator hasn’t been updated yet, I’m afraid."
+        ],
+        [
+          "W",
+          "No problem. Do I need a badge to get up there?"
+        ],
+        [
+          "M",
+          "You do. I’ll print one for you. Could I see some identification?"
+        ],
+        [
+          "W",
+          "Here’s my driver’s license. Oh, and I have a box of samples in my car. It’s rather heavy."
+        ],
+        [
+          "M",
+          "There’s a cart behind my desk. Feel free to borrow it."
+        ]
+      ],
+      "lines_fr": [
+        "Excusez-moi, j’ai rendez-vous à dix heures avec M. Lindahl, mais il ne répond pas au téléphone.",
+        "Laissez-moi vérifier. Ah, son équipe a déménagé ce week-end. Elle partageait le deuxième étage avec les Achats, mais elle a échangé sa place avec les avocats.",
+        "Je dois donc aller là où ils étaient jusqu’à la semaine dernière ?",
+        "C’est cela. Le panneau près de l’ascenseur n’a pas encore été mis à jour, malheureusement.",
+        "Pas de souci. Faut-il un badge pour monter ?",
+        "Oui. Je vais vous en imprimer un. Puis-je voir une pièce d’identité ?",
+        "Voici mon permis de conduire. Oh, et j’ai un carton d’échantillons dans ma voiture. Il est assez lourd.",
+        "Il y a un chariot derrière mon bureau. N’hésitez pas à l’emprunter."
+      ],
+      "graphic": {
+        "title": "Garrison Building: Directory",
+        "rows": [
+          [
+            "Floor",
+            "Department"
+          ],
+          [
+            "2",
+            "Purchasing"
+          ],
+          [
+            "3",
+            "Legal Affairs"
+          ],
+          [
+            "4",
+            "Research"
+          ],
+          [
+            "5",
+            "Communications"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Who most likely is the man?",
+          "opts": [
+            "A lawyer",
+            "A moving company worker",
+            "A receptionist",
+            "A purchasing manager"
+          ],
+          "ans": "C",
+          "type": "sujet",
+          "expl": "Il renseigne une visiteuse, demande une pièce d’identité et imprime un badge : il est à l’accueil. Les avocats et le service des achats sont des services de l’immeuble.",
+          "ev": [
+            "I’ll print one for you.",
+            "Could I see some identification?"
+          ],
+          "q_fr": "Qui est sans doute l’homme ?"
+        },
+        {
+          "q": "Look at the graphic. Which floor will the woman go to?",
+          "opts": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "ans": "B",
+          "type": "graphique",
+          "expl": "L’équipe de M. Lindahl a échangé sa place avec les avocats (*Legal Affairs*), que le panneau, pas encore corrigé, situe au troisième étage. Le deuxième est son ancien étage.",
+          "ev": [
+            "They used to share the second floor with",
+            "Legal Affairs"
+          ],
+          "q_fr": "Regardez le document. À quel étage la femme va-t-elle se rendre ?"
+        },
+        {
+          "q": "What does the man offer the woman?",
+          "opts": [
+            "Help with a phone call",
+            "A place to park",
+            "A copy of a floor plan",
+            "The use of a cart"
+          ],
+          "ans": "D",
+          "type": "action",
+          "expl": "*There’s a cart behind my desk. Feel free to borrow it* : il lui prête un chariot pour son carton d’échantillons. La voiture est déjà garée.",
+          "ev": [
+            "There’s a cart behind my desk."
+          ],
+          "q_fr": "Que propose l’homme à la femme ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-012",
+      "speakers": {
+        "M": "m",
+        "W": "f"
+      },
+      "lines": [
+        [
+          "M",
+          "Hi, I’d like to have this poster framed. It’s from the first concert our orchestra ever gave."
+        ],
+        [
+          "W",
+          "How lovely. It’s a little worn at the corners. Is it going on a wall that gets a lot of sun?"
+        ],
+        [
+          "M",
+          "Yes, in the entrance of the concert hall."
+        ],
+        [
+          "W",
+          "Then I’d recommend the special glass, or the colors will fade within a few years."
+        ],
+        [
+          "M",
+          "How much extra is that?"
+        ],
+        [
+          "W",
+          "It’s ten dollars more, whatever the size. Yours is a medium."
+        ],
+        [
+          "M",
+          "All right. And I’d prefer wood, to match the doors."
+        ],
+        [
+          "W",
+          "Good choice. It’ll be ready on the eighteenth."
+        ],
+        [
+          "M",
+          "Oh. Our season opens on the sixteenth, and the mayor will be there."
+        ],
+        [
+          "W",
+          "In that case, I’ll move it to the front of the line. Let me write that on the order form."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, j’aimerais faire encadrer cette affiche. Elle date du tout premier concert de notre orchestre.",
+        "Comme elle est belle. Elle est un peu abîmée aux coins. Sera-t-elle sur un mur très ensoleillé ?",
+        "Oui, dans l’entrée de la salle de concert.",
+        "Alors je vous conseille le verre spécial, sinon les couleurs vont passer en quelques années.",
+        "Combien cela coûte-t-il en plus ?",
+        "Dix dollars de plus, quelle que soit la taille. La vôtre est en taille moyenne.",
+        "D’accord. Et je préférerais du bois, pour aller avec les portes.",
+        "Bon choix. Ce sera prêt le dix-huit.",
+        "Oh. Notre saison s’ouvre le seize, et le maire sera là.",
+        "Dans ce cas, je la fais passer en priorité. Je le note sur le bon de commande."
+      ],
+      "graphic": {
+        "title": "Framing Prices",
+        "rows": [
+          [
+            "Size",
+            "Wood",
+            "Metal"
+          ],
+          [
+            "Small",
+            "$35",
+            "$28"
+          ],
+          [
+            "Medium",
+            "$52",
+            "$41"
+          ],
+          [
+            "Large",
+            "$78",
+            "$60"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "What does the woman warn the man about?",
+          "opts": [
+            "The weight of a frame",
+            "Damage caused by sunlight",
+            "A shortage of special glass",
+            "Scratches on a door"
+          ],
+          "ans": "B",
+          "type": "detail",
+          "expl": "*The colors will fade within a few years* : sans le verre spécial, le soleil abîmera l’affiche. Le verre est disponible, contre un supplément.",
+          "ev": [
+            "Then I’d recommend the special glass, or the"
+          ],
+          "q_fr": "De quoi la femme avertit-elle l’homme ?"
+        },
+        {
+          "q": "Look at the graphic. How much will the man pay in total?",
+          "opts": [
+            "$41",
+            "$51",
+            "$52",
+            "$62"
+          ],
+          "ans": "D",
+          "type": "graphique",
+          "expl": "Taille moyenne en bois : 52 dollars, plus 10 dollars pour le verre spécial, soit 62 dollars. 51 dollars serait le prix avec un cadre en métal.",
+          "ev": [
+            "It’s ten dollars more, whatever the size.",
+            "And I’d prefer wood, to match the doors.",
+            "$52"
+          ],
+          "q_fr": "Regardez le document. Combien l’homme paiera-t-il en tout ?"
+        },
+        {
+          "q": "Why does the man say, “Our season opens on the sixteenth”?",
+          "opts": [
+            "To invite the woman to a concert",
+            "To request faster service",
+            "To explain his choice of frame",
+            "To correct a date on a form"
+          ],
+          "ans": "B",
+          "type": "intention",
+          "expl": "On lui annonce le dix-huit, deux jours trop tard. La femme comprend la demande et fait passer son cadre en priorité (*I’ll move it to the front of the line*).",
+          "ev": [
+            "It’ll be ready on the eighteenth.",
+            "Our season opens on the sixteenth, and the",
+            "In that case, I’ll move it to the"
+          ],
+          "q_fr": "Pourquoi l’homme dit-il « notre saison s’ouvre le seize » ?"
+        }
+      ]
+    },
+    {
+      "id": "3xa-013",
+      "speakers": {
+        "W": "f",
+        "M": "m"
+      },
+      "lines": [
+        [
+          "W",
+          "Morning, Iskander. Are you all packed? Our flight to Warsaw leaves at 9:20."
+        ],
+        [
+          "M",
+          "Almost. I was thinking of the 7:30 shuttle. That still gives us over an hour at the airport."
+        ],
+        [
+          "W",
+          "That’s cutting it close. We have the display panels to check in, remember? Oversized baggage closes two hours before departure."
+        ],
+        [
+          "M",
+          "Oh, right. So we need to be there by 7:20 at the latest."
+        ],
+        [
+          "W",
+          "Exactly. And the one that gets in just after that is no good to us."
+        ],
+        [
+          "M",
+          "OK, but that’s before the restaurant opens."
+        ],
+        [
+          "W",
+          "The front desk will prepare a breakfast bag if you ask the night before. I ordered two last night."
+        ],
+        [
+          "M",
+          "You think of everything. I’ll go and settle our bill, then."
+        ]
+      ],
+      "lines_fr": [
+        "Bonjour, Iskander. Tes valises sont prêtes ? Notre vol pour Varsovie part à neuf heures vingt.",
+        "Presque. Je pensais à la navette de sept heures trente. Cela nous laisse encore plus d’une heure à l’aéroport.",
+        "C’est juste. Nous avons les panneaux d’exposition à enregistrer, tu te souviens ? Les bagages hors format ferment deux heures avant le départ.",
+        "Ah oui. Il faut donc y être à sept heures vingt au plus tard.",
+        "Exactement. Et celle qui arrive juste après ne nous sert à rien.",
+        "D’accord, mais c’est avant l’ouverture du restaurant.",
+        "La réception prépare un petit déjeuner à emporter si on le demande la veille. J’en ai commandé deux hier soir.",
+        "Tu penses à tout. Je vais régler la note, alors."
+      ],
+      "graphic": {
+        "title": "Airport Shuttle: Departures from Hotel",
+        "rows": [
+          [
+            "Shuttle",
+            "Leaves",
+            "Arrives"
+          ],
+          [
+            "A",
+            "5:15",
+            "5:55"
+          ],
+          [
+            "B",
+            "6:00",
+            "6:40"
+          ],
+          [
+            "C",
+            "6:45",
+            "7:25"
+          ],
+          [
+            "D",
+            "7:30",
+            "8:10"
+          ]
+        ]
+      },
+      "questions": [
+        {
+          "q": "Why do the speakers need to arrive early at the airport?",
+          "opts": [
+            "To check in large items",
+            "To meet some colleagues",
+            "To change their tickets",
+            "To have breakfast"
+          ],
+          "ans": "A",
+          "type": "detail",
+          "expl": "Ils voyagent avec des panneaux d’exposition, et l’enregistrement des bagages hors format ferme deux heures avant le départ. Le petit déjeuner, lui, sera emporté de l’hôtel.",
+          "ev": [
+            "We have the display panels to check in",
+            "Oversized baggage closes two hours before departure."
+          ],
+          "q_fr": "Pourquoi les interlocuteurs doivent-ils arriver tôt à l’aéroport ?"
+        },
+        {
+          "q": "Look at the graphic. Which shuttle will the speakers most likely take?",
+          "opts": [
+            "Shuttle A",
+            "Shuttle B",
+            "Shuttle C",
+            "Shuttle D"
+          ],
+          "ans": "B",
+          "type": "graphique",
+          "expl": "Il faut être à l’aéroport à 7 h 20 au plus tard : la navette C arrive à 7 h 25, juste trop tard. La B, qui arrive à 6 h 40, est la dernière possible.",
+          "ev": [
+            "So we need to be there by 7:20",
+            "And the one that gets in just after",
+            "6:40"
+          ],
+          "q_fr": "Regardez le document. Quelle navette les interlocuteurs vont-ils sans doute prendre ?"
+        },
+        {
+          "q": "What did the woman do last night?",
+          "opts": [
+            "She paid a hotel bill.",
+            "She packed some display panels.",
+            "She reserved seats on a shuttle.",
+            "She requested some food."
+          ],
+          "ans": "D",
+          "type": "detail",
+          "expl": "*I ordered two last night* : elle a commandé deux petits déjeuners à emporter. C’est l’homme qui va maintenant régler la note.",
+          "ev": [
+            "The front desk will prepare a breakfast bag",
+            "I ordered two last night."
+          ],
+          "q_fr": "Qu’a fait la femme hier soir ?"
+        }
+      ]
+    }
+  ]
+}

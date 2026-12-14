@@ -19,7 +19,7 @@ Examen, score estimé sur 990 et niveau CECRL) et tirage selon les points faible
 et régularité (Progrès), relecture des 1 466 mots (décembre 2026 : exemples, traductions, notes), réplique et preuve
 (Parts 3, 4, 7), série D de la Part 3 et série E de la Part 7 (documents simples), collocations (troisième exercice de Lecture), fiches de règles,
 score estimé au jour le jour (Progrès), rappel chaque jour (notification), mes mots (un mot touché dans une correction
-devient une carte).
+devient une carte), trois examens blancs réservés (questions absentes des séries).
 La Part 1 (photos)
 est laissée de côté.
 
@@ -31,9 +31,9 @@ est laissée de côté.
 | `sw.js` | Service worker : réseau d’abord (4 s au plus), sinon copie locale (caches `cap945-…`). Rappel chaque jour : `push` (`reminder`), `notificationclick` (`openPlan`). |
 | `manifest.webmanifest`, `*.png` | Installation sur l’écran d’accueil ; icônes dessinées par `outils/icones.py`. |
 | `fonts/` | Andika (police `"AndikaX"`, sous-ensembles latins, licence OFL), reprise de 形音义. |
-| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations` / `collocations` / `fiches`, `nom`, `fichier`, `actif` facultatif), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots, de reformulations ou de collocations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7, et `fiches.json` (`{"fiches": […]}`, fiches de règles). |
+| `banque/` | Le contenu : `banque.json` (liste des fichiers : `id`, `type` = `mots` / `part2` … `part7` / `familles` / `reformulations` / `collocations` / `fiches`, `nom`, `fichier`, `actif` facultatif, `examen` : n pour les six fichiers `part…-xa`, `-xb`, `-xc` de l’examen réservé n), un `.tsv` par fichier de mots, de Parts 2 et 5, de familles de mots, de reformulations ou de collocations, un `.json` de lots (`{"sets": […]}`) par fichier des Parts 3, 4, 6, 7, et `fiches.json` (`{"fiches": […]}`, fiches de règles). |
 | `outils/consignes.md` | Format exact des fichiers et règles de rédaction et de relecture (à donner aux agents qui écrivent du contenu). |
-| `outils/banque.py` | `verifier` (dont la preuve `ev` des Parts 3, 4, 7 : chaque extrait une seule fois dans le lot ; une question sans preuve est signalée ; fiches de règles : chaque question de Part 5 dans une fiche et une seule), `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
+| `outils/banque.py` | `verifier` (dont la preuve `ev` des Parts 3, 4, 7 : chaque extrait une seule fois dans le lot ; une question sans preuve est signalée ; fiches de règles : chaque question de Part 5 dans une fiche et une seule ; examens réservés : six parties, au format du test, `check_exams`), `stats`, `corriger` (apostrophes droites), `doublons` (questions trop proches entre séries : à lancer après tout ajout de questions). |
 | `outils/version_appli.py` | À lancer après toute modification de l’appli : `const BUILD` et `VERSION`/`EXTRA` de `sw.js`. |
 | `outils/icones.py` | Refait les icônes (Pillow). |
 | `tests/test_appli.py`, `tests/commun.py` | Test Playwright complet ; `tests/donnees/banque` : banque figée des tests (ne pas la synchroniser avec `banque/` ; lots JSON écrits par `tests/donnees/fabrique_lots.py`, preuves dans son `EV`, 7t-002 question 4 volontairement sans). Voix simulée : `window.__said` (Samantha et Karen voix de femme, Daniel voix d’homme ; `speech_script` accepte aussi un identifiant `voiceURI` et une voix en ligne, `CHOSEN_VOICES` du test `voice_choice`). L’examen de Part 3 tourne sur une horloge simulée (`page.clock`). |
@@ -181,6 +181,15 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   moyenne des types pour un lot) ; les erreurs dues passent toujours d’abord. `weakTags(kind)` : les types sous `C1_MARK`
   avec `MIN_N` premières réponses, du plus faible au moins faible (`[tag, %]`) ; les deux premiers à l’accueil de la
   partie, le premier pour le plan du jour.
+- **Examens réservés** (`examen` : n dans banque.json) : leurs questions portent `q.exam`, sont dans `QBYID`/`SBYID` (réponses,
+  corrections, `state.q`) mais ni dans `P2`/`P5`/`SETS`/`QS`, donc ni dans `pool(kind)` (séries, erreurs à revoir, comptes, plan du
+  jour, examen de la banque), ni dans la dictée, ni dans les fiches affichées (`FICHE` les connaît, pour la correction).
+  `EXAMS` (n → `{p2: [ids], p3: [ids de lots]…}`), `examReady(n)` (les six parties au complet : un fichier pas encore
+  arrivé cache l’examen), `examList()`, `examQs(kind)`, `unitQs(kind, id)`, `examEntry(n)` (dernier passage dans `state.mocks`),
+  `mockFrom()` (choix de `#view-examen` : `settings.mockFrom`, sinon le premier examen pas encore fait, sinon la banque),
+  `mockStages(format, exam)`, `examReview(n)` (« Revoir les corrections » : refait l’écran des résultats d’après `state.q`,
+  donc sur tous les appareils). `state.mocks[i].exam` = n, `again` = déjà passé avant ; `mockName(m)`. Le score estimé du
+  jour compte leurs réponses (`estimator`). **Ne jamais reprendre leurs questions dans une série, ni changer un examen publié.**
 - **Examens blancs** (onglet `#view-examen`, `renderExam`) : `MOCK_FORMATS` (`full`, `half`, `listen`, `read` :
   nombre de questions ou de lots par partie, `p7s` questions de documents simples, `p7m` lots doubles et triples,
   `reading` minutes de lecture). `state.mock` `{format, stages [{kind, ids}], stage, res, leftR, saved}` : chaque

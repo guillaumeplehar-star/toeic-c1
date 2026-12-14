@@ -159,7 +159,7 @@ def part5(page, errors):
 def part2(page, errors):
     print("\n— Part 2")
     page.click('.tab[data-view="ecoute"]')
-    check("Voix" in page.inner_text("#p2-home"), "les voix trouvées sont annoncées", page.inner_text("#p2-home"))
+    check("voix" in page.inner_text("#p2-home") and "Accent" in page.inner_text("#p2-home"), "les voix trouvées sont annoncées", page.inner_text("#p2-home"))
     page.click('[data-set="p2Size"][data-v="10"]')
     page.evaluate("() => { window.__said.length = 0; }")
     page.click('#p2-home [data-act="start"]')
@@ -1444,6 +1444,98 @@ def own_words_real(page, errors):
     check(not r[2], "aucune liste de la banque ne s'appelle « mine »")
 
 
+def reserved_exams(page, errors):
+    """Examens réservés, sur la vraie banque : leurs questions hors des séries, l'examen, ses corrections."""
+    print("\n— examens réservés")
+    r = page.evaluate("""() => {
+      const list = examList(), all = [...QBYID.values()].filter(q => q.exam), free = Object.keys(KINDS).flatMap(k => pool(k));
+      const counts = list.map(n => Object.keys(EST_PARTS).map(k => examQs(k).filter(q => q.exam === n).length));
+      dicPool();
+      return { list, counts, leak: free.filter(q => q.exam).length, sets: Object.values(SETS).flat().filter(s => s.qs[0].exam).length,
+        dic: [...DICBYID.keys()].filter(id => /^[34]x/.test(id)).length, rules: FICHES.flatMap(ficheP5).filter(q => q.exam).length,
+        ruled: all.filter(q => q.kind === "p5" && !FICHE.has(q.id)).length,
+        bank: mockStages("full").flatMap(s => s.ids).filter(id => (QBYID.get(id) || SBYID.get(id).qs[0]).exam).length };
+    }""")
+    check(r["list"] and r["list"] == list(range(1, len(r["list"]) + 1)), "les examens réservés sont complets", r["list"])
+    check(all(c == [25, 39, 30, 30, 16, 54] for c in r["counts"]), "chacun a 194 questions, au format du test", r["counts"])
+    check([r[k] for k in ("leak", "sets", "dic", "rules", "bank")] == [0] * 5,
+          "leurs questions : ni dans les séries, ni dans la dictée, ni dans les fiches, ni dans l'examen de la banque", r)
+    check(r["ruled"] == 0, "chaque phrase réservée a pourtant sa fiche, pour la correction")
+    page.click('.tab[data-view="examen"]')
+    box = "#view-examen "
+    check(page.get_attribute(box + '[data-set="mockFrom"][data-v="1"]', "aria-pressed") == "true" and page.locator(box + '[data-set="mockFormat"]').count() == 0
+          and "194 questions écrites pour cet examen" in nb(page.inner_text("#view-examen")), "l'examen 1 est proposé d'office, sans choix de format")
+    shot(page, "examen-reserve")
+    size = page.viewport_size
+    page.set_viewport_size({"width": 320, "height": 568})
+    page.evaluate("() => { state.settings.textSize = 'xl'; applyLook(state.settings); }")
+    over = page.evaluate("() => [...document.querySelectorAll('#view-examen .seg, #view-examen .seg button')].filter(e => e.scrollWidth > e.clientWidth).map(e => e.textContent)")
+    check(page.locator(box + '[data-set="mockFrom"]').count() == len(r["list"]) + 1 and over == [], "petit écran et gros texte : les choix tiennent dans le cadre", over)
+    page.evaluate("() => { state.settings.textSize = 'm'; applyLook(state.settings); }")
+    page.set_viewport_size(size)
+    page.click(box + '[data-set="mockFrom"][data-v="bank"]')
+    check(page.locator(box + '[data-set="mockFormat"]').count() == 4 and "carnet d’erreurs" in page.inner_text("#view-examen"), "Banque : les quatre formats, comme avant")
+    page.click(box + '[data-set="mockFrom"][data-v="1"]')
+    page.click(box + '[data-act="mock-start"]')
+    m = page.evaluate("() => [state.mock.exam, state.mock.format, state.mock.stages.map(s => s.ids.length), state.mock.stages[0].ids[0], current]")
+    check(m == [1, "full", [25, 13, 10, 30, 4, 15], "2xa-001", "ecoute"], "l'examen part avec ses questions, dans l'ordre", m)
+    page.evaluate("() => { const q = curQ('p2'); recordAnswer(q, false, 900, (q.ans + 1) % 3); save(); stopRun('p2'); }")
+    check("Examen 1 · Part 2" in page.inner_text("#view-examen"), "en pause : l'examen a son nom")
+    page.click(box + '[data-act="mock-drop"]')
+    page.click(box + '[data-act="mock-drop-yes"]')
+    check("Déjà commencé : tu as vu 1 de ses questions" in nb(page.inner_text("#exam-state")), "abandonné : les questions déjà vues sont annoncées")
+    # tout juste, sauf la première question de chaque partie ; les deux derniers lots de lecture sans réponse
+    page.evaluate("""() => {
+      delete state.q["2xa-001"];
+      startMock("1");
+      const M = state.mock; stopTimers("p2"); speech.stop(); state.runs.p2 = null; live.p2 = {};
+      for (const S of M.stages) {
+        const K = KINDS[S.kind], ids = S.kind === "p7" ? S.ids.slice(0, -2) : S.ids;
+        const ans = ids.map((id, i) => unitQs(S.kind, id).map((q, j) => {
+          const c = i + j ? q.ans : (q.ans + 1) % q.opts.length;
+          recordAnswer(q, c === q.ans, 20000, c);
+          return { id: q.id, c, ok: c === q.ans, ms: 20000 };
+        }));
+        M.res.push({ kind: S.kind, ids: S.ids, ans: K.sets ? ans : ans.flat(), why: S.kind === "p7" ? "time" : "" });
+      }
+      M.leftR = 0; M.stage = M.stages.length;
+      mockFinish();
+    }""")
+    e = page.evaluate("() => state.mocks[0]")
+    check([e["exam"], e.get("again"), e["L"]["n"], e["L"]["ok"], e["R"]["n"], e["R"]["ok"]] == [1, None, 94, 91, 100, 87], "résultat : 94 questions d'écoute, 100 de lecture", e)
+    text = nb(page.inner_text("#view-examen"))
+    check("Examen 1" in text and page.locator("#view-examen > details.more").count() == 6, "résultats au nom de l'examen, une correction par partie",
+          (text[:200], page.locator("#view-examen > details.more").count()))
+    page.click("#view-examen details.more summary >> nth=0")
+    check("ne reviennent pas dans tes séries" in page.inner_text("#view-examen"), "les erreurs d'un examen réservé ne reviennent pas en série")
+    check(page.evaluate("() => Object.entries(state.q).filter(([id, s]) => s.e || s.d).length") == 0, "rien dans le carnet d'erreurs")
+    check(page.evaluate("() => { const E = estimator(); return Object.keys(EST_PARTS).map(k => E.part(k, dayNum()).need); }") == [0] * 6
+          and page.evaluate("() => estimator().at(dayNum()).total") > 850, "ses réponses comptent dans le score estimé du jour")
+    before = page.evaluate("() => $('#view-examen').textContent")
+    page.click(box + '[data-act="mock-close"]')
+    nx = page.evaluate("() => mockFrom()")
+    check(nx == "1", "le choix fait reste à l'écran", nx)
+    page.evaluate("() => { state.settings.mockFrom = ''; renderExam(); }")
+    check(page.evaluate("() => mockFrom()") == ("2" if len(r["list"]) > 1 else "bank"), "sans choix, l'examen suivant pas encore fait est proposé")
+    page.click(box + '[data-set="mockFrom"][data-v="1"]')
+    text = nb(page.inner_text("#view-examen"))
+    check("Fait le" in text and "%d sur 990" % e["total"] in text and "trop flatteur" in text and "Refaire l’examen" in text, "examen fait : date, score, avertissement", text[:300])
+    shot(page, "examen-reserve-fait")
+    page.reload()
+    wait_ready(page)
+    page.click('.tab[data-view="examen"]')
+    page.click(box + '[data-act="mock-review"]')
+    after = page.evaluate("() => $('#view-examen').textContent")
+    check(after == before, "les corrections se relisent plus tard, à l'identique", next((before[i - 80:i + 80], after[i - 80:i + 80]) for i in range(len(before)) if before[i:i + 1] != after[i:i + 1]) if after != before else "")
+    check("Pas eu le temps" in page.inner_html("#view-examen"), "les questions laissées sans réponse y sont aussi")
+    page.click(box + '[data-act="mock-close"]')
+    page.evaluate("() => { startMock('1'); stopTimers('p2'); speech.stop(); state.runs.p2 = null; live.p2 = {}; state.mock.res = []; mockFinish(); }")
+    check(page.evaluate("() => [state.mocks[0].again, mockName(state.mocks[0])]") == [1, "Examen 1, refait"], "un second passage est noté comme tel")
+    r = page.evaluate("""() => { const n = s => normalizeState(s), m = { L: {}, R: {}, at: 1, format: "full" };
+      return [n({ mocks: [{ ...m, exam: "x" }, { ...m, exam: 2 }] }).mocks.map(x => x.exam), ["9", "bank", "", "zz"].map(v => n({ settings: { mockFrom: v } }).settings.mockFrom)]; }""")
+    check(r == [[None, 2], ["9", "bank", "", ""]], "état abîmé : examen ou choix inconnus écartés", r)
+
+
 def damaged_state(page, errors):
     print("\n— état enregistré abîmé")
     r = page.evaluate("""() => {
@@ -1555,7 +1647,7 @@ def main():
         config = json.load(open(os.path.join(real, "banque", "banque.json"), encoding="utf-8"))
         for entry in config["listes"]:
             path = os.path.join(real, "banque", entry["fichier"])
-            if not os.path.exists(path):
+            if not os.path.exists(path) or entry.get("examen"):   # les examens réservés : reserved_exams
                 continue
             if entry["type"] == "fiches":
                 expected["fiches"] += len(json.load(open(path, encoding="utf-8-sig"))["fiches"])
@@ -1593,6 +1685,7 @@ def main():
         check(not bad, "vraie banque : chaque question des Parts 3, 4 et 7 a sa preuve, dans une seule phrase du texte", (len(bad), bad[:8]))
         ctx.close()
         on_new_page(browser, url2, errors, own_words_real)
+        on_new_page(browser, url2, errors, reserved_exams)
         on_new_page(browser, url2, errors, exercises)
         on_new_page(browser, url2, errors, fiches)
         on_new_page(browser, url2, errors, estimated_score)
