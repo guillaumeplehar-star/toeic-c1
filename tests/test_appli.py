@@ -575,18 +575,22 @@ def listening_exam(browser, url, errors):
     ctx.close()
 
 
-def reading_time(page, errors):
-    print("\n— temps de lecture")
+def reading_time(browser, url, errors):
+    print("\n— temps de lecture (horloge simulée)")
+    ctx, page = new_page(browser, errors)
+    page.clock.install()
+    page.goto(url)
+    wait_ready(page)
     n = page.evaluate("""() => setWords({ docs: [{ title: "A b", text: "One [1] two $450 — e-mail.", table: { title: "T", rows: [["x y", "z"], ["w", ""]] } }] })""")
     check(n == 11, "mots d'un document : titre, texte sans les [1], tableau", n)
     page.click('.tab[data-view="lecture"]')
     page.click('#p5-home [data-part="p7"]')
     page.click('#p7-home [data-act="start"]')
-    page.wait_for_timeout(1200)
+    page.clock.run_for(1200)
     page.click('.tab[data-view="mots"]')
     el = page.evaluate("() => state.runs.p7.el")
     check(el is not None and 1100 <= el < 3000, "une pause garde le temps passé sur le lot", el)
-    page.wait_for_timeout(3000)
+    page.clock.run_for(3000)
     page.click('.tab[data-view="lecture"]')
     check(page.is_visible("#p7-run") and int(page.inner_text("#p7-clock").split(":")[1]) >= 1, "le chrono repart de là", page.inner_text("#p7-clock"))
     words = page.evaluate("() => setWords(curSet('p7'))")
@@ -609,6 +613,7 @@ def reading_time(page, errors):
     page.click('#p7-done [data-act="home"]')
     page.click('.tab[data-view="progres"]')
     check("mots par minute (7 jours)" in nb(page.inner_text("#view-progres")), "Progrès : vitesse de lecture en Part 7")
+    ctx.close()
 
 
 def answer_current(page, kind):
@@ -1645,7 +1650,7 @@ def main():
         voice_choice(browser, url, errors)
         on_new_page(browser, url, errors, plan_after_words)
         on_new_page(browser, url, errors, own_words)
-        on_new_page(browser, url, errors, reading_time)
+        reading_time(browser, url, errors)
 
         print("\n— sans voix")
         ctx, page = new_page(browser, errors, voices=[])

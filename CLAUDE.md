@@ -78,8 +78,10 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   (gardé un an, pour que la fusion ne le fasse pas revenir) ; nettoyé par `cleanMine` (longueurs `MINE_MAX`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
   série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms), el}`,
   enregistrée à chaque réponse. `el` (parties de lecture) : ms déjà passées sur la question ou le lot à l’écran avant une
-  pause ; `keepTime(kind)` l’écrit (dans `suspend`, et dans `show` si l’item à l’écran, `live[kind].i`, n’a pas été
-  suspendu), `show` repart de `shownAt = now - el`, `next` l’efface. `normalizeState` nettoie tout (sauvegardes importées comprises).
+  pause ; `pauseClock(kind)` l’écrit si le chronomètre de l’item tourne (`live[kind].tick`, remis à 0 par
+  `choose` et `stopTimers`), avec `left` en examen ; appelée par `suspend` (`store(true)` : écriture qui ne lance ni
+  synchronisation ni rappel) et par `showLive`, qui ouvre l’item suivant ou le même de nouveau (`showQuestion`,
+  `showSet`) en repartant de `shownAt = now - el` ; `next` l’efface. `normalizeState` nettoie tout (sauvegardes importées comprises).
 - **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; mot de l’utilisateur =
   `m-…` (l’heure et cinq caractères au hasard) ; question = colonne `id` (`5a-001`, `2c-042`). `mine` est l’id réservé de la
   liste « Mes mots » : aucun fichier de la banque ne peut le prendre. **Ne jamais les changer** : la progression y est attachée. Pour un format qui
@@ -143,10 +145,10 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   d’office), `checkSet(kind, last)` (enregistre chaque question ; `last` : temps de l’examen écoulé),
   `showSetFeedback` (transcription `transcriptLinesHTML`, traductions), `onSetClick`, `onSetKey`. Un seul moteur pour
   les deux sortes de parties : `show(kind)`, `tick(kind)` (chronomètre), `next`, `finish`, `suspend`, `doneHTML`
-  (réponses aplaties, `setErrTitle` ; Part 7 : `speedHTML(run.ans)`). Vitesse de lecture (Part 7) : `wordsIn`, `setWords(set)`
-  (mots des titres, textes sans les marques [1], tableaux ; gardé dans `set.words`), `perMin`, `speedRows(ans)` (un lot
-  par tableau de réponses : `{n rang, set, ms somme des ms de ses questions, target P7_SECONDS × questions, words}`),
-  `speedLine`, `speedHTML` (lots les plus lents d’abord), `timeBarHTML(label, ms, target, value)` (trait à 2/3,
+  (réponses aplaties, `setErrTitle` ; Part 7 : `speedHTML(run.ans)`). Vitesse de lecture (Part 7) : `setWords(set)`
+  (mots des titres, textes sans les marques [1], tableaux), `perMin`, `speedRows(ans)` (un lot
+  par tableau de réponses : `{n rang, set, ms somme des ms de ses questions, target pace × questions, words}`),
+  `speedLine`, `speedHTML` (lots les plus lents d’abord), `timeBarHTML(label, ms, target, value)` (une ligne `browHTML`, comme `barHTML` et `sectionBars` ; trait à 2/3,
   barre jusqu’à 1,5 × l’objectif, `.bt i.good` ou `.bt i.over` en `--warn`) ; `checkSet` ajoute `log.p7w`. Panneaux `#pN-home/run/done` ; `panel` ne montre que ceux de la partie
   choisie (`partOf(onglet)`, sélecteur `partSelHTML`, `data-part`).
 - **Preuve** (Parts 3, 4, 7) : chaque question de la banque porte `ev`, extraits exacts qui donnent la réponse
