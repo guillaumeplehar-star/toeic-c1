@@ -430,10 +430,11 @@ def main():
             print("\n— examens blancs")
             for page, t in ((a, 1000), (b, 2000)):
                 page.evaluate("""t => { state.mocks.unshift({ at: Date.now() - t, format: 'half', parts: {}, L: { score: 400 }, R: { score: 380 },
-                  total: 780, readMs: 0, ...(t > 1500 ? { exam: 1 } : {}) }); save(); }""", t)
+                  total: 780, readMs: 0, ...(t > 1500 ? { exam: 1, partMs: { p5: 6e5, p6: 5e5, p7: 3e6 } } : {}) }); save(); }""", t)
             check(not sync_now(a) and not sync_now(b) and not sync_now(a), "échanges réussis")
             check(len(state(a)["mocks"]) == 2 and len(state(b)["mocks"]) == 2, "les examens blancs des deux appareils sont gardés")
             check([m.get("exam") for m in state(a)["mocks"]] == [None, 1], "un examen réservé garde son numéro sur l'autre appareil")
+            check(state(a)["mocks"][1].get("partMs") == {"p5": 600000, "p6": 500000, "p7": 3000000}, "et son temps de lecture par partie")
 
             print("\n— mes mots")
             card = """([id, en, fr, at]) => { state.mine[id] = { en, fr, ex: "", exfr: "", note: "", at: Date.now() + at }; save(); buildOrder(); }"""

@@ -358,6 +358,7 @@ details.more summary{color:var(--accent);cursor:pointer;font-size:calc(15px * va
 .brow .bt{grid-column:1 / -1;height:10px;border-radius:5px;background:var(--bg);position:relative;overflow:hidden;border:1px solid var(--rule)}
 .brow .bt i{position:absolute;left:0;top:0;bottom:0;background:var(--bar)}
 .brow .bt i.good{background:var(--ok)}
+.brow .bt i.over{background:var(--warn)}
 .brow .bt u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.55;text-decoration:none}
 .brow .v{color:var(--pencil);font-variant-numeric:tabular-nums}
 .plan{padding:4px 16px}
@@ -544,7 +545,7 @@ try { applyLook((JSON.parse(localStorage.getItem("cap945.v1") || "{}") || {}).se
 
 <script>
 "use strict";
-const BUILD = "14 décembre 2026 à 13 h 59";
+const BUILD = "18 décembre 2026 à 15 h 28";
 
 /* ---------- constants ---------- */
 const KEY = "cap945.v1";                           // the state (progress and settings), never renamed
@@ -692,6 +693,7 @@ function cleanRun(r) {
   if (!runShape(r)) return null;
   if (r.mode !== "exam") r.mode = "train";
   if (r.left != null && !(Number.isFinite(r.left) && r.left >= 0)) r.left = null;
+  if (r.el != null && !(Number.isFinite(r.el) && r.el >= 0)) delete r.el;
   return r;
 }
 function cleanDicRun(r) {                          // a dictation under way: {ids, i, ans [{id, typed, pct, ok, plays}], start, tag}
@@ -743,7 +745,10 @@ function normalizeState(s) {
   st.mocks = Array.isArray(s.mocks) ? s.mocks.filter(m => isObj(m) && isObj(m.L) && isObj(m.R)).slice(0, MOCKS_MAX) : [];
   st.mock = isObj(s.mock) && Array.isArray(s.mock.stages) && s.mock.stages.length && Number.isInteger(s.mock.stage)
     && Array.isArray(s.mock.res) && MOCK_FORMATS[s.mock.format] ? s.mock : null;
-  for (const m of [...st.mocks, st.mock]) if (m && m.exam != null && !Number.isInteger(m.exam)) delete m.exam;
+  for (const m of [...st.mocks, st.mock]) {
+    if (m && m.exam != null && !Number.isInteger(m.exam)) delete m.exam;
+    if (m && m.partMs != null && !(isObj(m.partMs) && Object.values(m.partMs).every(v => Number.isFinite(v) && v >= 0))) delete m.partMs;
+  }
   st.mine = cleanMine(s.mine);
   for (const [id, c] of Object.entries(st.words)) {
     if (!isObj(c) || !Number.isInteger(c.b) || (st.mine[id] && st.mine[id].del)) { delete st.words[id]; continue; }
@@ -1651,7 +1656,8 @@ function onMine(e) {
 // Question record (absent = never asked): {r answers, ok right, l wrong, f 1 if right the first time, s the day of that
 // first answer (firstDay), e step in the mistakes notebook (0: out, 1…: after a mistake), d day it comes back, t day of
 // the last answer, ms its time, a its choice}.
-// Series: {mode "train"|"exam", tag, ids, i current, ans [{id, c choice (-1 none), ok, ms}], start, left (reading exam, ms)}.
+// Series: {mode "train"|"exam", tag, ids, i current, ans [{id, c choice (-1 none), ok, ms}], start, left (reading exam, ms),
+// el (reading parts: ms already spent on the question or set on screen before a pause, keepTime)}.
 // By sets (Parts 3, 4, 6, 7): ids are set ids, ans holds one array of answers per set, sel the choices on screen.
 const live = {};                                   // what is on screen: timers, voices, the results of the last series
 for (const k in KINDS) live[k] = {};
@@ -1857,6 +1863,12 @@ function avgTime(kind) {                           // seconds per question over 
   for (let d = today - 6; d <= today; d++) { const L = state.log[d]; if (L && L[kind] && L[kind + "ms"]) { n += L[kind]; ms += L[kind + "ms"]; } }
   return n ? Math.round(ms / n / 1000) : null;
 }
+function readSpeed() {                            // Part 7: words per minute over the last 7 days (days before p7w: left out)
+  const today = dayNum();
+  let w = 0, ms = 0;
+  for (let d = today - 6; d <= today; d++) { const L = state.log[d]; if (L && L.p7w && L.p7ms) { w += L.p7w; ms += L.p7ms; } }
+  return ms ? perMin(w, ms) : null;
+}
 function startRun(kind, o = {}) {                  // o: {tag, size, plan} from the plan of the day, {tag, size, only} from a rule sheet
   const S = state.settings, K = KINDS[kind], tag = o.tag != null ? o.tag : S[kind + "Tag"];
   const ids = pickSeries(kind, o.size || S[kind + "Size"], tag, o.only);
@@ -1879,14 +1891,22 @@ function stopTimers(kind) {
   clearInterval(L.tick); clearTimeout(L.window); clearTimeout(L.after); clearTimeout(L.pre);
   L.tick = L.window = L.after = L.pre = 0;
 }
+function keepTime(kind) {                         // reading parts: the time spent on the question or set on screen, kept once
+  const run = state.runs[kind], L = live[kind];
+  if (!run || L.i !== run.i || !L.shownAt || answered(kind) || kind === "p2" || KINDS[kind].listen) return false;
+  run.el = Date.now() - L.shownAt;                 // the next show starts its clock from there
+  L.i = -1;
+  return true;
+}
 function showQuestion(kind) {
   const run = state.runs[kind], q = curQ(kind);
   if (!run) { renderHome(kind); return; }
   if (!q) { finish(kind, "end"); return; }
   if (run.mode === "exam" && answered(kind)) { next(kind); return; }   // answered just before a reload
   stopTimers(kind);
+  keepTime(kind);
   const now = Date.now();
-  const L = live[kind] = { on: true, shownAt: now, resumedAt: now, heardAt: 0, V: kind === "p2" ? voicePair() : null };
+  const L = live[kind] = { on: true, shownAt: now - (run.el || 0), resumedAt: now, heardAt: 0, i: run.i, V: kind === "p2" ? voicePair() : null };
   panel(kind, "run");
   const n = run.ids.length, done = answered(kind);
   $(`#${kind}-pos`).textContent = `${run.mock ? "Examen blanc" : run.mode === "exam" ? "Examen" : "Entraînement"} · question ${run.i + 1} sur ${n}`;
@@ -2079,7 +2099,7 @@ function next(kind) {
   const run = state.runs[kind];
   if (!run || !answered(kind)) return;
   run.i++;
-  delete run.sel; delete run.pv;
+  delete run.sel; delete run.pv; delete run.el;
   if (run.i >= run.ids.length) { finish(kind, "end"); return; }
   save();
   show(kind);
@@ -2102,7 +2122,9 @@ function suspend(kind) {                           // leaving the tab or the app
   if (kind === "dic") { if (live.dic.on) { speech.stop(); if (live.dic.playing) dicIdle(); } return; }   // speech.stop drops the end of dicPlay
   const run = state.runs[kind], L = live[kind];
   if (!run || !L.on) return;
+  const kept = keepTime(kind);
   if (run.mode === "exam" && run.left != null && !answered(kind) && L.tick) { run.left = Math.max(0, remaining(kind)); save(); }
+  else if (kept) store();
   stopTimers(kind);
   if (kind === "p2" || KINDS[kind].listen) speech.stop();
 }
@@ -2123,6 +2145,7 @@ function doneHTML(kind, run, why, embedded) {         // embedded: inside the re
       h += `<p class="small" style="text-align:center">${avg}${NB}s par question en moyenne (objectif${NB}: ${pace}${NB}s)</p>`;
     }
   }
+  if (kind === "p7") h += speedHTML(run.ans);
   const pv = answers.filter(a => a.pv != null);    // « Trouver la preuve »
   if (pv.length) h += `<p class="small" style="text-align:center">Preuves trouvées${NB}: ${pv.filter(a => a.pv).length} sur ${pv.length}</p>`;
   const by = {};
@@ -2155,6 +2178,40 @@ function doneBtns(run) {
     `<div class="row" style="margin-top:18px"><button type="button" class="btn" data-act="home">Terminer</button>` +
     `<button type="button" class="btn${nx == null ? " primary" : ""}" data-act="again">Nouvelle série</button>` +
     (nx != null ? planBtnHTML(nx) : "") + `</div>`;
+}
+// reading speed (Part 7): the words of a set's documents (titles, texts, tables, without the [1] marks of the insertion
+// questions) per minute spent on the set, its questions included; the target: one minute per question (P7_SECONDS)
+const wordsIn = x => (String(x == null ? "" : x).replace(/\[\d+\]/g, " ").match(/[A-Za-z0-9]\S*/g) || []).length;
+function setWords(set) {
+  if (set.words == null) set.words = set.docs.reduce((n, d) => n + wordsIn(d.title) + wordsIn(d.text) + (isObj(d.table) ?
+    wordsIn(d.table.title) + (Array.isArray(d.table.rows) ? d.table.rows.flat().reduce((m, c) => m + wordsIn(c), 0) : 0) : 0), 0);
+  return set.words;
+}
+const perMin = (words, ms) => ms > 0 ? Math.round(words * 60000 / ms) : 0;
+function speedRows(ans) {                          // the sets answered (one array of answers each, their ms: the set's time shared out)
+  return ans.map((a, i) => {
+    const q = Array.isArray(a) && a.length ? QBYID.get(a[0].id) : null, set = q && SBYID.get(q.set);
+    const ms = set ? a.reduce((t, x) => t + (Number(x.ms) || 0), 0) : 0;
+    return ms > 0 && { n: i + 1, set, ms, target: set.qs.length * P7_SECONDS * 1000, words: setWords(set) };
+  }).filter(Boolean);
+}
+function speedLine(rows) {
+  const W = rows.reduce((t, r) => t + r.words, 0);
+  return `${perMin(W, rows.reduce((t, r) => t + r.ms, 0))} mots par minute en moyenne${NB}; il en faut ${perMin(W, rows.reduce((t, r) => t + r.target, 0))} pour tenir une minute par question.`;
+}
+function speedHTML(ans) {                          // the slowest sets against their target first
+  const rows = speedRows(ans).sort((a, b) => b.ms / b.target - a.ms / a.target);
+  if (!rows.length) return "";
+  return `<h3>Vitesse de lecture</h3><p class="small">${speedLine(rows)}</p><div class="bars">` +
+    rows.map(r => timeBarHTML(`Lot ${r.n} · ${r.set.docs.map(d => d.kind).filter(Boolean).join(" + ") || "document"} · ${perMin(r.words, r.ms)} mots/min`, r.ms, r.target)).join("") +
+    `</div><p class="hint">Mots des documents par minute passée sur le lot, questions comprises. Temps passé et objectif (le trait)${NB}: ` +
+    `une minute par question. Les lots les plus lents d’abord.</p>`;
+}
+function timeBarHTML(label, ms, target, value) {   // a time against its target: the mark at two thirds, the bar up to 1.5 × the target
+  target = Math.max(1000, target);
+  return `<div class="brow"><span>${esc(label)}</span><span class="v">${value || clock(ms) + " / " + clock(target)}</span>` +
+    `<span class="bt"><i class="${ms <= target ? "good" : "over"}" style="width:${Math.min(100, Math.round(100 * ms / (1.5 * target)))}%"></i>` +
+    `<u style="left:${Math.round(100 / 1.5)}%"></u></span></div>`;
 }
 function barHTML(label, ok, n) {
   const p = pct(ok, n);
@@ -2373,8 +2430,9 @@ function showSet(kind) {
   if (run.mode === "exam" && answered(kind)) { next(kind); return; }   // validated just before a reload
   stopTimers(kind);
   if (K.listen) speech.stop();
+  keepTime(kind);
   const now = Date.now(), done = answered(kind);
-  const L = live[kind] = { on: true, shownAt: now, resumedAt: now, heardAt: 0, cast: K.listen ? castVoices(set.speakers) : null };
+  const L = live[kind] = { on: true, shownAt: now - (run.el || 0), resumedAt: now, heardAt: 0, i: run.i, cast: K.listen ? castVoices(set.speakers) : null };
   if (!Array.isArray(run.sel) || run.sel.length !== set.qs.length) run.sel = set.qs.map(() => -1);
   if (kind === "p7" && run.mode === "train" && !run.mock && state.settings.proofFind && !done &&
     !(Array.isArray(run.pv) && run.pv.length === set.qs.length && run.pv.every(k => typeof k === "string" && /^[\w.]*$/.test(k))))
@@ -2471,6 +2529,7 @@ function checkSet(kind, last) {                    // last: the exam's time is o
   const ms = total / set.qs.length;
   const fnd = finding(kind) ? set.qs.map(q => evEls($(`#${kind}-run`), q).map(el => el.dataset.u)) : null;
   logAdd(kind + "lots");                           // the sets of the day, for the plan
+  if (kind === "p7") logAdd("p7w", setWords(set)); // and the words of their documents, for the reading speed
   run.ans.push(set.qs.map((q, i) => {
     const c = Number.isInteger(run.sel && run.sel[i]) ? run.sel[i] : -1, ok = c === q.ans;
     recordAnswer(q, ok, ms, c);
@@ -2626,7 +2685,7 @@ function onSetKey(kind, e, k, go) {
 // Its questions come from the bank, or from a reserved test (EXAMS): files of their own (examen: n in banque.json), whose
 // questions appear nowhere else. An entry of state.mocks then has exam: n, and again: 1 when it was not the first time.
 // state.mock: {format, exam, stages [{kind, ids}], stage, res [{kind, ids, ans, why}], start, leftR (ms of reading time left),
-// saved {kind: a series set aside until the end}}. Each stage is an exam series of its part, marked mock: finish()
+// partMs {kind: ms of reading time spent on it}, saved {kind: a series set aside until the end}}. Each stage is an exam series of its part, marked mock: finish()
 // hands it to mockNext instead of showing its results. state.mocks: the finished ones, the latest first.
 let mockDone = null;                               // the mock test just finished, for its results screen
 function scaled(table, ratio) {                    // piecewise linear, rounded to 5 like the test's scores
@@ -2706,7 +2765,11 @@ function startStage() {
 function mockNext(kind, run, why) {
   const M = state.mock;
   M.res.push({ kind, ids: run.ids, ans: run.ans, why });
-  if (KINDS[kind].tab === "lecture") M.leftR = why === "time" ? 0 : Math.max(0, run.left == null ? M.leftR : run.left);
+  if (KINDS[kind].tab === "lecture") {
+    const left = why === "time" ? 0 : Math.max(0, run.left == null ? M.leftR : run.left);
+    M.partMs = { ...M.partMs, [kind]: ((M.partMs || {})[kind] || 0) + Math.max(0, M.leftR - left) };
+    M.leftR = left;
+  }
   live[kind] = {};
   M.stage++;
   while (M.stage < M.stages.length && KINDS[M.stages[M.stage].kind].tab === "lecture" && M.leftR <= 0) {
@@ -2740,7 +2803,8 @@ function mockScore(parts) {
 }
 function mockFinish() {
   const M = state.mock, F = MOCK_FORMATS[M.format], parts = mockCounts(M.res);
-  const entry = { at: Date.now(), format: M.format, ...(M.exam ? { exam: M.exam } : {}), ...(M.exam && examEntry(M.exam) ? { again: 1 } : {}), parts, ...mockScore(parts), readMs: F.reading ? F.reading * 60000 - M.leftR : 0 };
+  const entry = { at: Date.now(), format: M.format, ...(M.exam ? { exam: M.exam } : {}), ...(M.exam && examEntry(M.exam) ? { again: 1 } : {}), parts, ...mockScore(parts), readMs: F.reading ? F.reading * 60000 - M.leftR : 0,
+    ...(F.reading && M.partMs ? { partMs: M.partMs } : {}) };
   state.mocks.unshift(entry);
   if (state.mocks.length > MOCKS_MAX) state.mocks.length = MOCKS_MAX;
   for (const [k, r] of Object.entries(M.saved || {})) if (!state.runs[k]) state.runs[k] = r;
@@ -2796,12 +2860,9 @@ function mockResultsHTML(entry, M) {
   h += sectionBars(entry.L, entry.R, x => ` · ${x.ok} sur ${x.n}`);
   h += `<p class="hint">Objectif C1${NB}: écoute 490, lecture 455 (945 en tout). Estimation indicative${NB}: ETS ne publie pas ses tables de conversion, ` +
     `et la Part 1 (photos), absente de l’appli, est comptée comme le reste de ton écoute.</p>`;
-  if (MOCK_FORMATS[entry.format].reading) {
-    const m = Math.round(entry.readMs / 60000);
-    h += `<p class="small">Temps de lecture${NB}: ${m < 1 ? "moins d’une minute" : plural(m, "minute", "minutes")} sur ${MOCK_FORMATS[entry.format].reading}.</p>`;
-  }
   h += `<h3>Par partie</h3><div class="bars">` + Object.keys(KINDS).sort().filter(k => entry.parts[k])
     .map(k => barHTML(`${KINDS[k].nom} · ${KINDS[k].titre}`, entry.parts[k][1], entry.parts[k][0])).join("") + `</div>`;
+  h += readTimeHTML(entry, M);
   if (M) {
     h += `<h3>Corrections</h3>` + M.res.map(r => {
       const n = (entry.parts[r.kind] || [0, 0]);
@@ -2810,6 +2871,20 @@ function mockResultsHTML(entry, M) {
     }).join("");
   }
   return h + `<div class="row" style="margin-top:18px"><button type="button" class="btn primary" data-act="mock-close">Terminer</button></div>`;
+}
+function readTimeHTML(entry, M) {                 // the reading time, part by part against its target (entries from before: in all)
+  const F = MOCK_FORMATS[entry.format];
+  if (!F.reading) return "";
+  const m = Math.round(entry.readMs / 60000), all = `${m < 1 ? "moins d’une minute" : plural(m, "minute", "minutes")} sur ${F.reading}`;
+  if (!entry.partMs) return `<p class="small">Temps de lecture${NB}: ${all}.</p>`;
+  const kinds = TAB_KINDS.lecture.filter(k => entry.parts[k]);
+  let h = `<h3>Temps de lecture</h3><p class="small">En tout${NB}: ${all}.</p><div class="bars">` + kinds.map(k => {
+    const ms = entry.partMs[k] || 0;
+    return timeBarHTML(`${KINDS[k].nom} · ${KINDS[k].titre}`, ms, entry.parts[k][0] * KINDS[k].pace * 1000, ms ? "" : "pas eu le temps");
+  }).join("") + `</div>`;
+  const rows = M ? speedRows((M.res.find(r => r.kind === "p7") || { ans: [] }).ans) : [];
+  if (rows.length) h += `<p class="small">Part 7${NB}: ${speedLine(rows)} Le détail par lot est dans les corrections de la Part 7.</p>`;
+  return h + `<p class="hint">Temps passé et objectif (le trait)${NB}: ` + kinds.map(k => `${KINDS[k].pace}${NB}s par question en ${KINDS[k].nom}`).join(", ") + `.</p>`;
 }
 function mockHistoryHTML() {
   if (!state.mocks.length) return "";
@@ -3017,11 +3092,12 @@ function renderProgress() {
 
   // questions
   for (const kind of [...TAB_KINDS.ecoute, ...TAB_KINDS.lecture, ...TAB_EXTRAS.lecture]) {
-    const K = KINDS[kind], tags = K.tags, st = qStats(pool(kind)), avg = avgTime(kind);
+    const K = KINDS[kind], tags = K.tags, st = qStats(pool(kind)), avg = avgTime(kind), sp = kind === "p7" ? readSpeed() : null;
     if (!st.total) continue;
     h += `<h2>${K.tab === "lecture" ? "Lecture" : "Écoute"} · ${K.nom}</h2><div class="stats"><span><b>${st.seen}</b> sur ${st.total} faites</span>` +
       (st.seen ? `<span><b>${pct(st.first, st.seen)}${NB}%</b> au premier essai</span>` : "") +
       (avg ? `<span><b>${avg}${NB}s</b> par question (7 jours)</span>` : "") +
+      (sp ? `<span><b>${sp}</b> mots par minute (7 jours)</span>` : "") +
       `<span><b>${st.errs}</b> dans le carnet d’erreurs</span></div>`;
     if (st.seen) {
       h += `<div class="bars">` + Object.keys(tags).filter(t => st.tags[t] && st.tags[t].n)

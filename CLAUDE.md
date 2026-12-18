@@ -73,11 +73,13 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `{r réponses, ok, l, f 1 si réussie au premier essai, s jour de cette première réponse (`firstDay`), e étape du carnet (0 dehors), d jour de retour, t, ms, a choix}`.
   `lists[id] = {on}` (thème activé ou non par l’utilisateur ; sinon `actif` de banque.json). `log[jour] = {n nouveaux
   mots, r révisions, <partie> questions, <partie>ok, <partie>ms (lecture), <partie>lots (lots corrigés : Parts 3, 4, 6,
-  7), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
+  7), p7w (mots des documents de ces lots de Part 7 : `readSpeed`), dic, plan (plan du jour fini)}`. `plan` : plan du jour, propre à l’appareil (hors de `SHARED`, gardé par
   `applyDoc`), `{day, items [{k "mots" ou partie, tag, n, why}], done}` (`cleanPlan` : `done[i]` va avec `items[i]`, retirés ensemble). `mine[id]` : un mot de l’utilisateur `{en, fr, ex ({mot} marqué), exfr, note, at (dernier changement, ms)}`, ou `{at, del: 1}` une fois supprimé
   (gardé un an, pour que la fusion ne le fasse pas revenir) ; nettoyé par `cleanMine` (longueurs `MINE_MAX`). `seq` : compteur de notes de vocabulaire. `runs.p5` / `runs.p2` :
-  série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms)}`,
-  enregistrée à chaque réponse. `normalizeState` nettoie tout (sauvegardes importées comprises).
+  série en cours `{mode, tag, ids, i, ans [{id, c (-1 sans réponse), ok, ms}], start, left (Part 5 examen, ms), el}`,
+  enregistrée à chaque réponse. `el` (parties de lecture) : ms déjà passées sur la question ou le lot à l’écran avant une
+  pause ; `keepTime(kind)` l’écrit (dans `suspend`, et dans `show` si l’item à l’écran, `live[kind].i`, n’a pas été
+  suspendu), `show` repart de `shownAt = now - el`, `next` l’efface. `normalizeState` nettoie tout (sauvegardes importées comprises).
 - **Identifiants** : mot = `<id du fichier>:<anglais>` (`#2` pour un doublon dans le même fichier) ; mot de l’utilisateur =
   `m-…` (l’heure et cinq caractères au hasard) ; question = colonne `id` (`5a-001`, `2c-042`). `mine` est l’id réservé de la
   liste « Mes mots » : aucun fichier de la banque ne peut le prendre. **Ne jamais les changer** : la progression y est attachée. Pour un format qui
@@ -111,7 +113,7 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   `showQuestion` (une question déjà répondue revient corrigée, jamais posée deux fois), `choose`, `recordAnswer`
   (carnet : × → `e = 1`, `d` = demain ; √ dans le carnet → 7 puis 30 jours, puis sortie), `showFeedback`, `next`,
   `finish(kind, why)` (`end`, `stop`, `time`) → `doneHTML`, `suspend` (onglet quitté ou appli en arrière-plan :
-  chronomètre arrêté, voix coupée ; au retour `showQuestion`). `live[kind]` : ce qui est à l’écran (minuteries,
+  chronomètre arrêté, voix coupée, temps passé gardé dans `run.el` ; au retour `showQuestion`). `live[kind]` : ce qui est à l’écran (minuteries,
   voix de l’item, `done` = résultats de la dernière série). Panneaux `#p5-home`/`#p5-run`/`#p5-done` (`panel`) ; ceux
   de série de `p5`, `fm`, `rf` et `co` sont écrits par `soloRunHTML` au démarrage (`bind`). `tabOf(kind)`, `setPart(kind)`
   (partie montrée dans son onglet), `openPart(kind, on)`. Accueil : `chipsHTML` (filtres), `segHTML`, `dropAskHTML`
@@ -141,7 +143,11 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   d’office), `checkSet(kind, last)` (enregistre chaque question ; `last` : temps de l’examen écoulé),
   `showSetFeedback` (transcription `transcriptLinesHTML`, traductions), `onSetClick`, `onSetKey`. Un seul moteur pour
   les deux sortes de parties : `show(kind)`, `tick(kind)` (chronomètre), `next`, `finish`, `suspend`, `doneHTML`
-  (réponses aplaties, `setErrTitle`). Panneaux `#pN-home/run/done` ; `panel` ne montre que ceux de la partie
+  (réponses aplaties, `setErrTitle` ; Part 7 : `speedHTML(run.ans)`). Vitesse de lecture (Part 7) : `wordsIn`, `setWords(set)`
+  (mots des titres, textes sans les marques [1], tableaux ; gardé dans `set.words`), `perMin`, `speedRows(ans)` (un lot
+  par tableau de réponses : `{n rang, set, ms somme des ms de ses questions, target P7_SECONDS × questions, words}`),
+  `speedLine`, `speedHTML` (lots les plus lents d’abord), `timeBarHTML(label, ms, target, value)` (trait à 2/3,
+  barre jusqu’à 1,5 × l’objectif, `.bt i.good` ou `.bt i.over` en `--warn`) ; `checkSet` ajoute `log.p7w`. Panneaux `#pN-home/run/done` ; `panel` ne montre que ceux de la partie
   choisie (`partOf(onglet)`, sélecteur `partSelHTML`, `data-part`).
 - **Preuve** (Parts 3, 4, 7) : chaque question de la banque porte `ev`, extraits exacts qui donnent la réponse
   (`addSet` garde les chaînes non vides). Les textes sont découpés en unités `.u[data-u]` : `unitsOf` (phrases ; Mr.,
@@ -192,12 +198,14 @@ py outils\version_appli.py       # après une modification de index.html, sw.js,
   jour compte leurs réponses (`estimator`). **Ne jamais reprendre leurs questions dans une série, ni changer un examen publié.**
 - **Examens blancs** (onglet `#view-examen`, `renderExam`) : `MOCK_FORMATS` (`full`, `half`, `listen`, `read` :
   nombre de questions ou de lots par partie, `p7s` questions de documents simples, `p7m` lots doubles et triples,
-  `reading` minutes de lecture). `state.mock` `{format, stages [{kind, ids}], stage, res, leftR, saved}` : chaque
+  `reading` minutes de lecture). `state.mock` `{format, stages [{kind, ids}], stage, res, leftR, partMs {pN: ms de lecture passées}, saved}` : chaque
   étape est une série `exam` de sa partie marquée `mock` (`startStage`, qui met de côté dans `saved` une série en
   cours de la même partie) ; `finish` la passe à `mockNext` (temps de lecture restant transmis d’une partie à
   l’autre ; plus de temps : les parties suivantes comptent sans réponse) ; `mockFinish` → `state.mocks` (50 au plus,
-  `{at, format, parts {pN: [questions, justes]}, L, R {n, ok, score}, total, readMs}`), `mockDone` pour l’écran de
-  résultats (`mockResultsHTML`, corrections par `doneHTML(…, embedded)`). `mockPick` : jamais vues d’abord, puis les plus
+  `{at, format, parts {pN: [questions, justes]}, L, R {n, ok, score}, total, readMs, partMs}` ; `partMs` absent avant
+  le temps par partie : le total seul), `mockDone` pour l’écran de résultats (`mockResultsHTML`, `readTimeHTML` : temps
+  de chaque partie de lecture face à `parts[k][0] × pace`, vitesse en Part 7 d’après `M.res` ; corrections par
+  `doneHTML(…, embedded)`). `mockPick` : jamais vues d’abord, puis les plus
   anciennes. `stopRun` : « Pause » pendant un examen (`suspend`, retour à l’onglet Examen), `mockResume`, `mockDrop`.
   Score : `scaled(SCALE_L|SCALE_R, taux)` (interpolation, arrondi à 5, de 5 à 495 ; estimation, ETS ne publie pas ses
   tables), `cefr(CEFR_L|CEFR_R, score)` (seuils ETS : C1 = 490 en écoute, 455 en lecture).

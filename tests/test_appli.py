@@ -8,6 +8,7 @@ Captures d'écran dans tests/sortie/captures.
 """
 import json
 import os
+import re
 
 from playwright.sync_api import sync_playwright
 
@@ -574,6 +575,42 @@ def listening_exam(browser, url, errors):
     ctx.close()
 
 
+def reading_time(page, errors):
+    print("\n— temps de lecture")
+    n = page.evaluate("""() => setWords({ docs: [{ title: "A b", text: "One [1] two $450 — e-mail.", table: { title: "T", rows: [["x y", "z"], ["w", ""]] } }] })""")
+    check(n == 11, "mots d'un document : titre, texte sans les [1], tableau", n)
+    page.click('.tab[data-view="lecture"]')
+    page.click('#p5-home [data-part="p7"]')
+    page.click('#p7-home [data-act="start"]')
+    page.wait_for_timeout(1200)
+    page.click('.tab[data-view="mots"]')
+    el = page.evaluate("() => state.runs.p7.el")
+    check(el is not None and 1100 <= el < 3000, "une pause garde le temps passé sur le lot", el)
+    page.wait_for_timeout(3000)
+    page.click('.tab[data-view="lecture"]')
+    check(page.is_visible("#p7-run") and int(page.inner_text("#p7-clock").split(":")[1]) >= 1, "le chrono repart de là", page.inner_text("#p7-clock"))
+    words = page.evaluate("() => setWords(curSet('p7'))")
+    w0 = page.evaluate("() => (state.log[dayNum()] || {}).p7w || 0")
+    answer_current(page, "p7")
+    ms = page.evaluate("() => state.runs.p7.ans[0].reduce((t, a) => t + a.ms, 0)")
+    check(1100 <= ms < 3500, "le temps du lot : avant et après la pause, pas pendant", ms)
+    check(page.evaluate("() => state.log[dayNum()].p7w") == w0 + words, "les mots du lot comptent pour la vitesse du jour")
+    page.click('#p7-run [data-act="next"]')
+    check(page.evaluate("() => state.runs.p7.el") is None, "puis le temps gardé s'efface")
+    answer_current(page, "p7")
+    page.click('#p7-run [data-act="next"]')
+    text = nb(page.inner_text("#p7-done"))
+    check("Vitesse de lecture" in text and text.count("mots/min") == 2 and "mots par minute en moyenne" in text
+          and page.locator("#p7-done .brow", has_text="mots/min").count() == 2, "bilan : la vitesse de chaque lot", text[:900])
+    first = page.evaluate("""() => { const r = speedRows(live.p7.done.run.ans); return r.map(x => x.ms / x.target); }""")
+    lots = [t for t in text.split("\n") if t.startswith("Lot ")]
+    check(len(lots) == 2 and (first[0] >= first[1]) == lots[0].startswith("Lot 1"), "les lots les plus lents d'abord", (lots, first))
+    shot(page, "p7-vitesse", full=True)
+    page.click('#p7-done [data-act="home"]')
+    page.click('.tab[data-view="progres"]')
+    check("mots par minute (7 jours)" in nb(page.inner_text("#view-progres")), "Progrès : vitesse de lecture en Part 7")
+
+
 def answer_current(page, kind):
     """Répond juste à la question ou au lot à l'écran (mode examen : passe ensuite tout seul)."""
     if kind in ("p2", "p5", "fm", "rf"):
@@ -620,6 +657,13 @@ def mock_reading(page, errors):
     check(page.evaluate("() => current") == "examen" and "495" in text and "C1" in text, "résultat : 495 en lecture, niveau C1", text[:160])
     m = page.evaluate("() => state.mocks[0]")
     check(m["R"]["ok"] == m["R"]["n"] and m["total"] is None and m["format"] == "read", "examen enregistré (lecture seule, pas de total)", m)
+    pm = m.get("partMs") or {}
+    check(sorted(pm) == ["p5", "p6", "p7"] and abs(sum(pm.values()) - m["readMs"]) < 5, "temps de lecture de chaque partie, leur somme fait le total", (pm, m["readMs"]))
+    times = [t for t in page.locator("#view-examen .brow .v").all_inner_texts() if re.fullmatch(r"\d+:\d\d / \d+:\d\d", t.strip())]
+    check(len(times) >= 3 and "Part 7 : " in text and "mots par minute" in text and "pour tenir une minute par question" in text,
+          "résultat : temps de chaque partie face à son objectif, vitesse en Part 7", (times, text[:400]))
+    page.locator("#view-examen details.more summary", has_text="Part 7").click()
+    check("Vitesse de lecture" in page.inner_text("#view-examen"), "le détail par lot dans les corrections de la Part 7")
     shot(page, "examen-resultat")
     page.click('#view-examen [data-act="mock-close"]')
     check("Tes examens blancs" in page.inner_text("#view-examen"), "l'examen apparaît dans l'historique")
@@ -632,6 +676,8 @@ def mock_reading(page, errors):
     m = page.evaluate("() => state.mocks[0]")
     total_q = page.evaluate("() => P5.length + QS.p6.length + QS.p7.length")
     check(m["R"]["n"] == total_q and m["R"]["ok"] == 1, "temps écoulé : tout ce qui reste compte faux", (m["R"], total_q))
+    check(nb(page.inner_text("#view-examen")).count("pas eu le temps") == 2 and set(m["partMs"]) == {"p5"},
+          "temps écoulé : Parts 6 et 7 sans temps", m.get("partMs"))
     page.click('#view-examen [data-act="mock-close"]')
 
 
@@ -1599,6 +1645,7 @@ def main():
         voice_choice(browser, url, errors)
         on_new_page(browser, url, errors, plan_after_words)
         on_new_page(browser, url, errors, own_words)
+        on_new_page(browser, url, errors, reading_time)
 
         print("\n— sans voix")
         ctx, page = new_page(browser, errors, voices=[])

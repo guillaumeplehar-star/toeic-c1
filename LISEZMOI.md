@@ -88,7 +88,8 @@ réussis. Les erreurs du jour passent en premier dans les séries, pour la moiti
 reste des questions jamais vues.
 
 Une série en cours est gardée : si l’appli se ferme, tu la reprends depuis l’onglet. Le chronomètre s’arrête
-quand l’appli passe en arrière-plan.
+quand l’appli passe en arrière-plan ou que tu changes d’onglet, et repart d’où il en était : le temps déjà passé sur
+la question ou le lot compte toujours.
 
 ## 3 bis. Lecture : familles de mots, reformulations et collocations
 
@@ -160,6 +161,10 @@ toutes leurs questions. Tu réponds aux questions dans l’ordre que tu veux, pu
     réponse. Elle se souligne avec le numéro de la question ; la toucher de nouveau l’enlève. Après Valider, la
     correction dit si ta preuve était la bonne, et le bilan compte les preuves trouvées. La preuve ne change pas
     le score.
+  - **Vitesse de lecture** : le bilan de la série donne, pour chaque lot, le temps passé face à l’objectif (une
+    minute par question : le trait sur la barre ; orange au-delà) et ta vitesse en mots par minute, les mots des
+    documents comptés sur tout le temps passé sur le lot, questions comprises. Les lots les plus lents viennent
+    d’abord, avec leurs documents (« Lot 2 · e-mail + formulaire ») : tu vois quelle sorte de texte te ralentit.
 
 En examen, les Parts 6 et 7 ont un seul chronomètre pour toute la série ; quand il arrive à zéro, ce qui est coché
 sur le lot en cours compte, et les lots restants comptent comme faux. Les questions ratées entrent au carnet
@@ -220,7 +225,10 @@ faux. **Pause** (en haut à droite) arrête le
 chronomètre et ramène à l’onglet Examen, d’où tu reprends ou abandonnes.
 
 Le résultat donne le score de chaque section, ton niveau (objectif C1 : écoute 490, lecture 455, soit 945), la
-réussite par partie, le temps de lecture utilisé et toutes les corrections. C’est une **estimation** : ETS ne publie
+réussite par partie, puis le **temps de lecture** : le total, et le temps passé sur chaque partie face à son objectif
+(20 secondes par question en Part 5, 40 en Part 6, une minute en Part 7 : environ 10, 11 et 54 minutes pour un examen
+complet), avec ta vitesse en mots par minute en Part 7 ; enfin toutes les corrections, dont, en Part 7, la vitesse de
+chaque lot. C’est une **estimation** : ETS ne publie
 pas ses tables de conversion (elles changent à chaque session), et la Part 1, absente de l’appli, est comptée comme
 le reste de ton écoute. L’historique de tes examens est dans l’onglet Examen, et la courbe des scores dans Progrès.
 
@@ -260,8 +268,8 @@ Puis :
 - ton **score estimé aujourd’hui** et sa courbe (voir plus bas), puis la courbe des scores de tes examens blancs ;
 - les mots vus, leur répartition dans les seaux, ton rythme de nouveaux mots et le rythme qu’il faudrait pour avoir
   tout vu un mois avant l’examen ;
-- pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen en Part 5, le carnet
-  d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
+- pour chaque partie : les questions faites, la réussite au premier essai, le temps moyen par question en lecture
+  (et ta vitesse en mots par minute en Part 7) sur les 7 derniers jours, le carnet d’erreurs et la réussite par compétence ou par type de question. La plus faible est en haut ; un trait marque le
   repère C1 (95 % de réussite, ce qu’il faut pour 945 points environ : une estimation, ETS ne publie pas sa table de
   conversion), et la barre devient verte quand il est atteint ;
 - **Les règles à relire**, sous la Part 5 : dans ta compétence la plus faible, les fiches des règles que tu rates le plus ;
