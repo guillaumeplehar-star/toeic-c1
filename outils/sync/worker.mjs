@@ -13,6 +13,12 @@
 // code et EAR_MIN minutes d'écoute pour tout le serveur (variables du Worker, 300 et 150 par défaut : l'offre gratuite donne
 // 10 000 « neurons » par jour, environ 214 minutes de Whisper). Rien n'est gardé, sauf le nombre d'appels et de secondes du jour.
 //
+// La correction en ligne (un bouton de l'appli, jamais d'elle-même) : une réponse écrite, ou dite puis écrite par Whisper, et sa
+// consigne passent par un modèle de langue de Workers AI (FIX_MODEL ; la variable du Worker du même nom en nomme un autre), qui
+// rend les fautes, une version corrigée, un avis et une note. Seulement pour un code qui a un document ici ; FIX_CALLS
+// corrections par jour et par code (variable du Worker, 30 par défaut : environ 250 « neurons » chacune). Rien n'est gardé, sauf
+// le nombre d'appels du jour.
+//
 // Le rappel chaque jour (réglage de l'appli installée, pour un code qui a un document ici) : une notification Web Push
 // (RFC 8030), chiffrée pour l'appareil (RFC 8291, aes128gcm) et signée par les clés VAPID du serveur (RFC 8292 ; secrets
 // VAPID_PUBLIC et VAPID_PRIVATE du Worker, `node outils/sync/cles_vapid.mjs` les fabrique ; VAPID_SUBJECT facultatif : sinon
@@ -33,6 +39,11 @@
 //                                     minutes d'écoute qui restent au serveur aujourd'hui ; 400 (pas un WAV PCM 16 bits),
 //                                     403 (code sans document), 413 (trop long), 429 (limite du jour), 501 (pas de liaison
 //                                     AI), 502 (Whisper n'a pas répondu)
+//   POST /p/<clé>/corrige {k, text, q, mot, nom, ref, mots}   la correction d'une réponse (k : phr, txt, img, ask, rep ou jour ;
+//                                     text : la réponse ; q : la consigne ; ref : des réponses modèles ; mots : ceux à employer) :
+//                                     {ok, note, avis, fautes: [{ex, fix, why}], version, n, left} ; 400 (requête mal faite), 403
+//                                     (code sans document), 413 (trop long), 429 (limite du jour), 501 (pas de liaison AI), 502 (le
+//                                     modèle n'a pas répondu, ou rien de lisible)
 //   GET  /p/<clé>/rappel              {key} : la clé publique VAPID, pour abonner l'appareil ; 403 (code sans document), 501
 //                                     (pas de clés VAPID)
 //   PUT  /p/<clé>/rappel {sub, at, tz, old, plan}   abonne l'appareil : sub = son abonnement ({endpoint, keys: {p256dh,
@@ -69,6 +80,7 @@ function tables(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS docs (k TEXT PRIMARY KEY, v INTEGER NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS copies (k TEXT NOT NULL, at INTEGER NOT NULL, v INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (k, at))"),
     db.prepare("CREATE TABLE IF NOT EXISTS ecoute (jour TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, sec REAL NOT NULL, PRIMARY KEY (jour, k))"),
+    db.prepare("CREATE TABLE IF NOT EXISTS corrige (jour TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (jour, k))"),
     db.prepare("CREATE TABLE IF NOT EXISTS rappels (ep TEXT PRIMARY KEY, k TEXT NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, at INTEGER NOT NULL, " +
       "tz TEXT NOT NULL, origin TEXT NOT NULL, last TEXT NOT NULL, err TEXT NOT NULL, made INTEGER NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS reveil (id INTEGER PRIMARY KEY, at INTEGER NOT NULL)"),
@@ -147,6 +159,91 @@ async function ear(req, env, k) {
   let text = String((res && res.text) || "").trim();
   if (text.replace(/[\s。.]/g, "") === EAR_PROMPT.replace(/。/g, "")) text = "";   // (nothing said: the prompt given back)
   return send({ text, sec, ...(await used()) });
+}
+
+/* the correction of an answer by a language model */
+const FIX_MODEL = "@cf/qwen/qwen3.8-27b";
+const FIX_TEXT = 2000, FIX_BYTES = 32000, FIX_FAULTS = 15;   // characters of an answer at most; bytes of a request; faults kept
+const FIX_ORAL = "Ce que l’élève a dit a été écrit par une reconnaissance vocale : la ponctuation, et le choix entre des caractères de même son, viennent d’elle et ne sont pas ses fautes ; les hésitations (嗯, 那个) et les répétitions de l’oral non plus.";
+const FIX_KINDS = {                  // what each answer is: the task, said to the model; oral: said, written by Whisper
+  phr: { task: x => `Écriture (HSK 4, partie 1) : écrire une phrase avec le mot « ${x.mot} », d’après une image : ${x.nom}.`, note: "la note de la phrase" },
+  txt: { task: x => `Écriture (HSK 4, partie 2) : un texte d’au moins 80 caractères. Sujet : ${x.q}`, note: "ce que vaudrait ce texte à l’examen" },
+  img: { oral: true, task: x => `Oral (HSK 4) : décrire une image pendant une minute et demie environ. L’image : ${x.nom}.`, note: "ce que vaudrait cette réponse à l’examen" },
+  ask: { oral: true, task: x => `Oral (HSK 4) : répondre à une question pendant deux minutes environ. La question : ${x.q}`, note: "ce que vaudrait cette réponse à l’examen" },
+  rep: { oral: true, task: () => "Oral (HSK 4) : écouter un texte, puis le redire avec ses mots. Dans l’avis, dis ce qui manque de l’essentiel ; redire avec d’autres mots n’est pas une faute.", note: "ce que vaudrait cette réponse à l’examen" },
+  jour: { task: () => "Journal : l’élève raconte sa journée, ou ce qu’il pense, en quelques phrases. Dans l’avis, dis s’il a bien employé les mots qu’il voulait employer.", note: "la note de ce texte pour un élève du HSK 4" },
+};
+const FIX_SYSTEM = `Tu es professeur de chinois. Tu corriges un élève francophone qui prépare le HSK 4 (version 3.0). Réponds seulement par un objet JSON, sans rien autour :
+{"ok": true ou false, "note": un entier de 0 à 100, "avis": "…", "fautes": [{"ex": "…", "fix": "…", "why": "…"}], "version": "…"}
+- fautes : les vraies fautes seulement (grammaire, ordre des mots, mot mal choisi ou mal employé, classificateur, caractère faux, ponctuation chinoise à l’écrit). Une tournure juste, même simple ou différente de la tienne, n’est pas une faute ; ne corrige pas le style. "ex" : l’extrait fautif, court, recopié exactement de la réponse de l’élève ; "fix" : ce même extrait corrigé ; "why" : pourquoi, en français, une phrase courte. Aucune faute : [].
+- version : la réponse de l’élève corrigée, en caractères simplifiés, au plus près de ce qu’il a écrit ou dit, avec des mots des niveaux 1 à 4 du HSK ; sans faute, la réponse telle quelle.
+- avis : en français, en tutoyant l’élève, deux phrases au plus : ce qui va bien, puis le conseil qui l’aiderait le plus.
+- ok : true si la réponse fait ce que demande la consigne et se comprend sans peine, même avec de petites fautes.
+- note : sur 100.`;
+const FIX_SCHEMA = { type: "object", additionalProperties: false, required: ["ok", "note", "avis", "fautes", "version"], properties: {
+  ok: { type: "boolean" }, note: { type: "integer" }, avis: { type: "string" }, version: { type: "string" },
+  fautes: { type: "array", items: { type: "object", additionalProperties: false, required: ["ex", "fix", "why"], properties: { ex: { type: "string" }, fix: { type: "string" }, why: { type: "string" } } } } } };
+const clip = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
+function fixAsk(x) {
+  // the messages to the model: the task, its models, the words wanted, the answer
+  const K = FIX_KINDS[x.k], L = ["Consigne : " + K.task(x)];
+  if (x.ref.length) L.push((x.k === "rep" ? "Le texte entendu :\n" : "Une réponse modèle, pour toi (l’élève peut répondre autrement) :\n") + x.ref.join("\n"));
+  if (x.mots.length) L.push("Mots que l’élève voulait employer : " + x.mots.join("、"));
+  if (K.oral) L.push(FIX_ORAL);
+  L.push(`note : ${K.note}.`, "La réponse de l’élève :\n<<<\n" + x.text + "\n>>>");
+  return [{ role: "system", content: FIX_SYSTEM }, { role: "user", content: L.join("\n\n") }];
+}
+function fixRead(res) {
+  // the object the model wrote: chat.completion (choices), or the older {response}; null if nothing can be read
+  const m = res && Array.isArray(res.choices) && res.choices[0] && res.choices[0].message;
+  let c = m ? m.content : res && res.response;
+  if (c && typeof c === "object") return c;
+  c = String(c || "").replace(/<think>[\s\S]*?<\/think>/g, "");
+  const a = c.indexOf("{"), b = c.lastIndexOf("}");
+  if (a < 0 || b < a) return null;
+  try { return JSON.parse(c.slice(a, b + 1)); } catch (e) { return null; }
+}
+function fixClean(o, text) {
+  // what is sent back: the fields checked, cut to a sensible length
+  const fautes = (Array.isArray(o.fautes) ? o.fautes : []).filter(f => f && typeof f === "object")
+    .map(f => ({ ex: clip(f.ex, 200), fix: clip(f.fix, 200), why: clip(f.why, 400) })).filter(f => f.ex || f.fix).slice(0, FIX_FAULTS);
+  const note = Number.isFinite(+o.note) && o.note !== null && o.note !== "" ? Math.max(0, Math.min(100, Math.round(+o.note))) : null;
+  return { ok: o.ok === true || o.ok === "true", note, avis: clip(o.avis, 800), fautes, version: clip(o.version, 3 * FIX_TEXT) || text };
+}
+async function fix(req, env, k) {
+  // an answer corrected, for a code the server knows, within the limit of the day
+  if (!env.AI) return send({ error: "correction non liée (liaison Workers AI, variable AI)" }, 501);
+  if (!(await known(env.DB, k))) return send({ error: UNKNOWN }, 403);
+  if (+(req.headers.get("Content-Length") || 0) > FIX_BYTES) return send({ error: "texte trop long" }, 413);
+  const raw = await req.text();
+  if (raw.length > FIX_BYTES) return send({ error: "texte trop long" }, 413);
+  let b;
+  try { b = JSON.parse(raw); } catch (e) { return send({ error: "JSON illisible" }, 400); }
+  if (!b || typeof b !== "object" || !FIX_KINDS[b.k] || typeof b.text !== "string" || !b.text.trim()) return send({ error: "il faut {k, text}" }, 400);
+  if ([...b.text.trim()].length > FIX_TEXT) return send({ error: "texte trop long" }, 413);
+  const list = (a, n, len) => (Array.isArray(a) ? a : []).map(v => clip(v, len)).filter(Boolean).slice(0, n);
+  const x = { k: b.k, text: b.text.trim(), q: clip(b.q, 600), mot: clip(b.mot, 20), nom: clip(b.nom, 200), ref: list(b.ref, 12, 600), mots: list(b.mots, 20, 20) };
+  const now = Date.now(), day = new Date(now).toISOString().slice(0, 10), old = new Date(now - 2 * 86400e3).toISOString().slice(0, 10), calls = Math.max(1, +env.FIX_CALLS || 30);
+  const out = await env.DB.batch([
+    env.DB.prepare("INSERT INTO corrige (jour, k, n) SELECT ?, ?, 1 WHERE (SELECT coalesce(max(n), 0) FROM corrige WHERE jour = ? AND k = ?) < ? " +
+      "ON CONFLICT (jour, k) DO UPDATE SET n = n + 1").bind(day, k, day, k, calls),
+    env.DB.prepare("DELETE FROM corrige WHERE jour < ?").bind(old),
+  ]);
+  const r = await env.DB.prepare("SELECT n FROM corrige WHERE jour = ? AND k = ?").bind(day, k).first(), n = r ? r.n : 0;
+  if (!(out[0] && out[0].meta && out[0].meta.changes === 1))
+    return send({ error: `limite du jour atteinte : ${calls} corrections par code (variable FIX_CALLS du Worker)`, n, left: 0 }, 429);
+  const model = env.FIX_MODEL || FIX_MODEL, messages = fixAsk(x);
+  let res = null, why = "";
+  // the answer asked as JSON, without the model's thinking (Qwen 3); a model that does not take these: asked again without
+  for (const opt of [{ response_format: { type: "json_schema", json_schema: { name: "correction", schema: FIX_SCHEMA, strict: true } }, chat_template_kwargs: { enable_thinking: false }, max_completion_tokens: 2500 },
+    { max_tokens: 2500 }]) {
+    try { res = fixRead(await env.AI.run(model, { messages, temperature: 0.2, ...opt })); }
+    catch (e) { why = String(e && e.message || e); continue; }
+    if (res) break;
+    why = "réponse illisible";
+  }
+  if (!res) return send({ error: "le modèle n’a pas répondu : " + why, n, left: calls - n }, 502);
+  return send({ ...fixClean(res, x.text), n, left: calls - n });
 }
 
 /* the daily reminder: Web Push, encrypted (RFC 8291) and signed (VAPID, RFC 8292) with WebCrypto alone */
@@ -365,11 +462,12 @@ export default {
     try {
       await tables(env.DB);
       if (path === "/sante" && req.method === "GET") return send('"ok"');
-      const m = /^\/p\/([0-9a-f]{64})(\/copies(?:\/(\d{1,16}))?|\/ecoute|\/rappel(?:\/(essai|etat))?)?$/.exec(path);
+      const m = /^\/p\/([0-9a-f]{64})(\/copies(?:\/(\d{1,16}))?|\/ecoute|\/corrige|\/rappel(?:\/(essai|etat))?)?$/.exec(path);
       if (!m) return send({ error: "adresse inconnue" }, 404);
       const k = m[1];
 
       if (m[2] === "/ecoute") return req.method === "POST" ? await ear(req, env, k) : send({ error: "méthode refusée" }, 405);
+      if (m[2] === "/corrige") return req.method === "POST" ? await fix(req, env, k) : send({ error: "méthode refusée" }, 405);
       if (m[2] && m[2].startsWith("/rappel")) return await remind(req, env, k, m[4]);
 
       if (m[2]) {                    // the daily copies

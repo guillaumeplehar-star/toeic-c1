@@ -2,16 +2,24 @@
 // La base D1 est imitée par node:sqlite (Node 22.13 ou plus), Whisper (Workers AI) par une réponse factice, le service de
 // notifications des appareils (le rappel chaque jour) par une adresse de ce serveur qui garde ce qu'elle reçoit.
 //
-//   node outils/sync/serveur_local.mjs [--port 8787] [--base fichier.sqlite] [--whisper "texte"] [--sans-ia] [--sans-vapid]
+//   node outils/sync/serveur_local.mjs [--port 8787] [--base fichier.sqlite] [--whisper "texte"] [--correction JSON] [--sans-ia]
+//                                      [--sans-vapid]
 //
 // L'adresse à donner à l'appli est alors http://localhost:8787. Sans --base, la base est en mémoire. Whisper factice : il
-// rend le texte de --whisper (« 你好。 » sans lui) quel que soit l'enregistrement ; --sans-ia : pas de liaison AI. Les
-// tests le règlent pendant qu'il tourne (adresses de ce serveur seulement, pas du Worker) :
+// rend le texte de --whisper (« 你好。 » sans lui) quel que soit l'enregistrement ; --sans-ia : pas de liaison AI (ni Whisper
+// ni correction). Les tests le règlent pendant qu'il tourne (adresses de ce serveur seulement, pas du Worker) :
 //   PUT /__whisper {text, fail, wait, off}   text : le texte rendu ; fail : un message d'erreur (Whisper en panne) ; wait :
 //                                            sa réponse attend autant de ms ; off : pas de liaison AI. Rien : les réglages du départ
 //   GET /__whisper                           {calls, last} : nombre d'appels, et le dernier ({model, task, language, bytes,
 //                                            rate, sec, prompt})
-// Les limites du jour se règlent comme sur Cloudflare, par les variables d'environnement EAR_CALLS, EAR_MIN (et MAX_CODES).
+// Le modèle de langue de la correction en ligne, factice lui aussi : il rend la correction de --correction (JSON ; sans lui,
+// aucune faute, la réponse telle quelle), réglée par les tests :
+//   PUT /__fix {res, fail, wait, bad, strict}   res : l'objet rendu ; fail : un message d'erreur ; wait : sa réponse attend
+//                                            autant de ms ; bad : un texte illisible ; strict : refuse response_format (un modèle
+//                                            qui ne le prend pas : l'appel est refait sans). Rien : les réglages du départ
+//   GET /__fix                               {calls, last} : nombre d'appels, et le dernier ({model, messages, opts})
+// Les limites du jour se règlent comme sur Cloudflare, par les variables d'environnement EAR_CALLS, EAR_MIN, FIX_CALLS (et
+// MAX_CODES ; FIX_MODEL aussi).
 //
 // Le rappel : des clés VAPID neuves à chaque démarrage (ou celles des variables VAPID_PUBLIC, VAPID_PRIVATE ; --sans-vapid :
 // aucune), des abonnements en http://localhost acceptés (PUSH_TEST). Adresses de ce serveur seulement :
@@ -60,8 +68,23 @@ const DB = {
 // a fake Whisper: what it gives back is set by --whisper or PUT /__whisper; it reads the WAV it is given, as Cloudflare would
 const START = { text: arg("--whisper", "你好。"), fail: "", wait: 0, off: process.argv.includes("--sans-ia") };
 const ear = { ...START, calls: 0, last: null };
+// a fake language model (the correction): what it gives back is set by --correction or PUT /__fix
+const FIX0 = { res: JSON.parse(arg("--correction", "null")), fail: "", wait: 0, bad: false, strict: false };
+const fixer = { ...FIX0, calls: 0, last: null };
+async function fakeFix(model, input) {
+  const { messages, ...opts } = input;
+  fixer.calls++;
+  fixer.last = { model, messages, opts };
+  if (fixer.wait) await new Promise(ok => setTimeout(ok, fixer.wait));
+  if (fixer.fail) throw new Error(fixer.fail);
+  if (fixer.strict && opts.response_format) throw new Error("response_format non pris en charge");
+  const said = (/<<<\n([\s\S]*)\n>>>/.exec(messages[messages.length - 1].content) || [])[1] || "";
+  const content = fixer.bad ? "Je ne sais pas." : "<think>…</think>" + JSON.stringify(fixer.res || { ok: true, note: 80, avis: "Bien.", fautes: [], version: said });
+  return { object: "chat.completion", choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }], usage: { prompt_tokens: 500, completion_tokens: 200, total_tokens: 700 } };
+}
 const AI = {
   async run(model, input) {
+    if (!(input && "audio" in input)) return fakeFix(model, input);
     const b = Buffer.from(String(input && input.audio || ""), "base64");
     if (b.length < 44 || b.toString("latin1", 0, 4) !== "RIFF" || b.toString("latin1", 8, 12) !== "WAVE") throw new Error("audio illisible");
     const rate = b.readUInt32LE(24), bytes = b.length;
@@ -75,7 +98,7 @@ const AI = {
 
 function envOf() {
   const env = { DB, ...(ear.off ? {} : { AI }), ...VAPID, PUSH_TEST: "1" };
-  for (const k of ["MAX_CODES", "EAR_CALLS", "EAR_MIN", "VAPID_SUBJECT"]) if (process.env[k]) env[k] = process.env[k];
+  for (const k of ["MAX_CODES", "EAR_CALLS", "EAR_MIN", "FIX_CALLS", "FIX_MODEL", "VAPID_SUBJECT"]) if (process.env[k]) env[k] = process.env[k];
   return env;
 }
 const json = (res, x, status = 200) => {
@@ -103,6 +126,10 @@ http.createServer(async (req, res) => {
   if (req.url === "/__cron" && req.method === "POST") {
     const x = set();
     return json(res, await worker.scheduled({ scheduledTime: Number.isFinite(x.at) ? x.at : Date.now(), cron: "*/15 * * * *" }, envOf(), {}));
+  }
+  if (req.url === "/__fix") {                    // the fake language model, set by the tests
+    if (req.method === "PUT") Object.assign(fixer, FIX0, set());
+    return json(res, { calls: fixer.calls, last: fixer.last });
   }
   if (req.url === "/__whisper") {                // the fake Whisper, set by the tests
     if (req.method === "PUT") Object.assign(ear, START, set());
