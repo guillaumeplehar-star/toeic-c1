@@ -20,7 +20,8 @@
 // chaque appareil abonné, à l'heure choisie dans son fuseau horaire, avec ce que dit le document du code : les mots à voir et
 // à revoir (champ plan, que l'appli ajoute à chaque envoi), les révisions déjà faites, le carnet d'erreurs du HSK (errs). Un abonnement que
 // le service de notifications ne connaît plus (404, 410) est retiré. Gardé ici : l'adresse d'envoi et les clés de chiffrement
-// de chaque appareil abonné, l'heure, le fuseau, le jour du dernier envoi.
+// de chaque appareil abonné, l'heure, le fuseau, le jour du dernier envoi ; et l'heure du dernier passage du déclencheur (table
+// reveil), pour que l'appli dise s'il manque : sans lui, l'essai arrive, mais jamais le rappel.
 //
 //   GET  /sante                      "ok" si la base répond
 //   GET  /p/<clé>?have=<v>            {v, data} ({v} seul si l'appareil a déjà la version v ; {v: 0, data: null} si rien)
@@ -37,10 +38,13 @@
 //   PUT  /p/<clé>/rappel {sub, at, tz, old, plan}   abonne l'appareil : sub = son abonnement ({endpoint, keys: {p256dh,
 //                                     auth}}), at l'heure en minutes après minuit (de 15 en 15), tz son fuseau (« Europe/Paris »),
 //                                     old son adresse d'avant, retirée ; plan : celui de l'appareil, mis dans le document s'il est
-//                                     plus récent ; {ok, at, tz, n : appareils abonnés pour ce code}
+//                                     plus récent ; {ok, n : appareils abonnés pour ce code, et l'état, comme ci-dessous}
 //   PUT  /p/<clé>/rappel {endpoint, off: true}   désabonne l'appareil ; {ok}
 //   POST /p/<clé>/rappel/essai {endpoint, plan}   le rappel, tout de suite ; {ok, status} ; 404 (pas abonné), 410 (abonnement
 //                                     expiré, retiré), 502 (refusé par le service de notifications)
+//   POST /p/<clé>/rappel/etat {endpoint}   où en est l'appareil : {at, tz, last : jour du dernier rappel parti (« 2026-12-14 »,
+//                                     "" : aucun), next : jour du prochain, err : dernier refus du service de notifications,
+//                                     cron : ms depuis le dernier passage du déclencheur} ; 404 (pas abonné)
 
 const MAX = 1000000;                 // taille maximale d'un document (D1 : 2 Mo par ligne ; un dictionnaire entier révisé : 0,6 Mo)
 const COPY_EVERY = 20 * 3600e3, COPIES = 30;
@@ -67,6 +71,8 @@ function tables(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS ecoute (jour TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, sec REAL NOT NULL, PRIMARY KEY (jour, k))"),
     db.prepare("CREATE TABLE IF NOT EXISTS rappels (ep TEXT PRIMARY KEY, k TEXT NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, at INTEGER NOT NULL, " +
       "tz TEXT NOT NULL, origin TEXT NOT NULL, last TEXT NOT NULL, err TEXT NOT NULL, made INTEGER NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS reveil (id INTEGER PRIMARY KEY, at INTEGER NOT NULL)"),
+    db.prepare("INSERT OR IGNORE INTO reveil (id, at) VALUES (1, ?)").bind(Date.now()),
   ]).catch(e => { ready = null; throw e; });
   return ready;
 }
@@ -147,6 +153,9 @@ async function ear(req, env, k) {
 const REMIND_TTL = 12 * 3600;        // seconds a reminder waits for a device that is off (then the push service drops it)
 const REMIND_LATE = 60;              // minutes after the hour chosen during which a reminder not sent yet still goes (a cron missed)
 const REMIND_SUBS = 10;              // devices subscribed per code at most
+// rappels.last: "2026-12-14+" the reminder of that day was sent; "2026-12-14" that day is let go (its hour was already past
+// when it was chosen), unless a later hour is chosen. As texts, sent comes after let go: max() keeps it
+const SENT = "+";
 const NB = " ", NBSP = " ";
 const b64u = {
   enc: buf => base64(buf).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
@@ -200,7 +209,8 @@ async function pushTo(row, msg, env, v) {
   try {
     const subject = String(env.VAPID_SUBJECT || "").trim() || row.origin;
     const res = await fetch(row.ep, { method: "POST", body: await pushBody(row, JSON.stringify(msg)), headers: {
-      Authorization: await vapidAuth(v, row.ep, subject), TTL: String(REMIND_TTL), Urgency: "normal",
+      // high: at the hour chosen; normal lets a sleeping phone put it off, to save its battery
+      Authorization: await vapidAuth(v, row.ep, subject), TTL: String(REMIND_TTL), Urgency: "high",
       "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream" } });
     return res.status;
   } catch (e) { return 0; }
@@ -252,12 +262,20 @@ async function docOfCode(env, k) {
   } catch (e) { return null; }
 }
 const gone = status => status === 404 || status === 410;     // the push service no longer knows this device
-async function remind(req, env, k, test) {
-  // GET: the public key; PUT: subscribe or unsubscribe a device; POST …/essai: the reminder now
+const rowOf = (env, k, ep) => env.DB.prepare("SELECT * FROM rappels WHERE ep = ? AND k = ?").bind(String(ep || ""), k).first();
+async function remindState(env, row) {
+  // where a device's reminder stands: the day of the last one sent, of the next one, how long ago the cron passed
+  const t = Date.now(), L = localOf(t, row.tz), woke = await env.DB.prepare("SELECT at FROM reveil WHERE id = 1").first();
+  const over = row.last.startsWith(L.date) || L.min >= row.at + REMIND_LATE;
+  return { at: row.at, tz: row.tz, last: row.last.endsWith(SENT) ? row.last.slice(0, 10) : "", next: new Date((L.day + (over ? 1 : 0)) * 864e5).toISOString().slice(0, 10),
+    err: row.err, cron: Math.max(0, t - (woke ? woke.at : 0)) };
+}
+async function remind(req, env, k, what) {
+  // GET: the public key; PUT: subscribe or unsubscribe a device; POST …/essai: the reminder now; POST …/etat: where it stands
   let v;
   try { v = await vapid(env); } catch (e) { return send({ error: "clés VAPID illisibles (secrets VAPID_PUBLIC et VAPID_PRIVATE du Worker)" }, 500); }
   if (!v) return send({ error: "rappel pas installé sur le serveur : il manque les clés VAPID (secrets VAPID_PUBLIC et VAPID_PRIVATE du Worker)" }, 501);
-  if (test ? req.method !== "POST" : !["GET", "PUT"].includes(req.method)) return send({ error: "méthode refusée" }, 405);
+  if (what ? req.method !== "POST" : !["GET", "PUT"].includes(req.method)) return send({ error: "méthode refusée" }, 405);
   if (!(await known(env.DB, k))) return send({ error: UNKNOWN }, 403);
   if (req.method === "GET") return send({ key: v.pub });
   const text = await req.text();
@@ -269,9 +287,10 @@ async function remind(req, env, k, test) {
   const plan = cleanPlan(body.plan);
   if (plan) await env.DB.prepare("UPDATE docs SET data = json_set(data, '$.plan', json(?)) WHERE k = ? AND coalesce(json_extract(data, '$.plan.at'), 0) < ?")
     .bind(JSON.stringify(plan), k, plan.at).run();
-  if (test) {
-    const row = await env.DB.prepare("SELECT * FROM rappels WHERE ep = ? AND k = ?").bind(String(body.endpoint || ""), k).first();
+  if (what) {
+    const row = await rowOf(env, k, body.endpoint);
     if (!row) return send({ error: "cet appareil n’est pas abonné au rappel sur le serveur" }, 404);
+    if (what === "etat") return send(await remindState(env, row));
     const status = await pushTo(row, remindText(await docOfCode(env, k), Date.now(), row.tz), env, v);
     if (gone(status)) {
       await env.DB.prepare("DELETE FROM rappels WHERE ep = ?").bind(row.ep).run();
@@ -297,20 +316,23 @@ async function remind(req, env, k, test) {
   try { L = localOf(Date.now(), tz); } catch (e) { return send({ error: "fuseau horaire inconnu" }, 400); }
   const n = await env.DB.prepare("SELECT count(*) AS n FROM rappels WHERE k = ? AND ep <> ? AND ep <> ?").bind(k, ep, String(body.old || "")).first();
   if (n && n.n >= REMIND_SUBS) return send({ error: `déjà ${REMIND_SUBS} appareils abonnés pour ce code` }, 403);
-  // an hour already past today: the first reminder tomorrow; one already sent today is not sent again
+  // an hour already past today: the first reminder tomorrow; a later hour chosen then: today after all, unless today's was
+  // sent already; the same hour again (the subscription renewed): nothing changes
   const origin = /^https?:\/\/[^/\s]+$/.test(req.headers.get("Origin") || "") ? req.headers.get("Origin") : new URL(req.url).origin;
   const list = [env.DB.prepare("INSERT INTO rappels (ep, k, p256dh, auth, at, tz, origin, last, err, made) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?) " +
     "ON CONFLICT (ep) DO UPDATE SET k = excluded.k, p256dh = excluded.p256dh, auth = excluded.auth, at = excluded.at, tz = excluded.tz, " +
-    "origin = excluded.origin, last = max(rappels.last, excluded.last), err = ''")
+    "origin = excluded.origin, err = '', last = CASE WHEN excluded.at = rappels.at AND excluded.tz = rappels.tz THEN rappels.last " +
+    `WHEN excluded.last = '' AND rappels.last NOT LIKE '%${SENT}' THEN '' ELSE max(rappels.last, excluded.last) END`)
     .bind(ep, k, String(keys.p256dh), String(keys.auth), at, tz, origin, L.min >= at ? L.date : "", Date.now())];
   if (body.old && body.old !== ep) list.push(env.DB.prepare("DELETE FROM rappels WHERE ep = ? AND k = ?").bind(String(body.old), k));
   await env.DB.batch(list);
-  return send({ ok: true, at, tz, n: (n ? n.n : 0) + 1 });
+  return send({ ok: true, n: (n ? n.n : 0) + 1, ...(await remindState(env, await rowOf(env, k, ep))) });
 }
 async function remindAll(env, t) {
   // the cron: each device whose hour has come today (in its time zone) and that has not had today's reminder yet
   if (!env.DB) return { due: 0, sent: 0 };
   await tables(env.DB);
+  await env.DB.prepare("UPDATE reveil SET at = ? WHERE id = 1").bind(Date.now()).run();
   let v = null;
   try { v = await vapid(env); } catch (e) {}
   if (!v) return { due: 0, sent: 0 };
@@ -319,7 +341,7 @@ async function remindAll(env, t) {
   for (const row of results || []) {
     let L;
     try { L = localOf(t, row.tz); } catch (e) { continue; }
-    if (row.last !== L.date && L.min >= row.at && L.min < row.at + REMIND_LATE) due.push([row, L]);
+    if (!row.last.startsWith(L.date) && L.min >= row.at && L.min < row.at + REMIND_LATE) due.push([row, L]);
   }
   // the documents read once per code, the pushes sent together, what they did written in one batch
   const docs = new Map(await Promise.all([...new Set(due.map(([row]) => row.k))].map(async k => [k, await docOfCode(env, k)])));
@@ -328,7 +350,7 @@ async function remindAll(env, t) {
   const writes = due.map(([row, L], i) => {
     const status = got[i];
     if (gone(status)) return env.DB.prepare("DELETE FROM rappels WHERE ep = ?").bind(row.ep);
-    if (status >= 200 && status < 300) { sent++; return env.DB.prepare("UPDATE rappels SET last = ?, err = '' WHERE ep = ?").bind(L.date, row.ep); }
+    if (status >= 200 && status < 300) { sent++; return env.DB.prepare("UPDATE rappels SET last = ?, err = '' WHERE ep = ?").bind(L.date + SENT, row.ep); }
     return env.DB.prepare("UPDATE rappels SET err = ? WHERE ep = ?").bind(String(status || "pas de réponse"), row.ep);   // tried again at the next cron
   });
   if (writes.length) await env.DB.batch(writes);
@@ -343,12 +365,12 @@ export default {
     try {
       await tables(env.DB);
       if (path === "/sante" && req.method === "GET") return send('"ok"');
-      const m = /^\/p\/([0-9a-f]{64})(\/copies(?:\/(\d{1,16}))?|\/ecoute|\/rappel(\/essai)?)?$/.exec(path);
+      const m = /^\/p\/([0-9a-f]{64})(\/copies(?:\/(\d{1,16}))?|\/ecoute|\/rappel(?:\/(essai|etat))?)?$/.exec(path);
       if (!m) return send({ error: "adresse inconnue" }, 404);
       const k = m[1];
 
       if (m[2] === "/ecoute") return req.method === "POST" ? await ear(req, env, k) : send({ error: "méthode refusée" }, 405);
-      if (m[2] && m[2].startsWith("/rappel")) return await remind(req, env, k, !!m[4]);
+      if (m[2] && m[2].startsWith("/rappel")) return await remind(req, env, k, m[4]);
 
       if (m[2]) {                    // the daily copies
         if (req.method !== "GET") return send({ error: "méthode refusée" }, 405);
